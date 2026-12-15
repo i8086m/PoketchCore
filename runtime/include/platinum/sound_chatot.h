@@ -12,10 +12,6 @@ BOOL Sound_Impl_PlayChatotCry(const ChatotCry *cry, u32 unused, int volume, int 
 
 void Sound_StopChatotCry();
 
-MICResult Sound_StartRecordingChatotCry();
-
-MICResult Sound_StopRecordingChatotCry();
-
 void Sound_StoreRecordedChatotCry(ChatotCry *cry);
 
 void Sound_SetUsingDefaultChatotCry(u8 value);

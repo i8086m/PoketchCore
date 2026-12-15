@@ -189,12 +189,6 @@ const NNSSndArcBankInfo *Sound_GetBankInfoForSequence(int seqID);
 
 u16 Sound_GetBankIDFromSequenceID(int seqID);
 
-MICResult Sound_StartMicAutoSampling(MICAutoParam *param);
-
-MICResult Sound_StopMicAutoSampling();
-
-MICResult Sound_StartMicManualSampling(MICSamplingType type, void *buffer, MICCallback callback, void *param);
-
 NNSSndWaveOutHandle *Sound_GetWaveOutHandle(enum WaveOutChannel channel);
 
 BOOL Sound_AllocateWaveOutChannel(enum WaveOutChannel channel);
@@ -216,18 +210,6 @@ void Sound_SetWaveOutVolume(enum WaveOutChannel channel, int volume);
 BOOL Sound_PlayWaveOutReversed(u16 waveArcID, int volume, int pan, enum WaveOutChannel channel, enum HeapID heapID);
 
 void Sound_StopWaveOutReversed(enum WaveOutChannel channel);
-
-BOOL Sound_IsCaptureActive();
-
-BOOL Sound_StartReverb(int frames);
-
-void Sound_StopReverb(int frames);
-
-void Sound_SetReverbVolume(int targetVolume, int frames);
-
-BOOL Sound_StartFilter();
-
-void Sound_StopFilter();
 
 void Sound_SetFilterSize(int size);
 
@@ -258,15 +240,12 @@ const u8 *Sound_WaveData_GetSamples(const SNDWaveData *data);
 
 const u32 Sound_WaveData_GetLoopLength(const SNDWaveData *data);
 
-const SNDWaveData *Sound_LoadPokedexDataForSpecies(int species);
-
 u32 Sound_GetNumberOfPlayedCrySamples(int unused, const SNDWaveData *data, int pitch);
 
 u32 Sound_GetTicksForHandle(enum SoundHandleType handleType);
 
 void Sound_WaveData_AccumulateAmplitudes(const SNDWaveData *data, u8 *amplitudes, int numAmplitudes, int pitch);
 
-void Sound_ConfigureBGMChannelsAndReverb(enum SoundChannelConfig config);
 
 void Sound_SetPlayerVolume(int playerID, int volume);
 
