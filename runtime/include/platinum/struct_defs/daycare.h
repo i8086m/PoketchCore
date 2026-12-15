@@ -5,10 +5,8 @@
 
 #include "struct_defs/pokemon.h"
 
-#include "mail.h"
 
 typedef struct DaycareMail {
-    Mail mail;
     u16 otName[TRAINER_NAME_LEN + 1];
     u16 monName[MON_NAME_LEN + 1];
     u8 unk_5E_0 : 4;

@@ -7,7 +7,6 @@
 #include "heap.h"
 #include "message.h"
 #include "play_time.h"
-#include "string_template.h"
 #include "trainer_info.h"
 
 enum SaveInfoText {
@@ -31,7 +30,6 @@ enum SaveInfoText {
 typedef struct SaveInfo {
     int pokedexCount;
     int mapLabelTextID;
-    TrainerInfo *trainerInfo;
     PlayTime *playTime;
 } SaveInfo;
 
@@ -41,7 +39,6 @@ typedef struct SaveInfoWindow {
     u8 bgLayer;
     BgConfig *bgConfig;
     Window *window;
-    StringTemplate *strTemplate;
     MessageLoader *msgLoader;
     SaveInfo saveInfo;
     int width;

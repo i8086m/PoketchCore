@@ -6,18 +6,13 @@
 #include "field/field_system_sub2_decl.h"
 #include "overlay005/area_light.h"
 #include "overlay005/dynamic_terrain_height.h"
-#include "overlay005/field_effect_manager.h"
 #include "overlay005/fog_manager.h"
 #include "overlay005/land_data_manager_decl.h"
-#include "battle_regulation.h"
-#include "map_header_data.h"
-#include "map_matrix.h"
+#include "bg_window.h"
 #include "location.h"
+#include "overlay_manager.h"
 #include "pokedex_memory.h"
 #include "pokeradar.h"
-#include "terrain_attributes.h"
-#include "terrain_collision_manager.h"
-
 
 typedef struct FieldWildBattleMetadata {
     u16 encounterAttempts;
@@ -44,23 +39,14 @@ typedef struct FieldSystem_t {
     FieldSystem_sub2 *unk_04;
     BgConfig *bgConfig;
     SaveData *saveData;
-    FieldTask *task;
-    MapHeaderData *mapHeaderData;
     int bottomScreen;
     Location *location;
     int unk_20;
     LandDataManager *landDataMan;
-    MapMatrix *mapMatrix;
-    AreaDataManager *areaDataManager;
     MapObjectsToPreload *mapObjectsToPreload;
-    FieldEffectManager *fieldEffMan;
     ModelAttributes *areaModelAttrs;
     FogManager *fogMan;
     AreaLightManager *areaLightMan;
-    MapPropAnimationManager *mapPropAnimMan;
-    MapPropOneShotAnimationManager *mapPropOneShotAnimMan;
-    TerrainAttributes *terrainAttributes;
-    const TerrainCollisionManager *terrainCollisionMan;
     BOOL skipMapAttributes;
     BOOL runningFieldMap;
     int mapLoadType;
@@ -69,10 +55,7 @@ typedef struct FieldSystem_t {
     UnkStruct_0205C22C *unk_80;
     int menuCursorPos;
     RadarChain *chain;
-    JournalEntry *journalEntry;
     DynamicTerrainHeightManager *dynamicTerrainHeightMan;
-    MapPropManager *mapPropManager;
-    const BattleRegulation *battleRegulation;
     PokedexMemory *pokedexMemory;
     BOOL temporaryMapChange;
     u8 *battleSubscreenCursorOn;

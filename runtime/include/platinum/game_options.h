@@ -17,7 +17,6 @@ typedef struct Options {
 
 Options *Options_New(enum HeapID heapID);
 void Options_Copy(const Options *src, Options *dest);
-void Options_Init(Options *options);
 void Options_SetSystemButtonMode(SaveData *saveData, enum OptionsButtonMode mode);
 int Options_TextSpeed(const Options *options);
 void Options_SetTextSpeed(Options *options, enum OptionsTextSpeed speed);

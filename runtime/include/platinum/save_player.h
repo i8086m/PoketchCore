@@ -9,7 +9,6 @@
 typedef struct PlayerSave {
     Options options; // u16 bitfield
     // u8 padding_02[2]; // implicit padding in vanilla
-    TrainerInfo info;
     u16 coins;
     PlayTime playTime;
     u8 padding_2A[2];
@@ -17,9 +16,6 @@ typedef struct PlayerSave {
 
 int Player_SaveSize(void);
 void Player_Init(PlayerSave *player);
-TrainerInfo *SaveData_GetTrainerInfo(SaveData *saveData);
-Options *SaveData_GetOptions(SaveData *saveData);
-u16 *SaveData_GetCoins(SaveData *saveData);
 PlayTime *SaveData_GetPlayTime(SaveData *saveData);
 
 #endif // POKEPLATINUM_SAVE_PLAYER_H

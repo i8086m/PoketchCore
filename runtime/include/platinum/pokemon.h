@@ -18,9 +18,6 @@
 #include "narc.h"
 #include "palette.h"
 #include "party.h"
-#include "pokemon_anim.h"
-#include "pokemon_sprite.h"
-#include "sprite_system.h"
 #include "trainer_info.h"
 
 #define OTID_NOT_SET   0
@@ -93,41 +90,7 @@ int Pokemon_StructSize(void);
  */
 Pokemon *Pokemon_New(enum HeapID heapID);
 
-/**
- * @brief Decrypts a Pokemon data structure. PartyPokemon data is encrypted using the pokemons personality value, BoxPokemon data using a checksum value
- *
- * @param mon
- * @return Whether the pokemons data was decrypted by this call. Passed to EncryptMon() to decide whether to reencrypt the data or not
- */
-BOOL Pokemon_EnterDecryptionContext(Pokemon *mon);
 
-/**
- * @brief Encrypts a Pokemon data structure. PartyPokemon data is encrypted using the pokemons personality value, BoxPokemon data using a checksum value
- *
- * @param mon
- * @param encrypt Whether to encrypt the data or not. If this is false, the function does nothing and returns false.
- * @return Whether the pokemons data was encrypted by this call.
- */
-BOOL Pokemon_ExitDecryptionContext(Pokemon *mon, BOOL encrypt);
-
-/**
- * @brief Decrypts a BoxPokemon data structure
- *
- * @param boxMon
- * @return Whether the pokemons data was decrypted by this call. Passed to EncryptBoxMon() to decide whether to reencrypt the data or not
- */
-BOOL BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon);
-
-/**
- * @brief Encrypts a BoxPokemon data structure
- *
- * @param boxMon
- * @param encrypt Whether to encrypt the data or not. If this is false, the function does nothing and returns false.
- * @return Whether the pokemons data was encrypted by this call.
- */
-BOOL BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, BOOL encrypt);
-
-void Pokemon_InitWith(Pokemon *mon, int monSpecies, int monLevel, int monIVs, BOOL useMonPersonalityParam, u32 monPersonality, int monOTIDSource, u32 monOTID);
 void sub_02074044(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 monNature);
 void sub_02074088(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 gender, u8 param5, u8 param6);
 u32 sub_02074128(u16 monSpecies, u8 gender, u8 param2);
@@ -351,6 +314,14 @@ u8 Pokemon_GetNatureOf(u32 monPersonality);
  */
 s8 Pokemon_GetStatAffinityOf(u8 monNature, u8 statType);
 
+
+BOOL BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon);
+BOOL BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, BOOL reencrypt);
+
+BOOL Pokemon_EnterDecryptionContext(Pokemon *boxMon);
+BOOL Pokemon_ExitDecryptionContext(Pokemon *boxMon, BOOL reencrypt);
+
+
 void Pokemon_UpdateFriendship(Pokemon *mon, u8 friendshipEvent, u16 mapID);
 
 /**
@@ -421,49 +392,7 @@ u32 Pokemon_FindShinyPersonality(u32 monOTID);
  * @param mon            The Pokemon whose data will be used to build the sprite
  * @param face           Which face of the Pokemon the player sees
  */
-void Pokemon_BuildSpriteTemplate(PokemonSpriteTemplate *spriteTemplate, Pokemon *mon, u8 face);
 
-/**
- * @brief Build a PokemonSpriteTemplate for a Pokemon, preferring sprites from
- * Diamond/Pearl where possible.
- *
- * @param spriteTemplate Pointer to the sprite template to be populated
- * @param mon            The Pokemon whose data will be used to build the sprite
- * @param face           Which face of the Pokemon the player sees
- */
-void Pokemon_BuildSpriteTemplateDP(PokemonSpriteTemplate *spriteTemplate, Pokemon *mon, u8 face);
-
-/**
- * @brief Build a PokemonSpriteTemplate for a BoxPokemon.
- *
- * @param spriteTemplate Pointer to the sprite template to be populated
- * @param mon            The Pokemon whose data will be used to build the sprite
- * @param face           Which face of the Pokemon the player sees
- * @param preferDP       If TRUE, prefer sprites from Diamond/Pearl over Platinum
- */
-void BoxPokemon_BuildSpriteTemplate(PokemonSpriteTemplate *spriteTemplate, BoxPokemon *mon, u8 face, BOOL preferDP);
-
-/**
- * @brief Build a PokemonSpriteTemplate for a Pokemon sprite according to the input
- * species, form, and gender.
- *
- * @param spriteTemplate Pointer to the sprite template to be populated
- * @param species        The Pokemon's species
- * @param gender         The Pokemon's gender
- * @param face           Which face of the Pokemon the player sees
- * @param shiny          1 if the Pokemon is shiny, 0 if not
- * @param form           The Pokemon's form
- * @param personality    The Pokemon's personality value
- */
-void BuildPokemonSpriteTemplate(PokemonSpriteTemplate *spriteTemplate, u16 species, u8 gender, u8 face, u8 shiny, u8 form, u32 personality);
-
-/**
- * @brief Sanitizes a pokemon form. If the given form is greater than the max for the given species, returns zero, else returns the form unchanged
- *
- * @param monSpecies
- * @param monForm
- * @return The sanitized pokemon form
- */
 u8 Pokemon_SanitizeFormId(u16 monSpecies, u8 monForm);
 
 /**
@@ -504,9 +433,8 @@ u8 BoxPokemon_SpriteYOffset(BoxPokemon *boxMon, u8 face, BOOL preferDP);
  * @param personality   The Pokemon's personality value
  * @return Y-offset applied to the sprite-face on display
  */
-u8 LoadPokemonSpriteYOffset(u16 species, u8 gender, u8 face, u8 form, u32 personality);
-void SpriteSystem_SetTrainerFrontSpriteTemplate(PokemonSpriteTemplate *spriteTemplate, u16 param1);
-ManagedSprite *SpriteSystem_NewManagedSpriteTrainer(SpriteSystem *spriteSys, SpriteManager *spriteMan, PaletteData *paletteData, int x, int y, enum TrainerClass trainerClass, int face, int battlerType, enum HeapID heapID);
+
+
 void SpriteSystem_SetTrainerClassGraphicsIndex(enum TrainerClass trainerClass, int face, TrainerClassGraphicIndex *trainerClassGraphicIndex);
 
 /**
@@ -829,8 +757,7 @@ void PlayCryWithParams(ChatotCry *chatotCry, enum PokemonCryMod cryMod, u16 spec
  */
 void Species_PlayDelayedCry(ChatotCry *chatotCry, enum PokemonCryMod cryMod, u16 species, int form, int pan, int volume, int forceDefaultChatot, enum HeapID heapID, u8 delay);
 BOOL Pokemon_PlayCry(Pokemon *mon);
-void Pokemon_SetCatchData(Pokemon *mon, TrainerInfo *trainerInfo, int monPokeball, int metLocation, int metTerrain, enum HeapID heapID);
-void Pokemon_UpdateAfterCatch(Pokemon *mon, TrainerInfo *trainer, int monPokeball, int metLocation, int metTerrain, enum HeapID heapID);
+
 void Pokemon_GiveHeldItem(Pokemon *mon, u32 battleType, int itemRates);
 BOOL Pokemon_CanLearnTM(Pokemon *mon, u8 tmID);
 BOOL CanPokemonFormLearnTM(u16 monSpecies, int monForm, u8 tmID);
@@ -847,7 +774,7 @@ void sub_020780C4(Pokemon *mon, u32 monPersonality);
 BOOL Pokemon_IsOnBattleFrontierBanlist(u16 species);
 u16 Pokemon_GetBattleFrontierBanlistEntry(u8 index);
 BOOL Pokemon_IsBannedFromBattleFrontier(Pokemon *mon);
-BOOL sub_0207884C(BoxPokemon *boxMon, TrainerInfo *param1, enum HeapID heapID);
+
 int SpriteSystem_TrainerClassBackSpriteIndex(enum TrainerClass trainerClass);
 void Pokemon_ClearBallCapsuleData(Pokemon *mon);
 void BoxPokemon_RestorePP(BoxPokemon *boxMon);
@@ -874,7 +801,6 @@ void PokemonSprite_LoadAnimFrames(NARC *narc, SpriteAnimFrame *frames, u16 speci
  * @param flipSprite    If TRUE, flip the sprite + animation
  * @param frame         Which frame of the animation to initialize
  */
-void PokemonSprite_LoadAnim(NARC *narc, PokemonAnimManager *monAnimMan, PokemonSprite *sprite, u16 species, int face, int flipSprite, int frame);
 
 /**
  * @brief Load the cry delay for a given species and a client type.

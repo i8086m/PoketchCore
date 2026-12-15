@@ -6,7 +6,6 @@
 #include "overlay005/resource_heap.h"
 #include "overlay005/struct_ov5_021EDF3C.h"
 
-#include "billboard.h"
 #include "resource_collection.h"
 
 typedef struct UnkStruct_ov5_021ED0A4_t {
@@ -21,12 +20,9 @@ typedef struct UnkStruct_ov5_021ED0A4_t {
     int unk_20[8];
     int unk_40[8];
     int unk_60[32];
-    BillboardList *unk_E0;
-    BillboardResources *unk_E4;
     ResourceCollection *unk_E8;
     ResourceCollection *unk_EC;
     TextureResourceManager *unk_F0;
-    UnkStruct_ov5_021ED110 *unk_F4;
     ResourceHeap *unk_F8;
     ResourceHeap *unk_FC;
     UnkStruct_ov5_021EDF3C *unk_100;

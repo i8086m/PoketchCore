@@ -13,6 +13,9 @@
 #include "sys_task_manager.h"
 #include "touch_screen.h"
 
+
+
+
 // clang-format off
 #define DAY_HITBOX(x, y) { .rect = { \
     .top =    ((5 + (CALENDAR_CELL_WIDTH_TILES  + 1) * x) * TILE_WIDTH_PIXELS), \

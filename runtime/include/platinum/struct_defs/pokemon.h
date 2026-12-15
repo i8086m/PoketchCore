@@ -7,7 +7,6 @@
 #include "struct_defs/seal_case.h"
 
 #include "charcode.h"
-#include "mail.h"
 
 // clang-format off
 /**
@@ -144,7 +143,6 @@ typedef struct PartyPokemon {
     /* 0x096 */ u16 speed; //!< The Pokemon's Speed stat.
     /* 0x098 */ u16 spAtk; //!< The Pokemon's Special Attack stat.
     /* 0x09A */ u16 spDef; //!< The Pokemon's Special Defense stat.
-    /* 0x09C */ Mail mail;
     /* 0x0D4 */ BallCapsule ballCapsule;
 } PartyPokemon;
 

@@ -15,7 +15,7 @@ typedef struct ApplicationManagerTemplate {
     OverlayFunc init;
     OverlayFunc main;
     OverlayFunc exit;
-    const FSOverlayID overlayID;
+    FSOverlayID overlayID;
 } ApplicationManagerTemplate;
 
 struct ApplicationManager {

@@ -7,8 +7,6 @@
 #include "overlay061/struct_ov61_0222C3B0.h"
 
 #include "assert.h"
-#include "field_overworld_state.h"
-#include "field_script_context.h"
 #include "graphics.h"
 #include "heap.h"
 #include "location.h"
@@ -16,9 +14,9 @@
 #include "math_util.h"
 #include "narc.h"
 #include "palette.h"
-#include "script_manager.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
+#include "constants/field/map.h"
 
 static inline void inline_ov61_0222C3B0_sub_1(UnkStruct_ov61_0222C3B0 *);
 static inline void inline_ov61_0222C3B0_sub(SysTask *, void *);
@@ -127,30 +125,16 @@ static inline void inline_ov61_0222C3B0_sub(SysTask *param0, void *param1)
 
 static inline void PoketchMap_GetPlayerLocation(FieldSystem *fieldSystem, int *x, int *z)
 {
-    FieldOverworldState *fieldState = SaveData_GetFieldOverworldState(fieldSystem->saveData);
-    Location *location = FieldOverworldState_GetExitLocation(fieldState);
 
-    if (MapHeader_IsOnMainMatrix(fieldSystem->location->mapHeaderID)) {
-        *x = fieldSystem->location->x;
-        *z = fieldSystem->location->z;
-    } else {
-        *x = location->x;
-        *z = location->z;
-    }
+    *x = fieldSystem->location->x;
+    *z = fieldSystem->location->z;
+
 
     *x /= MAP_TILES_COUNT_X;
     *z /= MAP_TILES_COUNT_Z;
 }
 
-static inline u16 *ScriptContext_GetVarPointer(ScriptContext *ctx)
-{
-    return FieldSystem_GetVarPointer(ctx->fieldSystem, ScriptContext_ReadHalfWord(ctx));
-}
 
-static inline u16 ScriptContext_GetVar(ScriptContext *ctx)
-{
-    return FieldSystem_TryGetVar(ctx->fieldSystem, ScriptContext_ReadHalfWord(ctx));
-}
 
 // Functionally equivalent to LCRNG_Next() % param
 inline u16 LCRNG_RandMod(const u16 param)
