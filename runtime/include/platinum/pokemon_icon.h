@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKEMON_ICON_H
-#define POKEPLATINUM_POKEMON_ICON_H
+#pragma once
 
 #include "pokemon.h"
 
@@ -82,35 +81,35 @@ const u8 Pokemon_IconPaletteIndex(Pokemon *mon);
  *
  * @return File-index of the shared palettes file
  */
-u32 PokeIconPalettesFileIndex(void);
+u32 PokeIconPalettesFileIndex();
 
 /**
  * @brief Get the file-index of the shared cells file in pl_poke_icon.narc.
  *
  * @return File-index of the shared cells file
  */
-u32 PokeIconCellsFileIndex(void);
+u32 PokeIconCellsFileIndex();
 
 /**
  * @brief Get the file-index of the shared 32K cells file in pl_poke_icon.narc.
  *
  * @return File-index of the shared cells file
  */
-u32 PokeIcon32KCellsFileIndex(void);
+u32 PokeIcon32KCellsFileIndex();
 
 /**
  * @brief Get the file-index of the shared 64K cells file in pl_poke_icon.narc.
  *
  * @return File-index of the shared cells file
  */
-u32 PokeIcon64KCellsFileIndex(void);
+u32 PokeIcon64KCellsFileIndex();
 
 /**
  * @brief Get the file-index of the shared animation file in pl_poke_icon.narc.
  *
  * @return File-index of the shared animation file
  */
-u32 PokeIconAnimationFileIndex(void);
+u32 PokeIconAnimationFileIndex();
 
 /**
  * @brief Get the file-index of the shared 32K animation file in
@@ -118,7 +117,7 @@ u32 PokeIconAnimationFileIndex(void);
  *
  * @return File-index of the shared 32K animation file
  */
-u32 PokeIcon32KAnimationFileIndex(void);
+u32 PokeIcon32KAnimationFileIndex();
 
 /**
  * @brief Get the file-index of the shared 64K animation file in
@@ -126,6 +125,4 @@ u32 PokeIcon32KAnimationFileIndex(void);
  *
  * @return File-index of the shared 64K animation file
  */
-u32 PokeIcon64KAnimationFileIndex(void);
-
-#endif // POKEPLATINUM_POKEMON_ICON_H
+u32 PokeIcon64KAnimationFileIndex();

@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CONSTANTS_STRING_H
-#define POKEPLATINUM_CONSTANTS_STRING_H
+#pragma once
 
 #define MON_NAME_LEN         10
 #define TRAINER_NAME_LEN     7
@@ -17,5 +16,3 @@ enum PaddingMode {
     PADDING_MODE_SPACES, // Right-justify the string, padding with spaces.
     PADDING_MODE_ZEROES, // Right-justify the string, padding with zeroes.
 };
-
-#endif

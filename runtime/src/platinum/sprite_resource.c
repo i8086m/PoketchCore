@@ -476,7 +476,7 @@ void SpriteResource_SetVRAMType(SpriteResource *spriteRes, NNS_G2D_VRAM_TYPE vra
     }
 }
 
-int SpriteResourceTable_Size(void) {
+int SpriteResourceTable_Size() {
     return sizeof(SpriteResourceTable);
 }
 

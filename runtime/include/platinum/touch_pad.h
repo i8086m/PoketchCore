@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_TOUCH_PAD_H
-#define POKEPLATINUM_TOUCH_PAD_H
+#pragma once
 
 #include <nitro.h>
 
@@ -25,20 +24,18 @@ enum AutoSamplingOperationResult {
     AUTO_SAMPLING_OPERATION_RESULT_NO_DATA_WRITTEN,
 };
 
-void EnableTouchPad(void);
+void EnableTouchPad();
 
 BOOL InitializeTouchPadWithExternalBuffer(TPData *externalBuffer, u32 externalBufferSize, u32 autoSamplingFrequency);
 
 BOOL InitializeTouchPad(u32 autoSamplingFrequency);
 
-u32 DisableTouchPad(void);
+u32 DisableTouchPad();
 
 u32 WriteAutoSamplingDataToBuffer(TouchPadDataBuffer *outBuffer, enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 changeThreshold);
 
 void ConvertTouchPadDataToScreenSpace(TPData *touchPadDataBuffer, u32 touchPadDataBufferSize);
 
-void AfterSleep(void);
+void AfterSleep();
 
-void BeforeSleep(void);
-
-#endif // POKEPLATINUM_TOUCH_PAD_H
+void BeforeSleep();

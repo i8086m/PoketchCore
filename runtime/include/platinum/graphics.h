@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_GRAPHICS_H
-#define POKEPLATINUM_GRAPHICS_H
+#pragma once
 
 #include <nnsys.h>
 
@@ -7,6 +6,7 @@
 
 #include "bg_window.h"
 #include "narc.h"
+
 
 enum PaletteLoadLocation {
     PAL_LOAD_MAIN_BG = 0,
@@ -90,5 +90,3 @@ void *Graphics_GetPlttDataFromOpenNARC(NARC *narc, u32 narcMemberIdx, NNSG2dPale
 void *Graphics_GetCellBankFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, NNSG2dCellDataBank **outCellBank, enum HeapID heapID);
 
 void *Graphics_GetAnimBankFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, NNSG2dAnimBankData **outAnimBank, enum HeapID heapID);
-
-#endif // POKEPLATINUM_GRAPHICS_H

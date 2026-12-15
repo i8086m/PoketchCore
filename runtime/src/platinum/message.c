@@ -135,14 +135,6 @@ String *MessageBank_GetNewString(const MessageBank *bank, u32 entryID, u32 heapI
     return String_Init(4, heapID);
 }
 
-void MessageBank_GetStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 heapID, String *string) {
-    NARC *narc = NARC_ctor(narcID, heapID);
-
-    if (narc) {
-        MessageBank_GetStringFromHandle(narc, bankID, entryID, heapID, string);
-        NARC_dtor(narc);
-    }
-}
 
 void MessageBank_GetStringFromHandle(NARC *narc, u32 bankID, u32 entryID, u32 heapID, String *string) {
     MessageBank bank;

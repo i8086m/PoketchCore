@@ -5,8 +5,6 @@
 
 #include "constants/species.h"
 
-#include "global/utility.h"
-
 #include "communication_system.h"
 #include "heap.h"
 #include "sound_playback.h"
@@ -42,11 +40,9 @@ static void Sound_Impl_FadeToBGM(u8 unused1, u16 bgmID, int fadeOutFrames, int f
 
 static void Sound_SetBGMAllocatableChannels(u16 channels);
 
-static void Sound_Impl_PauseOrStopFieldBGM(void);
+static void Sound_Impl_PauseOrStopFieldBGM();
 
 static void Sound_Impl_FilterCallback(void *bufferL, void *bufferR, u32 length, NNSSndCaptureFormat format, void *arg);
-
-static const SNDWaveData *Sound_Impl_GetWaveDataForSpecies(int species);
 
 static s8 sWaveBuffer[SOUND_WAVE_BUFFER_SIZE] ATTRIBUTE_ALIGN(32);
 static int sPlaybackMode;
@@ -56,7 +52,7 @@ void Sound_SetBGMFixed(u8 fixed) {
     *param = fixed;
 }
 
-u8 Sound_IsBGMFixed(void) {
+u8 Sound_IsBGMFixed() {
     u8 *param = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_BGM_FIXED);
     return *param;
 }
@@ -68,7 +64,7 @@ void Sound_SetCurrentBGM(u16 bgmID) {
     Sound_SetNextBGM(SEQ_NONE);
 }
 
-u16 Sound_Impl_GetCurrentBGM(void) {
+u16 Sound_Impl_GetCurrentBGM() {
     u16 *param = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CURRENT_BGM);
     return *param;
 }
@@ -78,7 +74,7 @@ void Sound_SetNextBGM(u16 bgmID) {
     *param = bgmID;
 }
 
-u16 Sound_GetNextBGM(void) {
+u16 Sound_GetNextBGM() {
     u16 *param = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_NEXT_BGM);
     return *param;
 }
@@ -267,7 +263,6 @@ BOOL Sound_SetSceneAndPlayBGM(u8 scene, u16 bgmID, int unused) {
 
     switch (scene) {
         case SOUND_SCENE_FIELD:
-            Sound_ConfigureBGMChannelsAndReverb(SOUND_CHANNEL_CONFIG_DEFAULT);
             Sound_Impl_PlayFieldBGM(bgmID, unused);
             *fanfareDelay = 0;
             break;
@@ -304,15 +299,12 @@ BOOL Sound_SetSceneAndPlayBGM(u8 scene, u16 bgmID, int unused) {
             Sound_Impl_LoadSubSceneSoundData(scene);
             break;
         case SOUND_SCENE_TITLE_SCREEN:
-            Sound_ConfigureBGMChannelsAndReverb(SOUND_CHANNEL_CONFIG_TITLE);
             Sound_Impl_PlayCutsceneBGM(scene, bgmID, unused);
             break;
         case SOUND_SCENE_14:
-            Sound_ConfigureBGMChannelsAndReverb(SOUND_CHANNEL_CONFIG_ENDING);
             Sound_Impl_PlayCutsceneBGM(scene, bgmID, unused);
             break;
         case SOUND_SCENE_2:
-            Sound_ConfigureBGMChannelsAndReverb(SOUND_CHANNEL_CONFIG_DEFAULT);
             Sound_Impl_PlayCutsceneBGM(scene, bgmID, unused);
             break;
         case SOUND_SCENE_3:
@@ -490,7 +482,7 @@ void Sound_SwapBGM(u16 bgmID) {
     return;
 }
 
-void Sound_LoadHeapStateBGM(void) {
+void Sound_LoadHeapStateBGM() {
     SoundSystem_LoadHeapState(Sound_GetHeapState(SOUND_HEAP_STATE_BGM));
 }
 
@@ -553,7 +545,7 @@ void Sound_SetBGMPlayerPaused(u8 playerID, BOOL paused) {
     *playerPaused = paused;
 }
 
-void Sound_ClearBGMPauseFlags(void) {
+void Sound_ClearBGMPauseFlags() {
     u8 *fieldBGMPaused = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FIELD_BGM_PAUSED);
     u8 *bgmPaused = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_BGM_PAUSED);
 
@@ -655,18 +647,6 @@ u16 Sound_GetBankIDFromSequenceID(int seqID) {
     return param->bankNo;
 }
 
-MICResult Sound_StartMicAutoSampling(MICAutoParam *param) {
-    return MIC_StartAutoSampling(param);
-}
-
-MICResult Sound_StopMicAutoSampling(void) {
-    UNUSED(SoundSystem_Get());
-    return MIC_StopAutoSampling();
-}
-
-MICResult Sound_StartMicManualSampling(MICSamplingType type, void *buffer, MICCallback callback, void *param) {
-    return MIC_DoSamplingAsync(type, buffer, callback, param);
-}
 
 NNSSndWaveOutHandle *Sound_GetWaveOutHandle(enum WaveOutChannel channel) {
     UNUSED(SoundSystem_Get());
@@ -884,37 +864,6 @@ void Sound_StopWaveOutReversed(enum WaveOutChannel channel) {
     }
 }
 
-BOOL Sound_IsCaptureActive(void) {
-    return NNS_SndCaptureIsActive();
-}
-
-BOOL Sound_StartReverb(int volume) {
-    UNUSED(SoundSystem_Get());
-    void *buffer = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CAPTURE_BUFFER);
-    return NNS_SndCaptureStartReverb(buffer, 0x1000, (NNS_SND_CAPTURE_FORMAT_PCM16), 16000, volume);
-}
-
-void Sound_StopReverb(int frames) {
-    NNS_SndCaptureStopReverb(frames);
-}
-
-void Sound_SetReverbVolume(int targetVolume, int frames) {
-    NNS_SndCaptureSetReverbVolume(targetVolume, frames);
-}
-
-BOOL Sound_StartFilter(void) {
-    UNUSED(SoundSystem_Get());
-
-    MI_CpuClear8(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FILTER_CALLBACK_PARAM), sizeof(SoundFilterCallbackParam));
-    return NNS_SndCaptureStartEffect(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CAPTURE_BUFFER), SOUND_SYSTEM_CAPTURE_BUFFER_SIZE, NNS_SND_CAPTURE_FORMAT_PCM16,
-                                     SOUND_FILTER_SAMPLE_RATE, SOUND_FILTER_INTERVAL, Sound_Impl_FilterCallback,
-                                     SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FILTER_CALLBACK_PARAM));
-}
-
-void Sound_StopFilter(void) {
-    NNS_SndCaptureStopEffect();
-}
-
 void Sound_SetFilterSize(int size) {
     u8 *filterSize = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FILTER_SIZE);
 
@@ -976,7 +925,7 @@ void Sound_SetMasterVolume(int volume) {
     NNS_SndSetMasterVolume(volume);
 }
 
-void *Sound_GetWaveBuffer(void) {
+void *Sound_GetWaveBuffer() {
     return sWaveBuffer;
 }
 
@@ -1036,47 +985,6 @@ const u32 Sound_WaveData_GetLoopLength(const SNDWaveData *data) {
     return data->param.looplen;
 }
 
-const SNDWaveData *Sound_LoadPokedexDataForSpecies(int species) {
-    SoundSystem_LoadHeapState(Sound_GetHeapState(SOUND_HEAP_STATE_SUB_SFX));
-
-    u16 waveArcID = species;
-
-    if (waveArcID != chatot_cry_swar) {
-        if (species > MAX_SPECIES || species == SPECIES_NONE) {
-            waveArcID = bulbasaur_cry_swar;
-        }
-    }
-
-    SoundSystem_LoadWaveArc(waveArcID);
-
-    return Sound_Impl_GetWaveDataForSpecies(waveArcID);
-}
-
-static const SNDWaveData *Sound_Impl_GetWaveDataForSpecies(int species) {
-    const SNDWaveData **waveData = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CURRENT_WAVE_DATA);
-
-    u16 waveArcID = species;
-    if (waveArcID != chatot_cry_swar) {
-        if (species > MAX_SPECIES || species == SPECIES_NONE) {
-            waveArcID = bulbasaur_cry_swar;
-        }
-    }
-
-    const NNSSndArcWaveArcInfo *info = NNS_SndArcGetWaveArcInfo(waveArcID);
-    if (info == NULL) {
-        GF_ASSERT(FALSE);
-        return NULL;
-    }
-
-    SNDWaveArc *waveArc = NNS_SndArcGetFileAddress(info->fileId);
-    if (waveArc == NULL) {
-        GF_ASSERT(FALSE);
-        return NULL;
-    }
-
-    *waveData = SND_GetWaveDataAddress(waveArc, 0);
-    return *waveData;
-}
 
 u32 Sound_GetNumberOfPlayedCrySamples(int unused, const SNDWaveData *data, int pitch) {
     u32 ticks = Sound_GetTicksForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY);
@@ -1244,23 +1152,9 @@ static void Sound_SetBGMAllocatableChannels(u16 channels) {
     NNS_SndPlayerSetAllocatableChannel(PLAYER_BGM, channels);
 }
 
-void Sound_ConfigureBGMChannelsAndReverb(enum SoundChannelConfig config) {
-    if (config == SOUND_CHANNEL_CONFIG_DEFAULT) {
-        Sound_SetBGMAllocatableChannels(BGM_PLAYER_NORMAL_CHANNELS);
-        Sound_StopReverb(0);
-    } else if (config == SOUND_CHANNEL_CONFIG_TITLE) {
-        Sound_SetBGMAllocatableChannels(BGM_PLAYER_EXTRA_CHANNELS);
-        Sound_StartReverb(30);
-    } else {
-        // SOUND_CHANNEL_CONFIG_ENDING or anything else
-        Sound_SetBGMAllocatableChannels(BGM_PLAYER_EXTRA_CHANNELS);
-        Sound_StartReverb(15);
-    }
 
-    UNUSED(Sound_IsCaptureActive());
-}
 
-static void Sound_Impl_PauseOrStopFieldBGM(void) {
+static void Sound_Impl_PauseOrStopFieldBGM() {
     if ((Sound_IsFadeActive() == FALSE) && (Sound_GetSequenceIDFromSoundHandle(SoundSystem_GetSoundHandle(SOUND_HANDLE_TYPE_FIELD_BGM)) != -1) && (
             Sound_GetCurrentBGM() != SEQ_KUSAGASA_sseq)) {
         Sound_StopAll();

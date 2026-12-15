@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CONSTANTS_SOUND_H
-#define POKEPLATINUM_CONSTANTS_SOUND_H
+#pragma once
 
 enum PokemonCryMod {
     POKECRY_NORMAL = 0,
@@ -18,5 +17,3 @@ enum PokemonCryMod {
     POKECRY_POKEDEX_CHORUS,
     POKECRY_POKEDEX,
 };
-
-#endif // POKEPLATINUM_CONSTANTS_SOUND_H

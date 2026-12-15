@@ -17,7 +17,7 @@
 #define CHATOT_CRY_WAVE_BUFFER_SIZE SOUND_WAVE_BUFFER_SIZE
 #define CHATOT_CRY_SAMPLING_RATE    2000
 
-BOOL Sound_UpdateChatotCry(void) {
+BOOL Sound_UpdateChatotCry() {
     u8 *wavePrimaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *chatotCryPlaying = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CHATOT_CRY_PLAYING);
 
@@ -98,7 +98,7 @@ BOOL Sound_Impl_PlayChatotCry(const ChatotCry *cry, u32 unused, int volume, int 
     return success;
 }
 
-void Sound_StopChatotCry(void) {
+void Sound_StopChatotCry() {
     u8 *wavePrimaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *chatotCryPlaying = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CHATOT_CRY_PLAYING);
 
@@ -110,29 +110,6 @@ void Sound_StopChatotCry(void) {
     *chatotCryPlaying = FALSE;
 }
 
-MICResult Sound_StartRecordingChatotCry(void) {
-    MICAutoParam param;
-
-    param.type = MIC_SAMPLING_TYPE_SIGNED_8BIT;
-    param.buffer = Sound_GetWaveBuffer();
-    param.size = CHATOT_CRY_WAVE_BUFFER_SIZE;
-
-    // The size must be 32 byte aligned
-    if ((param.size & 0x1f) != 0) {
-        param.size &= 0xffffffe0;
-    }
-
-    param.rate = HW_CPU_CLOCK_ARM7 / CHATOT_CRY_WAVE_BUFFER_SIZE;
-    param.loop_enable = FALSE;
-    param.full_callback = NULL;
-    param.full_arg = NULL;
-
-    return Sound_StartMicAutoSampling(&param);
-}
-
-MICResult Sound_StopRecordingChatotCry(void) {
-    return Sound_StopMicAutoSampling();
-}
 
 void Sound_StoreRecordedChatotCry(ChatotCry *cry) {
     ChatotCry_StoreAudio(cry, (const s8 *) Sound_GetWaveBuffer());

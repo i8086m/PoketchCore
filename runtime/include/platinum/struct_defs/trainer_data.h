@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_STRUCT_TRAINER_DATA_H
-#define POKEPLATINUM_STRUCT_TRAINER_DATA_H
+#pragma once
 
 /*
  * Note: *most* source files should not include this header directly, and should
@@ -62,5 +61,3 @@ typedef struct TrainerMonWithMovesAndItem {
     u16 moves[LEARNED_MOVES_MAX];
     u16 cbSeal;
 } TrainerMonWithMovesAndItem;
-
-#endif // POKEPLATINUM_STRUCT_TRAINER_DATA_H

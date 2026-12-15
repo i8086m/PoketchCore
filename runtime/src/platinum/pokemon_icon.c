@@ -125,30 +125,30 @@ const u8 Pokemon_IconPaletteIndex(Pokemon *mon) {
     return BoxPokemon_IconPaletteIndex((const BoxPokemon *) Pokemon_GetBoxPokemon(mon));
 }
 
-u32 PokeIconPalettesFileIndex(void) {
+u32 PokeIconPalettesFileIndex() {
     return shared_pals_NCLR;
 }
 
-u32 PokeIconCellsFileIndex(void) {
+u32 PokeIconCellsFileIndex() {
     return shared_cell_NCER;
 }
 
-u32 PokeIcon32KCellsFileIndex(void) {
+u32 PokeIcon32KCellsFileIndex() {
     return shared_cell_32k_NCER;
 }
 
-u32 PokeIcon64KCellsFileIndex(void) {
+u32 PokeIcon64KCellsFileIndex() {
     return shared_cell_64k_NCER;
 }
 
-u32 PokeIconAnimationFileIndex(void) {
+u32 PokeIconAnimationFileIndex() {
     return shared_anim_NANR;
 }
 
-u32 PokeIcon32KAnimationFileIndex(void) {
+u32 PokeIcon32KAnimationFileIndex() {
     return shared_anim_32k_NANR;
 }
 
-u32 PokeIcon64KAnimationFileIndex(void) {
+u32 PokeIcon64KAnimationFileIndex() {
     return shared_anim_64k_NANR;
 }

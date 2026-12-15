@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_PALETTE_H
-#define POKEPLATINUM_PALETTE_H
+#pragma once
 
 #include "constants/colors.h"
 #include "constants/heap.h"
@@ -140,5 +139,3 @@ u16 PaletteData_GetBufferIndexColor(PaletteData *paletteData, enum PaletteBuffer
 void PaletteData_Blend(PaletteData *paletteData, enum PaletteBufferID bufferID, u16 index, u16 size, u8 fraction, u16 target);
 
 void PaletteData_BlendMulti(PaletteData *paletteData, enum PaletteBufferID bufferID, u16 toBlend, u8 fraction, u16 target);
-
-#endif // POKEPLATINUM_PALETTE_H

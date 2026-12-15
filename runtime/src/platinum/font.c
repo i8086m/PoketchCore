@@ -41,7 +41,7 @@ static const FontAttributes sFontAttributes[FONT_MAX + 1] = {
 static FontWork work;
 static FontWork *sFontWork = NULL;
 
-void Fonts_Init(void) {
+void Fonts_Init() {
     sFontWork = &work;
 
     for (int i = 0; i < NELEMS(sFontArchiveData); i++) {

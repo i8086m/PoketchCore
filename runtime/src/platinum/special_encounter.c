@@ -10,7 +10,7 @@
 #include "roaming_pokemon.h"
 #include "savedata.h"
 
-int SpecialEncounter_SaveSize(void) {
+int SpecialEncounter_SaveSize() {
     return sizeof(SpecialEncounter);
 }
 

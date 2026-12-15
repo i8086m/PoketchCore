@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_FONT_H
-#define POKEPLATINUM_FONT_H
+#pragma once
 
 #include "charcode.h"
 #include "graphics.h"
@@ -45,7 +44,7 @@ typedef struct FontAttributes {
     u8 shadowColor;
 } FontAttributes;
 
-void Fonts_Init(void);
+void Fonts_Init();
 
 void Font_InitManager(enum Font font, enum HeapID heapID);
 
@@ -76,5 +75,3 @@ u32 Font_CalcMaxLineWidth(enum Font font, const String *string, u32 letterSpacin
 u32 Font_CalcCenterAlignment(enum Font font, const String *string, u32 letterSpacing, u32 windowWidth);
 
 u32 Font_CalcStringWidthWithCursorControl(enum Font font, const String *string);
-
-#endif // POKEPLATINUM_FONT_H

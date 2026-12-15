@@ -14,7 +14,7 @@
         GF_ASSERT(slot < (party)->capacity);     \
     }
 
-int Party_SaveSize(void) {
+int Party_SaveSize() {
     return sizeof(Party);
 }
 

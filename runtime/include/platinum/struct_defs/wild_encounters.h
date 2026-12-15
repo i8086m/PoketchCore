@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_STRUCT_WILD_ENCOUNTERS_H
-#define POKEPLATINUM_STRUCT_WILD_ENCOUNTERS_H
+#pragma once
 
 #include "constants/wild_encounters.h"
 
@@ -45,5 +44,3 @@ typedef struct WildEncounters {
     WaterEncounters goodRodEncounters;
     WaterEncounters superRodEncounters;
 } WildEncounters;
-
-#endif // POKEPLATINUM_STRUCT_WILD_ENCOUNTERS_H

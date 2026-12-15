@@ -1,10 +1,8 @@
-#ifndef POKEPLATINUM_POKEDEX_H
-#define POKEPLATINUM_POKEDEX_H
+#pragma once
 
 #include "constants/species.h"
 
-#include "heap.h"
-#include "pokemon.h"
+
 #include "savedata.h"
 
 #define REGIONAL_DEX_COUNT 210
@@ -27,7 +25,6 @@ typedef struct Pokedex {
     u8 gastrodonFormsSeen;
     u8 burmyFormsSeen;
     u8 wormadamFormsSeen;
-    u8 unownFormsSeen[UNOWN_FORM_COUNT];
     u8 recordedLanguages[MAX_SPECIES + 1];
     u8 canDetectForms;
     u8 canDetectLanguages;
@@ -45,5 +42,3 @@ Pokedex *SaveData_GetPokedex(SaveData *saveData);
 BOOL Pokedex_IsNationalDexObtained(const Pokedex *pokedex);
 
 BOOL Pokedex_HasSeenSpecies(const Pokedex *pokedex, u16 species);
-
-#endif // POKEPLATINUM_POKEDEX_H

@@ -1,7 +1,4 @@
-#ifndef POKEPLATINUM_UNK_02033200_H
-#define POKEPLATINUM_UNK_02033200_H
+#pragma once
 
-
+// Something to do with link searcher
 int sub_02034120(int param0);
-
-#endif // POKEPLATINUM_UNK_02033200_H

@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SAVEDATA_MISC_H
-#define POKEPLATINUM_SAVEDATA_MISC_H
+#pragma once
 
 
 #include "berry_patches.h"
@@ -8,4 +7,3 @@
 
 
 BerryPatch *MiscSaveBlock_GetBerryPatches(SaveData *saveData);
-#endif // POKEPLATINUM_SAVEDATA_MISC_H

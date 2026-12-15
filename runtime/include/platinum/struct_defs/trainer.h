@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_STRUCT_TRAINER_H
-#define POKEPLATINUM_STRUCT_TRAINER_H
+#pragma once
 
 #include "constants/string.h"
 
@@ -11,5 +10,3 @@ typedef struct Trainer {
     TrainerHeader header;
     charcode_t name[TRAINER_NAME_LEN + 1];
 } Trainer;
-
-#endif // POKEPLATINUM_STRUCT_TRAINER_H

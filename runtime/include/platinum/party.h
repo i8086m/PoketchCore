@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_PARTY_H
-#define POKEPLATINUM_PARTY_H
+#pragma once
 
 #include "constants/heap.h"
 #include "constants/pokemon.h"
@@ -14,7 +13,7 @@ typedef struct Party {
     Pokemon pokemon[MAX_PARTY_SIZE];
 } Party;
 
-int Party_SaveSize(void);
+int Party_SaveSize();
 
 Party *Party_New(enum HeapID heapID);
 
@@ -41,5 +40,3 @@ void Party_Copy(const Party *src, Party *dest);
 BOOL Party_HasSpecies(const Party *party, int species);
 
 Party *SaveData_GetParty(SaveData *saveData);
-
-#endif // POKEPLATINUM_PARTY_H

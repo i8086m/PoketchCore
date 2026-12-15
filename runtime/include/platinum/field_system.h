@@ -1,10 +1,10 @@
-#ifndef POKEPLATINUM_FIELD_SYSTEM_H
-#define POKEPLATINUM_FIELD_SYSTEM_H
+#pragma once
 
+#include "overlay_manager.h"
 #include "applications/poketch/poketch_system.h"
 
-PoketchSystem *FieldSystem_GetPoketchSystem(void);
+void FieldSystem_SetFieldSystem(FieldSystem *fs);
+
+PoketchSystem *FieldSystem_GetPoketchSystem();
 
 BOOL FieldSystem_IsRunningTask(FieldSystem *fieldSystem);
-
-#endif // POKEPLATINUM_FIELD_SYSTEM_H

@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_ROAMING_POKEMON_H
-#define POKEPLATINUM_ROAMING_POKEMON_H
+#pragma once
 
 #include "struct_defs/special_encounter.h"
 
@@ -51,5 +50,3 @@ BOOL RoamingPokemon_AnyRoamersActive(SpecialEncounter *speEnc);
 void RoamingPokemon_UpdatePlayerRecentRoutes(SpecialEncounter *speEnc, const int newMap);
 
 void RoamingPokemon_ActivateSlot(SaveData *saveData, const u8 speciesID);
-
-#endif // POKEPLATINUM_ROAMING_POKEMON_H

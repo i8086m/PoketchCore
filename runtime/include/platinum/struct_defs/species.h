@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SPECIES_H
-#define POKEPLATINUM_SPECIES_H
+#pragma once
 
 #define MAX_ABILITIES  2
 #define MAX_EGG_GROUPS 2
@@ -85,5 +84,3 @@ typedef struct SpeciesPalPark {
         u16 asU16;
     } unused;
 } SpeciesPalPark;
-
-#endif // POKEPLATINUM_SPECIES_H

@@ -10,7 +10,7 @@
 static int activeAppID = POKETCH_APPID_NONE;
 static u8 poketchMemoryBuffer[BUFFER_SIZE];
 
-void PoketchMemory_ResetActiveAppID(void) {
+void PoketchMemory_ResetActiveAppID() {
     activeAppID = POKETCH_APPID_NONE;
 }
 

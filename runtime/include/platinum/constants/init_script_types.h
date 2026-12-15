@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CONSTANTS_INIT_SCRIPT_TYPE_H
-#define POKEPLATINUM_CONSTANTS_INIT_SCRIPT_TYPE_H
+#pragma once
 
 /*
     Init Script Types
@@ -40,5 +39,3 @@
     Primary roles: modify warp events, set/unset flags tied to object events
 */
 #define INIT_SCRIPT_ON_LOAD 4
-
-#endif // POKEPLATINUM_CONSTANTS_INIT_SCRIPT_TYPE_H

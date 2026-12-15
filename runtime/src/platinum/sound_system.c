@@ -19,8 +19,6 @@ static void SoundSystem_InitSoundHandles(SoundSystem *soundSys);
 
 static void SoundSystem_LoadPersistentGroup(SoundSystem *soundSys);
 
-static void SoundSystem_InitMic();
-
 static BOOL SoundSystem_IsFanfarePlaying();
 
 static void SoundSystem_UpdateState();
@@ -36,7 +34,6 @@ void SoundSystem_Init(ChatotCry *chatotCry, Options *options) {
 
     NNS_SndInit();
 
-    SoundSystem_InitMic();
     SoundSystem_InitHeapStates(soundSys);
 
     soundSys->heap = NNS_SndHeapCreate(&soundSys->heapBuffer, sizeof(soundSys->heapBuffer));
@@ -368,12 +365,6 @@ static void SoundSystem_LoadPersistentGroup(SoundSystem *soundSys) {
     SoundSystem_SaveHeapState(&soundSys->heapStates[SOUND_HEAP_STATE_EMPTY]);
     SoundSystem_LoadSoundGroup(GROUP_GLOBAL);
     SoundSystem_SaveHeapState(&soundSys->heapStates[SOUND_HEAP_STATE_PERSISTENT]);
-}
-
-static void SoundSystem_InitMic() {
-    MIC_Init();
-    PM_SetAmp(PM_AMP_ON);
-    PM_SetAmpGain(PM_AMPGAIN_80);
 }
 
 static void SoundSystem_StopBGM() {

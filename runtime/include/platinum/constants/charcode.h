@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CONSTANTS_CHARCODE_H
-#define POKEPLATINUM_CONSTANTS_CHARCODE_H
+#pragma once
 
 enum CharCode {
     CHAR_NONE = 0,
@@ -521,5 +520,3 @@ enum CharCode {
     CHAR_FORMAT_ARG = 0xFFFE,
     CHAR_EOS,
 };
-
-#endif // POKEPLATINUM_CONSTANTS_CHARCODE_H

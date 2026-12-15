@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SOUND_H
-#define POKEPLATINUM_SOUND_H
+#pragma once
 
 #include <nitro/snd.h>
 #include <nitro/spi.h>
@@ -135,7 +134,7 @@ typedef struct WaveOutParam {
 
 void Sound_SetBGMFixed(u8 fixed);
 
-u8 Sound_IsBGMFixed(void);
+u8 Sound_IsBGMFixed();
 
 void Sound_SetCurrentBGM(u16 bgmID);
 
@@ -145,7 +144,7 @@ u16 Sound_Impl_GetCurrentBGM_Arg(void *p);
 
 void Sound_SetNextBGM(u16 bgmID);
 
-u16 Sound_GetNextBGM(void);
+u16 Sound_GetNextBGM();
 
 void Sound_SetFieldBGM(u16 bgmID);
 
@@ -161,12 +160,12 @@ void Sound_LoadSoundDataForFieldBGM(u16 seqID, u16 currentBankID);
 
 void Sound_SwapBGM(u16 bgmID);
 
-void Sound_LoadHeapStateBGM(void);
+void Sound_LoadHeapStateBGM();
 
 int Sound_GetHeapState(enum SoundHeapState state);
 
 void Sound_SetBGMPlayerPaused(u8 playerID, BOOL paused); // playerID can be either PLAYER_FIELD or PLAYER_BGM
-void Sound_ClearBGMPauseFlags(void);
+void Sound_ClearBGMPauseFlags();
 
 void Sound_FadeVolumeForHandle(enum SoundHandleType handleType, int targetVolume, int frames);
 
@@ -192,7 +191,7 @@ u16 Sound_GetBankIDFromSequenceID(int seqID);
 
 MICResult Sound_StartMicAutoSampling(MICAutoParam *param);
 
-MICResult Sound_StopMicAutoSampling(void);
+MICResult Sound_StopMicAutoSampling();
 
 MICResult Sound_StartMicManualSampling(MICSamplingType type, void *buffer, MICCallback callback, void *param);
 
@@ -218,7 +217,7 @@ BOOL Sound_PlayWaveOutReversed(u16 waveArcID, int volume, int pan, enum WaveOutC
 
 void Sound_StopWaveOutReversed(enum WaveOutChannel channel);
 
-BOOL Sound_IsCaptureActive(void);
+BOOL Sound_IsCaptureActive();
 
 BOOL Sound_StartReverb(int frames);
 
@@ -226,9 +225,9 @@ void Sound_StopReverb(int frames);
 
 void Sound_SetReverbVolume(int targetVolume, int frames);
 
-BOOL Sound_StartFilter(void);
+BOOL Sound_StartFilter();
 
-void Sound_StopFilter(void);
+void Sound_StopFilter();
 
 void Sound_SetFilterSize(int size);
 
@@ -244,11 +243,11 @@ void Sound_SetFadeCounter(int frames);
 
 void Sound_SetFollowUpWaitFrames(int frames);
 
-BOOL Sound_UpdateFollowUpWaitFrames(void);
+BOOL Sound_UpdateFollowUpWaitFrames();
 
 void Sound_SetMasterVolume(int volume);
 
-void *Sound_GetWaveBuffer(void);
+void *Sound_GetWaveBuffer();
 
 void Sound_SetFieldBGMBankState(int state); // See FIELD_BGM_BANK_STATE_*
 BOOL Sound_FadeOutAndPlayBGM(u8 unused1, u16 bgmID, int fadeOutFrames, int waitFrames, u8 bankState, void *unused2);
@@ -279,8 +278,6 @@ static inline u16 Sound_GetCurrentBGM1(void *p) {
     return Sound_Impl_GetCurrentBGM_Arg(p);
 }
 
-static inline u16 Sound_GetCurrentBGM(void) {
+static inline u16 Sound_GetCurrentBGM() {
     return Sound_Impl_GetCurrentBGM();
 }
-
-#endif // POKEPLATINUM_SOUND_H

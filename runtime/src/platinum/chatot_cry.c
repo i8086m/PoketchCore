@@ -5,7 +5,7 @@
 #include "heap.h"
 #include "savedata.h"
 
-int ChatotCry_SaveSize(void) {
+int ChatotCry_SaveSize() {
     return sizeof(ChatotCry);
 }
 

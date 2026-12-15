@@ -7,7 +7,6 @@
 
 #include "struct_defs/chatot_cry.h"
 
-#include "global/utility.h"
 
 #include "heap.h"
 #include "sound.h"
@@ -34,7 +33,7 @@ static BOOL Sound_Impl_PlayBGM(u16 seqID, u8 playerID, enum SoundHandleType hand
 
 static BOOL Sound_Impl_PlayFieldBGM(u16 seqID, u8 playerID, enum SoundHandleType handleType);
 
-static void Sound_Impl_ResetBGM(void);
+static void Sound_Impl_ResetBGM();
 
 void Sound_StopAll(void);
 
@@ -46,7 +45,7 @@ void Sound_SetPokemonCryDuration(int param0, enum HeapID heapID);
 
 static void Sound_Impl_CryDurationTask(SysTask *param0, void *param1);
 
-void Sound_Impl_DestroyCryDurationTask(void);
+void Sound_Impl_DestroyCryDurationTask();
 
 static BOOL Sound_Impl_IsShayminSkyForm(u16 species, u8 form);
 
@@ -153,7 +152,7 @@ void Sound_StopBGM(u16 bgmID, int fadeOutFrames) {
     Sound_Impl_ResetBGM();
 }
 
-static void Sound_Impl_ResetBGM(void) {
+static void Sound_Impl_ResetBGM() {
     Sound_SetCurrentBGM(SEQ_NONE);
     Sound_SetNextBGM(SEQ_NONE);
     SoundSystem_SetState(SOUND_SYSTEM_STATE_IDLE);
@@ -206,7 +205,7 @@ BOOL Sound_IsSequencePlaying(u16 seqID) {
     return Sound_GetNumberOfPlayingSequencesForPlayer(playerID);
 }
 
-void Sound_StopWaveOutAndSequences(void) {
+void Sound_StopWaveOutAndSequences() {
     u8 *primaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *secondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
 
@@ -223,7 +222,7 @@ void Sound_StopWaveOutAndSequences(void) {
     SoundSystem_SetState(SOUND_SYSTEM_STATE_IDLE);
 }
 
-void Sound_StopAll(void) {
+void Sound_StopAll() {
     u8 *primaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *secondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
 
@@ -379,7 +378,7 @@ void Sound_StopPokemonCries(int fadeOutFrames) {
     Sound_ClearPokemonCryParams();
 }
 
-BOOL Sound_IsPokemonCryPlaying(void) {
+BOOL Sound_IsPokemonCryPlaying() {
     u8 *primaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *secondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
     UNUSED(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_REVERSED_PLAYBACK));
@@ -712,7 +711,7 @@ static BOOL Sound_Impl_IsShayminSkyForm(u16 species, u8 form) {
     return FALSE;
 }
 
-void Sound_ClearPokemonCryParams(void) {
+void Sound_ClearPokemonCryParams() {
     int *modA = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CRY_A_MOD);
     u16 *waveIDA = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CRY_A_WAVE_ID);
     int *panA = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CRY_A_PAN);
@@ -783,7 +782,7 @@ BOOL Sound_PlayFanfare(u16 seqID) {
     return success;
 }
 
-BOOL Sound_UpdateFanfareDelay(void) {
+BOOL Sound_UpdateFanfareDelay() {
     u16 *fanfareDelay = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FANFARE_DELAY);
 
     if (Sound_GetNumberOfPlayingSequencesForPlayer(PLAYER_ME) != 0) {
@@ -803,7 +802,7 @@ static void Sound_Impl_StopFanfare(int frames) {
     SoundSystem_LoadHeapState(Sound_GetHeapState(SOUND_HEAP_STATE_FANFARE));
 }
 
-BOOL Sound_IsBGMPausedByFanfare(void) {
+BOOL Sound_IsBGMPausedByFanfare() {
     UNUSED(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FANFARE_DELAY));
 
     if (Sound_UpdateFanfareDelay() == TRUE) {

@@ -1,6 +1,6 @@
 #include "communication_system.h"
 
 
-BOOL CommSys_IsInitialized(void) {
+BOOL CommSys_IsInitialized() {
     return TRUE;
 }

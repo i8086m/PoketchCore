@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CHARCODE_UTIL_H
-#define POKEPLATINUM_CHARCODE_UTIL_H
+#pragma once
 
 #include "charcode.h"
 #include "string_gf.h"
@@ -19,5 +18,3 @@ charcode_t *CharCode_FillWith(charcode_t *str, charcode_t fill, u32 num);
 charcode_t *CharCode_FillWithEOS(charcode_t *str, u32 num);
 
 charcode_t *CharCode_FromInt(charcode_t *str, s32 i, enum PaddingMode paddingMode, u32 digits);
-
-#endif // POKEPLATINUM_CHARCODE_UTIL_H

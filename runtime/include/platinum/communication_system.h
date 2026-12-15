@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_COMMUNICATION_SYSTEM_H
-#define POKEPLATINUM_COMMUNICATION_SYSTEM_H
+#pragma once
 
 #include <nitro/math.h>
 
@@ -12,6 +11,4 @@
 #define COMM_RING_BUFFER_SIZE 264
 
 
-BOOL CommSys_IsInitialized(void);
-
-#endif // POKEPLATINUM_COMMUNICATION_SYSTEM_H
+BOOL CommSys_IsInitialized();

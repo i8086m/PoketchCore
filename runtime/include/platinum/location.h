@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_LOCATION_H
-#define POKEPLATINUM_LOCATION_H
+#pragma once
 
 #include "constants/fieldmap.h"
 
@@ -37,5 +36,3 @@ void SetPlayerStartLocation(Location *outLocation);
 void SetPlayerFirstRespawnLocation(Location *outLocation);
 
 void InitPlayerStartLocation(SaveData *saveData);
-
-#endif // POKEPLATINUM_LOCATION_H

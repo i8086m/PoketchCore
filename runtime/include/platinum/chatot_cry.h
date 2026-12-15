@@ -1,11 +1,10 @@
-#ifndef POKEPLATINUM_CHATOT_CRY_H
-#define POKEPLATINUM_CHATOT_CRY_H
+#pragma once
 
 #include "struct_defs/chatot_cry.h"
 
 #include "savedata.h"
 
-int ChatotCry_SaveSize(void);
+int ChatotCry_SaveSize();
 
 void ChatotCry_Init(ChatotCry *chatotCry);
 
@@ -24,5 +23,3 @@ void ChatotCry_GetUpsampledAudio(s8 *outData, const s8 *inCryData);
 void ChatotCry_StoreAudio(ChatotCry *chatotCry, const s8 *inData);
 
 void ChatotCry_Copy(ChatotCry *dest, const ChatotCry *src);
-
-#endif // POKEPLATINUM_CHATOT_CRY_H

@@ -1,7 +1,5 @@
-#ifndef POKEPLATINUM_CONSTANTS_RTC_H
-#define POKEPLATINUM_CONSTANTS_RTC_H
+#pragma once
 
-#include "generated/time_of_day.h"
 
 #define HOURS_PER_DAY 24
 
@@ -391,5 +389,3 @@ enum DayOfYear {
 
     DAY_OF_YEAR_COUNT = DAY_OF_YEAR_DEC_31
 };
-
-#endif // POKEPLATINUM_CONSTANTS_RTC_H

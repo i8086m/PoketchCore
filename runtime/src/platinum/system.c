@@ -22,33 +22,33 @@ typedef struct CacheEntry {
     u32 hash;
 } CacheEntry;
 
-static void VBlankIntr(void);
+static void VBlankIntr();
 
-static void DummyVBlankIntr(void);
+static void DummyVBlankIntr();
 
-static void HBlankIntr(void);
+static void HBlankIntr();
 
 static void SetHBlankEnabled(BOOL param0);
 
-static void InitHeapSystem(void);
-
-static void ApplyButtonModeToInput(void);
+static void ApplyButtonModeToInput();
 
 System gSystem;
 
-static void VBlankIntr(void) {
+
+// Should be running every frame I guess?
+static void VBlankIntr() {
     //OS_SetIrqCheckFlag(OS_IE_V_BLANK);
-    MI_WaitDma(GX_DEFAULT_DMAID);
+    //MI_WaitDma(GX_DEFAULT_DMAID);
     SysTaskManager_ExecuteTasks(gSystem.vBlankTaskMgr);
     gSystem.frameCounter++;
 }
 
-static void DummyVBlankIntr(void) {
+static void DummyVBlankIntr() {
     //OS_SetIrqCheckFlag(OS_IE_V_BLANK);
-    MI_WaitDma(GX_DEFAULT_DMAID);
+    //MI_WaitDma(GX_DEFAULT_DMAID);
 }
 
-void SetDummyVBlankIntr(void) {
+void SetDummyVBlankIntr() {
     // OS_DisableIrqMask(// OS_IE_V_BLANK);
     //OS_SetIrqFunction(OS_IE_V_BLANK, DummyVBlankIntr);
     // OS_EnableIrqMask(// OS_IE_V_BLANK);
@@ -59,7 +59,7 @@ void SetVBlankCallback(Callback cb, void *data) {
     gSystem.vblankCallbackData = data;
 }
 
-void DisableHBlank(void) {
+void DisableHBlank() {
     SetHBlankEnabled(FALSE);
     gSystem.hblankCallback = NULL;
     gSystem.hblankCallbackData = NULL;
@@ -83,7 +83,7 @@ BOOL SetHBlankCallback(Callback cb, void *data) {
     }
 }
 
-static void HBlankIntr(void) {
+static void HBlankIntr() {
     if (gSystem.hblankCallback) {
         gSystem.hblankCallback(gSystem.hblankCallbackData);
     }
@@ -108,56 +108,13 @@ static const HeapParam sHeapInitParams[] = {
     {HEAP_SIZE_SYSTEM, OS_ARENA_MAIN}, {HEAP_SIZE_SAVE, OS_ARENA_MAIN}, {HEAP_SIZE_DEBUG, OS_ARENA_MAIN}, {HEAP_SIZE_APPLICATION, OS_ARENA_MAIN}
 };
 
-static void InitHeapSystem(void) {
-    u32 lowEntropyData[8];
-    u8 md5[MATH_MD5_DIGEST_SIZE];
 
-    OS_GetLowEntropyData(lowEntropyData);
-    MATH_CalcMD5(md5, lowEntropyData, sizeof(lowEntropyData));
+void InitSystem() {
 
-    u32 offset = 0;
-    for (u32 i = 0; i < MATH_MD5_DIGEST_SIZE; i++) {
-        offset += md5[i];
-    }
-
-    offset %= 256;
-    while (offset % 4) {
-        offset++;
-    }
-
-    Heap_InitSystem(sHeapInitParams, NELEMS(sHeapInitParams), HEAP_ID_MAX, offset);
-}
-
-void InitSystem(void) {
-    OS_Init();
-    FX_Init();
-    GX_SetPower(GX_POWER_ALL);
-    GX_Init();
-    OS_InitTick();
-    InitHeapSystem();
-
-    gSystem.mainTaskMgr = SysTaskManager_Init(MAIN_TASK_MAX, OS_AllocFromMainArenaLo(SysTaskManager_GetRequiredSize(MAIN_TASK_MAX), 4));
-    gSystem.vBlankTaskMgr = SysTaskManager_Init(VBLANK_TASK_MAX, OS_AllocFromMainArenaLo(SysTaskManager_GetRequiredSize(VBLANK_TASK_MAX), 4));
-    gSystem.postVBlankTaskMgr = SysTaskManager_Init(POST_VBLANK_TASK_MAX, OS_AllocFromMainArenaLo(SysTaskManager_GetRequiredSize(POST_VBLANK_TASK_MAX), 4));
-    gSystem.printTaskMgr = SysTaskManager_Init(PRINT_TASK_MAX, OS_AllocFromMainArenaLo(SysTaskManager_GetRequiredSize(PRINT_TASK_MAX), 4));
-
-    GX_DispOff();
-    GXS_DispOff();
-    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    // OS_SetIrqFunction(// OS_IE_V_BLANK, VBlankIntr);
-
-    //OS_EnableIrqMask(OS_IE_V_BLANK);
-    //OS_EnableIrqMask(OS_IE_FIFO_RECV);
-    // OS_EnableIrq();
-    GX_VBlankIntr(TRUE);
-    FS_Init(1);
-    //CheckForMemoryTampering(); lol
-
-    u32 fsTableSize = FS_GetTableSize();
-    void *fsTable = OS_AllocFromMainArenaLo(fsTableSize, 4);
-
-    GF_ASSERT(fsTable != NULL);
-    FS_LoadTable(fsTable, fsTableSize);
+    gSystem.mainTaskMgr = SysTaskManager_Init(MAIN_TASK_MAX, Heap_Alloc_Nitro(SysTaskManager_GetRequiredSize(MAIN_TASK_MAX), 4));
+    gSystem.vBlankTaskMgr = SysTaskManager_Init(VBLANK_TASK_MAX, Heap_Alloc_Nitro(SysTaskManager_GetRequiredSize(VBLANK_TASK_MAX), 4));
+    gSystem.postVBlankTaskMgr = SysTaskManager_Init(POST_VBLANK_TASK_MAX, Heap_Alloc_Nitro(SysTaskManager_GetRequiredSize(POST_VBLANK_TASK_MAX), 4));
+    gSystem.printTaskMgr = SysTaskManager_Init(PRINT_TASK_MAX, Heap_Alloc_Nitro(SysTaskManager_GetRequiredSize(PRINT_TASK_MAX), 4));
 
     gSystem.vblankCallback = NULL;
     gSystem.hblankCallback = NULL;
@@ -167,11 +124,9 @@ void InitSystem(void) {
     gSystem.vblankCounter = 0;
     gSystem.whichScreenIs3D = DS_SCREEN_MAIN;
 
-    CARD_SetCacheFlushThreshold(0x500, 0x2400);
-    InitCRC16Table(HEAP_ID_SYSTEM);
 }
 
-void InitVRAM(void) {
+void InitVRAM() {
     GX_SetBankForLCDC(GX_VRAM_LCDC_ALL);
     MI_CpuClearFast((void *) HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
     GX_DisableBankForLCDC();
@@ -222,7 +177,7 @@ void ReadFileToBuffer(const char *filename, void **buf) {
 
 CacheEntry sCache[CACHE_ENTRY_MAX];
 
-void ClearUnusedSystemCache(void) {
+void ClearUnusedSystemCache() {
     for (int i = CACHE_ENTRY_MAX - 1; i > -1; i--) {
         if (sCache[i].data != NULL) {
             Heap_Free(sCache[i].data);
@@ -232,7 +187,7 @@ void ClearUnusedSystemCache(void) {
     }
 }
 
-void InitKeypadAndTouchpad(void) {
+void InitKeypadAndTouchpad() {
     gSystem.buttonMode = 0;
     gSystem.heldKeysRaw = 0;
     gSystem.pressedKeysRaw = 0;
@@ -275,7 +230,7 @@ void SleepUnlock(u8 mask) {
     gSystem.inhibitSleep &= ~(mask);
 }
 
-void ReadKeypadAndTouchpad(void) {
+void ReadKeypadAndTouchpad() {
     TPData tpRaw;
     TPData tp;
     u32 padRead;
@@ -369,7 +324,7 @@ void ReadKeypadAndTouchpad(void) {
         member &= (key ^ 0xFFFF); \
     }
 
-static void ApplyButtonModeToInput(void) {
+static void ApplyButtonModeToInput() {
     switch (gSystem.buttonMode) {
         default: case BUTTON_MODE_NORMAL:
             break;
@@ -416,7 +371,7 @@ void InitHeapCanary(enum HeapID heapID) {
     *(gSystem.heapCanary) = HEAP_CANARY;
 }
 
-void FreeHeapCanary(void) {
+void FreeHeapCanary() {
     GF_ASSERT(gSystem.heapCanary != NULL);
 
     *(gSystem.heapCanary) = 0;
@@ -424,7 +379,7 @@ void FreeHeapCanary(void) {
     gSystem.heapCanary = NULL;
 }
 
-BOOL HeapCanaryOK(void) {
+BOOL HeapCanaryOK() {
     // Explicit if required to match.
     if (gSystem.heapCanary && *gSystem.heapCanary == HEAP_CANARY) {
         return TRUE;

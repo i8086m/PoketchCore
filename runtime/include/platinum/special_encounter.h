@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SPECIAL_ENCOUNTER_H
-#define POKEPLATINUM_SPECIAL_ENCOUNTER_H
+#pragma once
 
 #include "struct_defs/radar_chain_records.h"
 #include "struct_defs/special_encounter.h"
@@ -23,7 +22,7 @@
 #define ROAMER_DATA_STATUS      7
 #define ROAMER_DATA_ACTIVE      8
 
-int SpecialEncounter_SaveSize(void);
+int SpecialEncounter_SaveSize();
 
 void SpecialEncounter_Init(SpecialEncounter *speEnc);
 
@@ -72,5 +71,3 @@ u8 SpecialEncounter_GetFluteFactor(SpecialEncounter *speEnc);
 void SpecialEncounter_GetTrophyGardenMons(SaveData *saveData, u16 *slot1, u16 *slot2);
 
 void TrophyGarden_ShiftSlotsForNewMon(SaveData *saveData, const u16 newMon);
-
-#endif // POKEPLATINUM_SPECIAL_ENCOUNTER_H

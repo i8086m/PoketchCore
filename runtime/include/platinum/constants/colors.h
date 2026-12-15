@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CONSTANTS_COLORS_H
-#define POKEPLATINUM_CONSTANTS_COLORS_H
+#pragma once
 
 // Equivalent to GX_RGB_ constants
 #define COLOR_RGB_R_MASK  0x001F
@@ -18,5 +17,3 @@
 #define COLOR_RED         RGB(31, 0, 0)
 #define COLOR_TRANSPARENT RGB(31, 31, 16)
 #define COLOR_SAVED       0xFFFF
-
-#endif // POKEPLATINUM_CONSTANTS_COLORS_H

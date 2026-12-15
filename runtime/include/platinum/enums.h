@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_ENUMS_H
-#define POKEPLATINUM_ENUMS_H
+#pragma once
 
 typedef enum {
     UnkEnum_0202F510_00,
@@ -276,5 +275,3 @@ typedef enum {
     UnkEnum_ov66_022335C0_01,
     UnkEnum_ov66_022335C0_02,
 } UnkEnum_ov66_022335C0;
-
-#endif // POKEPLATINUM_ENUMS_H

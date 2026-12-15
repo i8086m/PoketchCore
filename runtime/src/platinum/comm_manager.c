@@ -1,7 +1,7 @@
 #include "comm_manager.h"
 
 
-typedef void (*CommTaskFunc)(void);
+typedef void (*CommTaskFunc)();
 
 /**
  * @brief Initializes the Communication Manager for the Link Search poketch app. Always initializes as a client.
@@ -14,7 +14,7 @@ void CommManager_InitializePoketchLinkSearch(SaveData *saveData) {
 /**
  * @brief Ends the connection used by the Poketch Link Search app
  */
-void CommManager_EndPoketchLinkSearch(void) {
+void CommManager_EndPoketchLinkSearch() {
 }
 
 /**
@@ -22,6 +22,6 @@ void CommManager_EndPoketchLinkSearch(void) {
  *
  * @return TRUE if the current task is CommTask_ScanPoketch
  */
-BOOL CommManager_IsPoketchSearching(void) {
+BOOL CommManager_IsPoketchSearching() {
     return FALSE;
 }

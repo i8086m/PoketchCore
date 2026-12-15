@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_BG_WINDOW_H
-#define POKEPLATINUM_BG_WINDOW_H
+#pragma once
 
 #include <nitro/fx/fx.h>
 #include <nitro/gx.h>
@@ -331,5 +330,3 @@ void Window_SetXPos(Window *window, u8 x);
 void Window_SetYPos(Window *window, u8 y);
 
 void Window_SetPalette(Window *window, u8 palette);
-
-#endif // POKEPLATINUM_BG_WINDOW_H

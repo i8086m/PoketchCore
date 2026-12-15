@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_STRUCT_MAP_LOAD_MODE_H
-#define POKEPLATINUM_STRUCT_MAP_LOAD_MODE_H
+#pragma once
 
 typedef struct MapLoadMode {
     u32 fieldBottomScreen: 4;
@@ -11,5 +10,3 @@ typedef struct MapLoadMode {
     u32 separateTerrainAttributesBlockCount: 8;
     u32 unk_04;
 } MapLoadMode;
-
-#endif // POKEPLATINUM_STRUCT_MAP_LOAD_MODE_H

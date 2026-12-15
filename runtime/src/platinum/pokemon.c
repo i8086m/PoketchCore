@@ -1,5 +1,6 @@
 #include "pokemon.h"
 
+#include "narc.h"
 #include "pokedex.h"
 #include "struct_defs/daycare.h"
 
@@ -9,10 +10,6 @@ u32 Pokemon_GetValue(Pokemon *mon, enum PokemonDataParam param, void *dest) {
 }
 
 u8 BoxPokemon_GetGender(BoxPokemon *boxMon) {
-    return 0;
-}
-
-int DaycareMon_GiveExperience(DaycareMon *daycareMon) {
     return 0;
 }
 

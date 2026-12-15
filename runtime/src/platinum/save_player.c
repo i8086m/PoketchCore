@@ -5,11 +5,12 @@
 
 
 #include "game_options.h"
+#include "genders.h"
 #include "play_time.h"
 #include "savedata.h"
 #include "trainer_info.h"
 
-int Player_SaveSize(void) {
+int Player_SaveSize() {
     return sizeof(PlayerSave);
 }
 
@@ -20,13 +21,7 @@ void Player_Init(PlayerSave *player) {
 }
 
 
-PlayTime *SaveData_GetPlayTime(SaveData *saveData) {
-    PlayTime *playtime = nullptr;
-    return playtime;
-}
-
-
 TrainerInfo *SaveData_GetTrainerInfo(SaveData *saveData) {
-    TrainerInfo *trainerInfo = nullptr;
-    return trainerInfo;
+    static TrainerInfo trainerInfo = {.gender = GENDER_FEMALE};
+    return &trainerInfo;
 }

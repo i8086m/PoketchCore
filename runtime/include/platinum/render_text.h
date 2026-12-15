@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_RENDER_TEXT_H
-#define POKEPLATINUM_RENDER_TEXT_H
+#pragma once
 
 #include "bg_window.h"
 #include "charcode.h"
@@ -104,12 +103,10 @@ void RenderControlFlags_SetAutoScrollFlags(int flags);
 
 void RenderControlFlags_SetSpeedUpOnTouch(BOOL val);
 
-u8 RenderControlFlags_GetSpeedUpBattle(void);
+u8 RenderControlFlags_GetSpeedUpBattle();
 
-void RenderControlFlags_ZeroSpeedUpBattle(void);
+void RenderControlFlags_ZeroSpeedUpBattle();
 
-u8 RenderControlFlags_GetWaitBattle(void);
+u8 RenderControlFlags_GetWaitBattle();
 
-void RenderControlFlags_ZeroWaitBattle(void);
-
-#endif // POKEPLATINUM_RENDER_TEXT_H
+void RenderControlFlags_ZeroWaitBattle();

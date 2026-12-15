@@ -1,8 +1,6 @@
-#ifndef POKEPLATINUM_CONSTANTS_POKEMON_H
-#define POKEPLATINUM_CONSTANTS_POKEMON_H
+#pragma once
 
 #include "generated/pokemon_data_params.h" // PokemonDataParam
-#include "generated/pokemon_stats.h" // PokemonStat
 #include "generated/pokemon_types.h" // PokemonType
 #include "generated/species_data_params.h" // SpeciesDataParam
 
@@ -36,5 +34,3 @@
 #define MAX_PP_UP_BONUSES 3
 
 #define LEVEL_UP_MOVESET_TERMINATOR 0xffff
-
-#endif // POKEPLATINUM_CONSTANTS_POKEMON_H

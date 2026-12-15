@@ -266,7 +266,6 @@ static BOOL LoadOverlayNoInitAsync(MIProcessor proc, FSOverlayID overlayID) {
 
     FS_InitFile(&file);
     FS_LoadOverlayImageAsync(&info, &file);
-    FS_WaitAsync(&file);
     FS_CloseFile(&file);
     FS_StartOverlay(&info);
 

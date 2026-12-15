@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_FONT_MANAGER_H
-#define POKEPLATINUM_FONT_MANAGER_H
+#pragma once
 
 #include "charcode.h"
 #include "narc.h"
@@ -65,5 +64,3 @@ BOOL FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode
 u32 FontManager_CalcMaxLineWidth(const FontManager *fontManager, const charcode_t *str, u32 letterSpacing);
 
 u32 FontManager_CalcStringWidthWithCursorControl(const FontManager *fontManager, const charcode_t *str);
-
-#endif // POKEPLATINUM_FONT_MANAGER_H

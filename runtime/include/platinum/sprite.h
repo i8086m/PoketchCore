@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SPRITE_H
-#define POKEPLATINUM_SPRITE_H
+#pragma once
 
 #include <nitro/fx/fx.h>
 #include <nitro/gx.h>
@@ -248,5 +247,3 @@ void Utility_Clear2DSubOAM(enum HeapID heapID);
 u32 Sprite_GetUserAttrForAnimFrame(const Sprite *sprite, u32 animID, u32 frame);
 
 u32 Sprite_GetUserAttrForCurrentAnimFrame(const Sprite *sprite);
-
-#endif // POKEPLATINUM_SPRITE_H

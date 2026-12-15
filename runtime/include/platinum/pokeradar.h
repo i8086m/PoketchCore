@@ -1,9 +1,9 @@
-#ifndef POKEPLATINUM_POKERADAR_H
-#define POKEPLATINUM_POKERADAR_H
+#pragma once
 
 #include "field/field_system_decl.h"
 
 #include "field_task.h"
+#include "heap.h"
 
 typedef struct RadarChain RadarChain;
 
@@ -20,8 +20,6 @@ void RadarChain_Free(RadarChain *chain);
 void RadarChain_Clear(RadarChain *chain);
 
 BOOL RadarSpawnPatches(FieldSystem *fieldSystem, const int param1, const int param2, RadarChain *chain);
-
-void SetupGrassPatches(FieldSystem *fieldSystem, const int param1, RadarChain *chain);
 
 void FieldSystem_CreateShakingRadarPatches(FieldSystem *fieldSystem, RadarChain *chain);
 
@@ -45,4 +43,4 @@ int GetChainCount(FieldSystem *fieldSystem);
 
 void RadarChargeStep(FieldSystem *fieldSystem);
 
-#endif // POKEPLATINUM_POKERADAR_H
+RadarChain *RadarChain_New_Custom(enum HeapID heapID);

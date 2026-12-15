@@ -8,7 +8,7 @@
 #include "pokemon_icon.h"
 #include "savedata.h"
 
-int Poketch_SaveSize(void) {
+int Poketch_SaveSize() {
     return sizeof(Poketch);
 }
 
@@ -268,7 +268,17 @@ u32 Poketch_PokemonHistoryForm(const Poketch *poketch, int index) {
 }
 
 Poketch *SaveData_GetPoketch(SaveData *saveData) {
-    // TODO very important
-    Poketch *poketch = nullptr;
-    return poketch;
+    static Poketch poketch = {0};
+    static BOOL initialized = FALSE;
+
+    if (!initialized) {
+        poketch.poketchEnabled = TRUE;
+        poketch.screenColor = 0;
+        poketch.appRegistry[0] = 1; // TODO
+        poketch.appCount = 1;
+        poketch.appIndex = 0;
+        initialized = TRUE;
+    }
+
+    return &poketch;
 }

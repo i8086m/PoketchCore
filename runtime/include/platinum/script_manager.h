@@ -1,9 +1,8 @@
-#ifndef POKEPLATINUM_SCRIPT_MANAGER_H
-#define POKEPLATINUM_SCRIPT_MANAGER_H
+#pragma once
 
 
 #include "field/field_system_decl.h"
-#include "overlay005/save_info_window.h"
+#include "constants/heap.h"
 
 typedef struct HiddenItemTilePosition {
     u16 screenTileX;
@@ -13,5 +12,3 @@ typedef struct HiddenItemTilePosition {
 
 
 HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems(FieldSystem *fieldSystem, enum HeapID heapID);
-
-#endif // POKEPLATINUM_SCRIPT_MANAGER_H

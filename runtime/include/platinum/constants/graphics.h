@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CONSTANTS_GRAPHICS_H
-#define POKEPLATINUM_CONSTANTS_GRAPHICS_H
+#pragma once
 
 #include "constants/colors.h"
 
@@ -74,5 +73,3 @@ enum DSScreen {
 #define SCREEN_HEIGHT_TILES 24
 
 #define NNS_G3D_POLYGON_ID_MASK 0x3F
-
-#endif // POKEPLATINUM_CONSTANTS_GRAPHICS_H

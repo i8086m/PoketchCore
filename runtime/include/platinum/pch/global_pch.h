@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_GLOBAL_H
-#define POKEPLATINUM_GLOBAL_H
+#pragma once
 
 #ifdef EXPLICIT_WCHAR_TYPEDEF
 typedef unsigned short wchar_t;
@@ -11,9 +10,8 @@ typedef unsigned short wchar_t;
 #include <stddef.h>
 #include <string.h>
 
-#include "global/assert.h"
-#include "global/config.h" // MUST COME BEFORE ANY OTHER GAMEFREAK HEADERS
-#include "global/pm_version.h"
+#define UNUSED(EXPR) (void)(EXPR)
+#define GF_ASSERT(...) ((void)0)
 
 #define NELEMS(a)                     (sizeof(a) / sizeof(*(a)))
 #define SNELEMS(a)                    ((int)(sizeof(a) / sizeof(*(a))))
@@ -33,5 +31,3 @@ typedef struct {
     int y;
     int z;
 } Vec32;
-
-#endif // POKEPLATINUM_GLOBAL_H

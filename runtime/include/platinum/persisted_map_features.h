@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_PERSISTED_MAP_FEATURES_H
-#define POKEPLATINUM_PERSISTED_MAP_FEATURES_H
+#pragma once
 
 #include <nitro/types.h>
 
@@ -17,5 +16,3 @@ void *PersistedMapFeatures_InitWithID(PersistedMapFeatures *persistedMapFeatures
 void *PersistedMapFeatures_GetBuffer(PersistedMapFeatures *persistedMapFeatures, int id);
 
 int PersistedMapFeatures_GetID(const PersistedMapFeatures *persistedMapFeatures);
-
-#endif // POKEPLATINUM_PERSISTED_MAP_FEATURES_H

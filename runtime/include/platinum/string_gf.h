@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_STRING_H
-#define POKEPLATINUM_STRING_H
+#pragma once
 
 #include "constants/string.h"
 
@@ -249,5 +248,3 @@ void String_ConcatTrainerName(String *dst, String *src);
  * @param i Index of the character to capitalize, zero-indexed.
  */
 void String_UpperChar(String *string, int i);
-
-#endif // POKEPLATINUM_STRING_H

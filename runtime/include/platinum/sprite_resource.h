@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SPRITE_RESOURCE_H
-#define POKEPLATINUM_SPRITE_RESOURCE_H
+#pragma once
 
 #include <nnsys.h>
 
@@ -146,7 +145,7 @@ int SpriteResource_GetPaletteIndex(const SpriteResource *spriteRes);
 
 void SpriteResource_SetVRAMType(SpriteResource *spriteRes, NNS_G2D_VRAM_TYPE vramType);
 
-int SpriteResourceTable_Size(void);
+int SpriteResourceTable_Size();
 
 SpriteResourceTable *SpriteResourceTable_GetArrayElement(SpriteResourceTable *table, int index);
 
@@ -165,5 +164,3 @@ BOOL SpriteResourceTable_IsNARCEntryCompressed(const SpriteResourceTable *table,
 NNS_G2D_VRAM_TYPE SpriteResourceTable_GetEntryVRAMType(const SpriteResourceTable *table, int index);
 
 int SpriteResourceTable_GetPaletteIndex(const SpriteResourceTable *table, int index);
-
-#endif // POKEPLATINUM_SPRITE_RESOURCE_H

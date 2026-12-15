@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_OVERLAY_MANAGER_H
-#define POKEPLATINUM_OVERLAY_MANAGER_H
+#pragma once
 
 #include <nitro/fs.h>
 
@@ -41,5 +40,3 @@ void ApplicationManager_FreeData(ApplicationManager *appMan);
 void *ApplicationManager_Args(ApplicationManager *appMan);
 
 BOOL ApplicationManager_Exec(ApplicationManager *appMan);
-
-#endif // POKEPLATINUM_OVERLAY_MANAGER_H

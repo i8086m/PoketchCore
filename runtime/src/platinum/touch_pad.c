@@ -30,7 +30,7 @@ typedef struct {
 
 static enum AutoSamplingOperationResult StartAutoSampling(u32 frequency);
 
-static enum AutoSamplingOperationResult StopAutoSampling(void);
+static enum AutoSamplingOperationResult StopAutoSampling();
 
 static u32 WriteAutoSamplingTouchDataToExternalBuffer(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex,
                                                       u32 changeThreshold);
@@ -48,7 +48,7 @@ static void ResetTouchPadData(TPData *touchPadDataBuffer, int touchPadDataBuffer
 
 static TouchPadState touchPadState;
 
-void EnableTouchPad(void) {
+void EnableTouchPad() {
     GF_ASSERT(touchPadState.touchPadDisabled == FALSE);
 
     touchPadState.touchPadMode = TOUCH_PAD_MODE_INACTIVE;
@@ -120,7 +120,7 @@ static void ResetTouchPadData(TPData *touchPadDataBuffer, int touchPadDataBuffer
     }
 }
 
-static enum AutoSamplingOperationResult StopAutoSampling(void) {
+static enum AutoSamplingOperationResult StopAutoSampling() {
     u32 errorCount = 0;
     BOOL hasError;
 
@@ -146,7 +146,7 @@ static enum AutoSamplingOperationResult StopAutoSampling(void) {
     return AUTO_SAMPLING_OPERATION_RESULT_SUCCESS;
 }
 
-u32 DisableTouchPad(void) {
+u32 DisableTouchPad() {
     enum AutoSamplingOperationResult autoSamplingResult;
 
     GF_ASSERT(touchPadState.touchPadDisabled == FALSE);
@@ -195,7 +195,7 @@ void ConvertTouchPadDataToScreenSpace(TPData *touchPadDataBuffer, u32 touchPadDa
     }
 }
 
-void AfterSleep(void) {
+void AfterSleep() {
     enum AutoSamplingOperationResult autoSamplingResult;
 
     if (touchPadState.touchPadDisabled == FALSE || touchPadState.touchPadMode == TOUCH_PAD_MODE_INACTIVE) {
@@ -208,7 +208,7 @@ void AfterSleep(void) {
     touchPadState.touchPadDisabled = FALSE;
 }
 
-void BeforeSleep(void) {
+void BeforeSleep() {
     u32 autoSamplingResult;
 
     if (touchPadState.touchPadDisabled == TRUE || touchPadState.touchPadMode == TOUCH_PAD_MODE_INACTIVE) {

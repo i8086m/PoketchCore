@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKEDEX_MEMORY_H
-#define POKEPLATINUM_POKEDEX_MEMORY_H
+#pragma once
 
 #include "constants/heap.h"
 
@@ -25,5 +24,3 @@ void PokedexMemory_SetCurrentSpecies(PokedexMemory *pokedexMemory, u32 species);
 u32 PokedexMemory_GetBootMode(const PokedexMemory *pokedexMemory);
 
 void PokedexMemory_SetBootMode(PokedexMemory *pokedexMemory, u32 bootMode);
-
-#endif // POKEPLATINUM_POKEDEX_MEMORY_H

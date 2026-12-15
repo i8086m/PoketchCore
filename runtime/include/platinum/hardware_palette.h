@@ -1,16 +1,13 @@
-#ifndef POKEPLATINUM_HARDWARE_PALETTE_H
-#define POKEPLATINUM_HARDWARE_PALETTE_H
+#pragma once
 
-u16 *GetHardwareMainBgPaletteAddress(void);
+u16 *GetHardwareMainBgPaletteAddress();
 
-u32 GetHardwareMainBgPaletteSize(void);
+u32 GetHardwareMainBgPaletteSize();
 
-u16 *GetHardwareSubBgPaletteAddress(void);
+u16 *GetHardwareSubBgPaletteAddress();
 
-u32 GetHardwareSubBgPaletteSize(void);
+u32 GetHardwareSubBgPaletteSize();
 
-u16 *GetHardwareMainObjPaletteAddress(void);
+u16 *GetHardwareMainObjPaletteAddress();
 
-u16 *GetHardwareSubObjPaletteAddress(void);
-
-#endif // POKEPLATINUM_HARDWARE_PALETTE_H
+u16 *GetHardwareSubObjPaletteAddress();

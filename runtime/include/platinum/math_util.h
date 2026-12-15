@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_MATH_UTIL_H
-#define POKEPLATINUM_MATH_UTIL_H
+#pragma once
 
 #include <nitro/fx/fx.h>
 
@@ -52,17 +51,17 @@ fx32 CalcSineDegrees_FX32(fx32 degrees);
 
 fx32 CalcCosineDegrees_FX32(fx32 degrees);
 
-u32 LCRNG_GetSeed(void);
+u32 LCRNG_GetSeed();
 
 void LCRNG_SetSeed(u32 seed);
 
-u16 LCRNG_Next(void);
+u16 LCRNG_Next();
 
 u32 ARNG_Next(u32 seed);
 
 void MTRNG_SetSeed(u32 seed);
 
-u32 MTRNG_Next(void);
+u32 MTRNG_Next();
 
 void CreateAffineTransformationMatrix(MtxFx22 *matrix, u16 degrees, fx32 xScale, fx32 yScale, u8 mode);
 
@@ -85,5 +84,3 @@ void DecodeData(void *data, u32 size, u32 seed);
 u16 CalcCRC16Checksum(const void *data, u32 dataLen);
 
 void InitCRC16Table(enum HeapID heapID);
-
-#endif // POKEPLATINUM_MATH_UTIL_H

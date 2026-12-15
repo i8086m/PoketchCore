@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SPRITE_ANIMATION_DATA_H
-#define POKEPLATINUM_SPRITE_ANIMATION_DATA_H
+#pragma once
 
 #define MAX_ANIMATION_FRAMES 10
 
@@ -12,5 +11,3 @@ typedef struct SpriteAnimFrame {
     s8 xOffset; ///< Horizontal shift to apply to the sprite for this animation frame.
     s8 yOffset; ///< Vertical shift to apply to the sprite for this animation frame.
 } SpriteAnimFrame;
-
-#endif // POKEPLATINUM_SPRITE_ANIMATION_DATA_H

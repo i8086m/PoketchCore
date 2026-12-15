@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_STRUCT_DAYCARE_H
-#define POKEPLATINUM_STRUCT_DAYCARE_H
+#pragma once
 
 #include "constants/daycare.h"
 
@@ -24,5 +23,3 @@ typedef struct Daycare {
     u32 offspringPersonality;
     u8 stepCounter;
 } Daycare;
-
-#endif // POKEPLATINUM_STRUCT_DAYCARE_H

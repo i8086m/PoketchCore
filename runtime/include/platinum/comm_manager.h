@@ -1,13 +1,10 @@
-#ifndef POKEPLATINUM_COMM_MANAGER_H
-#define POKEPLATINUM_COMM_MANAGER_H
+#pragma once
 
 
 #include "savedata.h"
 
 void CommManager_InitializePoketchLinkSearch(SaveData *saveData);
 
-void CommManager_EndPoketchLinkSearch(void);
+void CommManager_EndPoketchLinkSearch();
 
-BOOL CommManager_IsPoketchSearching(void);
-
-#endif // POKEPLATINUM_COMM_MANAGER_H
+BOOL CommManager_IsPoketchSearching();

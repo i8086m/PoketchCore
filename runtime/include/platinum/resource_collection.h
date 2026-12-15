@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_RESOURCE_MANAGER_H
-#define POKEPLATINUM_RESOURCE_MANAGER_H
+#pragma once
 
 #include <nnsys.h>
 
@@ -101,5 +100,3 @@ NNSGfdTexKey TextureResource_GetTex4x4Key(const TextureResource *texResource);
 NNSGfdPlttKey TextureResource_GetPaletteKey(const TextureResource *texResource);
 
 u32 Utility_GetStrippedTextureResourceSize(NNSG3dResFileHeader *resFile);
-
-#endif // POKEPLATINUM_RESOURCE_MANAGER_H

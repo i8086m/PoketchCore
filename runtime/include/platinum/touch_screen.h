@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_TOUCH_SCREEN_H
-#define POKEPLATINUM_TOUCH_SCREEN_H
+#pragma once
 
 #define TOUCHSCREEN_TABLE_TERMINATOR 0xff
 #define TOUCHSCREEN_USE_CIRCLE       0xfe
@@ -47,14 +46,14 @@ BOOL TouchScreen_LocationHeld(const TouchScreenHitTable *hitTable);
 
 BOOL TouchScreen_LocationPressed(const TouchScreenHitTable *hitTable);
 
-BOOL TouchScreen_Touched(void);
+BOOL TouchScreen_Touched();
 
 /**
  * @brief Check if the touch screen is tapped.
  *
  * @return TRUE if the touch screen is tapped, FALSE otherwise.
  */
-BOOL TouchScreen_Tapped(void);
+BOOL TouchScreen_Tapped();
 
 BOOL TouchScreen_GetHoldState(u32 *x, u32 *y);
 
@@ -63,5 +62,3 @@ BOOL TouchScreen_GetTapState(u32 *x, u32 *y);
 int TouchScreen_CheckTouchedHitTableID(const TouchScreenHitTable *hitTable, u32 touchX, u32 touchY);
 
 BOOL TouchScreen_IsTouchInHitTable(const TouchScreenHitTable *hitTable, u32 touchX, u32 touchY);
-
-#endif // POKEPLATINUM_TOUCH_SCREEN_H

@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CONSTANTS_FORMS_H
-#define POKEPLATINUM_CONSTANTS_FORMS_H
+#pragma once
 
 #include "constants/species.h"
 
@@ -103,5 +102,3 @@
 #define EGG_FORM_BASE    0
 #define EGG_FORM_MANAPHY 1
 #define EGG_FORM_COUNT   2
-
-#endif

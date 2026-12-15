@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CONSTANTS_MAP_OBJECT_H
-#define POKEPLATINUM_CONSTANTS_MAP_OBJECT_H
+#pragma once
 
 // Facing Direction
 #define DIR_NORTH 0
@@ -61,5 +60,3 @@
 #define MAP_OBJ_COLLISION_WILL_COLLIDE  (1 << 1)
 #define MAP_OBJ_COLLISION_2             (1 << 2)
 #define MAP_OBJ_COLLISION_HEIGHT_CHANGE (1 << 3)
-
-#endif

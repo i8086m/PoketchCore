@@ -35,7 +35,7 @@ void GXLayers_SetBanks(const GXBanks *banks) {
     GX_SetBankForTexPltt(banks->unk_24);
 }
 
-void GXLayers_DisableEngineALayers(void) {
+void GXLayers_DisableEngineALayers() {
     sEngineALayers = 0;
 }
 
@@ -59,7 +59,7 @@ void GXLayers_EngineASetLayers(int layers) {
     GX_SetVisiblePlane(sEngineALayers);
 }
 
-void GXLayers_DisableEngineBLayers(void) {
+void GXLayers_DisableEngineBLayers() {
     sEngineBLayers = 0;
 }
 
@@ -83,12 +83,12 @@ void GXLayers_EngineBSetLayers(int layers) {
     GXS_SetVisiblePlane(sEngineBLayers);
 }
 
-void GXLayers_TurnBothDispOn(void) {
+void GXLayers_TurnBothDispOn() {
     GX_DispOn();
     GXS_DispOn();
 }
 
-void GXLayers_SwapDisplay(void) {
+void GXLayers_SwapDisplay() {
     if (gSystem.whichScreenIs3D == DS_SCREEN_MAIN) {
         GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     } else {
@@ -96,6 +96,6 @@ void GXLayers_SwapDisplay(void) {
     }
 }
 
-int GXLayers_EngineAGetLayers(void) {
+int GXLayers_EngineAGetLayers() {
     return sEngineALayers;
 }

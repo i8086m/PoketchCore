@@ -1,10 +1,20 @@
-#ifndef POKEPLATINUM_BERRY_PATCHES_H
-#define POKEPLATINUM_BERRY_PATCHES_H
+#pragma once
 
 #include "constants/heap.h"
-#include "generated/berry_growth_stages.h"
+
 
 #define MAX_BERRY_PATCHES 128
+
+
+enum BerryGrowthStage {
+    BERRY_GROWTH_STAGE_NONE = 0,
+    BERRY_GROWTH_STAGE_PLANTED = 1,
+    BERRY_GROWTH_STAGE_SPROUTED = 2,
+    BERRY_GROWTH_STAGE_GROWING = 3,
+    BERRY_GROWTH_STAGE_BLOOMING = 4,
+    BERRY_GROWTH_STAGE_FRUIT = 5,
+};
+
 
 enum MulchType {
     MULCH_TYPE_NONE = 0,
@@ -71,5 +81,3 @@ int BerryPatches_GetPatchYield(const BerryPatch *patches, int patchID);
 int BerryPatches_HarvestPatch(BerryPatch *patches, int patchID);
 
 void BerryPatches_ElapseMinutes(BerryPatch *patches, const BerryGrowthData *growthData, int minutesPassed);
-
-#endif // POKEPLATINUM_BERRY_PATCHES_H

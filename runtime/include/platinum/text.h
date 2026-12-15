@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_TEXT_H
-#define POKEPLATINUM_TEXT_H
+#pragma once
 
 #include "bg_window.h"
 #include "font.h"
@@ -37,7 +36,7 @@ enum TextAlignment {
 
 void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes);
 
-void Text_ResetAllPrinters(void);
+void Text_ResetAllPrinters();
 
 u8 Text_IsPrinterActive(u8 printerID);
 
@@ -58,5 +57,3 @@ void Text_GenerateFontHalfRowLookupTable(u8 fgColor, u8 bgColor, u8 shadowColor)
 void Text_DecompressGlyph(u8 *src, u8 *dst);
 
 void Text_RenderScreenIndicator(TextPrinter *printer, u16 unusedX, u16 unusedY, u16 indicator);
-
-#endif // POKEPLATINUM_TEXT_H

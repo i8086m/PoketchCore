@@ -27,7 +27,7 @@ static void Text_ZeroPrinterIconGfx(TextPrinter *printer);
 
 static void Text_FreePrinterIconGfx(TextPrinter *printer);
 
-static u8 *Text_LoadScreenIndicatorGfx(void);
+static u8 *Text_LoadScreenIndicatorGfx();
 
 static void SysTask_RunTextPrinter(SysTask *task, void *data);
 
@@ -312,7 +312,7 @@ static void Text_ZeroPrinterIconGfx(TextPrinter *printer) {
     printer->iconGfx = NULL;
 }
 
-static u8 *Text_LoadScreenIndicatorGfx(void) {
+static u8 *Text_LoadScreenIndicatorGfx() {
     NNSG2dCharacterData *g2dCharData;
 
     u8 *gfx = Heap_Alloc(HEAP_ID_SYSTEM, 24 * 64);

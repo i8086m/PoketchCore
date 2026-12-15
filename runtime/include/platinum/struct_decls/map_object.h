@@ -1,6 +1,3 @@
-#ifndef POKEPLATINUM_STRUCT_DECL_MAP_OBJECT_H
-#define POKEPLATINUM_STRUCT_DECL_MAP_OBJECT_H
+#pragma once
 
 typedef struct MapObject MapObject;
-
-#endif // POKEPLATINUM_STRUCT_DECL_MAP_OBJECT_H

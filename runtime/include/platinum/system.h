@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SYSTEM_H
-#define POKEPLATINUM_SYSTEM_H
+#pragma once
 
 #include "constants/heap.h"
 #include "constants/system.h"
@@ -8,7 +7,7 @@
 
 typedef void (*Callback)(void *);
 
-typedef void (*UnkCallback)(void);
+typedef void (*UnkCallback)();
 
 enum ButtonMode {
     BUTTON_MODE_NORMAL = 0,
@@ -68,25 +67,25 @@ typedef struct System {
 
 extern System gSystem;
 
-void SetDummyVBlankIntr(void);
+void SetDummyVBlankIntr();
 
 void SetVBlankCallback(Callback cb, void *data);
 
-void DisableHBlank(void);
+void DisableHBlank();
 
 BOOL SetHBlankCallback(Callback cb, void *data);
 
-void InitSystem(void);
+void InitSystem();
 
-void InitVRAM(void);
+void InitVRAM();
 
 void *ReadFileToHeap(enum HeapID heapID, const char *filename);
 
 void ReadFileToBuffer(const char *filename, void **buf);
 
-void ClearUnusedSystemCache(void);
+void ClearUnusedSystemCache();
 
-void InitKeypadAndTouchpad(void);
+void InitKeypadAndTouchpad();
 
 void SetGBACartridgeVersion(int version);
 
@@ -94,7 +93,7 @@ void SleepLock(u8 mask);
 
 void SleepUnlock(u8 mask);
 
-void ReadKeypadAndTouchpad(void);
+void ReadKeypadAndTouchpad();
 
 void SetAutorepeat(int rate, int delay);
 
@@ -104,8 +103,6 @@ void ResetUnlock(u8 mask);
 
 void InitHeapCanary(enum HeapID param0);
 
-void FreeHeapCanary(void);
+void FreeHeapCanary();
 
-BOOL HeapCanaryOK(void);
-
-#endif // POKEPLATINUM_SYSTEM_H
+BOOL HeapCanaryOK();

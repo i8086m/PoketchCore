@@ -1,10 +1,8 @@
-#ifndef POKEPLATINUM_STRUCT_POKEMON_H
-#define POKEPLATINUM_STRUCT_POKEMON_H
+#pragma once
 
 #include "constants/moves.h"
 #include "constants/string.h"
 
-#include "struct_defs/seal_case.h"
 
 #include "charcode.h"
 
@@ -153,8 +151,6 @@ typedef struct PartyPokemon {
     u16 spAtk; //!< The Pokemon's Special Attack stat.
     /* 0x09A */
     u16 spDef; //!< The Pokemon's Special Defense stat.
-    /* 0x0D4 */
-    BallCapsule ballCapsule;
 } PartyPokemon;
 
 /**
@@ -164,5 +160,3 @@ typedef struct Pokemon {
     BoxPokemon box; //!< Contains the pokemons boxed data
     PartyPokemon party; //!< Contains the pokemons extra data while it is in the players party
 } Pokemon;
-
-#endif // POKEPLATINUM_STRUCT_POKEMON_H

@@ -118,11 +118,11 @@ BOOL TouchScreen_LocationPressed(const TouchScreenHitTable *hitTable) {
     return FALSE;
 }
 
-BOOL TouchScreen_Touched(void) {
+BOOL TouchScreen_Touched() {
     return gSystem.touchHeld;
 }
 
-BOOL TouchScreen_Tapped(void) {
+BOOL TouchScreen_Tapped() {
     return gSystem.touchPressed;
 }
 

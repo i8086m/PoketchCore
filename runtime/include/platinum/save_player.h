@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SAVE_PLAYER_H
-#define POKEPLATINUM_SAVE_PLAYER_H
+#pragma once
 
 #include "game_options.h"
 #include "play_time.h"
@@ -14,10 +13,6 @@ typedef struct PlayerSave {
     u8 padding_2A[2];
 } PlayerSave;
 
-int Player_SaveSize(void);
+int Player_SaveSize();
 
 void Player_Init(PlayerSave *player);
-
-PlayTime *SaveData_GetPlayTime(SaveData *saveData);
-
-#endif // POKEPLATINUM_SAVE_PLAYER_H

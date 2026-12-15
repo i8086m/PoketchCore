@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_GAME_OPTIONS_H
-#define POKEPLATINUM_GAME_OPTIONS_H
+#pragma once
 
 #include "constants/game_options.h"
 
@@ -46,5 +45,3 @@ void Options_SetButtonMode(Options *options, enum OptionsButtonMode mode);
 int Options_Frame(const Options *options);
 
 void Options_SetFrame(Options *options, enum OptionsFrame frame);
-
-#endif // POKEPLATINUM_GAME_OPTIONS_H

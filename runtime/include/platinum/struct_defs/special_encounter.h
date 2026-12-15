@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_STRUCT_SPECIAL_ENCOUNTER_H
-#define POKEPLATINUM_STRUCT_SPECIAL_ENCOUNTER_H
+#pragma once
 
 #include "generated/roaming_slots.h"
 
@@ -48,5 +47,3 @@ typedef struct SpecialEncounter {
     u8 radarCharge;
     u8 fluteFactor;
 } SpecialEncounter;
-
-#endif // POKEPLATINUM_STRUCT_SPECIAL_ENCOUNTER_H

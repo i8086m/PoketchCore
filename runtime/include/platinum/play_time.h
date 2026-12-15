@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_PLAYTIME_H
-#define POKEPLATINUM_PLAYTIME_H
+#pragma once
 
 #define SECONDS_PER_MINUTE   60
 #define MINUTES_PER_HOUR     60
@@ -23,5 +22,3 @@ u16 PlayTime_GetHours(const PlayTime *playTime);
 u8 PlayTime_GetMinutes(const PlayTime *playTime);
 
 u8 PlayTime_GetSeconds(const PlayTime *playTime);
-
-#endif // POKEPLATINUM_PLAYTIME_H

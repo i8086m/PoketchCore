@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_H
-#define POKEPLATINUM_POKETCH_H
+#pragma once
 
 #include "generated/poketch_apps.h"
 
@@ -71,7 +70,7 @@ typedef struct Poketch {
     } pokemonHistoryQueue[POKETCH_POKEMONHISTORY_MAX]; //!< The pokemon to display in the Pokemon History app
 } Poketch;
 
-int Poketch_SaveSize(void);
+int Poketch_SaveSize();
 
 void Poketch_Init(Poketch *poketch);
 
@@ -170,5 +169,3 @@ void Poketch_PokemonHistorySpeciesAndIcon(const Poketch *poketch, int index, int
 u32 Poketch_PokemonHistoryForm(const Poketch *poketch, int index);
 
 Poketch *SaveData_GetPoketch(SaveData *saveData);
-
-#endif // POKEPLATINUM_POKETCH_H

@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SYS_TASK_H
-#define POKEPLATINUM_SYS_TASK_H
+#pragma once
 
 #include "sys_task_manager.h"
 
@@ -13,5 +12,3 @@ SysTask *SysTask_CreateOnPrintQueue(SysTaskFunc callback, void *param, u32 prior
 SysTask *SysTask_ExecuteAfterVBlank(SysTaskFunc callback, void *param, u32 priority);
 
 void SysTask_Done(SysTask *task);
-
-#endif // POKEPLATINUM_SYS_TASK_H

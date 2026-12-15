@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_NARC_H
-#define POKEPLATINUM_NARC_H
+#pragma once
 
 #include "constants/heap.h"
 #include "constants/narc.h"
@@ -157,5 +156,3 @@ void NARC_Seek(NARC *narc, u32 offset);
  * @returns: Number of archive members
  */
 u16 NARC_GetFileCount(NARC *narc);
-
-#endif // POKEPLATINUM_NARC_H

@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_RADAR_CHAIN_RECORDS_H
-#define POKEPLATINUM_RADAR_CHAIN_RECORDS_H
+#pragma once
 
 #include "struct_defs/radar_chain_records.h"
 
@@ -16,5 +15,3 @@ int RadarChainRecords_GetActiveChain(FieldSystem *fieldSystem);
 int GetRadarSpecies(FieldSystem *fieldSystem);
 
 void RadarChainRecords_SortSavedRecords(RadarChainRecords *recordsData);
-
-#endif // POKEPLATINUM_RADAR_CHAIN_RECORDS_H

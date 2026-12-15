@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_UNK_020064F0_H
-#define POKEPLATINUM_UNK_020064F0_H
+#pragma once
 
 #include <nitro/fs.h>
 
@@ -33,5 +32,3 @@ extern unsigned long _novlys;extern struct_overlayTable _ovly_table[MAX_OVERLAYS
 // event callback which GDB will hook and use to refresh overlay state
 static void _ovly_debug_event(void);
 #endif // GDB_DEBUGGING
-
-#endif // POKEPLATINUM_UNK_020064F0_H

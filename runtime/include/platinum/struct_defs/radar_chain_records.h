@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_STRUCT_RADAR_CHAIN_RECORDS_H
-#define POKEPLATINUM_STRUCT_RADAR_CHAIN_RECORDS_H
+#pragma once
 
 #define NUM_RADAR_RECORDS 3
 
@@ -11,5 +10,3 @@ typedef struct ChainRecord {
 typedef struct RadarChainRecords {
     ChainRecord records[NUM_RADAR_RECORDS];
 } RadarChainRecords;
-
-#endif // POKEPLATINUM_STRUCT_RADAR_CHAIN_RECORDS_H

@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SOUND_PLAYBACK_H
-#define POKEPLATINUM_SOUND_PLAYBACK_H
+#pragma once
 
 #include "constants/sound.h"
 
@@ -24,13 +23,13 @@ void Sound_FadeInBGM(int targetVolume, int frames, enum BGMFadeInType fadeInType
 
 void Sound_FadeOutBGM(int targetVolume, int frames);
 
-BOOL Sound_IsFadeActive(void);
+BOOL Sound_IsFadeActive();
 
 BOOL Sound_IsSequencePlaying(u16 seqID);
 
-void Sound_StopWaveOutAndSequences(void);
+void Sound_StopWaveOutAndSequences();
 
-void Sound_StopAll(void);
+void Sound_StopAll();
 
 BOOL Sound_PlayPannedEffect(u16 seqID, int pan);
 
@@ -45,7 +44,7 @@ void Sound_StopEffectFromHandle(enum SoundHandleType handleType, int fadeOutFram
 void Sound_StopAllEffects(int fadeOutFrames); // Fade parameter is not actually used
 BOOL Sound_IsEffectPlaying(u16 seqID);
 
-BOOL Sound_IsAnyEffectPlaying(void);
+BOOL Sound_IsAnyEffectPlaying();
 
 // Pans the given sound effect sequence either to the left (pan < 0) or to the right (pan > 0)
 // tracks is for example (SOUND_PLAYBACK_TRACK(10) | SOUND_PLAYBACK_TRACK(2)) or SOUND_PLAYBACK_TRACK_ALL
@@ -59,18 +58,16 @@ BOOL Sound_PlayDelayedPokemonCry(u16 species, u8 delay, u8 form);
 
 void Sound_StopPokemonCries(int fadeOutFrames);
 
-BOOL Sound_IsPokemonCryPlaying(void);
+BOOL Sound_IsPokemonCryPlaying();
 
 BOOL Sound_PlayPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int volume, enum HeapID heapID, u8 form);
 
 void Sound_PlayDelayedPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int volume, enum HeapID heapID, u8 delay, u8 form);
 
-void Sound_ClearPokemonCryParams(void);
+void Sound_ClearPokemonCryParams();
 
 BOOL Sound_PlayFanfare(u16 seqID);
 
-BOOL Sound_UpdateFanfareDelay(void);
+BOOL Sound_UpdateFanfareDelay();
 
-BOOL Sound_IsBGMPausedByFanfare(void);
-
-#endif // POKEPLATINUM_SOUND_PLAYBACK_H
+BOOL Sound_IsBGMPausedByFanfare();

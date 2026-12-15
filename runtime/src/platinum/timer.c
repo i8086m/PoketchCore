@@ -3,14 +3,14 @@
 #include <nitro.h>
 #include <string.h>
 
-static void UpdateTimer(void);
+static void UpdateTimer();
 
-static u64 CalculateCurrentTimestamp(void);
+static u64 CalculateCurrentTimestamp();
 
 static vu64 sTimerValue = 0;
 static BOOL sShouldResetTimer = FALSE;
 
-void Timer_Start(void) {
+void Timer_Start() {
     sTimerValue = 0;
     sShouldResetTimer = FALSE;
 
@@ -21,7 +21,7 @@ void Timer_Start(void) {
     //OS_EnableIrqMask(OS_IE_TIMER3);
 }
 
-static void UpdateTimer(void) {
+static void UpdateTimer() {
     sTimerValue++;
 
     if (sShouldResetTimer) {
@@ -33,13 +33,13 @@ static void UpdateTimer(void) {
     }
 
     //OS_SetIrqCheckFlag(OS_IE_TIMER3);
-    OS_SetIrqFunction(OS_IE_TIMER3, UpdateTimer);
+    //OS_SetIrqFunction(OS_IE_TIMER3, UpdateTimer);
 }
 
-static u64 CalculateCurrentTimestamp(void) {
+static u64 CalculateCurrentTimestamp() {
     vu16 timerLow;
     vu64 timerHigh;
-    OSIntrMode irqState = OS_DisableInterrupts();
+    //OSIntrMode irqState = OS_DisableInterrupts();
 
     timerLow = *(REGType16 *) ((u32) REG_TM0CNT_L_ADDR + (OS_TIMER_3) * 4);
     timerHigh = sTimerValue & 0xffffffffffffULL;
@@ -48,12 +48,12 @@ static u64 CalculateCurrentTimestamp(void) {
         timerHigh++;
     }
 
-    OS_RestoreInterrupts(irqState);
+    //OS_RestoreInterrupts(irqState);
 
     return (timerHigh << 16) | timerLow;
 }
 
-u64 Timer_GetCurrentTimestamp(void) {
+u64 Timer_GetCurrentTimestamp() {
     return CalculateCurrentTimestamp();
 }
 

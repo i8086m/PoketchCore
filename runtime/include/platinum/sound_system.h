@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SOUND_SYSTEM_H
-#define POKEPLATINUM_SOUND_SYSTEM_H
+#pragma once
 
 #include <nnsys.h>
 
@@ -210,5 +209,3 @@ BOOL SoundSystem_LoadBank(u16 id);
 NNSSndHandle *SoundSystem_GetSoundHandle(enum SoundHandleType type);
 
 enum SoundHandleType SoundSystem_GetSoundHandleTypeFromPlayerID(int playerID);
-
-#endif // POKEPLATINUM_SOUND_SYSTEM_H

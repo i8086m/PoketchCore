@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_EVENTS_H
-#define POKEPLATINUM_EVENTS_H
+#pragma once
 
 typedef struct BgEvent {
     u16 script;
@@ -45,5 +44,3 @@ typedef struct CoordEvent {
     u16 value;
     u16 var;
 } CoordEvent;
-
-#endif // POKEPLATINUM_EVENTS_H

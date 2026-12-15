@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_SYS_TASK_MANAGER_H
-#define POKEPLATINUM_SYS_TASK_MANAGER_H
+#pragma once
 
 typedef struct SysTask SysTask;
 typedef struct SysTaskManager SysTaskManager;
@@ -49,5 +48,3 @@ void SysTask_SetCallback(SysTask *task, SysTaskFunc callback);
 void *SysTask_GetParam(SysTask *task);
 
 u32 SysTask_GetPriority(SysTask *task);
-
-#endif // POKEPLATINUM_SYS_TASK_MANAGER_H

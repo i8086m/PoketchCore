@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CONSTANTS_FIELDMAP_H
-#define POKEPLATINUM_CONSTANTS_FIELDMAP_H
+#pragma once
 
 // These IDs map to NARC indices for the Map Popups
 // NCGR index =  (windowID - 1) * 2
@@ -1585,5 +1584,3 @@ enum TileBehavior {
 
     TILE_BEHAVIOR_MAX,
 };
-
-#endif // POKEPLATINUM_CONSTANTS_FIELDMAP_H

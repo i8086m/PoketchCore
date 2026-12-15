@@ -83,7 +83,13 @@ void *Graphics_GetCharData(enum NarcID narcID, u32 narcMemberIdx, BOOL compresse
 
 void *Graphics_GetScrnData(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, NNSG2dScreenData **outScreenData, enum HeapID heapID) {
     void *nscrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, heapID, FALSE);
-    return GetScreenData(nscrBuffer, outScreenData);
+    void *data = GetScreenData(nscrBuffer, outScreenData);
+
+    if (data == NULL) {
+        printf("Graphics_GetScrnData recieved null, this is fatal\n");
+    }
+
+    return data;
 }
 
 void *Graphics_GetPlttData(enum NarcID narcID, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID) {
@@ -474,6 +480,7 @@ static void *GetScreenData(void *nscrBuffer, NNSG2dScreenData **outScreenData) {
             return NULL;
         }
     }
+
 
     return nscrBuffer;
 }

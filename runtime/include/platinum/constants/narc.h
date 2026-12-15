@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_CONSTANTS_NARC_H
-#define POKEPLATINUM_CONSTANTS_NARC_H
+#pragma once
 
 // Indexes into the NARC path table, make sure these match the table in narc.c
 enum NarcID {
@@ -199,5 +198,3 @@ enum NarcID {
     NARC_INDEX_GRAPHIC__LIBRARY_TV,
     NARC_INDEX_APPLICATION__ZUKANLIST__ZKN_DATA__ZUKAN_DATA_GIRA,
 };
-
-#endif // POKEPLATINUM_CONSTANTS_NARC_H

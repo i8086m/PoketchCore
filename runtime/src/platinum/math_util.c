@@ -211,14 +211,3 @@ static u16 LCRNG_NextFrom(u32 *seed) {
     return *seed >> 16;
 }
 
-static MATHCRC16Table *sCRC16Table = NULL;
-
-u16 CalcCRC16Checksum(const void *data, u32 dataLen) {
-    return MATH_CalcCRC16CCITT(sCRC16Table, data, dataLen);
-}
-
-void InitCRC16Table(enum HeapID heapID) {
-    GF_ASSERT(sCRC16Table == NULL);
-    sCRC16Table = Heap_Alloc(heapID, sizeof(MATHCRC16Table));
-    MATH_CRC16CCITTInitTable(sCRC16Table);
-}
