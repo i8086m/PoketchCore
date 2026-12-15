@@ -18,7 +18,8 @@ enum CellAnimType {
 enum AffineOverwriteMode {
     AFFINE_OVERWRITE_MODE_NONE = 0,
     AFFINE_OVERWRITE_MODE_NORMAL,
-    AFFINE_OVERWRITE_MODE_DOUBLE, // Extends the cell sprite's drawable area by 2x, use when the cell sprite is scaled up
+    AFFINE_OVERWRITE_MODE_DOUBLE,
+    // Extends the cell sprite's drawable area by 2x, use when the cell sprite is scaled up
 };
 
 typedef struct SpriteList SpriteList;
@@ -141,58 +142,111 @@ typedef struct AffineSpriteListTemplate {
 } AffineSpriteListTemplate;
 
 SpriteList *SpriteList_New(const SpriteListParams *params);
+
 BOOL SpriteList_Delete(SpriteList *collection);
+
 BOOL SpriteList_SetActive(SpriteList *collection, u8 active);
+
 BOOL SpriteList_DeleteAll(SpriteList *collection);
+
 void SpriteList_Update(const SpriteList *collection);
+
 void Sprite_Reset(Sprite *sprite);
+
 Sprite *SpriteList_AddAffine(const AffineSpriteListTemplate *template);
+
 Sprite *SpriteList_Add(const SpriteListTemplate *template);
+
 void Sprite_Delete(Sprite *gfxElem);
+
 void Sprite_SetPosition(Sprite *sprite, const VecFx32 *position);
+
 void Sprite_SetAffineTranslation(Sprite *sprite, const VecFx32 *translation);
+
 void Sprite_SetAffineScale(Sprite *sprite, const VecFx32 *scale);
+
 void Sprite_SetAffineScaleEx(Sprite *sprite, const VecFx32 *scale, enum AffineOverwriteMode mode);
+
 void Sprite_SetAffineZRotation(Sprite *sprite, u16 angle);
+
 void Sprite_SetAffineZRotationEx(Sprite *sprite, u16 angle, enum AffineOverwriteMode mode);
+
 void Sprite_SetDrawFlag(Sprite *sprite, BOOL draw);
+
 void Sprite_SetAnimateFlag(Sprite *sprite, BOOL animate);
+
 void Sprite_SetAnimSpeed(Sprite *sprite, fx32 speed);
+
 void Sprite_SetAffineOverwriteMode(Sprite *sprite, enum AffineOverwriteMode mode);
+
 void Sprite_SetFlipMode(Sprite *sprite, u32 mode);
+
 const VecFx32 *Sprite_GetPosition(const Sprite *sprite);
+
 const VecFx32 *Sprite_GetAffineScale(const Sprite *sprite);
+
 u16 Sprite_GetAffineZRotation(const Sprite *sprite);
+
 BOOL Sprite_GetDrawFlag(const Sprite *sprite);
+
 BOOL Sprite_GetAnimateFlag(const Sprite *sprite);
+
 u32 Sprite_GetAnimCount(const Sprite *sprite);
+
 void Sprite_SetAnim(Sprite *sprite, u32 animID);
+
 void Sprite_SetAnimNoRestart(Sprite *sprite, u32 animID);
+
 void Sprite_RestartAnim(Sprite *sprite);
+
 u32 Sprite_GetActiveAnim(const Sprite *sprite);
+
 void Sprite_UpdateAnim(Sprite *sprite, fx32 frames);
+
 void Sprite_SetAnimFrame(Sprite *sprite, u16 frame);
+
 u16 Sprite_GetAnimFrame(const Sprite *sprite);
+
 void Sprite_SetExplicitPriority(Sprite *sprite, u8 priority);
+
 u8 Sprite_GetExplicitPriority(const Sprite *sprite);
+
 void Sprite_SetExplicitPalette(Sprite *sprite, u32 palette);
+
 void Sprite_SetExplicitPaletteWithOffset(Sprite *sprite, u32 palette);
+
 u32 Sprite_GetExplicitPalette(const Sprite *sprite);
+
 void Sprite_SetExplicitPaletteOffset(Sprite *sprite, u32 paletteOffset);
+
 void Sprite_SetExplicitPaletteOffsetAutoAdjust(Sprite *sprite, u32 paletteOffset);
+
 u32 Sprite_GetExplicitPaletteOffset(const Sprite *sprite);
+
 void Sprite_SetPriority(Sprite *sprite, u32 priority);
+
 u32 Sprite_GetPriority(const Sprite *sprite);
+
 void Sprite_SetImageProxy(Sprite *sprite, const NNSG2dImageProxy *imageProxy);
+
 NNSG2dImageProxy *Sprite_GetImageProxy(Sprite *sprite);
+
 NNSG2dImagePaletteProxy *Sprite_GetPaletteProxy(Sprite *paletteProxy);
+
 void Sprite_SetMosaicFlag(Sprite *sprite, BOOL mosaic);
+
 enum NNS_G2D_VRAM_TYPE Sprite_GetVRamType(const Sprite *sprite);
+
 BOOL Sprite_IsAnimated(Sprite *sprite);
+
 void Sprite_SetExplicitOAMMode(Sprite *sprite, GXOamMode mode);
+
 void Utility_Clear2DMainOAM(enum HeapID heapID);
+
 void Utility_Clear2DSubOAM(enum HeapID heapID);
+
 u32 Sprite_GetUserAttrForAnimFrame(const Sprite *sprite, u32 animID, u32 frame);
+
 u32 Sprite_GetUserAttrForCurrentAnimFrame(const Sprite *sprite);
 
 #endif // POKEPLATINUM_SPRITE_H

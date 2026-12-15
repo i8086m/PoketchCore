@@ -29,9 +29,13 @@ typedef struct AreaLightManager {
 } AreaLightManager;
 
 AreaLightManager *AreaLightManager_New(ModelAttributes *areaModelAttrs, const u8 archiveID);
+
 void AreaLightManager_Free(AreaLightManager **areaLightMan);
+
 void AreaLightManager_UpdateActiveTemplate(AreaLightManager *areaLightMan);
+
 void AreaLightTemplate_ApplyToModelAttributes(const AreaLightTemplate *template, ModelAttributes *modelAttrs);
+
 void AreaLight_UseGlobalModelAttributes(NNSG3dResMdl *model);
 
 #endif // POKEPLATINUM_OV5_AREA_LIGHT_H

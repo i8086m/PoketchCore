@@ -8,6 +8,7 @@
 
 #define AUTO_SAMPLING_NUM_FRAMES_TO_STORE    2
 #define AUTO_SAMPLING_BUFFER_MAX_SIZE        (SPI_TP_SAMPLING_FREQUENCY_MAX * AUTO_SAMPLING_NUM_FRAMES_TO_STORE) + 1 // + 1 for the active sample
+
 #define AUTO_SAMPLING_FREQUENCY_LIMIT        SPI_TP_SAMPLING_FREQUENCY_MAX + 1
 #define AUTO_SAMPLING_NUM_ERRORS_BEFORE_FAIL 5
 
@@ -28,26 +29,33 @@ typedef struct {
 } TouchPadState;
 
 static enum AutoSamplingOperationResult StartAutoSampling(u32 frequency);
+
 static enum AutoSamplingOperationResult StopAutoSampling(void);
-static u32 WriteAutoSamplingTouchDataToExternalBuffer(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex, u32 changeThreshold);
+
+static u32 WriteAutoSamplingTouchDataToExternalBuffer(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex,
+                                                      u32 changeThreshold);
+
 static u32 WriteAutoSamplingDataToExternalBuffer(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex);
+
 static void OutputAutoSamplingData(TouchPadDataBuffer *outBuffer, u32 lastAutoSamplingIndex);
+
 static u32 WriteAutoSamplingData(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex, u32 changeThreshold);
-static void UpdateTouchScreenState(enum TouchPadMode touchPadMode, BOOL autoSamplingEnabled, void *externalBuffer, u32 externalBufferSize, u32 currentExternalBufferIndex, u32 autoSamplingBufferSize);
+
+static void UpdateTouchScreenState(enum TouchPadMode touchPadMode, BOOL autoSamplingEnabled, void *externalBuffer, u32 externalBufferSize,
+                                   u32 currentExternalBufferIndex, u32 autoSamplingBufferSize);
+
 static void ResetTouchPadData(TPData *touchPadDataBuffer, int touchPadDataBufferSize);
 
 static TouchPadState touchPadState;
 
-void EnableTouchPad(void)
-{
+void EnableTouchPad(void) {
     GF_ASSERT(touchPadState.touchPadDisabled == FALSE);
 
     touchPadState.touchPadMode = TOUCH_PAD_MODE_INACTIVE;
     touchPadState.touchPadDisabled = FALSE;
 }
 
-BOOL InitializeTouchPadWithExternalBuffer(TPData *externalBuffer, u32 externalBufferSize, u32 autoSamplingFrequency)
-{
+BOOL InitializeTouchPadWithExternalBuffer(TPData *externalBuffer, u32 externalBufferSize, u32 autoSamplingFrequency) {
     GF_ASSERT(touchPadState.touchPadDisabled == FALSE);
 
     if (autoSamplingFrequency >= AUTO_SAMPLING_FREQUENCY_LIMIT || autoSamplingFrequency <= 0) {
@@ -64,13 +72,13 @@ BOOL InitializeTouchPadWithExternalBuffer(TPData *externalBuffer, u32 externalBu
         return autoSamplingResult;
     }
 
-    UpdateTouchScreenState(TOUCH_PAD_MODE_ACTIVE_WITH_EXTERNAL_BUFFER, TRUE, externalBuffer, externalBufferSize, 0, autoSamplingFrequency * AUTO_SAMPLING_NUM_FRAMES_TO_STORE);
+    UpdateTouchScreenState(TOUCH_PAD_MODE_ACTIVE_WITH_EXTERNAL_BUFFER, TRUE, externalBuffer, externalBufferSize, 0,
+                           autoSamplingFrequency * AUTO_SAMPLING_NUM_FRAMES_TO_STORE);
 
     return TRUE;
 }
 
-BOOL InitializeTouchPad(u32 autoSamplingFrequency)
-{
+BOOL InitializeTouchPad(u32 autoSamplingFrequency) {
     GF_ASSERT(touchPadState.touchPadDisabled == FALSE);
 
     if (autoSamplingFrequency >= AUTO_SAMPLING_FREQUENCY_LIMIT || autoSamplingFrequency <= 0) {
@@ -92,8 +100,8 @@ BOOL InitializeTouchPad(u32 autoSamplingFrequency)
     return TRUE;
 }
 
-static void UpdateTouchScreenState(enum TouchPadMode touchPadMode, BOOL autoSamplingEnabled, void *externalBuffer, u32 externalBufferSize, u32 currentExternalBufferIndex, u32 autoSamplingBufferSize)
-{
+static void UpdateTouchScreenState(enum TouchPadMode touchPadMode, BOOL autoSamplingEnabled, void *externalBuffer, u32 externalBufferSize,
+                                   u32 currentExternalBufferIndex, u32 autoSamplingBufferSize) {
     touchPadState.touchPadMode = touchPadMode;
     gSystem.touchAutoSampling = autoSamplingEnabled;
     touchPadState.externalBuffer = externalBuffer;
@@ -104,8 +112,7 @@ static void UpdateTouchScreenState(enum TouchPadMode touchPadMode, BOOL autoSamp
     ResetTouchPadData(touchPadState.autoSamplingBuffer, AUTO_SAMPLING_BUFFER_MAX_SIZE);
 }
 
-static void ResetTouchPadData(TPData *touchPadDataBuffer, int touchPadDataBufferSize)
-{
+static void ResetTouchPadData(TPData *touchPadDataBuffer, int touchPadDataBufferSize) {
     int i;
 
     for (i = 0; i < touchPadDataBufferSize; i++) {
@@ -113,8 +120,7 @@ static void ResetTouchPadData(TPData *touchPadDataBuffer, int touchPadDataBuffer
     }
 }
 
-static enum AutoSamplingOperationResult StopAutoSampling(void)
-{
+static enum AutoSamplingOperationResult StopAutoSampling(void) {
     u32 errorCount = 0;
     BOOL hasError;
 
@@ -140,8 +146,7 @@ static enum AutoSamplingOperationResult StopAutoSampling(void)
     return AUTO_SAMPLING_OPERATION_RESULT_SUCCESS;
 }
 
-u32 DisableTouchPad(void)
-{
+u32 DisableTouchPad(void) {
     enum AutoSamplingOperationResult autoSamplingResult;
 
     GF_ASSERT(touchPadState.touchPadDisabled == FALSE);
@@ -155,8 +160,7 @@ u32 DisableTouchPad(void)
     return autoSamplingResult;
 }
 
-u32 WriteAutoSamplingDataToBuffer(TouchPadDataBuffer *outBuffer, enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 changeThreshold)
-{
+u32 WriteAutoSamplingDataToBuffer(TouchPadDataBuffer *outBuffer, enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 changeThreshold) {
     u32 result = AUTO_SAMPLING_OPERATION_RESULT_NO_DATA_WRITTEN;
     u32 latestAutoSamplingIndex;
 
@@ -181,8 +185,7 @@ u32 WriteAutoSamplingDataToBuffer(TouchPadDataBuffer *outBuffer, enum TouchPadEx
     return result;
 }
 
-void ConvertTouchPadDataToScreenSpace(TPData *touchPadDataBuffer, u32 touchPadDataBufferSize)
-{
+void ConvertTouchPadDataToScreenSpace(TPData *touchPadDataBuffer, u32 touchPadDataBufferSize) {
     int i;
     TPData convertedData;
 
@@ -192,8 +195,7 @@ void ConvertTouchPadDataToScreenSpace(TPData *touchPadDataBuffer, u32 touchPadDa
     }
 }
 
-void AfterSleep(void)
-{
+void AfterSleep(void) {
     enum AutoSamplingOperationResult autoSamplingResult;
 
     if (touchPadState.touchPadDisabled == FALSE || touchPadState.touchPadMode == TOUCH_PAD_MODE_INACTIVE) {
@@ -206,8 +208,7 @@ void AfterSleep(void)
     touchPadState.touchPadDisabled = FALSE;
 }
 
-void BeforeSleep(void)
-{
+void BeforeSleep(void) {
     u32 autoSamplingResult;
 
     if (touchPadState.touchPadDisabled == TRUE || touchPadState.touchPadMode == TOUCH_PAD_MODE_INACTIVE) {
@@ -220,8 +221,7 @@ void BeforeSleep(void)
     touchPadState.touchPadDisabled = TRUE;
 }
 
-static enum AutoSamplingOperationResult StartAutoSampling(u32 frequency)
-{
+static enum AutoSamplingOperationResult StartAutoSampling(u32 frequency) {
     int errorCount = 0;
     BOOL hasError;
 
@@ -243,34 +243,32 @@ static enum AutoSamplingOperationResult StartAutoSampling(u32 frequency)
     return AUTO_SAMPLING_OPERATION_RESULT_SUCCESS;
 }
 
-static u32 WriteAutoSamplingData(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex, u32 changeThreshold)
-{
+static u32 WriteAutoSamplingData(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex, u32 changeThreshold) {
     u32 externalBufferEndIndex;
 
     switch (externalBufferWriteMethod) {
-    case TOUCH_PAD_EXTERNAL_BUFFER_WRITE_METHOD_ONLY_TOUCHES_WITH_WRAPPING:
-    case TOUCH_PAD_EXTERNAL_BUFFER_WRITE_METHOD_ONLY_TOUCHES_WITHOUT_WRAPPING:
-        externalBufferEndIndex = WriteAutoSamplingTouchDataToExternalBuffer(externalBufferWriteMethod, latestAutoSamplingIndex, changeThreshold);
-        break;
-    case TOUCH_PAD_EXTERNAL_BUFFER_WRITE_METHOD_ALL_DATA_WITHOUT_WRAPPING:
-    case TOUCH_PAD_EXTERNAL_BUFFER_WRITE_METHOD_ALL_DATA_WITH_WRAPPING:
-        externalBufferEndIndex = WriteAutoSamplingDataToExternalBuffer(externalBufferWriteMethod, latestAutoSamplingIndex);
-        break;
-    default:
-        externalBufferEndIndex = AUTO_SAMPLING_OPERATION_RESULT_SUCCESS;
-        break;
+        case TOUCH_PAD_EXTERNAL_BUFFER_WRITE_METHOD_ONLY_TOUCHES_WITH_WRAPPING:
+        case TOUCH_PAD_EXTERNAL_BUFFER_WRITE_METHOD_ONLY_TOUCHES_WITHOUT_WRAPPING:
+            externalBufferEndIndex = WriteAutoSamplingTouchDataToExternalBuffer(externalBufferWriteMethod, latestAutoSamplingIndex, changeThreshold);
+            break;
+        case TOUCH_PAD_EXTERNAL_BUFFER_WRITE_METHOD_ALL_DATA_WITHOUT_WRAPPING:
+        case TOUCH_PAD_EXTERNAL_BUFFER_WRITE_METHOD_ALL_DATA_WITH_WRAPPING:
+            externalBufferEndIndex = WriteAutoSamplingDataToExternalBuffer(externalBufferWriteMethod, latestAutoSamplingIndex);
+            break;
+        default:
+            externalBufferEndIndex = AUTO_SAMPLING_OPERATION_RESULT_SUCCESS;
+            break;
     }
 
     return externalBufferEndIndex;
 }
 
-static inline int CalcAbsDifference(int int1, int int2)
-{
+static inline int CalcAbsDifference(int int1, int int2) {
     return (int1 >= int2) ? (int1 - int2) : (int2 - int1);
 }
 
-static u32 WriteAutoSamplingTouchDataToExternalBuffer(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex, u32 changeThreshold)
-{
+static u32 WriteAutoSamplingTouchDataToExternalBuffer(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex,
+                                                      u32 changeThreshold) {
     int i;
     s32 xDiff;
     s32 yDiff;
@@ -283,9 +281,12 @@ static u32 WriteAutoSamplingTouchDataToExternalBuffer(enum TouchPadExternalBuffe
             bufferIndex += AUTO_SAMPLING_BUFFER_MAX_SIZE;
         }
 
-        if ((touchPadState.autoSamplingBuffer[bufferIndex].touch == TP_TOUCH_ON) && (touchPadState.autoSamplingBuffer[bufferIndex].validity == TP_VALIDITY_VALID)) {
-            xDiff = CalcAbsDifference(touchPadState.externalBuffer[touchPadState.currentExternalBufferIndex - 1].x, touchPadState.autoSamplingBuffer[bufferIndex].x);
-            yDiff = CalcAbsDifference(touchPadState.externalBuffer[touchPadState.currentExternalBufferIndex - 1].y, touchPadState.autoSamplingBuffer[bufferIndex].y);
+        if ((touchPadState.autoSamplingBuffer[bufferIndex].touch == TP_TOUCH_ON) && (
+                touchPadState.autoSamplingBuffer[bufferIndex].validity == TP_VALIDITY_VALID)) {
+            xDiff = CalcAbsDifference(touchPadState.externalBuffer[touchPadState.currentExternalBufferIndex - 1].x,
+                                      touchPadState.autoSamplingBuffer[bufferIndex].x);
+            yDiff = CalcAbsDifference(touchPadState.externalBuffer[touchPadState.currentExternalBufferIndex - 1].y,
+                                      touchPadState.autoSamplingBuffer[bufferIndex].y);
 
             if ((xDiff >= changeThreshold) || (yDiff >= changeThreshold)) {
                 touchPadState.externalBuffer[touchPadState.currentExternalBufferIndex] = touchPadState.autoSamplingBuffer[bufferIndex];
@@ -305,8 +306,7 @@ static u32 WriteAutoSamplingTouchDataToExternalBuffer(enum TouchPadExternalBuffe
     return touchPadState.currentExternalBufferIndex;
 }
 
-static u32 WriteAutoSamplingDataToExternalBuffer(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex)
-{
+static u32 WriteAutoSamplingDataToExternalBuffer(enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 latestAutoSamplingIndex) {
     int i;
     s16 bufferIndex;
 
@@ -332,8 +332,7 @@ static u32 WriteAutoSamplingDataToExternalBuffer(enum TouchPadExternalBufferWrit
     return touchPadState.currentExternalBufferIndex;
 }
 
-static void OutputAutoSamplingData(TouchPadDataBuffer *outBuffer, u32 lastAutoSamplingIndex)
-{
+static void OutputAutoSamplingData(TouchPadDataBuffer *outBuffer, u32 lastAutoSamplingIndex) {
     int i;
     s16 bufferIndex;
 

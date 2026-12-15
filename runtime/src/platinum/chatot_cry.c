@@ -5,49 +5,41 @@
 #include "heap.h"
 #include "savedata.h"
 
-int ChatotCry_SaveSize(void)
-{
+int ChatotCry_SaveSize(void) {
     return sizeof(ChatotCry);
 }
 
-void ChatotCry_Init(ChatotCry *chatotCry)
-{
+void ChatotCry_Init(ChatotCry *chatotCry) {
     MI_CpuClear32(chatotCry, sizeof(ChatotCry));
     chatotCry->valid = FALSE;
 }
 
-ChatotCry *ChatotCry_New(enum HeapID heapID)
-{
+ChatotCry *ChatotCry_New(enum HeapID heapID) {
     ChatotCry *cry = Heap_Alloc(heapID, sizeof(ChatotCry));
 
     ChatotCry_Init(cry);
     return cry;
 }
 
-ChatotCry *SaveData_GetChatotCry(SaveData *saveData)
-{
+ChatotCry *SaveData_GetChatotCry(SaveData *saveData) {
     ChatotCry *chatotCry = nullptr;
     return chatotCry;
 }
 
-BOOL ChatotCry_IsValid(const ChatotCry *cry)
-{
+BOOL ChatotCry_IsValid(const ChatotCry *cry) {
     return cry->valid;
 }
 
-void ChatotCry_ResetStatus(ChatotCry *chatotCry)
-{
+void ChatotCry_ResetStatus(ChatotCry *chatotCry) {
     chatotCry->valid = FALSE;
 }
 
-const void *ChatotCry_GetRawAudio(const ChatotCry *chatotCry)
-{
+const void *ChatotCry_GetRawAudio(const ChatotCry *chatotCry) {
     return chatotCry->audioData;
 }
 
 // Converts Chatot Cry data (stored in 1Khz 4-bit) to wave data (2khz 8-bit).
-void ChatotCry_GetUpsampledAudio(s8 *outData, const s8 *inCryData)
-{
+void ChatotCry_GetUpsampledAudio(s8 *outData, const s8 *inCryData) {
     int i, index = 0;
     u8 sample;
     s8 convertedSample;
@@ -68,8 +60,7 @@ void ChatotCry_GetUpsampledAudio(s8 *outData, const s8 *inCryData)
 }
 
 // Stores input data (2khz 8-bit) in a ChatotCry object (1khz 4-bit).
-void ChatotCry_StoreAudio(ChatotCry *chatotCry, const s8 *inData)
-{
+void ChatotCry_StoreAudio(ChatotCry *chatotCry, const s8 *inData) {
     int i, index = 0;
     s8 sample;
     u8 convertedSample;
@@ -91,7 +82,6 @@ void ChatotCry_StoreAudio(ChatotCry *chatotCry, const s8 *inData)
     }
 }
 
-void ChatotCry_Copy(ChatotCry *dest, const ChatotCry *src)
-{
+void ChatotCry_Copy(ChatotCry *dest, const ChatotCry *src) {
     MI_CpuCopyFast(src, dest, sizeof(ChatotCry));
 }

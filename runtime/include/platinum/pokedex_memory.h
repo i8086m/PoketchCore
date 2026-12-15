@@ -2,6 +2,7 @@
 #define POKEPLATINUM_POKEDEX_MEMORY_H
 
 #include "constants/heap.h"
+
 typedef struct PokedexMemory {
     u32 currentSpecies;
     u32 bootMode;
@@ -14,10 +15,15 @@ enum PokedexBootMode {
 };
 
 PokedexMemory *PokedexMemory_New(enum HeapID heapID);
+
 void PokedexMemory_Free(PokedexMemory *pokedexMemory);
+
 u32 PokedexMemory_GetCurrentSpecies(const PokedexMemory *pokedexMemory);
+
 void PokedexMemory_SetCurrentSpecies(PokedexMemory *pokedexMemory, u32 species);
+
 u32 PokedexMemory_GetBootMode(const PokedexMemory *pokedexMemory);
+
 void PokedexMemory_SetBootMode(PokedexMemory *pokedexMemory, u32 bootMode);
 
 #endif // POKEPLATINUM_POKEDEX_MEMORY_H

@@ -45,23 +45,27 @@ typedef struct RadarChain {
     u8 unk_D0;
 } RadarChain;
 
-static BOOL CheckTileIsGrass(FieldSystem *fieldSystem, const fx32 param1, const int param2, const int param3, const u8 param4, const u8 param5, GrassPatch *patch);
+static BOOL CheckTileIsGrass(FieldSystem *fieldSystem, const fx32 param1, const int param2, const int param3, const u8 param4, const u8 param5,
+                             GrassPatch *patch);
+
 static BOOL PlayerStandingInPatch(const RadarChain *chain, const int x, const int z, u8 *patchMatch);
+
 static void TryReplaceLowestChainRecord(FieldSystem *fieldSystem, RadarChain *chain);
+
 static u8 GetLowestChainRecordSlot(FieldSystem *fieldSystem);
+
 static BOOL CheckPatchContinueChain(const u8 patchRing, const int battleResult);
+
 static BOOL CheckPatchShiny(const int param0);
+
 static void IncWithCap(int *param0);
 
 
-
-void RadarChain_Free(RadarChain *chain)
-{
+void RadarChain_Free(RadarChain *chain) {
     Heap_Free(chain);
 }
 
-void RadarChain_Clear(RadarChain *chain)
-{
+void RadarChain_Clear(RadarChain *chain) {
     chain->count = 0;
     chain->shakeType = PATCH_SHAKE_SOFT;
     chain->species = 0;
@@ -77,20 +81,21 @@ void RadarChain_Clear(RadarChain *chain)
 }
 
 
-void SetupGrassPatches(FieldSystem *fieldSystem, const int param1, RadarChain *chain)
-{
+void SetupGrassPatches(FieldSystem *fieldSystem, const int param1, RadarChain *chain) {
     for (u8 patchRing = 0; patchRing < NUM_GRASS_PATCHES; patchRing++) {
         if (chain->patch[patchRing].active) {
             chain->patch[patchRing].continueChain = CheckPatchContinueChain(patchRing, param1);
             if (!chain->patch[patchRing].continueChain) {
-                if (LCRNG_RandMod(100) < 50) { // If the patch will break the chain, it has a 50/50 chance of shaking the other type
+                if (LCRNG_RandMod(100) < 50) {
+                    // If the patch will break the chain, it has a 50/50 chance of shaking the other type
                     chain->patch[patchRing].shakeType = PATCH_SHAKE_SOFT;
                 } else {
                     chain->patch[patchRing].shakeType = PATCH_SHAKE_HARD;
                 }
                 chain->patch[patchRing].shiny = FALSE;
             } else {
-                chain->patch[patchRing].shakeType = chain->shakeType; // A patch that continues the chain, shakes the type the chain is set to
+                chain->patch[patchRing].shakeType = chain->shakeType;
+                // A patch that continues the chain, shakes the type the chain is set to
                 chain->patch[patchRing].shiny = CheckPatchShiny(fieldSystem->chain->count);
             }
         }
@@ -98,8 +103,8 @@ void SetupGrassPatches(FieldSystem *fieldSystem, const int param1, RadarChain *c
 }
 
 
-BOOL PokeRadar_ShouldDoRadarEncounter(const int playerX, const int playerZ, FieldSystem *fieldSystem, RadarChain *chain, int *shake, BOOL *preserveChain, BOOL *isShiny)
-{
+BOOL PokeRadar_ShouldDoRadarEncounter(const int playerX, const int playerZ, FieldSystem *fieldSystem, RadarChain *chain, int *shake, BOOL *preserveChain,
+                                      BOOL *isShiny) {
     u8 patchRing;
     *preserveChain = 0;
     *isShiny = 0;
@@ -133,32 +138,27 @@ BOOL PokeRadar_ShouldDoRadarEncounter(const int playerX, const int playerZ, Fiel
     return TRUE;
 }
 
-void SetRadarMon(RadarChain *chain, const int species, const int level)
-{
+void SetRadarMon(RadarChain *chain, const int species, const int level) {
     GF_ASSERT(species != 0);
     chain->species = species;
     chain->level = level;
 }
 
-void GetRadarMon(RadarChain *chain, int *species, int *level)
-{
+void GetRadarMon(RadarChain *chain, int *species, int *level) {
     *species = chain->species;
     *level = chain->level;
 }
 
-const BOOL sub_02069798(const RadarChain *chain)
-{
+const BOOL sub_02069798(const RadarChain *chain) {
     return chain->unk_18;
 }
 
-BOOL GetRadarChainActive(const RadarChain *chain)
-{
+BOOL GetRadarChainActive(const RadarChain *chain) {
     return chain->active;
 }
 
 // Checks if the player is standing in any of the shaking patches.
-static BOOL PlayerStandingInPatch(const RadarChain *chain, const int x, const int z, u8 *patchMatch)
-{
+static BOOL PlayerStandingInPatch(const RadarChain *chain, const int x, const int z, u8 *patchMatch) {
     for (u8 patchRing = 0; patchRing < NUM_GRASS_PATCHES; patchRing++) {
         if (chain->patch[patchRing].active) {
             if ((chain->patch[patchRing].x == x) && (chain->patch[patchRing].z == z)) {
@@ -170,8 +170,7 @@ static BOOL PlayerStandingInPatch(const RadarChain *chain, const int x, const in
     return FALSE;
 }
 
-static void TryReplaceLowestChainRecord(FieldSystem *fieldSystem, RadarChain *chain)
-{
+static void TryReplaceLowestChainRecord(FieldSystem *fieldSystem, RadarChain *chain) {
     RadarChainRecords *chainRecordData = SpecialEncounter_GetRadarChainRecords(SaveData_GetSpecialEncounters(fieldSystem->saveData));
     int lowestRecord = chainRecordData->records[chain->unk_D0].chainCount;
 
@@ -192,8 +191,7 @@ static void TryReplaceLowestChainRecord(FieldSystem *fieldSystem, RadarChain *ch
 }
 
 // Returns the index of the record with the lowest chain, or the first empty slot if there is one.
-static u8 GetLowestChainRecordSlot(FieldSystem *fieldSystem)
-{
+static u8 GetLowestChainRecordSlot(FieldSystem *fieldSystem) {
     u8 slotToReplace;
     BOOL lowerChain;
     RadarChainRecords *recordsData = SpecialEncounter_GetRadarChainRecords(SaveData_GetSpecialEncounters(fieldSystem->saveData));
@@ -219,19 +217,21 @@ static u8 GetLowestChainRecordSlot(FieldSystem *fieldSystem)
     return slotToReplace;
 }
 
-static BOOL CheckPatchContinueChain(const u8 patchRing, const int battleResult)
-{
+static BOOL CheckPatchContinueChain(const u8 patchRing, const int battleResult) {
     u8 *rates;
-    u8 ratesNormal[4] = { 88, 68, 48, 28 };
-    u8 ratesBoosted[4] = { 98, 78, 58, 38 };
+    u8 ratesNormal[4] = {88, 68, 48, 28};
+    u8 ratesBoosted[4] = {98, 78, 58, 38};
 
-    if (battleResult == BATTLE_RESULT_WIN) { // If the battle resulted in fainting the mon, use the regular rates
+    if (battleResult == BATTLE_RESULT_WIN) {
+        // If the battle resulted in fainting the mon, use the regular rates
         rates = ratesNormal;
-    } else if (battleResult == BATTLE_RESULT_CAPTURED_MON) { // If the battle resulted in a capture, use the boosted rates
+    } else if (battleResult == BATTLE_RESULT_CAPTURED_MON) {
+        // If the battle resulted in a capture, use the boosted rates
         rates = ratesBoosted;
     }
 
-    if (LCRNG_RandMod(100) < rates[patchRing]) { // Check if random number falls within the rates
+    if (LCRNG_RandMod(100) < rates[patchRing]) {
+        // Check if random number falls within the rates
         return TRUE; // Patch will continue the chain
     } else {
         return FALSE; // Patch will break the chain
@@ -239,8 +239,7 @@ static BOOL CheckPatchContinueChain(const u8 patchRing, const int battleResult)
 }
 
 
-static BOOL CheckPatchShiny(const int chainCount)
-{
+static BOOL CheckPatchShiny(const int chainCount) {
     if (!chainCount) {
         return FALSE;
     }
@@ -257,20 +256,17 @@ static BOOL CheckPatchShiny(const int chainCount)
     }
 }
 
-void RadarChain_Increment(FieldSystem *fieldSystem)
-{
+void RadarChain_Increment(FieldSystem *fieldSystem) {
     IncWithCap(&(fieldSystem->chain->count));
     TryReplaceLowestChainRecord(fieldSystem, fieldSystem->chain);
 }
 
-int GetChainCount(FieldSystem *fieldSystem)
-{
+int GetChainCount(FieldSystem *fieldSystem) {
     return fieldSystem->chain->count;
 }
 
 
-static void IncWithCap(int *param0)
-{
+static void IncWithCap(int *param0) {
     (*param0)++;
     if ((*param0) > 999) {
         (*param0) = 999;

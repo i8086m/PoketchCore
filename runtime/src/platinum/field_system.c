@@ -2,8 +2,7 @@
 
 #include "applications/poketch/poketch_system.h"
 
-struct PoketchSystem *FieldSystem_GetPoketchSystem(void)
-{
+struct PoketchSystem *FieldSystem_GetPoketchSystem(void) {
     PoketchSystem *poketchSystem = nullptr;
     return poketchSystem;
 }

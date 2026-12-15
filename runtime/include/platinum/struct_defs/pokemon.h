@@ -133,17 +133,28 @@ typedef struct BoxPokemon {
  *  Rather than recalculating stats after each battle, they're stored here.
  */
 typedef struct PartyPokemon {
-    /* 0x088 */ u32 status; //!< The Pokemon's current status condition.
-    /* 0x08C */ u8 level; //!< The Pokemon's current level, as computed from its total EXP value and its species' level curve.
-    /* 0x08D */ u8 ballCapsuleID; //!< The ID of the ball capsule attached to the Pokemon.
-    /* 0x08E */ u16 hp; //!< The Pokemon's current HP.
-    /* 0x090 */ u16 maxHP; //!< The Pokemon's maximum HP.
-    /* 0x092 */ u16 attack; //!< The Pokemon's Attack stat.
-    /* 0x094 */ u16 defense; //!< The Pokemon's Defense stat.
-    /* 0x096 */ u16 speed; //!< The Pokemon's Speed stat.
-    /* 0x098 */ u16 spAtk; //!< The Pokemon's Special Attack stat.
-    /* 0x09A */ u16 spDef; //!< The Pokemon's Special Defense stat.
-    /* 0x0D4 */ BallCapsule ballCapsule;
+    /* 0x088 */
+    u32 status; //!< The Pokemon's current status condition.
+    /* 0x08C */
+    u8 level; //!< The Pokemon's current level, as computed from its total EXP value and its species' level curve.
+    /* 0x08D */
+    u8 ballCapsuleID; //!< The ID of the ball capsule attached to the Pokemon.
+    /* 0x08E */
+    u16 hp; //!< The Pokemon's current HP.
+    /* 0x090 */
+    u16 maxHP; //!< The Pokemon's maximum HP.
+    /* 0x092 */
+    u16 attack; //!< The Pokemon's Attack stat.
+    /* 0x094 */
+    u16 defense; //!< The Pokemon's Defense stat.
+    /* 0x096 */
+    u16 speed; //!< The Pokemon's Speed stat.
+    /* 0x098 */
+    u16 spAtk; //!< The Pokemon's Special Attack stat.
+    /* 0x09A */
+    u16 spDef; //!< The Pokemon's Special Defense stat.
+    /* 0x0D4 */
+    BallCapsule ballCapsule;
 } PartyPokemon;
 
 /**

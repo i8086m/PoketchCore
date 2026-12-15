@@ -11,8 +11,11 @@ typedef struct PersistedMapFeatures {
 } PersistedMapFeatures;
 
 void PersistedMapFeatures_Init(PersistedMapFeatures *persistedMapFeatures);
+
 void *PersistedMapFeatures_InitWithID(PersistedMapFeatures *persistedMapFeatures, int id);
+
 void *PersistedMapFeatures_GetBuffer(PersistedMapFeatures *persistedMapFeatures, int id);
+
 int PersistedMapFeatures_GetID(const PersistedMapFeatures *persistedMapFeatures);
 
 #endif // POKEPLATINUM_PERSISTED_MAP_FEATURES_H

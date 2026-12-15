@@ -15,7 +15,9 @@ typedef struct PlayerSave {
 } PlayerSave;
 
 int Player_SaveSize(void);
+
 void Player_Init(PlayerSave *player);
+
 PlayTime *SaveData_GetPlayTime(SaveData *saveData);
 
 #endif // POKEPLATINUM_SAVE_PLAYER_H

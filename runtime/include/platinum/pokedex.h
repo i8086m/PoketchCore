@@ -41,7 +41,9 @@ typedef struct Pokedex {
 
 
 Pokedex *SaveData_GetPokedex(SaveData *saveData);
+
 BOOL Pokedex_IsNationalDexObtained(const Pokedex *pokedex);
+
 BOOL Pokedex_HasSeenSpecies(const Pokedex *pokedex, u16 species);
 
 #endif // POKEPLATINUM_POKEDEX_H

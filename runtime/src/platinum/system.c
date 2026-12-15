@@ -23,50 +23,49 @@ typedef struct CacheEntry {
 } CacheEntry;
 
 static void VBlankIntr(void);
+
 static void DummyVBlankIntr(void);
+
 static void HBlankIntr(void);
+
 static void SetHBlankEnabled(BOOL param0);
+
 static void InitHeapSystem(void);
+
 static void ApplyButtonModeToInput(void);
 
 System gSystem;
 
-static void VBlankIntr(void)
-{
+static void VBlankIntr(void) {
     //OS_SetIrqCheckFlag(OS_IE_V_BLANK);
     MI_WaitDma(GX_DEFAULT_DMAID);
     SysTaskManager_ExecuteTasks(gSystem.vBlankTaskMgr);
     gSystem.frameCounter++;
 }
 
-static void DummyVBlankIntr(void)
-{
+static void DummyVBlankIntr(void) {
     //OS_SetIrqCheckFlag(OS_IE_V_BLANK);
     MI_WaitDma(GX_DEFAULT_DMAID);
 }
 
-void SetDummyVBlankIntr(void)
-{
+void SetDummyVBlankIntr(void) {
     // OS_DisableIrqMask(// OS_IE_V_BLANK);
     //OS_SetIrqFunction(OS_IE_V_BLANK, DummyVBlankIntr);
     // OS_EnableIrqMask(// OS_IE_V_BLANK);
 }
 
-void SetVBlankCallback(Callback cb, void *data)
-{
+void SetVBlankCallback(Callback cb, void *data) {
     gSystem.vblankCallback = cb;
     gSystem.vblankCallbackData = data;
 }
 
-void DisableHBlank(void)
-{
+void DisableHBlank(void) {
     SetHBlankEnabled(FALSE);
     gSystem.hblankCallback = NULL;
     gSystem.hblankCallbackData = NULL;
 }
 
-BOOL SetHBlankCallback(Callback cb, void *data)
-{
+BOOL SetHBlankCallback(Callback cb, void *data) {
     if (cb == NULL) {
         SetHBlankEnabled(FALSE);
         gSystem.hblankCallback = NULL;
@@ -84,38 +83,32 @@ BOOL SetHBlankCallback(Callback cb, void *data)
     }
 }
 
-static void HBlankIntr(void)
-{
+static void HBlankIntr(void) {
     if (gSystem.hblankCallback) {
         gSystem.hblankCallback(gSystem.hblankCallbackData);
     }
 }
 
-static void SetHBlankEnabled(BOOL enabled)
-{
+static void SetHBlankEnabled(BOOL enabled) {
     // OS_DisableIrq();
     if (!enabled) {
         OSIrqMask savedMask = // OS_GetIrqMask();
-        // OS_DisableIrqMask(// OS_IE_H_BLANK);
-        GX_HBlankIntr(FALSE);
+                // OS_DisableIrqMask(// OS_IE_H_BLANK);
+                GX_HBlankIntr(FALSE);
     } else {
         OSIrqMask savedMask = // OS_GetIrqMask();
-        // OS_SetIrqFunction(// OS_IE_H_BLANK, HBlankIntr);
-        // OS_EnableIrqMask(// OS_IE_H_BLANK);
-        GX_HBlankIntr(TRUE);
+                // OS_SetIrqFunction(// OS_IE_H_BLANK, HBlankIntr);
+                // OS_EnableIrqMask(// OS_IE_H_BLANK);
+                GX_HBlankIntr(TRUE);
     }
     // OS_EnableIrq();
 }
 
 static const HeapParam sHeapInitParams[] = {
-    { HEAP_SIZE_SYSTEM, OS_ARENA_MAIN },
-    { HEAP_SIZE_SAVE, OS_ARENA_MAIN },
-    { HEAP_SIZE_DEBUG, OS_ARENA_MAIN },
-    { HEAP_SIZE_APPLICATION, OS_ARENA_MAIN }
+    {HEAP_SIZE_SYSTEM, OS_ARENA_MAIN}, {HEAP_SIZE_SAVE, OS_ARENA_MAIN}, {HEAP_SIZE_DEBUG, OS_ARENA_MAIN}, {HEAP_SIZE_APPLICATION, OS_ARENA_MAIN}
 };
 
-static void InitHeapSystem(void)
-{
+static void InitHeapSystem(void) {
     u32 lowEntropyData[8];
     u8 md5[MATH_MD5_DIGEST_SIZE];
 
@@ -135,8 +128,7 @@ static void InitHeapSystem(void)
     Heap_InitSystem(sHeapInitParams, NELEMS(sHeapInitParams), HEAP_ID_MAX, offset);
 }
 
-void InitSystem(void)
-{
+void InitSystem(void) {
     OS_Init();
     FX_Init();
     GX_SetPower(GX_POWER_ALL);
@@ -179,19 +171,17 @@ void InitSystem(void)
     InitCRC16Table(HEAP_ID_SYSTEM);
 }
 
-void InitVRAM(void)
-{
+void InitVRAM(void) {
     GX_SetBankForLCDC(GX_VRAM_LCDC_ALL);
-    MI_CpuClearFast((void *)HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
+    MI_CpuClearFast((void *) HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
     GX_DisableBankForLCDC();
-    MI_CpuFillFast((void *)HW_OAM, 192, HW_OAM_SIZE);
-    MI_CpuFillFast((void *)HW_DB_OAM, 192, HW_DB_OAM_SIZE);
-    MI_CpuClearFast((void *)HW_PLTT, HW_PLTT_SIZE);
-    MI_CpuClearFast((void *)HW_DB_PLTT, HW_DB_PLTT_SIZE);
+    MI_CpuFillFast((void *) HW_OAM, 192, HW_OAM_SIZE);
+    MI_CpuFillFast((void *) HW_DB_OAM, 192, HW_DB_OAM_SIZE);
+    MI_CpuClearFast((void *) HW_PLTT, HW_PLTT_SIZE);
+    MI_CpuClearFast((void *) HW_DB_PLTT, HW_DB_PLTT_SIZE);
 }
 
-void *ReadFileToHeap(enum HeapID heapID, const char *filename)
-{
+void *ReadFileToHeap(enum HeapID heapID, const char *filename) {
     FSFile file;
     FS_InitFile(&file);
 
@@ -214,8 +204,7 @@ void *ReadFileToHeap(enum HeapID heapID, const char *filename)
     return buf;
 }
 
-void ReadFileToBuffer(const char *filename, void **buf)
-{
+void ReadFileToBuffer(const char *filename, void **buf) {
     FSFile file;
     FS_InitFile(&file);
 
@@ -233,8 +222,7 @@ void ReadFileToBuffer(const char *filename, void **buf)
 
 CacheEntry sCache[CACHE_ENTRY_MAX];
 
-void ClearUnusedSystemCache(void)
-{
+void ClearUnusedSystemCache(void) {
     for (int i = CACHE_ENTRY_MAX - 1; i > -1; i--) {
         if (sCache[i].data != NULL) {
             Heap_Free(sCache[i].data);
@@ -244,8 +232,7 @@ void ClearUnusedSystemCache(void)
     }
 }
 
-void InitKeypadAndTouchpad(void)
-{
+void InitKeypadAndTouchpad(void) {
     gSystem.buttonMode = 0;
     gSystem.heldKeysRaw = 0;
     gSystem.pressedKeysRaw = 0;
@@ -276,23 +263,19 @@ void InitKeypadAndTouchpad(void)
     }
 }
 
-void SetGBACartridgeVersion(int version)
-{
+void SetGBACartridgeVersion(int version) {
     gSystem.gbaCartridgeVersion = version;
 }
 
-void SleepLock(u8 mask)
-{
+void SleepLock(u8 mask) {
     gSystem.inhibitSleep |= mask;
 }
 
-void SleepUnlock(u8 mask)
-{
+void SleepUnlock(u8 mask) {
     gSystem.inhibitSleep &= ~(mask);
 }
 
-void ReadKeypadAndTouchpad(void)
-{
+void ReadKeypadAndTouchpad(void) {
     TPData tpRaw;
     TPData tp;
     u32 padRead;
@@ -330,8 +313,7 @@ void ReadKeypadAndTouchpad(void)
     ApplyButtonModeToInput();
 
     if (gSystem.touchAutoSampling == FALSE) {
-        while (TP_RequestRawSampling(&tpRaw) != FALSE)
-            ;
+        while (TP_RequestRawSampling(&tpRaw) != FALSE);
     } else {
         TP_GetLatestRawPointInAuto(&tpRaw);
     }
@@ -344,23 +326,23 @@ void ReadKeypadAndTouchpad(void)
     } else {
         if (gSystem.touchHeld) {
             switch (tp.validity) {
-            case TP_VALIDITY_INVALID_X:
-                gSystem.touchY = tp.y;
-                break;
-            case TP_VALIDITY_INVALID_Y:
-                gSystem.touchX = tp.x;
-                break;
-            case TP_VALIDITY_INVALID_XY:
-                break;
-            default:
-                break;
+                case TP_VALIDITY_INVALID_X:
+                    gSystem.touchY = tp.y;
+                    break;
+                case TP_VALIDITY_INVALID_Y:
+                    gSystem.touchX = tp.x;
+                    break;
+                case TP_VALIDITY_INVALID_XY:
+                    break;
+                default:
+                    break;
             }
         } else {
             tp.touch = 0;
         }
     }
 
-    gSystem.touchPressed = (u16)(tp.touch & (tp.touch ^ gSystem.touchHeld));
+    gSystem.touchPressed = (u16) (tp.touch & (tp.touch ^ gSystem.touchHeld));
     gSystem.touchHeld = tp.touch;
 }
 
@@ -387,64 +369,54 @@ void ReadKeypadAndTouchpad(void)
         member &= (key ^ 0xFFFF); \
     }
 
-static void ApplyButtonModeToInput(void)
-{
+static void ApplyButtonModeToInput(void) {
     switch (gSystem.buttonMode) {
-    default:
-    case BUTTON_MODE_NORMAL:
-        break;
+        default: case BUTTON_MODE_NORMAL:
+            break;
 
-    case BUTTON_MODE_START_IS_X:
-        CONVERT_KEY(gSystem.pressedKeys, PAD_BUTTON_START, PAD_BUTTON_X);
-        CONVERT_KEY(gSystem.heldKeys, PAD_BUTTON_START, PAD_BUTTON_X);
-        CONVERT_KEY(gSystem.pressedKeysRepeatable, PAD_BUTTON_START, PAD_BUTTON_X);
-        break;
+        case BUTTON_MODE_START_IS_X: CONVERT_KEY(gSystem.pressedKeys, PAD_BUTTON_START, PAD_BUTTON_X);
+            CONVERT_KEY(gSystem.heldKeys, PAD_BUTTON_START, PAD_BUTTON_X);
+            CONVERT_KEY(gSystem.pressedKeysRepeatable, PAD_BUTTON_START, PAD_BUTTON_X);
+            break;
 
-    case BUTTON_MODE_SWAP_XY:
-        SWAP_KEY(gSystem.pressedKeys, PAD_BUTTON_X, PAD_BUTTON_Y);
-        SWAP_KEY(gSystem.heldKeys, PAD_BUTTON_X, PAD_BUTTON_Y);
-        SWAP_KEY(gSystem.pressedKeysRepeatable, PAD_BUTTON_X, PAD_BUTTON_Y);
-        break;
+        case BUTTON_MODE_SWAP_XY: SWAP_KEY(gSystem.pressedKeys, PAD_BUTTON_X, PAD_BUTTON_Y);
+            SWAP_KEY(gSystem.heldKeys, PAD_BUTTON_X, PAD_BUTTON_Y);
+            SWAP_KEY(gSystem.pressedKeysRepeatable, PAD_BUTTON_X, PAD_BUTTON_Y);
+            break;
 
-    case BUTTON_MODE_L_IS_A:
-        CONVERT_KEY(gSystem.pressedKeys, PAD_BUTTON_L, PAD_BUTTON_A);
-        CONVERT_KEY(gSystem.heldKeys, PAD_BUTTON_L, PAD_BUTTON_A);
-        CONVERT_KEY(gSystem.pressedKeysRepeatable, PAD_BUTTON_L, PAD_BUTTON_A);
-        CLEAR_KEY(gSystem.pressedKeys, (PAD_BUTTON_L | PAD_BUTTON_R));
-        CLEAR_KEY(gSystem.heldKeys, (PAD_BUTTON_L | PAD_BUTTON_R));
-        CLEAR_KEY(gSystem.pressedKeysRepeatable, (PAD_BUTTON_L | PAD_BUTTON_R));
-        break;
+        case BUTTON_MODE_L_IS_A: CONVERT_KEY(gSystem.pressedKeys, PAD_BUTTON_L, PAD_BUTTON_A);
+            CONVERT_KEY(gSystem.heldKeys, PAD_BUTTON_L, PAD_BUTTON_A);
+            CONVERT_KEY(gSystem.pressedKeysRepeatable, PAD_BUTTON_L, PAD_BUTTON_A);
+            CLEAR_KEY(gSystem.pressedKeys, (PAD_BUTTON_L | PAD_BUTTON_R));
+            CLEAR_KEY(gSystem.heldKeys, (PAD_BUTTON_L | PAD_BUTTON_R));
+            CLEAR_KEY(gSystem.pressedKeysRepeatable, (PAD_BUTTON_L | PAD_BUTTON_R));
+            break;
     }
 }
 
-void SetAutorepeat(int rate, int delay)
-{
+void SetAutorepeat(int rate, int delay) {
     gSystem.autorepeatRate = rate;
     gSystem.autorepeatDelay = delay;
 }
 
-void ResetLock(u8 mask)
-{
+void ResetLock(u8 mask) {
     gSystem.inhibitReset |= mask;
 }
 
-void ResetUnlock(u8 mask)
-{
+void ResetUnlock(u8 mask) {
     gSystem.inhibitReset &= ~(mask);
 }
 
 #define HEAP_CANARY 0x2F93A1BC
 
-void InitHeapCanary(enum HeapID heapID)
-{
+void InitHeapCanary(enum HeapID heapID) {
     GF_ASSERT(gSystem.heapCanary == NULL);
 
     gSystem.heapCanary = Heap_AllocAtEnd(heapID, sizeof(u32));
     *(gSystem.heapCanary) = HEAP_CANARY;
 }
 
-void FreeHeapCanary(void)
-{
+void FreeHeapCanary(void) {
     GF_ASSERT(gSystem.heapCanary != NULL);
 
     *(gSystem.heapCanary) = 0;
@@ -452,8 +424,7 @@ void FreeHeapCanary(void)
     gSystem.heapCanary = NULL;
 }
 
-BOOL HeapCanaryOK(void)
-{
+BOOL HeapCanaryOK(void) {
     // Explicit if required to match.
     if (gSystem.heapCanary && *gSystem.heapCanary == HEAP_CANARY) {
         return TRUE;

@@ -4,15 +4,12 @@
 #include "constants/versions.h"
 
 
-
-BOOL MapHeader_IsPokemonCenter(enum MapHeaderID mapHeaderID)
-{
+BOOL MapHeader_IsPokemonCenter(enum MapHeaderID mapHeaderID) {
     return TRUE;
 }
 
 
-BOOL MapHeader_IsPokemonCenter2(enum MapHeaderID mapHeaderID)
-{
+BOOL MapHeader_IsPokemonCenter2(enum MapHeaderID mapHeaderID) {
     if (MapHeader_IsPokemonCenter(mapHeaderID)) {
         return TRUE;
     }

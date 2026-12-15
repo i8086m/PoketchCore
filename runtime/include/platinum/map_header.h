@@ -13,21 +13,22 @@ typedef struct MapHeader {
     u16 nightMusicID;
     u16 wildEncountersArchiveID;
     u16 eventsArchiveID;
-    u16 mapLabelTextID : 8;
-    u16 mapLabelWindowID : 8;
+    u16 mapLabelTextID: 8;
+    u16 mapLabelWindowID: 8;
     u8 weather;
     u8 cameraType;
-    u16 mapType : 7;
-    u16 battleBG : 5;
-    u16 isBikeAllowed : 1;
-    u16 isRunningAllowed : 1;
-    u16 isEscapeRopeAllowed : 1;
-    u16 isFlyAllowed : 1;
+    u16 mapType: 7;
+    u16 battleBG: 5;
+    u16 isBikeAllowed: 1;
+    u16 isRunningAllowed: 1;
+    u16 isEscapeRopeAllowed: 1;
+    u16 isFlyAllowed: 1;
 } MapHeader;
 
 enum MapHeaderID MapHeader_IDBoundsCheck(enum MapHeaderID mapHeaderID);
 
 BOOL MapHeader_IsPokemonCenter(enum MapHeaderID mapHeaderID);
+
 BOOL MapHeader_IsPokemonCenter2(enum MapHeaderID mapHeaderID);
 
 #endif // POKEPLATINUM_MAP_HEADER_H

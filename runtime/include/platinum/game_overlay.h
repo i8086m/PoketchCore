@@ -10,7 +10,9 @@ typedef enum OverlayLoadType {
 } OverlayLoadType;
 
 void Overlay_UnloadByID(const FSOverlayID overlayID);
+
 int Overlay_GetLoadDestination(const FSOverlayID overlayID);
+
 BOOL Overlay_LoadByID(const FSOverlayID overlayID, enum OverlayLoadType loadType);
 
 #ifdef GDB_DEBUGGING
@@ -26,8 +28,7 @@ typedef struct {
 #define MAX_OVERLAYS 128
 
 // externs required for GDB to access overlay state
-extern unsigned long _novlys;
-extern struct_overlayTable _ovly_table[MAX_OVERLAYS];
+extern unsigned long _novlys;extern struct_overlayTable _ovly_table[MAX_OVERLAYS];
 
 // event callback which GDB will hook and use to refresh overlay state
 static void _ovly_debug_event(void);

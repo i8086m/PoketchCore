@@ -185,18 +185,30 @@ typedef struct SoundSystem {
 } SoundSystem;
 
 void SoundSystem_Init(ChatotCry *chatotCry, Options *options);
+
 void SoundSystem_Tick();
+
 void SoundSystem_SetState(enum SoundSystemState status);
+
 SoundSystem *SoundSystem_Get();
+
 void *SoundSystem_GetParam(enum SoundSystemParam param);
+
 int SoundSystem_SaveHeapState(int *state);
+
 void SoundSystem_LoadHeapState(int state);
+
 BOOL SoundSystem_LoadSoundGroup(u16 group);
+
 BOOL SoundSystem_LoadSequence(u16 id);
+
 BOOL SoundSystem_LoadSequenceEx(u16 id, u32 flags); // See NNS_SND_ARC_LOAD_* in nnsys/snd/sndarc.h for flags
 BOOL SoundSystem_LoadWaveArc(u16 id);
+
 BOOL SoundSystem_LoadBank(u16 id);
+
 NNSSndHandle *SoundSystem_GetSoundHandle(enum SoundHandleType type);
+
 enum SoundHandleType SoundSystem_GetSoundHandleTypeFromPlayerID(int playerID);
 
 #endif // POKEPLATINUM_SOUND_SYSTEM_H

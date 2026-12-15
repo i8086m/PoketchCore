@@ -26,12 +26,19 @@ enum AutoSamplingOperationResult {
 };
 
 void EnableTouchPad(void);
+
 BOOL InitializeTouchPadWithExternalBuffer(TPData *externalBuffer, u32 externalBufferSize, u32 autoSamplingFrequency);
+
 BOOL InitializeTouchPad(u32 autoSamplingFrequency);
+
 u32 DisableTouchPad(void);
+
 u32 WriteAutoSamplingDataToBuffer(TouchPadDataBuffer *outBuffer, enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 changeThreshold);
+
 void ConvertTouchPadDataToScreenSpace(TPData *touchPadDataBuffer, u32 touchPadDataBufferSize);
+
 void AfterSleep(void);
+
 void BeforeSleep(void);
 
 #endif // POKEPLATINUM_TOUCH_PAD_H

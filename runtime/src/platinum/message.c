@@ -12,13 +12,11 @@
 
 static void MemCopyEntry(charcode_t *dst, const charcode_t *src, const MessageBankEntry *entry);
 
-static inline int EntryOffset(u32 bankIndex)
-{
+static inline int EntryOffset(u32 bankIndex) {
     return sizeof(MessageBank) + sizeof(MessageBankEntry) * bankIndex;
 }
 
-static inline void DecodeEntry(MessageBankEntry *entry, u32 entryID, u32 seed)
-{
+static inline void DecodeEntry(MessageBankEntry *entry, u32 entryID, u32 seed) {
     seed = (seed * 765 * (entryID + 1)) & 0xFFFF;
     seed |= seed << 16;
 
@@ -26,8 +24,7 @@ static inline void DecodeEntry(MessageBankEntry *entry, u32 entryID, u32 seed)
     entry->length ^= seed;
 }
 
-static inline void DecodeString(charcode_t *str, u32 len, u32 entryID, u16 seed)
-{
+static inline void DecodeString(charcode_t *str, u32 len, u32 entryID, u16 seed) {
     seed = (entryID + 1) * KEY_START;
 
     while (len--) {
@@ -37,28 +34,24 @@ static inline void DecodeString(charcode_t *str, u32 len, u32 entryID, u16 seed)
     }
 }
 
-static inline u8 *EntryOffsetAddress(const MessageBank *bank, u32 bankIndex)
-{
-    return (u8 *)bank + bankIndex;
+static inline u8 *EntryOffsetAddress(const MessageBank *bank, u32 bankIndex) {
+    return (u8 *) bank + bankIndex;
 }
 
-MessageBank *MessageBank_Load(enum NarcID narcID, u32 bankID, u32 heapID)
-{
+MessageBank *MessageBank_Load(enum NarcID narcID, u32 bankID, u32 heapID) {
     return NARC_AllocAndReadWholeMemberByIndexPair(narcID, bankID, heapID);
 }
 
-void MessageBank_Free(MessageBank *bank)
-{
+void MessageBank_Free(MessageBank *bank) {
     Heap_Free(bank);
 }
 
-void MessageBank_Get(const MessageBank *bank, u32 entryID, charcode_t *dst)
-{
+void MessageBank_Get(const MessageBank *bank, u32 entryID, charcode_t *dst) {
     if (entryID < bank->count) {
         MessageBankEntry entry = bank->entries[entryID];
         DecodeEntry(&entry, entryID, bank->seed);
 
-        const charcode_t *str = (charcode_t *)EntryOffsetAddress(bank, entry.offset);
+        const charcode_t *str = (charcode_t *) EntryOffsetAddress(bank, entry.offset);
         MemCopyEntry(dst, str, &entry);
         DecodeString(dst, entry.length, entryID, bank->seed);
 
@@ -68,8 +61,7 @@ void MessageBank_Get(const MessageBank *bank, u32 entryID, charcode_t *dst)
     GF_ASSERT(FALSE);
 }
 
-void MessageBank_GetFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 heapID, charcode_t *dst)
-{
+void MessageBank_GetFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 heapID, charcode_t *dst) {
     NARC *narc = NARC_ctor(narcID, heapID);
 
     if (narc) {
@@ -89,13 +81,11 @@ void MessageBank_GetFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 he
     }
 }
 
-static void MemCopyEntry(charcode_t *dst, const charcode_t *src, const MessageBankEntry *entry)
-{
+static void MemCopyEntry(charcode_t *dst, const charcode_t *src, const MessageBankEntry *entry) {
     MI_CpuCopy16(src, dst, entry->length * sizeof(charcode_t));
 }
 
-void MessageBank_GetString(const MessageBank *bank, u32 entryID, String *string)
-{
+void MessageBank_GetString(const MessageBank *bank, u32 entryID, String *string) {
     if (entryID < bank->count) {
         MessageBankEntry entry = bank->entries[entryID];
         DecodeEntry(&entry, entryID, bank->seed);
@@ -118,8 +108,7 @@ void MessageBank_GetString(const MessageBank *bank, u32 entryID, String *string)
     String_Clear(string);
 }
 
-String *MessageBank_GetNewString(const MessageBank *bank, u32 entryID, u32 heapID)
-{
+String *MessageBank_GetNewString(const MessageBank *bank, u32 entryID, u32 heapID) {
     if (entryID < bank->count) {
         MessageBankEntry entry = bank->entries[entryID];
         DecodeEntry(&entry, entryID, bank->seed);
@@ -146,8 +135,7 @@ String *MessageBank_GetNewString(const MessageBank *bank, u32 entryID, u32 heapI
     return String_Init(4, heapID);
 }
 
-void MessageBank_GetStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 heapID, String *string)
-{
+void MessageBank_GetStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 heapID, String *string) {
     NARC *narc = NARC_ctor(narcID, heapID);
 
     if (narc) {
@@ -156,8 +144,7 @@ void MessageBank_GetStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, 
     }
 }
 
-void MessageBank_GetStringFromHandle(NARC *narc, u32 bankID, u32 entryID, u32 heapID, String *string)
-{
+void MessageBank_GetStringFromHandle(NARC *narc, u32 bankID, u32 entryID, u32 heapID, String *string) {
     MessageBank bank;
     NARC_ReadFromMember(narc, bankID, 0, sizeof(MessageBank), &bank);
 
@@ -184,8 +171,7 @@ void MessageBank_GetStringFromHandle(NARC *narc, u32 bankID, u32 entryID, u32 he
     String_Clear(string);
 }
 
-String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 heapID)
-{
+String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 heapID) {
     NARC *narc = NARC_ctor(narcID, heapID);
 
     String *string;
@@ -199,8 +185,7 @@ String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 ent
     return string;
 }
 
-String *MessageBank_GetNewStringFromHandle(NARC *narc, u32 bankID, u32 entryID, u32 heapID)
-{
+String *MessageBank_GetNewStringFromHandle(NARC *narc, u32 bankID, u32 entryID, u32 heapID) {
     MessageBank bank;
     NARC_ReadFromMember(narc, bankID, 0, sizeof(MessageBank), &bank);
 
@@ -231,21 +216,18 @@ String *MessageBank_GetNewStringFromHandle(NARC *narc, u32 bankID, u32 entryID, 
     return String_Init(4, heapID);
 }
 
-u32 MessageBank_EntryCount(const MessageBank *bank)
-{
+u32 MessageBank_EntryCount(const MessageBank *bank) {
     return bank->count;
 }
 
-u32 MessageBank_NARCEntryCount(enum NarcID narcID, u32 bankID)
-{
+u32 MessageBank_NARCEntryCount(enum NarcID narcID, u32 bankID) {
     MessageBank bank;
     NARC_ReadFromMemberByIndexPair(&bank, narcID, bankID, 0, sizeof(MessageBank));
 
     return bank.count;
 }
 
-MessageLoader *MessageLoader_Init(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID, u32 heapID)
-{
+MessageLoader *MessageLoader_Init(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID, u32 heapID) {
     MessageLoader *loader = Heap_AllocAtEnd(heapID, sizeof(MessageLoader));
 
     if (loader) {
@@ -269,72 +251,66 @@ MessageLoader *MessageLoader_Init(enum MessageLoaderMode mode, enum NarcID narcI
     return loader;
 }
 
-void MessageLoader_Free(MessageLoader *loader)
-{
+void MessageLoader_Free(MessageLoader *loader) {
     if (loader) {
         switch (loader->mode) {
-        case MSG_LOADER_PRELOAD_ENTIRE_BANK:
-            MessageBank_Free(loader->bank);
-            break;
-        case MSG_LOADER_LOAD_ON_DEMAND:
-            NARC_dtor(loader->narc);
-            break;
+            case MSG_LOADER_PRELOAD_ENTIRE_BANK:
+                MessageBank_Free(loader->bank);
+                break;
+            case MSG_LOADER_LOAD_ON_DEMAND:
+                NARC_dtor(loader->narc);
+                break;
         }
 
         Heap_Free(loader);
     }
 }
 
-void MessageLoader_GetString(const MessageLoader *loader, u32 entryID, String *string)
-{
+void MessageLoader_GetString(const MessageLoader *loader, u32 entryID, String *string) {
     switch (loader->mode) {
-    case MSG_LOADER_PRELOAD_ENTIRE_BANK:
-        MessageBank_GetString(loader->bank, entryID, string);
-        break;
-    case MSG_LOADER_LOAD_ON_DEMAND:
-        MessageBank_GetStringFromHandle(loader->narc, loader->bankID, entryID, loader->heapID, string);
-        break;
+        case MSG_LOADER_PRELOAD_ENTIRE_BANK:
+            MessageBank_GetString(loader->bank, entryID, string);
+            break;
+        case MSG_LOADER_LOAD_ON_DEMAND:
+            MessageBank_GetStringFromHandle(loader->narc, loader->bankID, entryID, loader->heapID, string);
+            break;
     }
 }
 
-String *MessageLoader_GetNewString(const MessageLoader *loader, u32 entryID)
-{
+String *MessageLoader_GetNewString(const MessageLoader *loader, u32 entryID) {
     switch (loader->mode) {
-    case MSG_LOADER_PRELOAD_ENTIRE_BANK:
-        return MessageBank_GetNewString(loader->bank, entryID, loader->heapID);
-    case MSG_LOADER_LOAD_ON_DEMAND:
-        return MessageBank_GetNewStringFromHandle(loader->narc, loader->bankID, entryID, loader->heapID);
+        case MSG_LOADER_PRELOAD_ENTIRE_BANK:
+            return MessageBank_GetNewString(loader->bank, entryID, loader->heapID);
+        case MSG_LOADER_LOAD_ON_DEMAND:
+            return MessageBank_GetNewStringFromHandle(loader->narc, loader->bankID, entryID, loader->heapID);
     }
 
     return NULL;
 }
 
-u32 MessageLoader_MessageCount(const MessageLoader *loader)
-{
+u32 MessageLoader_MessageCount(const MessageLoader *loader) {
     switch (loader->mode) {
-    case MSG_LOADER_PRELOAD_ENTIRE_BANK:
-        return MessageBank_EntryCount(loader->bank);
-    case MSG_LOADER_LOAD_ON_DEMAND:
-        return MessageBank_NARCEntryCount(loader->narcID, loader->bankID);
+        case MSG_LOADER_PRELOAD_ENTIRE_BANK:
+            return MessageBank_EntryCount(loader->bank);
+        case MSG_LOADER_LOAD_ON_DEMAND:
+            return MessageBank_NARCEntryCount(loader->narcID, loader->bankID);
     }
 
     return 0;
 }
 
-void MessageLoader_Get(const MessageLoader *loader, u32 entryID, charcode_t *dst)
-{
+void MessageLoader_Get(const MessageLoader *loader, u32 entryID, charcode_t *dst) {
     switch (loader->mode) {
-    case MSG_LOADER_PRELOAD_ENTIRE_BANK:
-        MessageBank_Get(loader->bank, entryID, dst);
-        break;
-    case MSG_LOADER_LOAD_ON_DEMAND:
-        MessageBank_GetFromNARC(loader->narcID, loader->bankID, entryID, loader->heapID, dst);
-        break;
+        case MSG_LOADER_PRELOAD_ENTIRE_BANK:
+            MessageBank_Get(loader->bank, entryID, dst);
+            break;
+        case MSG_LOADER_LOAD_ON_DEMAND:
+            MessageBank_GetFromNARC(loader->narcID, loader->bankID, entryID, loader->heapID, dst);
+            break;
     }
 }
 
-void MessageLoader_GetSpeciesName(u32 species, enum HeapID heapID, charcode_t *dst)
-{
+void MessageLoader_GetSpeciesName(u32 species, enum HeapID heapID, charcode_t *dst) {
     MessageLoader *loader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_SPECIES_NAME, heapID);
 
     MessageLoader_Get(loader, species, dst);

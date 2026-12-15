@@ -1,7 +1,7 @@
 #include "unk_02033200.h"
 
 
-int sub_02034120(int param0)
-{
+// Something to do with link searcher
+int sub_02034120(int param0) {
     return 0;
 }

@@ -23,12 +23,12 @@ typedef struct SpeciesBaseStats {
 } SpeciesBaseStats;
 
 typedef struct SpeciesEVYields {
-    u16 hp : 2;
-    u16 attack : 2;
-    u16 defense : 2;
-    u16 speed : 2;
-    u16 spAttack : 2;
-    u16 spDefense : 2;
+    u16 hp: 2;
+    u16 attack: 2;
+    u16 defense: 2;
+    u16 speed: 2;
+    u16 spAttack: 2;
+    u16 spDefense: 2;
 } SpeciesEVYields;
 
 typedef struct SpeciesWildHeldItems {
@@ -50,8 +50,8 @@ typedef struct SpeciesData {
     u8 eggGroups[MAX_EGG_GROUPS];
     u8 abilities[MAX_ABILITIES];
     u8 safariFleeRate;
-    u8 bodyColor : 7;
-    u8 flipSprite : 1;
+    u8 bodyColor: 7;
+    u8 flipSprite: 1;
     // u16 padding;
 
     u32 tmLearnsetMasks[4]; // Bitflags for whether this pokemon can learn a TM
@@ -64,8 +64,8 @@ typedef struct SpeciesEvolution {
 } SpeciesEvolution;
 
 typedef struct SpeciesLearnsetEntry {
-    u16 move : 9;
-    u16 level : 7;
+    u16 move: 9;
+    u16 level: 7;
 } SpeciesLearnsetEntry;
 
 // This struct is not explicitly used; it is provided to document and enforce the size of

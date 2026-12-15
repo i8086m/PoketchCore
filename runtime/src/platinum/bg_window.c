@@ -10,42 +10,76 @@
 #include "math_util.h"
 
 static u8 ConvertToGxBgScreenSize(u8 bgScreenSize, u8 bgType);
+
 static void GetBgScreenTileDimensions(u8 bgScreenSize, u8 *outXTiles, u8 *outYTiles);
+
 static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int val);
+
 static void ResetBgAffineTransforms(BgConfig *bgConfig, u8 bgLayer);
+
 static void CopyOrDecompressData(const void *src, void *dest, u32 size);
+
 static void LoadBgVRAMScr(u8 bgLayer, void *src, u32 offset, u32 size);
+
 static void LoadBgVRAMChar(u8 bgLayer, void *src, u32 offset, u32 size);
+
 static u16 CalcTilemapIndexFromCoords(u8 x, u8 y, u8 bgScreenSize);
-static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u16 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight, u8 mode);
-static void CopyToBgTilemapRectAffine(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u8 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight, u8 mode);
+
+static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u16 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
+                                    u8 mode);
+
+static void CopyToBgTilemapRectAffine(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u8 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
+                                      u8 mode);
+
 static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette);
+
 static void FillBgTilemapRectAffine(Background *bg, u8 fillVal, u8 x, u8 y, u8 width, u8 height);
+
 static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette);
+
 static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette, u32 heapID);
+
 static void CopyWindowToVramText(Window *window);
+
 static void ScheduleCopyWindowToVramText(Window *window);
+
 static void CopyWindowToVramAffine(Window *window);
+
 static void ScheduleCopyWindowToVramAffine(Window *window);
+
 static void ClearAndCopyWindowToVramText(Window *window);
+
 static void ClearAndScheduleCopyWindowToVramText(Window *window);
+
 static void ClearAndCopyWindowToVramAffine(Window *window);
+
 static void ClearAndScheduleCopyWindowToVramAffine(Window *window);
+
 static void ScrollWindow4bpp(Window *window, u8 direction, u8 distance, u8 fillVal);
+
 static void ScrollWindow8bpp(Window *window, u8 direction, u8 distance, u8 fillVal);
+
 static void ApplyFlipFlagsToTile(BgConfig *bgConfig, u8 flags, u8 *tile);
+
 static void PutWindowToTilemapText(Window *window);
+
 static void PutWindowToTilemapAffine(Window *window);
+
 static void ClearWindowTilemapText(Window *window);
+
 static void ClearWindowTilemapAffine(Window *window);
+
 static void UpdateBgRotationWithVal(Background *bg, enum BgAffineUpdateOp op, u16 val);
+
 static void UpdateBgAffineScaleWithVal(Background *bg, enum BgAffineUpdateOp op, fx32 val);
+
 static void UpdateBgAffineRotationCenterWithVal(Background *bg, enum BgAffineUpdateOp op, int val);
+
 static void RunScheduledScrolls(BgConfig *bgConfig);
+
 static void RunScheduledTilemapTransfers(BgConfig *bgConfig);
 
-BgConfig *BgConfig_New(enum HeapID heapID)
-{
+BgConfig *BgConfig_New(enum HeapID heapID) {
     BgConfig *bgConfig = Heap_Alloc(heapID, sizeof(BgConfig));
 
     memset(bgConfig, 0, sizeof(BgConfig));
@@ -57,13 +91,11 @@ BgConfig *BgConfig_New(enum HeapID heapID)
     return bgConfig;
 }
 
-enum HeapID BgConfig_GetHeapID(BgConfig *bgConfig)
-{
+enum HeapID BgConfig_GetHeapID(BgConfig *bgConfig) {
     return bgConfig->heapID;
 }
 
-void SetAllGraphicsModes(const GraphicsModes *graphicsModes)
-{
+void SetAllGraphicsModes(const GraphicsModes *graphicsModes) {
     GX_SetGraphicsMode(graphicsModes->displayMode, graphicsModes->mainBgMode, graphicsModes->bg0As2DOr3D);
     GXS_SetGraphicsMode(graphicsModes->subBgMode);
 
@@ -74,8 +106,7 @@ void SetAllGraphicsModes(const GraphicsModes *graphicsModes)
     GXLayers_DisableEngineBLayers();
 }
 
-void SetScreenGraphicsModes(const GraphicsModes *graphicsModes, u8 screen)
-{
+void SetScreenGraphicsModes(const GraphicsModes *graphicsModes, u8 screen) {
     if (screen == DS_SCREEN_MAIN) {
         GX_SetGraphicsMode(graphicsModes->displayMode, graphicsModes->mainBgMode, graphicsModes->bg0As2DOr3D);
         GXLayers_DisableEngineALayers();
@@ -85,118 +116,109 @@ void SetScreenGraphicsModes(const GraphicsModes *graphicsModes, u8 screen)
     }
 }
 
-void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTemplate, u8 bgType)
-{
+void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTemplate, u8 bgType) {
     u8 screenSize = ConvertToGxBgScreenSize(bgTemplate->screenSize, bgType);
 
     switch (bgLayer) {
-    case BG_LAYER_MAIN_0:
-        GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG0, TRUE);
-        G2_SetBG0Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
-        G2_SetBG0Priority(bgTemplate->priority);
-        G2_BG0Mosaic(bgTemplate->mosaic);
-        break;
-
-    case BG_LAYER_MAIN_1:
-        GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG1, TRUE);
-        G2_SetBG1Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
-        G2_SetBG1Priority(bgTemplate->priority);
-        G2_BG1Mosaic(bgTemplate->mosaic);
-        break;
-
-    case BG_LAYER_MAIN_2:
-        GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, TRUE);
-
-        switch (bgType) {
-        default:
-        case BG_TYPE_STATIC:
-            G2_SetBG2ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
+        case BG_LAYER_MAIN_0:
+            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG0, TRUE);
+            G2_SetBG0Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
+            G2_SetBG0Priority(bgTemplate->priority);
+            G2_BG0Mosaic(bgTemplate->mosaic);
             break;
-        case BG_TYPE_AFFINE:
-            G2_SetBG2ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+
+        case BG_LAYER_MAIN_1:
+            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG1, TRUE);
+            G2_SetBG1Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
+            G2_SetBG1Priority(bgTemplate->priority);
+            G2_BG1Mosaic(bgTemplate->mosaic);
             break;
-        case BG_TYPE_STATIC_WITH_AFFINE:
-            G2_SetBG2Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+
+        case BG_LAYER_MAIN_2:
+            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, TRUE);
+
+            switch (bgType) {
+                default: case BG_TYPE_STATIC:
+                    G2_SetBG2ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+                case BG_TYPE_AFFINE:
+                    G2_SetBG2ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+                case BG_TYPE_STATIC_WITH_AFFINE: G2_SetBG2Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+            }
+
+            G2_SetBG2Priority(bgTemplate->priority);
+            G2_BG2Mosaic(bgTemplate->mosaic);
             break;
-        }
 
-        G2_SetBG2Priority(bgTemplate->priority);
-        G2_BG2Mosaic(bgTemplate->mosaic);
-        break;
+        case BG_LAYER_MAIN_3:
+            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG3, TRUE);
 
-    case BG_LAYER_MAIN_3:
-        GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG3, TRUE);
+            switch (bgType) {
+                default: case BG_TYPE_STATIC:
+                    G2_SetBG3ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+                case BG_TYPE_AFFINE:
+                    G2_SetBG3ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+                case BG_TYPE_STATIC_WITH_AFFINE: G2_SetBG3Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+            }
 
-        switch (bgType) {
-        default:
-        case BG_TYPE_STATIC:
-            G2_SetBG3ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
+            G2_SetBG3Priority(bgTemplate->priority);
+            G2_BG3Mosaic(bgTemplate->mosaic);
             break;
-        case BG_TYPE_AFFINE:
-            G2_SetBG3ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+
+        case BG_LAYER_SUB_0:
+            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG0, 1);
+            G2S_SetBG0Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
+            G2S_SetBG0Priority(bgTemplate->priority);
+            G2S_BG0Mosaic(bgTemplate->mosaic);
             break;
-        case BG_TYPE_STATIC_WITH_AFFINE:
-            G2_SetBG3Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+
+        case BG_LAYER_SUB_1:
+            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG1, 1);
+            G2S_SetBG1Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
+            G2S_SetBG1Priority(bgTemplate->priority);
+            G2S_BG1Mosaic(bgTemplate->mosaic);
             break;
-        }
 
-        G2_SetBG3Priority(bgTemplate->priority);
-        G2_BG3Mosaic(bgTemplate->mosaic);
-        break;
+        case BG_LAYER_SUB_2:
+            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, 1);
 
-    case BG_LAYER_SUB_0:
-        GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG0, 1);
-        G2S_SetBG0Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
-        G2S_SetBG0Priority(bgTemplate->priority);
-        G2S_BG0Mosaic(bgTemplate->mosaic);
-        break;
+            switch (bgType) {
+                default: case BG_TYPE_STATIC:
+                    G2S_SetBG2ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+                case BG_TYPE_AFFINE:
+                    G2S_SetBG2ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+                case BG_TYPE_STATIC_WITH_AFFINE: G2S_SetBG2Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+            }
 
-    case BG_LAYER_SUB_1:
-        GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG1, 1);
-        G2S_SetBG1Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
-        G2S_SetBG1Priority(bgTemplate->priority);
-        G2S_BG1Mosaic(bgTemplate->mosaic);
-        break;
-
-    case BG_LAYER_SUB_2:
-        GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, 1);
-
-        switch (bgType) {
-        default:
-        case BG_TYPE_STATIC:
-            G2S_SetBG2ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
+            G2S_SetBG2Priority(bgTemplate->priority);
+            G2S_BG2Mosaic(bgTemplate->mosaic);
             break;
-        case BG_TYPE_AFFINE:
-            G2S_SetBG2ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-            break;
-        case BG_TYPE_STATIC_WITH_AFFINE:
-            G2S_SetBG2Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-            break;
-        }
 
-        G2S_SetBG2Priority(bgTemplate->priority);
-        G2S_BG2Mosaic(bgTemplate->mosaic);
-        break;
+        case BG_LAYER_SUB_3:
+            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG3, 1);
 
-    case BG_LAYER_SUB_3:
-        GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG3, 1);
+            switch (bgType) {
+                default: case BG_TYPE_STATIC:
+                    G2S_SetBG3ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+                case BG_TYPE_AFFINE:
+                    G2S_SetBG3ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+                case BG_TYPE_STATIC_WITH_AFFINE: G2S_SetBG3Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                    break;
+            }
 
-        switch (bgType) {
-        default:
-        case BG_TYPE_STATIC:
-            G2S_SetBG3ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
+            G2S_SetBG3Priority(bgTemplate->priority);
+            G2S_BG3Mosaic(bgTemplate->mosaic);
             break;
-        case BG_TYPE_AFFINE:
-            G2S_SetBG3ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-            break;
-        case BG_TYPE_STATIC_WITH_AFFINE:
-            G2S_SetBG3Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-            break;
-        }
-
-        G2S_SetBG3Priority(bgTemplate->priority);
-        G2S_BG3Mosaic(bgTemplate->mosaic);
-        break;
     }
 
     bgConfig->bgs[bgLayer].rotation = 0;
@@ -232,42 +254,14 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
     Bg_SetOffset(bgConfig, bgLayer, 3, bgTemplate->y);
 }
 
-void Bg_SetControlParam(BgConfig *bgConfig, u8 bgLayer, enum BgControlParam bgControlParam, u8 val)
-{
+void Bg_SetControlParam(BgConfig *bgConfig, u8 bgLayer, enum BgControlParam bgControlParam, u8 val) {
     if (bgControlParam == BG_CONTROL_PARAM_COLOR_MODE) {
         bgConfig->bgs[bgLayer].colorMode = val;
     }
 
     switch (bgLayer) {
-    case BG_LAYER_MAIN_0: {
-        GXBg01Control bgControl = G2_GetBG0Control();
-
-        if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-            bgControl.screenBase = val;
-        } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-            bgControl.charBase = val;
-        }
-
-        G2_SetBG0Control(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase, bgControl.bgExtPltt);
-    } break;
-
-    case BG_LAYER_MAIN_1: {
-        GXBg01Control bgControl = G2_GetBG1Control();
-
-        if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-            bgControl.screenBase = val;
-        } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-            bgControl.charBase = val;
-        }
-
-        G2_SetBG1Control(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase, bgControl.bgExtPltt);
-    } break;
-
-    case BG_LAYER_MAIN_2:
-        switch (bgConfig->bgs[bgLayer].type) {
-        default:
-        case BG_TYPE_STATIC: {
-            GXBg23ControlText bgControl = G2_GetBG2ControlText();
+        case BG_LAYER_MAIN_0: {
+            GXBg01Control bgControl = G2_GetBG0Control();
 
             if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
                 bgControl.screenBase = val;
@@ -275,277 +269,313 @@ void Bg_SetControlParam(BgConfig *bgConfig, u8 bgLayer, enum BgControlParam bgCo
                 bgControl.charBase = val;
             }
 
-            G2_SetBG2ControlText(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase);
-        } break;
-        case BG_TYPE_AFFINE: {
-            GXBg23ControlAffine bgControl = G2_GetBG2ControlAffine();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2_SetBG2ControlAffine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
-        } break;
-        case BG_TYPE_STATIC_WITH_AFFINE: {
-            GXBg23Control256x16Pltt bgControl = G2_GetBG2Control256x16Pltt();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2_SetBG2Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
-        } break;
-        }
-
-        break;
-
-    case BG_LAYER_MAIN_3:
-        switch (bgConfig->bgs[bgLayer].type) {
-        default:
-        case BG_TYPE_STATIC: {
-            GXBg23ControlText bgControl = G2_GetBG3ControlText();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2_SetBG3ControlText(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase);
-        } break;
-        case BG_TYPE_AFFINE: {
-            GXBg23ControlAffine bgControl = G2_GetBG3ControlAffine();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2_SetBG3ControlAffine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
-        } break;
-        case BG_TYPE_STATIC_WITH_AFFINE: {
-            GXBg23Control256x16Pltt bgControl = G2_GetBG3Control256x16Pltt();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2_SetBG3Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
-        } break;
-        }
-
-        break;
-
-    case BG_LAYER_SUB_0: {
-        GXBg01Control bgControl = G2S_GetBG0Control();
-
-        if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-            bgControl.screenBase = val;
-        } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-            bgControl.charBase = val;
-        }
-
-        G2S_SetBG0Control(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase, bgControl.bgExtPltt);
-    } break;
-
-    case BG_LAYER_SUB_1: {
-        GXBg01Control bgControl = G2S_GetBG1Control();
-
-        if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-            bgControl.screenBase = val;
-        } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-            bgControl.charBase = val;
-        }
-
-        G2S_SetBG1Control(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase, bgControl.bgExtPltt);
-    } break;
-
-    case BG_LAYER_SUB_2:
-        switch (bgConfig->bgs[bgLayer].type) {
-        default:
-        case BG_TYPE_STATIC: {
-            GXBg23ControlText bgControl = G2S_GetBG2ControlText();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2S_SetBG2ControlText(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase);
-        } break;
-        case BG_TYPE_AFFINE: {
-            GXBg23ControlAffine bgControl = G2S_GetBG2ControlAffine();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2S_SetBG2ControlAffine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
-        } break;
-        case BG_TYPE_STATIC_WITH_AFFINE: {
-            GXBg23Control256x16Pltt bgControl = G2S_GetBG2Control256x16Pltt();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2S_SetBG2Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
-        } break;
-        }
-
-        break;
-
-    case BG_LAYER_SUB_3:
-        switch (bgConfig->bgs[bgLayer].type) {
-        default:
-        case BG_TYPE_STATIC: {
-            GXBg23ControlText bgControl = G2S_GetBG3ControlText();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2S_SetBG3ControlText(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase);
-        } break;
-        case BG_TYPE_AFFINE: {
-            GXBg23ControlAffine bgControl = G2S_GetBG3ControlAffine();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2S_SetBG3ControlAffine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
-        } break;
-        case BG_TYPE_STATIC_WITH_AFFINE: {
-            GXBg23Control256x16Pltt bgControl = G2S_GetBG3Control256x16Pltt();
-
-            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
-                bgControl.screenBase = val;
-            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
-                bgControl.charBase = val;
-            }
-
-            G2S_SetBG3Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
-        } break;
+            G2_SetBG0Control(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase, bgControl.bgExtPltt);
         }
         break;
+
+        case BG_LAYER_MAIN_1: {
+            GXBg01Control bgControl = G2_GetBG1Control();
+
+            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                bgControl.screenBase = val;
+            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                bgControl.charBase = val;
+            }
+
+            G2_SetBG1Control(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase, bgControl.bgExtPltt);
+        }
+        break;
+
+        case BG_LAYER_MAIN_2:
+            switch (bgConfig->bgs[bgLayer].type) {
+                default: case BG_TYPE_STATIC: {
+                    GXBg23ControlText bgControl = G2_GetBG2ControlText();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2_SetBG2ControlText(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase);
+                }
+                    break;
+                case BG_TYPE_AFFINE: {
+                    GXBg23ControlAffine bgControl = G2_GetBG2ControlAffine();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2_SetBG2ControlAffine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                }
+                break;
+                case BG_TYPE_STATIC_WITH_AFFINE: {
+                    GXBg23Control256x16Pltt bgControl = G2_GetBG2Control256x16Pltt();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2_SetBG2Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                }
+                break;
+            }
+
+            break;
+
+        case BG_LAYER_MAIN_3:
+            switch (bgConfig->bgs[bgLayer].type) {
+                default: case BG_TYPE_STATIC: {
+                    GXBg23ControlText bgControl = G2_GetBG3ControlText();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2_SetBG3ControlText(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase);
+                }
+                    break;
+                case BG_TYPE_AFFINE: {
+                    GXBg23ControlAffine bgControl = G2_GetBG3ControlAffine();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2_SetBG3ControlAffine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                }
+                break;
+                case BG_TYPE_STATIC_WITH_AFFINE: {
+                    GXBg23Control256x16Pltt bgControl = G2_GetBG3Control256x16Pltt();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2_SetBG3Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                }
+                break;
+            }
+
+            break;
+
+        case BG_LAYER_SUB_0: {
+            GXBg01Control bgControl = G2S_GetBG0Control();
+
+            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                bgControl.screenBase = val;
+            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                bgControl.charBase = val;
+            }
+
+            G2S_SetBG0Control(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase, bgControl.bgExtPltt);
+        }
+        break;
+
+        case BG_LAYER_SUB_1: {
+            GXBg01Control bgControl = G2S_GetBG1Control();
+
+            if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                bgControl.screenBase = val;
+            } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                bgControl.charBase = val;
+            }
+
+            G2S_SetBG1Control(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase, bgControl.bgExtPltt);
+        }
+        break;
+
+        case BG_LAYER_SUB_2:
+            switch (bgConfig->bgs[bgLayer].type) {
+                default: case BG_TYPE_STATIC: {
+                    GXBg23ControlText bgControl = G2S_GetBG2ControlText();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2S_SetBG2ControlText(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase);
+                }
+                    break;
+                case BG_TYPE_AFFINE: {
+                    GXBg23ControlAffine bgControl = G2S_GetBG2ControlAffine();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2S_SetBG2ControlAffine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                }
+                break;
+                case BG_TYPE_STATIC_WITH_AFFINE: {
+                    GXBg23Control256x16Pltt bgControl = G2S_GetBG2Control256x16Pltt();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2S_SetBG2Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                }
+                break;
+            }
+
+            break;
+
+        case BG_LAYER_SUB_3:
+            switch (bgConfig->bgs[bgLayer].type) {
+                default: case BG_TYPE_STATIC: {
+                    GXBg23ControlText bgControl = G2S_GetBG3ControlText();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2S_SetBG3ControlText(bgControl.screenSize, bgConfig->bgs[bgLayer].colorMode, bgControl.screenBase, bgControl.charBase);
+                }
+                    break;
+                case BG_TYPE_AFFINE: {
+                    GXBg23ControlAffine bgControl = G2S_GetBG3ControlAffine();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2S_SetBG3ControlAffine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                }
+                break;
+                case BG_TYPE_STATIC_WITH_AFFINE: {
+                    GXBg23Control256x16Pltt bgControl = G2S_GetBG3Control256x16Pltt();
+
+                    if (bgControlParam == BG_CONTROL_PARAM_SCREEN_BASE) {
+                        bgControl.screenBase = val;
+                    } else if (bgControlParam == BG_CONTROL_PARAM_CHAR_BASE) {
+                        bgControl.charBase = val;
+                    }
+
+                    G2S_SetBG3Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                }
+                break;
+            }
+            break;
     }
 }
 
-static u8 ConvertToGxBgScreenSize(u8 bgScreenSize, u8 bgType)
-{
+static u8 ConvertToGxBgScreenSize(u8 bgScreenSize, u8 bgType) {
     switch (bgType) {
-    case BG_TYPE_STATIC:
-        if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
-            return GX_BG_SCRSIZE_TEXT_256x256;
-        }
+        case BG_TYPE_STATIC:
+            if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
+                return GX_BG_SCRSIZE_TEXT_256x256;
+            }
 
-        if (bgScreenSize == BG_SCREEN_SIZE_256x512) {
-            return GX_BG_SCRSIZE_TEXT_256x512;
-        }
+            if (bgScreenSize == BG_SCREEN_SIZE_256x512) {
+                return GX_BG_SCRSIZE_TEXT_256x512;
+            }
 
-        if (bgScreenSize == BG_SCREEN_SIZE_512x256) {
-            return GX_BG_SCRSIZE_TEXT_512x256;
-        }
+            if (bgScreenSize == BG_SCREEN_SIZE_512x256) {
+                return GX_BG_SCRSIZE_TEXT_512x256;
+            }
 
-        if (bgScreenSize == BG_SCREEN_SIZE_512x512) {
-            return GX_BG_SCRSIZE_TEXT_512x512;
-        }
-        break;
+            if (bgScreenSize == BG_SCREEN_SIZE_512x512) {
+                return GX_BG_SCRSIZE_TEXT_512x512;
+            }
+            break;
 
-    case BG_TYPE_AFFINE:
-        if (bgScreenSize == BG_SCREEN_SIZE_128x128) {
-            return GX_BG_SCRSIZE_AFFINE_128x128;
-        }
+        case BG_TYPE_AFFINE:
+            if (bgScreenSize == BG_SCREEN_SIZE_128x128) {
+                return GX_BG_SCRSIZE_AFFINE_128x128;
+            }
 
-        if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
-            return GX_BG_SCRSIZE_AFFINE_256x256;
-        }
+            if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
+                return GX_BG_SCRSIZE_AFFINE_256x256;
+            }
 
-        if (bgScreenSize == BG_SCREEN_SIZE_512x512) {
-            return GX_BG_SCRSIZE_AFFINE_512x512;
-        }
+            if (bgScreenSize == BG_SCREEN_SIZE_512x512) {
+                return GX_BG_SCRSIZE_AFFINE_512x512;
+            }
 
-        if (bgScreenSize == BG_SCREEN_SIZE_1024x1024) {
-            return GX_BG_SCRSIZE_AFFINE_1024x1024;
-        }
-        break;
+            if (bgScreenSize == BG_SCREEN_SIZE_1024x1024) {
+                return GX_BG_SCRSIZE_AFFINE_1024x1024;
+            }
+            break;
 
-    case BG_TYPE_STATIC_WITH_AFFINE:
-        if (bgScreenSize == BG_SCREEN_SIZE_128x128) {
-            return GX_BG_SCRSIZE_256x16PLTT_128x128;
-        }
+        case BG_TYPE_STATIC_WITH_AFFINE:
+            if (bgScreenSize == BG_SCREEN_SIZE_128x128) {
+                return GX_BG_SCRSIZE_256x16PLTT_128x128;
+            }
 
-        if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
-            return GX_BG_SCRSIZE_256x16PLTT_256x256;
-        }
+            if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
+                return GX_BG_SCRSIZE_256x16PLTT_256x256;
+            }
 
-        if (bgScreenSize == BG_SCREEN_SIZE_512x512) {
-            return GX_BG_SCRSIZE_256x16PLTT_512x512;
-        }
+            if (bgScreenSize == BG_SCREEN_SIZE_512x512) {
+                return GX_BG_SCRSIZE_256x16PLTT_512x512;
+            }
 
-        if (bgScreenSize == BG_SCREEN_SIZE_1024x1024) {
-            return GX_BG_SCRSIZE_256x16PLTT_1024x1024;
-        }
-        break;
+            if (bgScreenSize == BG_SCREEN_SIZE_1024x1024) {
+                return GX_BG_SCRSIZE_256x16PLTT_1024x1024;
+            }
+            break;
     }
 
     return BG_SCREEN_SIZE_128x128;
 }
 
-static void GetBgScreenTileDimensions(u8 bgScreenSize, u8 *outXTiles, u8 *outYTiles)
-{
+static void GetBgScreenTileDimensions(u8 bgScreenSize, u8 *outXTiles, u8 *outYTiles) {
     switch (bgScreenSize) {
-    case BG_SCREEN_SIZE_128x128:
-        *outXTiles = 16;
-        *outYTiles = 16;
-        return;
+        case BG_SCREEN_SIZE_128x128:
+            *outXTiles = 16;
+            *outYTiles = 16;
+            return;
 
-    case BG_SCREEN_SIZE_256x256:
-        *outXTiles = 32;
-        *outYTiles = 32;
-        return;
+        case BG_SCREEN_SIZE_256x256:
+            *outXTiles = 32;
+            *outYTiles = 32;
+            return;
 
-    case BG_SCREEN_SIZE_256x512:
-        *outXTiles = 32;
-        *outYTiles = 64;
-        return;
+        case BG_SCREEN_SIZE_256x512:
+            *outXTiles = 32;
+            *outYTiles = 64;
+            return;
 
-    case BG_SCREEN_SIZE_512x256:
-        *outXTiles = 64;
-        *outYTiles = 32;
-        return;
+        case BG_SCREEN_SIZE_512x256:
+            *outXTiles = 64;
+            *outYTiles = 32;
+            return;
 
-    case BG_SCREEN_SIZE_512x512:
-        *outXTiles = 64;
-        *outYTiles = 64;
-        return;
+        case BG_SCREEN_SIZE_512x512:
+            *outXTiles = 64;
+            *outYTiles = 64;
+            return;
 
-    case BG_SCREEN_SIZE_1024x1024:
-        *outXTiles = 128;
-        *outYTiles = 128;
-        return;
+        case BG_SCREEN_SIZE_1024x1024:
+            *outXTiles = 128;
+            *outYTiles = 128;
+            return;
     }
 }
 
-void Bg_FreeTilemapBuffer(BgConfig *bgConfig, u8 bgLayer)
-{
+void Bg_FreeTilemapBuffer(BgConfig *bgConfig, u8 bgLayer) {
     if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
         return;
     }
@@ -554,213 +584,204 @@ void Bg_FreeTilemapBuffer(BgConfig *bgConfig, u8 bgLayer)
     bgConfig->bgs[bgLayer].tilemapBuffer = NULL;
 }
 
-void Bg_SetPriority(u8 bgLayer, u8 priority)
-{
+void Bg_SetPriority(u8 bgLayer, u8 priority) {
     switch (bgLayer) {
-    case BG_LAYER_MAIN_0:
-        G2_SetBG0Priority(priority);
-        break;
+        case BG_LAYER_MAIN_0:
+            G2_SetBG0Priority(priority);
+            break;
 
-    case BG_LAYER_MAIN_1:
-        G2_SetBG1Priority(priority);
-        break;
+        case BG_LAYER_MAIN_1:
+            G2_SetBG1Priority(priority);
+            break;
 
-    case BG_LAYER_MAIN_2:
-        G2_SetBG2Priority(priority);
-        break;
+        case BG_LAYER_MAIN_2:
+            G2_SetBG2Priority(priority);
+            break;
 
-    case BG_LAYER_MAIN_3:
-        G2_SetBG3Priority(priority);
-        break;
+        case BG_LAYER_MAIN_3:
+            G2_SetBG3Priority(priority);
+            break;
 
-    case BG_LAYER_SUB_0:
-        G2S_SetBG0Priority(priority);
-        break;
+        case BG_LAYER_SUB_0:
+            G2S_SetBG0Priority(priority);
+            break;
 
-    case BG_LAYER_SUB_1:
-        G2S_SetBG1Priority(priority);
-        break;
+        case BG_LAYER_SUB_1:
+            G2S_SetBG1Priority(priority);
+            break;
 
-    case BG_LAYER_SUB_2:
-        G2S_SetBG2Priority(priority);
-        break;
+        case BG_LAYER_SUB_2:
+            G2S_SetBG2Priority(priority);
+            break;
 
-    case BG_LAYER_SUB_3:
-        G2S_SetBG3Priority(priority);
-        break;
+        case BG_LAYER_SUB_3:
+            G2S_SetBG3Priority(priority);
+            break;
     }
 }
 
-void Bg_ToggleLayer(u8 bgLayer, u8 enable)
-{
+void Bg_ToggleLayer(u8 bgLayer, u8 enable) {
     switch (bgLayer) {
-    case BG_LAYER_MAIN_0:
-        GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG0, enable);
-        break;
+        case BG_LAYER_MAIN_0:
+            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG0, enable);
+            break;
 
-    case BG_LAYER_MAIN_1:
-        GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG1, enable);
-        break;
+        case BG_LAYER_MAIN_1:
+            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG1, enable);
+            break;
 
-    case BG_LAYER_MAIN_2:
-        GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, enable);
-        break;
+        case BG_LAYER_MAIN_2:
+            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, enable);
+            break;
 
-    case BG_LAYER_MAIN_3:
-        GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG3, enable);
-        break;
+        case BG_LAYER_MAIN_3:
+            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG3, enable);
+            break;
 
-    case BG_LAYER_SUB_0:
-        GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG0, enable);
-        break;
+        case BG_LAYER_SUB_0:
+            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG0, enable);
+            break;
 
-    case BG_LAYER_SUB_1:
-        GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG1, enable);
-        break;
+        case BG_LAYER_SUB_1:
+            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG1, enable);
+            break;
 
-    case BG_LAYER_SUB_2:
-        GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, enable);
-        break;
+        case BG_LAYER_SUB_2:
+            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, enable);
+            break;
 
-    case BG_LAYER_SUB_3:
-        GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG3, enable);
-        break;
+        case BG_LAYER_SUB_3:
+            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG3, enable);
+            break;
     }
 }
 
-void Bg_SetOffset(BgConfig *bgConfig, u8 bgLayer, u8 bgUpdateOffsetOp, int val)
-{
+void Bg_SetOffset(BgConfig *bgConfig, u8 bgLayer, u8 bgUpdateOffsetOp, int val) {
     UpdateBgOffsetWithVal(&bgConfig->bgs[bgLayer], bgUpdateOffsetOp, val);
 
     int hOffset = bgConfig->bgs[bgLayer].xOffset;
     int vOffset = bgConfig->bgs[bgLayer].yOffset;
 
     switch (bgLayer) {
-    case BG_LAYER_MAIN_0:
-        G2_SetBG0Offset(hOffset, vOffset);
-        return;
+        case BG_LAYER_MAIN_0:
+            G2_SetBG0Offset(hOffset, vOffset);
+            return;
 
-    case BG_LAYER_MAIN_1:
-        G2_SetBG1Offset(hOffset, vOffset);
-        return;
+        case BG_LAYER_MAIN_1:
+            G2_SetBG1Offset(hOffset, vOffset);
+            return;
 
-    case BG_LAYER_MAIN_2:
-        if (bgConfig->bgs[BG_LAYER_MAIN_2].type == BG_TYPE_STATIC) {
-            G2_SetBG2Offset(hOffset, vOffset);
-        } else {
-            ResetBgAffineTransforms(bgConfig, BG_LAYER_MAIN_2);
-        }
-        return;
+        case BG_LAYER_MAIN_2:
+            if (bgConfig->bgs[BG_LAYER_MAIN_2].type == BG_TYPE_STATIC) {
+                G2_SetBG2Offset(hOffset, vOffset);
+            } else {
+                ResetBgAffineTransforms(bgConfig, BG_LAYER_MAIN_2);
+            }
+            return;
 
-    case BG_LAYER_MAIN_3:
-        if (bgConfig->bgs[BG_LAYER_MAIN_3].type == BG_TYPE_STATIC) {
-            G2_SetBG3Offset(hOffset, vOffset);
-        } else {
-            ResetBgAffineTransforms(bgConfig, BG_LAYER_MAIN_3);
-        }
-        return;
+        case BG_LAYER_MAIN_3:
+            if (bgConfig->bgs[BG_LAYER_MAIN_3].type == BG_TYPE_STATIC) {
+                G2_SetBG3Offset(hOffset, vOffset);
+            } else {
+                ResetBgAffineTransforms(bgConfig, BG_LAYER_MAIN_3);
+            }
+            return;
 
-    case BG_LAYER_SUB_0:
-        G2S_SetBG0Offset(hOffset, vOffset);
-        return;
+        case BG_LAYER_SUB_0:
+            G2S_SetBG0Offset(hOffset, vOffset);
+            return;
 
-    case BG_LAYER_SUB_1:
-        G2S_SetBG1Offset(hOffset, vOffset);
-        return;
+        case BG_LAYER_SUB_1:
+            G2S_SetBG1Offset(hOffset, vOffset);
+            return;
 
-    case BG_LAYER_SUB_2:
-        if (bgConfig->bgs[BG_LAYER_SUB_2].type == BG_TYPE_STATIC) {
-            G2S_SetBG2Offset(hOffset, vOffset);
-        } else {
-            ResetBgAffineTransforms(bgConfig, BG_LAYER_SUB_2);
-        }
-        return;
+        case BG_LAYER_SUB_2:
+            if (bgConfig->bgs[BG_LAYER_SUB_2].type == BG_TYPE_STATIC) {
+                G2S_SetBG2Offset(hOffset, vOffset);
+            } else {
+                ResetBgAffineTransforms(bgConfig, BG_LAYER_SUB_2);
+            }
+            return;
 
-    case BG_LAYER_SUB_3:
-        if (bgConfig->bgs[BG_LAYER_SUB_3].type == BG_TYPE_STATIC) {
-            G2S_SetBG3Offset(hOffset, vOffset);
-        } else {
-            ResetBgAffineTransforms(bgConfig, BG_LAYER_SUB_3);
-        }
-        return;
+        case BG_LAYER_SUB_3:
+            if (bgConfig->bgs[BG_LAYER_SUB_3].type == BG_TYPE_STATIC) {
+                G2S_SetBG3Offset(hOffset, vOffset);
+            } else {
+                ResetBgAffineTransforms(bgConfig, BG_LAYER_SUB_3);
+            }
+            return;
     }
 }
 
-int Bg_GetXOffset(BgConfig *bgConfig, enum BgLayer bgLayer)
-{
+int Bg_GetXOffset(BgConfig *bgConfig, enum BgLayer bgLayer) {
     return bgConfig->bgs[bgLayer].xOffset;
 }
 
-int Bg_GetYOffset(BgConfig *bgConfig, enum BgLayer bgLayer)
-{
+int Bg_GetYOffset(BgConfig *bgConfig, enum BgLayer bgLayer) {
     return bgConfig->bgs[bgLayer].yOffset;
 }
 
-static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int val)
-{
+static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int val) {
     switch (op) {
-    case BG_OFFSET_UPDATE_SET_X:
-        bg->xOffset = val;
-        break;
+        case BG_OFFSET_UPDATE_SET_X:
+            bg->xOffset = val;
+            break;
 
-    case BG_OFFSET_UPDATE_ADD_X:
-        bg->xOffset += val;
-        break;
+        case BG_OFFSET_UPDATE_ADD_X:
+            bg->xOffset += val;
+            break;
 
-    case BG_OFFSET_UPDATE_SUB_X:
-        bg->xOffset -= val;
-        break;
+        case BG_OFFSET_UPDATE_SUB_X:
+            bg->xOffset -= val;
+            break;
 
-    case BG_OFFSET_UPDATE_SET_Y:
-        bg->yOffset = val;
-        break;
+        case BG_OFFSET_UPDATE_SET_Y:
+            bg->yOffset = val;
+            break;
 
-    case BG_OFFSET_UPDATE_ADD_Y:
-        bg->yOffset += val;
-        break;
+        case BG_OFFSET_UPDATE_ADD_Y:
+            bg->yOffset += val;
+            break;
 
-    case BG_OFFSET_UPDATE_SUB_Y:
-        bg->yOffset -= val;
-        break;
+        case BG_OFFSET_UPDATE_SUB_Y:
+            bg->yOffset -= val;
+            break;
     }
 }
 
-void Bg_SetAffineParams(BgConfig *bgConfig, u8 bgLayer, const MtxFx22 *mtx, int centerX, int centerY)
-{
+void Bg_SetAffineParams(BgConfig *bgConfig, u8 bgLayer, const MtxFx22 *mtx, int centerX, int centerY) {
     switch (bgLayer) {
-    case BG_LAYER_MAIN_2:
-        G2_SetBG2Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
-        return;
+        case BG_LAYER_MAIN_2:
+            G2_SetBG2Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
+            return;
 
-    case BG_LAYER_MAIN_3:
-        G2_SetBG3Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
-        return;
+        case BG_LAYER_MAIN_3:
+            G2_SetBG3Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
+            return;
 
-    case BG_LAYER_SUB_2:
-        G2S_SetBG2Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
-        return;
+        case BG_LAYER_SUB_2:
+            G2S_SetBG2Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
+            return;
 
-    case BG_LAYER_SUB_3:
-        G2S_SetBG3Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
-        return;
+        case BG_LAYER_SUB_3:
+            G2S_SetBG3Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
+            return;
     }
 }
 
-static void ResetBgAffineTransforms(BgConfig *bgConfig, u8 bgLayer)
-{
+static void ResetBgAffineTransforms(BgConfig *bgConfig, u8 bgLayer) {
     MtxFx22 mtx;
     CreateAffineTransformationMatrix(&mtx, 0, FX32_ONE, FX32_ONE, AFFINE_MODE_NORMAL);
     Bg_SetAffineParams(bgConfig, bgLayer, &mtx, 0, 0);
 }
 
-static void CopyOrDecompressData(const void *src, void *dest, u32 size)
-{
+static void CopyOrDecompressData(const void *src, void *dest, u32 size) {
     if (size == 0) {
         MI_UncompressLZ8(src, dest);
         return;
     }
 
-    if ((((u32)src % 4) == 0) && (((u32)dest % 4) == 0) && (((u16)size % 4) == 0)) {
+    if ((((u32) src % 4) == 0) && (((u32) dest % 4) == 0) && (((u16) size % 4) == 0)) {
         MI_CpuCopy32(src, dest, size);
         return;
     }
@@ -768,25 +789,17 @@ static void CopyOrDecompressData(const void *src, void *dest, u32 size)
     MI_CpuCopy16(src, dest, size);
 }
 
-void Bg_CopyTilemapBufferToVRAM(BgConfig *bgConfig, u8 bgLayer)
-{
-    Bg_CopyTilemapBufferRangeToVRAM(bgConfig,
-        bgLayer,
-        bgConfig->bgs[bgLayer].tilemapBuffer,
-        bgConfig->bgs[bgLayer].bufferSize,
-        bgConfig->bgs[bgLayer].baseTile);
+void Bg_CopyTilemapBufferToVRAM(BgConfig *bgConfig, u8 bgLayer) {
+    Bg_CopyTilemapBufferRangeToVRAM(bgConfig, bgLayer, bgConfig->bgs[bgLayer].tilemapBuffer, bgConfig->bgs[bgLayer].bufferSize,
+                                    bgConfig->bgs[bgLayer].baseTile);
 }
 
-void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 offset)
-{
+void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 offset) {
     if (size == 0) {
         void *buf = bgConfig->bgs[bgLayer].tilemapBuffer;
         if (buf != NULL) {
             CopyOrDecompressData(src, buf, size);
-            LoadBgVRAMScr(bgLayer,
-                buf,
-                bgConfig->bgs[bgLayer].baseTile * 2,
-                bgConfig->bgs[bgLayer].bufferSize);
+            LoadBgVRAMScr(bgLayer, buf, bgConfig->bgs[bgLayer].baseTile * 2, bgConfig->bgs[bgLayer].bufferSize);
 
             return;
         }
@@ -804,52 +817,49 @@ void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, 
     LoadBgVRAMScr(bgLayer, src, offset * 2, size);
 }
 
-static void LoadBgVRAMScr(u8 bgLayer, void *src, u32 offset, u32 size)
-{
+static void LoadBgVRAMScr(u8 bgLayer, void *src, u32 offset, u32 size) {
     DC_FlushRange(src, size);
 
     switch (bgLayer) {
-    case BG_LAYER_MAIN_0:
-        GX_LoadBG0Scr(src, offset, size);
-        return;
+        case BG_LAYER_MAIN_0:
+            GX_LoadBG0Scr(src, offset, size);
+            return;
 
-    case BG_LAYER_MAIN_1:
-        GX_LoadBG1Scr(src, offset, size);
-        return;
+        case BG_LAYER_MAIN_1:
+            GX_LoadBG1Scr(src, offset, size);
+            return;
 
-    case BG_LAYER_MAIN_2:
-        GX_LoadBG2Scr(src, offset, size);
-        return;
+        case BG_LAYER_MAIN_2:
+            GX_LoadBG2Scr(src, offset, size);
+            return;
 
-    case BG_LAYER_MAIN_3:
-        GX_LoadBG3Scr(src, offset, size);
-        return;
+        case BG_LAYER_MAIN_3:
+            GX_LoadBG3Scr(src, offset, size);
+            return;
 
-    case BG_LAYER_SUB_0:
-        GXS_LoadBG0Scr(src, offset, size);
-        return;
+        case BG_LAYER_SUB_0:
+            GXS_LoadBG0Scr(src, offset, size);
+            return;
 
-    case BG_LAYER_SUB_1:
-        GXS_LoadBG1Scr(src, offset, size);
-        return;
+        case BG_LAYER_SUB_1:
+            GXS_LoadBG1Scr(src, offset, size);
+            return;
 
-    case BG_LAYER_SUB_2:
-        GXS_LoadBG2Scr(src, offset, size);
-        return;
+        case BG_LAYER_SUB_2:
+            GXS_LoadBG2Scr(src, offset, size);
+            return;
 
-    case BG_LAYER_SUB_3:
-        GXS_LoadBG3Scr(src, offset, size);
-        return;
+        case BG_LAYER_SUB_3:
+            GXS_LoadBG3Scr(src, offset, size);
+            return;
     }
 }
 
-void Bg_LoadTilemapBuffer(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size)
-{
+void Bg_LoadTilemapBuffer(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size) {
     CopyOrDecompressData(src, bgConfig->bgs[bgLayer].tilemapBuffer, size);
 }
 
-void Bg_LoadTiles(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 tileStart)
-{
+void Bg_LoadTiles(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 tileStart) {
     if (bgConfig->bgs[bgLayer].colorMode == GX_BG_COLORMODE_16) {
         Bg_LoadTilesToVRAM(bgConfig, bgLayer, src, size, tileStart * TILE_SIZE_4BPP);
     } else {
@@ -857,8 +867,7 @@ void Bg_LoadTiles(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 tileS
     }
 }
 
-void Bg_LoadTilesToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 offset)
-{
+void Bg_LoadTilesToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 offset) {
     if (size == 0) {
         u32 decompressedSize = MI_GetUncompressedSize(src);
         void *tmp = Heap_AllocAtEnd(bgConfig->heapID, decompressedSize);
@@ -870,51 +879,49 @@ void Bg_LoadTilesToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32
         return;
     }
 
-    LoadBgVRAMChar(bgLayer, (void *)src, offset, size);
+    LoadBgVRAMChar(bgLayer, (void *) src, offset, size);
 }
 
-static void LoadBgVRAMChar(u8 bgLayer, void *src, u32 offset, u32 size)
-{
+static void LoadBgVRAMChar(u8 bgLayer, void *src, u32 offset, u32 size) {
     DC_FlushRange(src, size);
 
     switch (bgLayer) {
-    case BG_LAYER_MAIN_0:
-        GX_LoadBG0Char(src, offset, size);
-        return;
+        case BG_LAYER_MAIN_0:
+            GX_LoadBG0Char(src, offset, size);
+            return;
 
-    case BG_LAYER_MAIN_1:
-        GX_LoadBG1Char(src, offset, size);
-        return;
+        case BG_LAYER_MAIN_1:
+            GX_LoadBG1Char(src, offset, size);
+            return;
 
-    case BG_LAYER_MAIN_2:
-        GX_LoadBG2Char(src, offset, size);
-        return;
+        case BG_LAYER_MAIN_2:
+            GX_LoadBG2Char(src, offset, size);
+            return;
 
-    case BG_LAYER_MAIN_3:
-        GX_LoadBG3Char(src, offset, size);
-        return;
+        case BG_LAYER_MAIN_3:
+            GX_LoadBG3Char(src, offset, size);
+            return;
 
-    case BG_LAYER_SUB_0:
-        GXS_LoadBG0Char(src, offset, size);
-        return;
+        case BG_LAYER_SUB_0:
+            GXS_LoadBG0Char(src, offset, size);
+            return;
 
-    case BG_LAYER_SUB_1:
-        GXS_LoadBG1Char(src, offset, size);
-        return;
+        case BG_LAYER_SUB_1:
+            GXS_LoadBG1Char(src, offset, size);
+            return;
 
-    case BG_LAYER_SUB_2:
-        GXS_LoadBG2Char(src, offset, size);
-        return;
+        case BG_LAYER_SUB_2:
+            GXS_LoadBG2Char(src, offset, size);
+            return;
 
-    case BG_LAYER_SUB_3:
-        GXS_LoadBG3Char(src, offset, size);
-        return;
+        case BG_LAYER_SUB_3:
+            GXS_LoadBG3Char(src, offset, size);
+            return;
     }
 }
 
-void Bg_ClearTilesRange(u8 bgLayer, u32 size, u32 offset, enum HeapID heapID)
-{
-    u32 *buf = (u32 *)Heap_AllocAtEnd(heapID, size);
+void Bg_ClearTilesRange(u8 bgLayer, u32 size, u32 offset, enum HeapID heapID) {
+    u32 *buf = (u32 *) Heap_AllocAtEnd(heapID, size);
 
     memset(buf, 0, size);
 
@@ -922,8 +929,7 @@ void Bg_ClearTilesRange(u8 bgLayer, u32 size, u32 offset, enum HeapID heapID)
     Heap_FreeExplicit(heapID, buf);
 }
 
-void Bg_FillTilesRange(BgConfig *bgConfig, u32 bgLayer, u32 fillVal, u32 numTiles, u32 offset)
-{
+void Bg_FillTilesRange(BgConfig *bgConfig, u32 bgLayer, u32 fillVal, u32 numTiles, u32 offset) {
     u32 *buf;
     u32 size = numTiles * bgConfig->bgs[bgLayer].tileSize;
     buf = Heap_AllocAtEnd(bgConfig->heapID, size);
@@ -940,8 +946,7 @@ void Bg_FillTilesRange(BgConfig *bgConfig, u32 bgLayer, u32 fillVal, u32 numTile
     Heap_Free(buf);
 }
 
-void Bg_LoadPalette(u8 bgLayer, void *src, u16 size, u16 offset)
-{
+void Bg_LoadPalette(u8 bgLayer, void *src, u16 size, u16 offset) {
     DC_FlushRange(src, size);
 
     if (bgLayer < BG_LAYER_SUB_0) {
@@ -951,44 +956,41 @@ void Bg_LoadPalette(u8 bgLayer, void *src, u16 size, u16 offset)
     }
 }
 
-void Bg_MaskPalette(u8 bgLayer, u16 mask)
-{
+void Bg_MaskPalette(u8 bgLayer, u16 mask) {
     Bg_LoadPalette(bgLayer, &mask, sizeof(u16), 0);
 }
 
-static u16 CalcTilemapIndexFromCoords(u8 x, u8 y, u8 bgScreenSize)
-{
+static u16 CalcTilemapIndexFromCoords(u8 x, u8 y, u8 bgScreenSize) {
     u16 ret;
 
     switch (bgScreenSize) {
-    case BG_SCREEN_SIZE_128x128:
-        ret = y * 16 + x;
-        break;
+        case BG_SCREEN_SIZE_128x128:
+            ret = y * 16 + x;
+            break;
 
-    case BG_SCREEN_SIZE_256x256:
-    case BG_SCREEN_SIZE_256x512:
-        ret = y * 32 + x;
-        break;
+        case BG_SCREEN_SIZE_256x256:
+        case BG_SCREEN_SIZE_256x512:
+            ret = y * 32 + x;
+            break;
 
-    case BG_SCREEN_SIZE_512x256:
-        ret = ((x >> 5) * 32 + y) * 32 + (x & 0x1F);
-        break;
+        case BG_SCREEN_SIZE_512x256:
+            ret = ((x >> 5) * 32 + y) * 32 + (x & 0x1F);
+            break;
 
-    case BG_SCREEN_SIZE_512x512:
-        ret = (x >> 5) + (y >> 5) * 2;
-        ret *= 1024;
-        ret += (y & 0x1F) * 32 + (x & 0x1F);
-        break;
+        case BG_SCREEN_SIZE_512x512:
+            ret = (x >> 5) + (y >> 5) * 2;
+            ret *= 1024;
+            ret += (y & 0x1F) * 32 + (x & 0x1F);
+            break;
 
-    case BG_SCREEN_SIZE_1024x1024:
-        ret = 0;
+        case BG_SCREEN_SIZE_1024x1024:
+            ret = 0;
     }
 
     return ret;
 }
 
-static u16 CalcTilemapIndexFromCoordsWidthHeight(u8 x, u8 y, u8 width, u8 height)
-{
+static u16 CalcTilemapIndexFromCoordsWidthHeight(u8 x, u8 y, u8 width, u8 height) {
     u8 coordType = 0;
     u16 tilemapIndex = 0;
     s16 adjustedWidth = width - 32;
@@ -1003,68 +1005,71 @@ static u16 CalcTilemapIndexFromCoordsWidthHeight(u8 x, u8 y, u8 width, u8 height
     }
 
     switch (coordType) {
-    case 0:
-        if (adjustedWidth >= 0) {
-            tilemapIndex += y * 32 + x;
-        } else {
-            tilemapIndex += y * width + x;
-        }
-        break;
+        case 0:
+            if (adjustedWidth >= 0) {
+                tilemapIndex += y * 32 + x;
+            } else {
+                tilemapIndex += y * width + x;
+            }
+            break;
 
-    case 1:
-        if (adjustedHeight >= 0) {
-            tilemapIndex += 1024;
-        } else {
-            tilemapIndex += 32 * height;
-        }
+        case 1:
+            if (adjustedHeight >= 0) {
+                tilemapIndex += 1024;
+            } else {
+                tilemapIndex += 32 * height;
+            }
 
-        tilemapIndex += y * adjustedWidth + (x & 0x1F);
-        break;
+            tilemapIndex += y * adjustedWidth + (x & 0x1F);
+            break;
 
-    case 2:
-        tilemapIndex += width * 32;
+        case 2:
+            tilemapIndex += width * 32;
 
-        if (adjustedWidth >= 0) {
-            tilemapIndex += (y & 0x1F) * 32 + x;
-        } else {
-            tilemapIndex += (y & 0x1F) * width + x;
-        }
-        break;
+            if (adjustedWidth >= 0) {
+                tilemapIndex += (y & 0x1F) * 32 + x;
+            } else {
+                tilemapIndex += (y & 0x1F) * width + x;
+            }
+            break;
 
-    case 3:
-        tilemapIndex += width * 32 + adjustedHeight * 32;
-        tilemapIndex += (y & 0x1F) * adjustedWidth + (x & 0x1F);
-        break;
+        case 3:
+            tilemapIndex += width * 32 + adjustedHeight * 32;
+            tilemapIndex += (y & 0x1F) * adjustedWidth + (x & 0x1F);
+            break;
     }
 
     return tilemapIndex;
 }
 
-void Bg_LoadToTilemapRect(BgConfig *bgConfig, u8 bgLayer, const void *src, u8 destX, u8 destY, u8 destWidth, u8 destHeight)
-{
+void Bg_LoadToTilemapRect(BgConfig *bgConfig, u8 bgLayer, const void *src, u8 destX, u8 destY, u8 destWidth, u8 destHeight) {
     Bg_CopyToTilemapRect(bgConfig, bgLayer, destX, destY, destWidth, destHeight, src, 0, 0, destWidth, destHeight);
 }
 
-void Bg_CopyToTilemapRect(BgConfig *bgConfig, u8 bgLayer, u8 destX, u8 destY, u8 destWidth, u8 destHeight, const void *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight)
-{
+void Bg_CopyToTilemapRect(BgConfig *bgConfig, u8 bgLayer, u8 destX, u8 destY, u8 destWidth, u8 destHeight, const void *src, u8 srcX, u8 srcY, u8 srcWidth,
+                          u8 srcHeight) {
     if (bgConfig->bgs[bgLayer].type != BG_TYPE_AFFINE) {
-        CopyToBgTilemapRectText(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u16 *)src, srcX, srcY, srcWidth, srcHeight, TILEMAP_COPY_SRC_FLAT);
+        CopyToBgTilemapRectText(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u16 *) src, srcX, srcY, srcWidth, srcHeight,
+                                TILEMAP_COPY_SRC_FLAT);
     } else {
-        CopyToBgTilemapRectAffine(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u8 *)src, srcX, srcY, srcWidth, srcHeight, TILEMAP_COPY_SRC_FLAT);
+        CopyToBgTilemapRectAffine(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u8 *) src, srcX, srcY, srcWidth, srcHeight,
+                                  TILEMAP_COPY_SRC_FLAT);
     }
 }
 
-void Bg_CopyRectToTilemapRect(BgConfig *bgConfig, u8 bgLayer, u8 destX, u8 destY, u8 destWidth, u8 destHeight, const void *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight)
-{
+void Bg_CopyRectToTilemapRect(BgConfig *bgConfig, u8 bgLayer, u8 destX, u8 destY, u8 destWidth, u8 destHeight, const void *src, u8 srcX, u8 srcY, u8 srcWidth,
+                              u8 srcHeight) {
     if (bgConfig->bgs[bgLayer].type != BG_TYPE_AFFINE) {
-        CopyToBgTilemapRectText(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u16 *)src, srcX, srcY, srcWidth, srcHeight, TILEMAP_COPY_SRC_RECT);
+        CopyToBgTilemapRectText(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u16 *) src, srcX, srcY, srcWidth, srcHeight,
+                                TILEMAP_COPY_SRC_RECT);
     } else {
-        CopyToBgTilemapRectAffine(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u8 *)src, srcX, srcY, srcWidth, srcHeight, TILEMAP_COPY_SRC_RECT);
+        CopyToBgTilemapRectAffine(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u8 *) src, srcX, srcY, srcWidth, srcHeight,
+                                  TILEMAP_COPY_SRC_RECT);
     }
 }
 
-static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u16 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight, u8 mode)
-{
+static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u16 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
+                                    u8 mode) {
     u16 *dest = bg->tilemapBuffer;
     if (dest == NULL) {
         return;
@@ -1099,14 +1104,15 @@ static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destW
                     break;
                 }
 
-                dest[CalcTilemapIndexFromCoords(destX + j, destY + i, bg->screenSize)] = src[CalcTilemapIndexFromCoordsWidthHeight(srcX + j, srcY + i, srcWidth, srcHeight)];
+                dest[CalcTilemapIndexFromCoords(destX + j, destY + i, bg->screenSize)] = src[CalcTilemapIndexFromCoordsWidthHeight(
+                    srcX + j, srcY + i, srcWidth, srcHeight)];
             }
         }
     }
 }
 
-static void CopyToBgTilemapRectAffine(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u8 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight, u8 mode)
-{
+static void CopyToBgTilemapRectAffine(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u8 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
+                                      u8 mode) {
     u8 *dest = bg->tilemapBuffer;
     if (dest == NULL) {
         return;
@@ -1141,14 +1147,14 @@ static void CopyToBgTilemapRectAffine(Background *bg, u8 destX, u8 destY, u8 des
                     break;
                 }
 
-                dest[CalcTilemapIndexFromCoords(destX + j, destY + i, bg->screenSize)] = src[CalcTilemapIndexFromCoordsWidthHeight(srcX + j, srcY + i, srcWidth, srcHeight)];
+                dest[CalcTilemapIndexFromCoords(destX + j, destY + i, bg->screenSize)] = src[CalcTilemapIndexFromCoordsWidthHeight(
+                    srcX + j, srcY + i, srcWidth, srcHeight)];
             }
         }
     }
 }
 
-void Bg_FillTilemapRect(BgConfig *bgConfig, u8 bgLayer, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette)
-{
+void Bg_FillTilemapRect(BgConfig *bgConfig, u8 bgLayer, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette) {
     if (bgConfig->bgs[bgLayer].type != BG_TYPE_AFFINE) {
         FillBgTilemapRectText(&bgConfig->bgs[bgLayer], fillVal, x, y, width, height, palette);
     } else {
@@ -1156,8 +1162,7 @@ void Bg_FillTilemapRect(BgConfig *bgConfig, u8 bgLayer, u16 fillVal, u8 x, u8 y,
     }
 }
 
-static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette)
-{
+static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette) {
     u16 *dest = bg->tilemapBuffer;
     if (dest == NULL) {
         return;
@@ -1189,8 +1194,7 @@ static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 wi
     }
 }
 
-static void FillBgTilemapRectAffine(Background *bg, u8 fillVal, u8 x, u8 y, u8 width, u8 height)
-{
+static void FillBgTilemapRectAffine(Background *bg, u8 fillVal, u8 x, u8 y, u8 width, u8 height) {
     u8 *dest = bg->tilemapBuffer;
     if (dest == NULL) {
         return;
@@ -1215,8 +1219,7 @@ static void FillBgTilemapRectAffine(Background *bg, u8 fillVal, u8 x, u8 y, u8 w
     }
 }
 
-void Bg_ChangeTilemapRectPalette(BgConfig *bgConfig, u8 bgLayer, u8 x, u8 y, u8 width, u8 height, u8 palette)
-{
+void Bg_ChangeTilemapRectPalette(BgConfig *bgConfig, u8 bgLayer, u8 x, u8 y, u8 width, u8 height, u8 palette) {
     u16 *dest = bgConfig->bgs[bgLayer].tilemapBuffer;
     if (dest == NULL) {
         return;
@@ -1242,8 +1245,7 @@ void Bg_ChangeTilemapRectPalette(BgConfig *bgConfig, u8 bgLayer, u8 x, u8 y, u8 
     }
 }
 
-void Bg_ClearTilemap(BgConfig *bgConfig, u8 bgLayer)
-{
+void Bg_ClearTilemap(BgConfig *bgConfig, u8 bgLayer) {
     if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
         return;
     }
@@ -1252,8 +1254,7 @@ void Bg_ClearTilemap(BgConfig *bgConfig, u8 bgLayer)
     Bg_CopyTilemapBufferToVRAM(bgConfig, bgLayer);
 }
 
-void Bg_FillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal)
-{
+void Bg_FillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal) {
     if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
         return;
     }
@@ -1262,8 +1263,7 @@ void Bg_FillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal)
     Bg_CopyTilemapBufferToVRAM(bgConfig, bgLayer);
 }
 
-void Bg_ScheduleFillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal)
-{
+void Bg_ScheduleFillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal) {
     if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
         return;
     }
@@ -1272,39 +1272,37 @@ void Bg_ScheduleFillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal)
     Bg_ScheduleTilemapTransfer(bgConfig, bgLayer);
 }
 
-void *Bg_GetCharPtr(u8 bgLayer)
-{
+void *Bg_GetCharPtr(u8 bgLayer) {
     switch (bgLayer) {
-    case BG_LAYER_MAIN_0:
-        return G2_GetBG0CharPtr();
+        case BG_LAYER_MAIN_0:
+            return G2_GetBG0CharPtr();
 
-    case BG_LAYER_MAIN_1:
-        return G2_GetBG1CharPtr();
+        case BG_LAYER_MAIN_1:
+            return G2_GetBG1CharPtr();
 
-    case BG_LAYER_MAIN_2:
-        return G2_GetBG2CharPtr();
+        case BG_LAYER_MAIN_2:
+            return G2_GetBG2CharPtr();
 
-    case BG_LAYER_MAIN_3:
-        return G2_GetBG3CharPtr();
+        case BG_LAYER_MAIN_3:
+            return G2_GetBG3CharPtr();
 
-    case BG_LAYER_SUB_0:
-        return G2S_GetBG0CharPtr();
+        case BG_LAYER_SUB_0:
+            return G2S_GetBG0CharPtr();
 
-    case BG_LAYER_SUB_1:
-        return G2S_GetBG1CharPtr();
+        case BG_LAYER_SUB_1:
+            return G2S_GetBG1CharPtr();
 
-    case BG_LAYER_SUB_2:
-        return G2S_GetBG2CharPtr();
+        case BG_LAYER_SUB_2:
+            return G2S_GetBG2CharPtr();
 
-    case BG_LAYER_SUB_3:
-        return G2S_GetBG3CharPtr();
+        case BG_LAYER_SUB_3:
+            return G2S_GetBG3CharPtr();
     }
 
     return NULL;
 }
 
-static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette)
-{
+static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette) {
     palette <<= 4;
 
     for (u32 i = 0; i < size; i++) {
@@ -1320,119 +1318,110 @@ static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette)
     }
 }
 
-static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette, u32 heapID)
-{
+static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette, u32 heapID) {
     void *dest = Heap_Alloc(heapID, size * 2);
     Copy4bppTo8bpp(src, size, dest, palette);
 
     return dest;
 }
 
-void *Bg_GetTilemapBuffer(BgConfig *bgConfig, u8 bgLayer)
-{
+void *Bg_GetTilemapBuffer(BgConfig *bgConfig, u8 bgLayer) {
     return bgConfig->bgs[bgLayer].tilemapBuffer;
 }
 
-int Bg_GetXOffset2(BgConfig *bgConfig, u8 bgLayer)
-{
+int Bg_GetXOffset2(BgConfig *bgConfig, u8 bgLayer) {
     return bgConfig->bgs[bgLayer].xOffset;
 }
 
-u16 Bg_GetRotation(BgConfig *bgConfig, u8 bgLayer)
-{
+u16 Bg_GetRotation(BgConfig *bgConfig, u8 bgLayer) {
     return bgConfig->bgs[bgLayer].rotation;
 }
 
-u8 Bg_GetPriority(BgConfig *bgConfig, u8 bgLayer)
-{
+u8 Bg_GetPriority(BgConfig *bgConfig, u8 bgLayer) {
     switch (bgLayer) {
-    case BG_LAYER_MAIN_0: {
-        GXBg01Control control = G2_GetBG0Control();
-        return control.priority;
-    }
-
-    case BG_LAYER_MAIN_1: {
-        GXBg01Control control = G2_GetBG1Control();
-        return control.priority;
-    }
-
-    case BG_LAYER_MAIN_2:
-        switch (bgConfig->bgs[bgLayer].type) {
-        default:
-        case BG_TYPE_STATIC: {
-            GXBg23ControlText control = G2_GetBG2ControlText();
+        case BG_LAYER_MAIN_0: {
+            GXBg01Control control = G2_GetBG0Control();
             return control.priority;
-        }
-        case BG_TYPE_AFFINE: {
-            GXBg23ControlAffine control = G2_GetBG2ControlAffine();
-            return control.priority;
-        }
-        case BG_TYPE_STATIC_WITH_AFFINE: {
-            GXBg23Control256x16Pltt control = G2_GetBG2Control256x16Pltt();
-            return control.priority;
-        }
         }
 
-    case BG_LAYER_MAIN_3:
-        switch (bgConfig->bgs[bgLayer].type) {
-        default:
-        case BG_TYPE_STATIC: {
-            GXBg23ControlText control = G2_GetBG3ControlText();
+        case BG_LAYER_MAIN_1: {
+            GXBg01Control control = G2_GetBG1Control();
             return control.priority;
-        }
-        case BG_TYPE_AFFINE: {
-            GXBg23ControlAffine control = G2_GetBG3ControlAffine();
-            return control.priority;
-        }
-        case BG_TYPE_STATIC_WITH_AFFINE: {
-            GXBg23Control256x16Pltt control = G2_GetBG3Control256x16Pltt();
-            return control.priority;
-        }
         }
 
-    case BG_LAYER_SUB_0: {
-        GXBg01Control control = G2S_GetBG0Control();
-        return control.priority;
-    }
+        case BG_LAYER_MAIN_2:
+            switch (bgConfig->bgs[bgLayer].type) {
+                default: case BG_TYPE_STATIC: {
+                    GXBg23ControlText control = G2_GetBG2ControlText();
+                    return control.priority;
+                }
+                case BG_TYPE_AFFINE: {
+                    GXBg23ControlAffine control = G2_GetBG2ControlAffine();
+                    return control.priority;
+                }
+                case BG_TYPE_STATIC_WITH_AFFINE: {
+                    GXBg23Control256x16Pltt control = G2_GetBG2Control256x16Pltt();
+                    return control.priority;
+                }
+            }
 
-    case BG_LAYER_SUB_1: {
-        GXBg01Control control = G2S_GetBG1Control();
-        return control.priority;
-    }
+        case BG_LAYER_MAIN_3:
+            switch (bgConfig->bgs[bgLayer].type) {
+                default: case BG_TYPE_STATIC: {
+                    GXBg23ControlText control = G2_GetBG3ControlText();
+                    return control.priority;
+                }
+                case BG_TYPE_AFFINE: {
+                    GXBg23ControlAffine control = G2_GetBG3ControlAffine();
+                    return control.priority;
+                }
+                case BG_TYPE_STATIC_WITH_AFFINE: {
+                    GXBg23Control256x16Pltt control = G2_GetBG3Control256x16Pltt();
+                    return control.priority;
+                }
+            }
 
-    case BG_LAYER_SUB_2:
-        switch (bgConfig->bgs[bgLayer].type) {
-        default:
-        case BG_TYPE_STATIC: {
-            GXBg23ControlText control = G2S_GetBG2ControlText();
+        case BG_LAYER_SUB_0: {
+            GXBg01Control control = G2S_GetBG0Control();
             return control.priority;
-        }
-        case BG_TYPE_AFFINE: {
-            GXBg23ControlAffine control = G2S_GetBG2ControlAffine();
-            return control.priority;
-        }
-        case BG_TYPE_STATIC_WITH_AFFINE: {
-            GXBg23Control256x16Pltt control = G2S_GetBG2Control256x16Pltt();
-            return control.priority;
-        }
         }
 
-    case BG_LAYER_SUB_3:
-        switch (bgConfig->bgs[bgLayer].type) {
-        default:
-        case BG_TYPE_STATIC: {
-            GXBg23ControlText control = G2S_GetBG3ControlText();
+        case BG_LAYER_SUB_1: {
+            GXBg01Control control = G2S_GetBG1Control();
             return control.priority;
         }
-        case BG_TYPE_AFFINE: {
-            GXBg23ControlAffine control = G2S_GetBG3ControlAffine();
-            return control.priority;
-        }
-        case BG_TYPE_STATIC_WITH_AFFINE: {
-            GXBg23Control256x16Pltt control = G2S_GetBG3Control256x16Pltt();
-            return control.priority;
-        }
-        }
+
+        case BG_LAYER_SUB_2:
+            switch (bgConfig->bgs[bgLayer].type) {
+                default: case BG_TYPE_STATIC: {
+                    GXBg23ControlText control = G2S_GetBG2ControlText();
+                    return control.priority;
+                }
+                case BG_TYPE_AFFINE: {
+                    GXBg23ControlAffine control = G2S_GetBG2ControlAffine();
+                    return control.priority;
+                }
+                case BG_TYPE_STATIC_WITH_AFFINE: {
+                    GXBg23Control256x16Pltt control = G2S_GetBG2Control256x16Pltt();
+                    return control.priority;
+                }
+            }
+
+        case BG_LAYER_SUB_3:
+            switch (bgConfig->bgs[bgLayer].type) {
+                default: case BG_TYPE_STATIC: {
+                    GXBg23ControlText control = G2S_GetBG3ControlText();
+                    return control.priority;
+                }
+                case BG_TYPE_AFFINE: {
+                    GXBg23ControlAffine control = G2S_GetBG3ControlAffine();
+                    return control.priority;
+                }
+                case BG_TYPE_STATIC_WITH_AFFINE: {
+                    GXBg23Control256x16Pltt control = G2S_GetBG3Control256x16Pltt();
+                    return control.priority;
+                }
+            }
     }
 
     return 0;
@@ -1442,8 +1431,7 @@ u8 Bg_GetPriority(BgConfig *bgConfig, u8 bgLayer)
 #define CalcPixelAddressFromBlit8bpp(ptr, x, y, width) ((u8 *)((ptr) + ((x) & 7) + (((x) << 3) & 0x7FC0) + ((((y) << 3) & 0x7FC0) * (width)) + (((u32)(((y) << 3) & 0x38)))))
 #define ConvertPixelsToTiles(x)                        (((x) + ((x) & 7)) >> 3)
 
-void Bitmap_BlitRect4bpp(const Bitmap *src, const Bitmap *dest, u16 srcX, u16 srcY, u16 destX, u16 destY, u16 width, u16 height, u16 transparent)
-{
+void Bitmap_BlitRect4bpp(const Bitmap *src, const Bitmap *dest, u16 srcX, u16 srcY, u16 destX, u16 destY, u16 width, u16 height, u16 transparent) {
     int loopSrcX, loopDestX, loopSrcY, loopDestY, toOrr, shift, xEnd, yEnd, multiplierSrcY, multiplierDestY;
     u8 *srcPixels, *destPixels;
 
@@ -1489,8 +1477,7 @@ void Bitmap_BlitRect4bpp(const Bitmap *src, const Bitmap *dest, u16 srcX, u16 sr
     }
 }
 
-void Bitmap_BlitRect8bpp(const Bitmap *src, const Bitmap *dest, u16 srcX, u16 srcY, u16 destX, u16 destY, u16 width, u16 height, u16 transparent)
-{
+void Bitmap_BlitRect8bpp(const Bitmap *src, const Bitmap *dest, u16 srcX, u16 srcY, u16 destX, u16 destY, u16 width, u16 height, u16 transparent) {
     int loopSrcX, loopDestX, loopSrcY, loopDestY, xEnd, yEnd, multiplierSrcY, multiplierDestY;
     u8 *srcPixels, *destPixels;
 
@@ -1531,8 +1518,7 @@ void Bitmap_BlitRect8bpp(const Bitmap *src, const Bitmap *dest, u16 srcX, u16 sr
     }
 }
 
-void Bitmap_FillRect4bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 height, u8 fillVal)
-{
+void Bitmap_FillRect4bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 height, u8 fillVal) {
     int xEnd = x + width;
     if (xEnd > bitmap->width) {
         xEnd = bitmap->width;
@@ -1560,8 +1546,7 @@ void Bitmap_FillRect4bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 heig
     }
 }
 
-void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 height, u8 fillVal)
-{
+void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 height, u8 fillVal) {
     int xEnd = x + width;
     if (xEnd > bitmap->width) {
         xEnd = bitmap->width;
@@ -1582,9 +1567,8 @@ void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 heig
     }
 }
 
-Window *Window_New(enum HeapID heapID, u8 winCount)
-{
-    Window *windows = (Window *)Heap_Alloc(heapID, sizeof(Window) * winCount);
+Window *Window_New(enum HeapID heapID, u8 winCount) {
+    Window *windows = (Window *) Heap_Alloc(heapID, sizeof(Window) * winCount);
 
     for (u16 i = 0; i < winCount; i++) {
         Window_Init(&windows[i]);
@@ -1593,8 +1577,7 @@ Window *Window_New(enum HeapID heapID, u8 winCount)
     return windows;
 }
 
-void Window_Init(Window *window)
-{
+void Window_Init(Window *window) {
     window->bgConfig = NULL;
     window->bgLayer = 0xFF;
     window->tilemapLeft = 0;
@@ -1607,8 +1590,7 @@ void Window_Init(Window *window)
     window->colorMode = BG_COLOR_MODE_4BPP;
 }
 
-u8 Window_IsInUse(Window *window)
-{
+u8 Window_IsInUse(Window *window) {
     if (window->bgConfig == NULL || window->bgLayer == 0xFF || window->pixels == NULL) {
         return FALSE;
     }
@@ -1616,8 +1598,7 @@ u8 Window_IsInUse(Window *window)
     return TRUE;
 }
 
-void Window_Add(BgConfig *bgConfig, Window *window, u8 bgLayer, u8 tilemapLeft, u8 tilemapTop, u8 width, u8 height, u8 palette, u16 baseTile)
-{
+void Window_Add(BgConfig *bgConfig, Window *window, u8 bgLayer, u8 tilemapLeft, u8 tilemapTop, u8 width, u8 height, u8 palette, u16 baseTile) {
     if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
         return;
     }
@@ -1641,8 +1622,7 @@ void Window_Add(BgConfig *bgConfig, Window *window, u8 bgLayer, u8 tilemapLeft, 
     window->colorMode = (bgConfig->bgs[bgLayer].colorMode == GX_BG_COLORMODE_16) ? BG_COLOR_MODE_4BPP : BG_COLOR_MODE_8BPP;
 }
 
-void Window_AddToTopLeftCorner(BgConfig *bgConfig, Window *window, u8 width, u8 height, u16 baseTile, u8 fillVal)
-{
+void Window_AddToTopLeftCorner(BgConfig *bgConfig, Window *window, u8 width, u8 height, u16 baseTile, u8 fillVal) {
     u32 size = width * height * TILE_SIZE_4BPP;
     void *pixels = Heap_Alloc(bgConfig->heapID, size);
 
@@ -1661,21 +1641,12 @@ void Window_AddToTopLeftCorner(BgConfig *bgConfig, Window *window, u8 width, u8 
     window->colorMode = BG_COLOR_MODE_4BPP;
 }
 
-void Window_AddFromTemplate(BgConfig *bgConfig, Window *window, const WindowTemplate *template)
-{
-    Window_Add(bgConfig,
-        window,
-        template->bgLayer,
-        template->tilemapLeft,
-        template->tilemapTop,
-        template->width,
-        template->height,
-        template->palette,
-        template->baseTile);
+void Window_AddFromTemplate(BgConfig *bgConfig, Window *window, const WindowTemplate *template) {
+    Window_Add(bgConfig, window, template->bgLayer, template->tilemapLeft, template->tilemapTop, template->width, template->height, template->palette,
+               template->baseTile);
 }
 
-void Window_Remove(Window *window)
-{
+void Window_Remove(Window *window) {
     Heap_Free(window->pixels);
 
     window->bgConfig = NULL;
@@ -1689,8 +1660,7 @@ void Window_Remove(Window *window)
     window->pixels = NULL;
 }
 
-void Windows_Delete(Window *window, u8 winCount)
-{
+void Windows_Delete(Window *window, u8 winCount) {
     for (u16 i = 0; i < winCount; i++) {
         if (window[i].pixels != NULL) {
             Heap_Free(window[i].pixels);
@@ -1703,52 +1673,38 @@ void Windows_Delete(Window *window, u8 winCount)
 typedef void (*WindowFunc)(Window *);
 
 static const WindowFunc sCopyWindowToVramFuncs[] = {
-    [BG_TYPE_STATIC] = CopyWindowToVramText,
-    [BG_TYPE_AFFINE] = CopyWindowToVramAffine,
-    [BG_TYPE_STATIC_WITH_AFFINE] = CopyWindowToVramText,
+    [BG_TYPE_STATIC] = CopyWindowToVramText, [BG_TYPE_AFFINE] = CopyWindowToVramAffine, [BG_TYPE_STATIC_WITH_AFFINE] = CopyWindowToVramText,
 };
 
 static const WindowFunc sScheduleCopyWindowToVramFuncs[] = {
-    [BG_TYPE_STATIC] = ScheduleCopyWindowToVramText,
-    [BG_TYPE_AFFINE] = ScheduleCopyWindowToVramAffine,
+    [BG_TYPE_STATIC] = ScheduleCopyWindowToVramText, [BG_TYPE_AFFINE] = ScheduleCopyWindowToVramAffine,
     [BG_TYPE_STATIC_WITH_AFFINE] = ScheduleCopyWindowToVramText,
 };
 
 static const WindowFunc sClearAndCopyWindowToVramFuncs[] = {
-    [BG_TYPE_STATIC] = ClearAndCopyWindowToVramText,
-    [BG_TYPE_AFFINE] = ClearAndCopyWindowToVramAffine,
+    [BG_TYPE_STATIC] = ClearAndCopyWindowToVramText, [BG_TYPE_AFFINE] = ClearAndCopyWindowToVramAffine,
     [BG_TYPE_STATIC_WITH_AFFINE] = ClearAndCopyWindowToVramText,
 };
 
 static const WindowFunc sClearAndScheduleCopyWindowToVramFuncs[] = {
-    [BG_TYPE_STATIC] = ClearAndScheduleCopyWindowToVramText,
-    [BG_TYPE_AFFINE] = ClearAndScheduleCopyWindowToVramAffine,
+    [BG_TYPE_STATIC] = ClearAndScheduleCopyWindowToVramText, [BG_TYPE_AFFINE] = ClearAndScheduleCopyWindowToVramAffine,
     [BG_TYPE_STATIC_WITH_AFFINE] = ClearAndScheduleCopyWindowToVramText,
 };
 
 static const WindowFunc sPutWindowToTilemapFuncs[] = {
-    [BG_TYPE_STATIC] = PutWindowToTilemapText,
-    [BG_TYPE_AFFINE] = PutWindowToTilemapAffine,
-    [BG_TYPE_STATIC_WITH_AFFINE] = PutWindowToTilemapText,
+    [BG_TYPE_STATIC] = PutWindowToTilemapText, [BG_TYPE_AFFINE] = PutWindowToTilemapAffine, [BG_TYPE_STATIC_WITH_AFFINE] = PutWindowToTilemapText,
 };
 
 static const WindowFunc sClearWindowTilemapFuncs[] = {
-    [BG_TYPE_STATIC] = ClearWindowTilemapText,
-    [BG_TYPE_AFFINE] = ClearWindowTilemapAffine,
-    [BG_TYPE_STATIC_WITH_AFFINE] = ClearWindowTilemapText,
+    [BG_TYPE_STATIC] = ClearWindowTilemapText, [BG_TYPE_AFFINE] = ClearWindowTilemapAffine, [BG_TYPE_STATIC_WITH_AFFINE] = ClearWindowTilemapText,
 };
 
 static const u8 sScreenSizeToTilemapWidth[] = {
-    [BG_SCREEN_SIZE_128x128] = 0x10,
-    [BG_SCREEN_SIZE_256x256] = 0x20,
-    [BG_SCREEN_SIZE_256x512] = 0x20,
-    [BG_SCREEN_SIZE_512x256] = 0x20,
-    [BG_SCREEN_SIZE_512x512] = 0x20,
-    [BG_SCREEN_SIZE_1024x1024] = 0x20,
+    [BG_SCREEN_SIZE_128x128] = 0x10, [BG_SCREEN_SIZE_256x256] = 0x20, [BG_SCREEN_SIZE_256x512] = 0x20, [BG_SCREEN_SIZE_512x256] = 0x20,
+    [BG_SCREEN_SIZE_512x512] = 0x20, [BG_SCREEN_SIZE_1024x1024] = 0x20,
 };
 
-void Window_CopyToVRAM(Window *window)
-{
+void Window_CopyToVRAM(Window *window) {
     GF_ASSERT(window != NULL);
     GF_ASSERT(window->bgConfig != NULL);
     GF_ASSERT(window->bgLayer < BG_LAYER_MAX);
@@ -1757,8 +1713,7 @@ void Window_CopyToVRAM(Window *window)
     sCopyWindowToVramFuncs[window->bgConfig->bgs[window->bgLayer].type](window);
 }
 
-void Window_ScheduleCopyToVRAM(Window *window)
-{
+void Window_ScheduleCopyToVRAM(Window *window) {
     GF_ASSERT(window != NULL);
     GF_ASSERT(window->bgConfig != NULL);
     GF_ASSERT(window->bgLayer < BG_LAYER_MAX);
@@ -1767,13 +1722,11 @@ void Window_ScheduleCopyToVRAM(Window *window)
     sScheduleCopyWindowToVramFuncs[window->bgConfig->bgs[window->bgLayer].type](window);
 }
 
-void Window_PutToTilemap(Window *window)
-{
+void Window_PutToTilemap(Window *window) {
     sPutWindowToTilemapFuncs[window->bgConfig->bgs[window->bgLayer].type](window);
 }
 
-void Window_PutRectToTilemap(Window *window, u32 width, u32 height)
-{
+void Window_PutRectToTilemap(Window *window, u32 width, u32 height) {
     u32 oldWidth = window->width;
     u32 oldHeight = window->height;
 
@@ -1786,13 +1739,11 @@ void Window_PutRectToTilemap(Window *window, u32 width, u32 height)
     window->height = oldHeight;
 }
 
-void Window_ClearTilemap(Window *window)
-{
+void Window_ClearTilemap(Window *window) {
     sClearWindowTilemapFuncs[window->bgConfig->bgs[window->bgLayer].type](window);
 }
 
-static void PutWindowToTilemapText(Window *window)
-{
+static void PutWindowToTilemapText(Window *window) {
     u32 x, y, tilemapRight, tilemapBottom, tile, idx, tilemapWidth;
     u16 *tilemap = window->bgConfig->bgs[window->bgLayer].tilemapBuffer;
 
@@ -1814,8 +1765,7 @@ static void PutWindowToTilemapText(Window *window)
     }
 }
 
-static void PutWindowToTilemapAffine(Window *window)
-{
+static void PutWindowToTilemapAffine(Window *window) {
     if (window->bgConfig->bgs[window->bgLayer].tilemapBuffer == NULL) {
         return;
     }
@@ -1824,7 +1774,7 @@ static void PutWindowToTilemapAffine(Window *window)
     u8 *tilemap;
 
     tilemapWidth = sScreenSizeToTilemapWidth[window->bgConfig->bgs[window->bgLayer].screenSize];
-    tilemap = (u8 *)(window->bgConfig->bgs[window->bgLayer].tilemapBuffer) + window->tilemapTop * tilemapWidth + window->tilemapLeft;
+    tilemap = (u8 *) (window->bgConfig->bgs[window->bgLayer].tilemapBuffer) + window->tilemapTop * tilemapWidth + window->tilemapLeft;
     tile = window->baseTile;
 
     for (y = 0; y < window->height; y++) {
@@ -1836,8 +1786,7 @@ static void PutWindowToTilemapAffine(Window *window)
     }
 }
 
-static void ClearWindowTilemapText(Window *window)
-{
+static void ClearWindowTilemapText(Window *window) {
     if (window->bgConfig->bgs[window->bgLayer].tilemapBuffer == NULL) {
         return;
     }
@@ -1857,14 +1806,13 @@ static void ClearWindowTilemapText(Window *window)
     }
 }
 
-static void ClearWindowTilemapAffine(Window *window)
-{
+static void ClearWindowTilemapAffine(Window *window) {
     if (window->bgConfig->bgs[window->bgLayer].tilemapBuffer == NULL) {
         return;
     }
 
     int x, y, tilemapWidth = sScreenSizeToTilemapWidth[window->bgConfig->bgs[window->bgLayer].screenSize];
-    u8 *tilemap = (u8 *)(window->bgConfig->bgs[window->bgLayer].tilemapBuffer) + window->tilemapTop * tilemapWidth + window->tilemapLeft;
+    u8 *tilemap = (u8 *) (window->bgConfig->bgs[window->bgLayer].tilemapBuffer) + window->tilemapTop * tilemapWidth + window->tilemapLeft;
 
     for (y = 0; y < window->height; y++) {
         for (x = 0; x < window->width; x++) {
@@ -1875,102 +1823,70 @@ static void ClearWindowTilemapAffine(Window *window)
     }
 }
 
-static void CopyWindowToVramText(Window *window)
-{
+static void CopyWindowToVramText(Window *window) {
     PutWindowToTilemapText(window);
     Window_LoadTiles(window);
-    Bg_CopyTilemapBufferRangeToVRAM(window->bgConfig,
-        window->bgLayer,
-        window->bgConfig->bgs[window->bgLayer].tilemapBuffer,
-        window->bgConfig->bgs[window->bgLayer].bufferSize,
-        window->bgConfig->bgs[window->bgLayer].baseTile);
+    Bg_CopyTilemapBufferRangeToVRAM(window->bgConfig, window->bgLayer, window->bgConfig->bgs[window->bgLayer].tilemapBuffer,
+                                    window->bgConfig->bgs[window->bgLayer].bufferSize, window->bgConfig->bgs[window->bgLayer].baseTile);
 }
 
-static void ScheduleCopyWindowToVramText(Window *window)
-{
+static void ScheduleCopyWindowToVramText(Window *window) {
     PutWindowToTilemapText(window);
     Bg_ScheduleTilemapTransfer(window->bgConfig, window->bgLayer);
     Window_LoadTiles(window);
 }
 
-static void CopyWindowToVramAffine(Window *window)
-{
+static void CopyWindowToVramAffine(Window *window) {
     PutWindowToTilemapAffine(window);
 
-    Bg_CopyTilemapBufferRangeToVRAM(window->bgConfig,
-        window->bgLayer,
-        window->bgConfig->bgs[window->bgLayer].tilemapBuffer,
-        window->bgConfig->bgs[window->bgLayer].bufferSize,
-        window->bgConfig->bgs[window->bgLayer].baseTile);
-    Bg_LoadTiles(window->bgConfig,
-        window->bgLayer,
-        window->pixels,
-        window->width * window->height * 0x40,
-        window->baseTile);
+    Bg_CopyTilemapBufferRangeToVRAM(window->bgConfig, window->bgLayer, window->bgConfig->bgs[window->bgLayer].tilemapBuffer,
+                                    window->bgConfig->bgs[window->bgLayer].bufferSize, window->bgConfig->bgs[window->bgLayer].baseTile);
+    Bg_LoadTiles(window->bgConfig, window->bgLayer, window->pixels, window->width * window->height * 0x40, window->baseTile);
 }
 
-static void ScheduleCopyWindowToVramAffine(Window *window)
-{
+static void ScheduleCopyWindowToVramAffine(Window *window) {
     PutWindowToTilemapAffine(window);
 
     Bg_ScheduleTilemapTransfer(window->bgConfig, window->bgLayer);
-    Bg_LoadTiles(window->bgConfig,
-        window->bgLayer,
-        window->pixels,
-        window->width * window->height * 0x40,
-        window->baseTile);
+    Bg_LoadTiles(window->bgConfig, window->bgLayer, window->pixels, window->width * window->height * 0x40, window->baseTile);
 }
 
-void Window_LoadTiles(Window *window)
-{
+void Window_LoadTiles(Window *window) {
     u32 size = window->width * window->height * window->bgConfig->bgs[window->bgLayer].tileSize;
     Bg_LoadTiles(window->bgConfig, window->bgLayer, window->pixels, size, window->baseTile);
 }
 
-void Window_ClearAndCopyToVRAM(Window *window)
-{
+void Window_ClearAndCopyToVRAM(Window *window) {
     sClearAndCopyWindowToVramFuncs[window->bgConfig->bgs[window->bgLayer].type](window);
 }
 
-void Window_ClearAndScheduleCopyToVRAM(Window *window)
-{
+void Window_ClearAndScheduleCopyToVRAM(Window *window) {
     sClearAndScheduleCopyWindowToVramFuncs[window->bgConfig->bgs[window->bgLayer].type](window);
 }
 
-static void ClearAndCopyWindowToVramText(Window *window)
-{
+static void ClearAndCopyWindowToVramText(Window *window) {
     ClearWindowTilemapText(window);
-    Bg_CopyTilemapBufferRangeToVRAM(window->bgConfig,
-        window->bgLayer,
-        window->bgConfig->bgs[window->bgLayer].tilemapBuffer,
-        window->bgConfig->bgs[window->bgLayer].bufferSize,
-        window->bgConfig->bgs[window->bgLayer].baseTile);
+    Bg_CopyTilemapBufferRangeToVRAM(window->bgConfig, window->bgLayer, window->bgConfig->bgs[window->bgLayer].tilemapBuffer,
+                                    window->bgConfig->bgs[window->bgLayer].bufferSize, window->bgConfig->bgs[window->bgLayer].baseTile);
 }
 
-static void ClearAndScheduleCopyWindowToVramText(Window *window)
-{
+static void ClearAndScheduleCopyWindowToVramText(Window *window) {
     ClearWindowTilemapText(window);
     Bg_ScheduleTilemapTransfer(window->bgConfig, window->bgLayer);
 }
 
-static void ClearAndCopyWindowToVramAffine(Window *window)
-{
+static void ClearAndCopyWindowToVramAffine(Window *window) {
     ClearWindowTilemapAffine(window);
-    Bg_CopyTilemapBufferRangeToVRAM(window->bgConfig,
-        window->bgLayer,
-        window->bgConfig->bgs[window->bgLayer].tilemapBuffer,
-        window->bgConfig->bgs[window->bgLayer].bufferSize,
-        window->bgConfig->bgs[window->bgLayer].baseTile);
+    Bg_CopyTilemapBufferRangeToVRAM(window->bgConfig, window->bgLayer, window->bgConfig->bgs[window->bgLayer].tilemapBuffer,
+                                    window->bgConfig->bgs[window->bgLayer].bufferSize, window->bgConfig->bgs[window->bgLayer].baseTile);
 }
 
-static void ClearAndScheduleCopyWindowToVramAffine(Window *window)
-{
+static void ClearAndScheduleCopyWindowToVramAffine(Window *window) {
     ClearWindowTilemapAffine(window);
     Bg_ScheduleTilemapTransfer(window->bgConfig, window->bgLayer);
 }
 
-void Window_FillTilemap(Window *window, u8 val)
-{
+void Window_FillTilemap(Window *window, u8 val) {
     if (window->bgConfig->bgs[window->bgLayer].tileSize == TILE_SIZE_4BPP) {
         val = (val << 4) | val;
     }
@@ -1981,13 +1897,12 @@ void Window_FillTilemap(Window *window, u8 val)
     MI_CpuFillFast(window->pixels, fill, size);
 }
 
-void Window_BlitBitmapRect(Window *window, void *src, u16 srcX, u16 srcY, u16 srcWidth, u16 srcHeight, u16 destX, u16 destY, u16 destWidth, u16 destHeight)
-{
+void Window_BlitBitmapRect(Window *window, void *src, u16 srcX, u16 srcY, u16 srcWidth, u16 srcHeight, u16 destX, u16 destY, u16 destWidth, u16 destHeight) {
     Window_BlitBitmapRectWithTransparency(window, src, srcX, srcY, srcWidth, srcHeight, destX, destY, destWidth, destHeight, 0);
 }
 
-void Window_BlitBitmapRectWithTransparency(Window *window, void *src, u16 srcX, u16 srcY, u16 srcWidth, u16 srcHeight, u16 destX, u16 destY, u16 destWidth, u16 destHeight, u16 transparent)
-{
+void Window_BlitBitmapRectWithTransparency(Window *window, void *src, u16 srcX, u16 srcY, u16 srcWidth, u16 srcHeight, u16 destX, u16 destY, u16 destWidth,
+                                           u16 destHeight, u16 transparent) {
     Bitmap bmpSrc, bmpDest;
 
     bmpSrc.pixels = src;
@@ -2005,8 +1920,7 @@ void Window_BlitBitmapRectWithTransparency(Window *window, void *src, u16 srcX, 
     }
 }
 
-void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width, u16 height)
-{
+void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width, u16 height) {
     Bitmap bmp;
 
     bmp.pixels = window->pixels;
@@ -2014,9 +1928,9 @@ void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width,
     bmp.height = window->height * 8;
 
     if (window->bgConfig->bgs[window->bgLayer].colorMode == GX_BG_COLORMODE_16) {
-        Bitmap_FillRect4bpp((const Bitmap *)&bmp, x, y, width, height, color);
+        Bitmap_FillRect4bpp((const Bitmap *) &bmp, x, y, width, height, color);
     } else {
-        Bitmap_FillRect8bpp((const Bitmap *)&bmp, x, y, width, height, color);
+        Bitmap_FillRect8bpp((const Bitmap *) &bmp, x, y, width, height, color);
     }
 }
 
@@ -2114,8 +2028,7 @@ void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width,
         }                                                                                                         \
     }
 
-void Window_CopyGlyph(Window *window, const u8 *glyphPixels, u16 srcWidth, u16 srcHeight, u16 destX, u16 destY, u16 table)
-{
+void Window_CopyGlyph(Window *window, const u8 *glyphPixels, u16 srcWidth, u16 srcHeight, u16 destX, u16 destY, u16 table) {
     u8 *windowPixels = window->pixels;
     u16 destWidth = window->width * 8, destHeight = window->height * 8;
     int srcRight, srcBottom;
@@ -2142,57 +2055,56 @@ void Window_CopyGlyph(Window *window, const u8 *glyphPixels, u16 srcWidth, u16 s
 
     if (window->colorMode == BG_COLOR_MODE_4BPP) {
         switch (glyphSizeParam) {
-        case 0: // 1x1
-            CopyGlyph4bpp(glyphPixels, 0, 0, srcRight, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            return;
+            case 0: // 1x1
+                CopyGlyph4bpp(glyphPixels, 0, 0, srcRight, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                return;
 
-        case 1: // 2x1
-            CopyGlyph4bpp(glyphPixels, 0, 0, 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            CopyGlyph4bpp(glyphPixels, 8, 0, srcRight - 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            return;
+            case 1: // 2x1
+                CopyGlyph4bpp(glyphPixels, 0, 0, 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                CopyGlyph4bpp(glyphPixels, 8, 0, srcRight - 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                return;
 
-        case 2: // 1x2
-            CopyGlyph4bpp(glyphPixels, 0, 0, srcRight, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            CopyGlyph4bpp(glyphPixels, 0, 8, srcRight, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            return;
+            case 2: // 1x2
+                CopyGlyph4bpp(glyphPixels, 0, 0, srcRight, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                CopyGlyph4bpp(glyphPixels, 0, 8, srcRight, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                return;
 
-        case 3: // 2x2
-            CopyGlyph4bpp(glyphPixels, 0, 0, 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            CopyGlyph4bpp(glyphPixels, 8, 0, srcRight - 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            CopyGlyph4bpp(glyphPixels, 0, 8, 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            CopyGlyph4bpp(glyphPixels, 8, 8, srcRight - 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            return;
+            case 3: // 2x2
+                CopyGlyph4bpp(glyphPixels, 0, 0, 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                CopyGlyph4bpp(glyphPixels, 8, 0, srcRight - 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                CopyGlyph4bpp(glyphPixels, 0, 8, 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                CopyGlyph4bpp(glyphPixels, 8, 8, srcRight - 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                return;
         }
     } else {
         u8 *convertedSrc = Convert4bppTo8bpp(glyphPixels, srcWidth * 4 * srcHeight * 8, window->palette, window->bgConfig->heapID);
         switch (glyphSizeParam) {
-        case 0: // 1x1
-            CopyGlyph8bpp(convertedSrc, 0, 0, srcRight, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            break;
+            case 0: // 1x1
+                CopyGlyph8bpp(convertedSrc, 0, 0, srcRight, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                break;
 
-        case 1: // 2x1
-            CopyGlyph8bpp(convertedSrc, 0, 0, 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            CopyGlyph8bpp(convertedSrc, 8, 0, srcRight - 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            break;
+            case 1: // 2x1
+                CopyGlyph8bpp(convertedSrc, 0, 0, 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                CopyGlyph8bpp(convertedSrc, 8, 0, srcRight - 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                break;
 
-        case 2: // 1x2
-            CopyGlyph8bpp(convertedSrc, 0, 0, srcRight, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            CopyGlyph8bpp(convertedSrc, 0, 8, srcRight, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            break;
+            case 2: // 1x2
+                CopyGlyph8bpp(convertedSrc, 0, 0, srcRight, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                CopyGlyph8bpp(convertedSrc, 0, 8, srcRight, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                break;
 
-        case 3: // 2x2
-            CopyGlyph8bpp(convertedSrc, 0, 0, 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            CopyGlyph8bpp(convertedSrc, 8, 0, srcRight - 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            CopyGlyph8bpp(convertedSrc, 0, 8, 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            CopyGlyph8bpp(convertedSrc, 8, 8, srcRight - 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-            break;
+            case 3: // 2x2
+                CopyGlyph8bpp(convertedSrc, 0, 0, 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                CopyGlyph8bpp(convertedSrc, 8, 0, srcRight - 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                CopyGlyph8bpp(convertedSrc, 0, 8, 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                CopyGlyph8bpp(convertedSrc, 8, 8, srcRight - 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+                break;
         }
         Heap_Free(convertedSrc);
     }
 }
 
-void Window_Scroll(Window *window, u8 direction, u8 distance, u8 fillVal)
-{
+void Window_Scroll(Window *window, u8 direction, u8 distance, u8 fillVal) {
     if (window->bgConfig->bgs[window->bgLayer].colorMode == GX_BG_COLORMODE_16) {
         ScrollWindow4bpp(window, direction, distance, fillVal);
     } else {
@@ -2200,8 +2112,7 @@ void Window_Scroll(Window *window, u8 direction, u8 distance, u8 fillVal)
     }
 }
 
-static void ScrollWindow4bpp(Window *window, u8 direction, u8 distance, u8 fillVal)
-{
+static void ScrollWindow4bpp(Window *window, u8 direction, u8 distance, u8 fillVal) {
     u8 *pixels = window->pixels;
     int y0, y1, y2;
     int fill = (fillVal << 24) | (fillVal << 16) | (fillVal << 8) | (fillVal << 0);
@@ -2210,55 +2121,54 @@ static void ScrollWindow4bpp(Window *window, u8 direction, u8 distance, u8 fillV
     int i, j;
 
     switch (direction) {
-    case SCROLL_DIRECTION_UP:
-        for (i = 0; i < size; i += TILE_SIZE_4BPP) {
-            y0 = distance;
+        case SCROLL_DIRECTION_UP:
+            for (i = 0; i < size; i += TILE_SIZE_4BPP) {
+                y0 = distance;
 
-            for (j = 0; j < 8; j++) {
-                y1 = i + (j << 2);
-                y2 = i + (((width * (y0 & ~7)) | (y0 & 7)) << 2);
+                for (j = 0; j < 8; j++) {
+                    y1 = i + (j << 2);
+                    y2 = i + (((width * (y0 & ~7)) | (y0 & 7)) << 2);
 
-                if (y2 < size) {
-                    *(u32 *)(pixels + y1) = *(u32 *)(pixels + y2);
-                } else {
-                    *(u32 *)(pixels + y1) = fill;
+                    if (y2 < size) {
+                        *(u32 *) (pixels + y1) = *(u32 *) (pixels + y2);
+                    } else {
+                        *(u32 *) (pixels + y1) = fill;
+                    }
+
+                    y0++;
                 }
-
-                y0++;
             }
-        }
-        break;
+            break;
 
-    case SCROLL_DIRECTION_DOWN:
-        pixels += size - 4;
-        for (i = 0; i < size; i += TILE_SIZE_4BPP) {
-            y0 = distance;
+        case SCROLL_DIRECTION_DOWN:
+            pixels += size - 4;
+            for (i = 0; i < size; i += TILE_SIZE_4BPP) {
+                y0 = distance;
 
-            for (j = 0; j < 8; j++) {
-                y1 = i + (j << 2);
-                y2 = i + (((width * (y0 & ~7)) | (y0 & 7)) << 2);
+                for (j = 0; j < 8; j++) {
+                    y1 = i + (j << 2);
+                    y2 = i + (((width * (y0 & ~7)) | (y0 & 7)) << 2);
 
-                if (y2 < size) {
-                    *(u32 *)(pixels - y1) = *(u32 *)(pixels - y2);
-                } else {
-                    *(u32 *)(pixels - y1) = fill;
+                    if (y2 < size) {
+                        *(u32 *) (pixels - y1) = *(u32 *) (pixels - y2);
+                    } else {
+                        *(u32 *) (pixels - y1) = fill;
+                    }
+
+                    y0++;
                 }
-
-                y0++;
             }
-        }
-        break;
+            break;
 
-    case SCROLL_DIRECTION_LEFT:
-        break;
+        case SCROLL_DIRECTION_LEFT:
+            break;
 
-    case SCROLL_DIRECTION_RIGHT:
-        break;
+        case SCROLL_DIRECTION_RIGHT:
+            break;
     }
 }
 
-static void ScrollWindow8bpp(Window *window, u8 direction, u8 distance, u8 fillVal)
-{
+static void ScrollWindow8bpp(Window *window, u8 direction, u8 distance, u8 fillVal) {
     u8 *pixels = window->pixels;
     int y0, y1, y2;
     int fill = (fillVal << 24) | (fillVal << 16) | (fillVal << 8) | fillVal;
@@ -2267,123 +2177,112 @@ static void ScrollWindow8bpp(Window *window, u8 direction, u8 distance, u8 fillV
     int i, j;
 
     switch (direction) {
-    case SCROLL_DIRECTION_UP:
-        for (i = 0; i < size; i += TILE_SIZE_8BPP) {
-            y0 = distance;
+        case SCROLL_DIRECTION_UP:
+            for (i = 0; i < size; i += TILE_SIZE_8BPP) {
+                y0 = distance;
 
-            for (j = 0; j < 8; j++) {
-                y1 = i + (j << 3);
-                y2 = i + (((width * (y0 & ~7)) | (y0 & 7)) << 3);
+                for (j = 0; j < 8; j++) {
+                    y1 = i + (j << 3);
+                    y2 = i + (((width * (y0 & ~7)) | (y0 & 7)) << 3);
 
-                if (y2 < size) {
-                    *(u32 *)(pixels + y1) = *(u32 *)(pixels + y2);
-                } else {
-                    *(u32 *)(pixels + y1) = fill;
+                    if (y2 < size) {
+                        *(u32 *) (pixels + y1) = *(u32 *) (pixels + y2);
+                    } else {
+                        *(u32 *) (pixels + y1) = fill;
+                    }
+
+                    y1 += 4;
+                    y2 += 4;
+
+                    if (y2 < size + 4) {
+                        *(u32 *) (pixels + y1) = *(u32 *) (pixels + y2);
+                    } else {
+                        *(u32 *) (pixels + y1) = fill;
+                    }
+
+                    y0++;
                 }
-
-                y1 += 4;
-                y2 += 4;
-
-                if (y2 < size + 4) {
-                    *(u32 *)(pixels + y1) = *(u32 *)(pixels + y2);
-                } else {
-                    *(u32 *)(pixels + y1) = fill;
-                }
-
-                y0++;
             }
-        }
-        break;
+            break;
 
-    case SCROLL_DIRECTION_DOWN:
-        pixels += (size - 8);
-        for (i = 0; i < size; i += TILE_SIZE_8BPP) {
-            y0 = distance;
+        case SCROLL_DIRECTION_DOWN:
+            pixels += (size - 8);
+            for (i = 0; i < size; i += TILE_SIZE_8BPP) {
+                y0 = distance;
 
-            for (j = 0; j < 8; j++) {
-                y1 = i + (j << 3);
-                y2 = i + (((width * (y0 & ~7)) | (y0 & 7)) << 3);
+                for (j = 0; j < 8; j++) {
+                    y1 = i + (j << 3);
+                    y2 = i + (((width * (y0 & ~7)) | (y0 & 7)) << 3);
 
-                if (y2 < size) {
-                    *(u32 *)(pixels - y1) = *(u32 *)(pixels - y2);
-                } else {
-                    *(u32 *)(pixels - y1) = fill;
+                    if (y2 < size) {
+                        *(u32 *) (pixels - y1) = *(u32 *) (pixels - y2);
+                    } else {
+                        *(u32 *) (pixels - y1) = fill;
+                    }
+
+                    y1 -= 4;
+                    y2 -= 4;
+
+                    if (y2 < size - 4) {
+                        *(u32 *) (pixels - y1) = *(u32 *) (pixels - y2);
+                    } else {
+                        *(u32 *) (pixels - y1) = fill;
+                    }
+
+                    y0++;
                 }
-
-                y1 -= 4;
-                y2 -= 4;
-
-                if (y2 < size - 4) {
-                    *(u32 *)(pixels - y1) = *(u32 *)(pixels - y2);
-                } else {
-                    *(u32 *)(pixels - y1) = fill;
-                }
-
-                y0++;
             }
-        }
-        break;
+            break;
 
-    case SCROLL_DIRECTION_LEFT:
-        break;
+        case SCROLL_DIRECTION_LEFT:
+            break;
 
-    case SCROLL_DIRECTION_RIGHT:
-        break;
+        case SCROLL_DIRECTION_RIGHT:
+            break;
     }
 }
 
-BgConfig *Window_GetBgConfig(Window *window)
-{
+BgConfig *Window_GetBgConfig(Window *window) {
     return window->bgConfig;
 }
 
-u8 Window_GetBgLayer(Window *window)
-{
+u8 Window_GetBgLayer(Window *window) {
     return window->bgLayer;
 }
 
-u8 Window_GetWidth(Window *window)
-{
+u8 Window_GetWidth(Window *window) {
     return window->width;
 }
 
-u8 Window_GetHeight(Window *window)
-{
+u8 Window_GetHeight(Window *window) {
     return window->height;
 }
 
-u8 Window_GetXPos(Window *window)
-{
+u8 Window_GetXPos(Window *window) {
     return window->tilemapLeft;
 }
 
-u8 Window_GetYPos(Window *window)
-{
+u8 Window_GetYPos(Window *window) {
     return window->tilemapTop;
 }
 
-u16 Window_GetBaseTile(Window *window)
-{
+u16 Window_GetBaseTile(Window *window) {
     return window->baseTile;
 }
 
-void Window_SetXPos(Window *window, u8 x)
-{
+void Window_SetXPos(Window *window, u8 x) {
     window->tilemapLeft = x;
 }
 
-void Window_SetYPos(Window *window, u8 y)
-{
+void Window_SetYPos(Window *window, u8 y) {
     window->tilemapTop = y;
 }
 
-void Window_SetPalette(Window *window, u8 palette)
-{
+void Window_SetPalette(Window *window, u8 palette) {
     window->palette = palette;
 }
 
-void Bg_RunScheduledUpdates(BgConfig *bgConfig)
-{
+void Bg_RunScheduledUpdates(BgConfig *bgConfig) {
     RunScheduledScrolls(bgConfig);
     RunScheduledTilemapTransfers(bgConfig);
 
@@ -2391,48 +2290,53 @@ void Bg_RunScheduledUpdates(BgConfig *bgConfig)
     bgConfig->bufferTransferScheduled = FALSE;
 }
 
-static void RunScheduledTilemapTransfers(BgConfig *bgConfig)
-{
+static void RunScheduledTilemapTransfers(BgConfig *bgConfig) {
     if ((bgConfig->bufferTransferScheduled & (1 << BG_LAYER_MAIN_0)) != 0) {
-        LoadBgVRAMScr(BG_LAYER_MAIN_0, bgConfig->bgs[BG_LAYER_MAIN_0].tilemapBuffer, bgConfig->bgs[BG_LAYER_MAIN_0].baseTile * 0x2, bgConfig->bgs[BG_LAYER_MAIN_0].bufferSize);
+        LoadBgVRAMScr(BG_LAYER_MAIN_0, bgConfig->bgs[BG_LAYER_MAIN_0].tilemapBuffer, bgConfig->bgs[BG_LAYER_MAIN_0].baseTile * 0x2,
+                      bgConfig->bgs[BG_LAYER_MAIN_0].bufferSize);
     }
 
     if ((bgConfig->bufferTransferScheduled & (1 << BG_LAYER_MAIN_1)) != 0) {
-        LoadBgVRAMScr(BG_LAYER_MAIN_1, bgConfig->bgs[BG_LAYER_MAIN_1].tilemapBuffer, bgConfig->bgs[BG_LAYER_MAIN_1].baseTile * 0x2, bgConfig->bgs[BG_LAYER_MAIN_1].bufferSize);
+        LoadBgVRAMScr(BG_LAYER_MAIN_1, bgConfig->bgs[BG_LAYER_MAIN_1].tilemapBuffer, bgConfig->bgs[BG_LAYER_MAIN_1].baseTile * 0x2,
+                      bgConfig->bgs[BG_LAYER_MAIN_1].bufferSize);
     }
 
     if ((bgConfig->bufferTransferScheduled & (1 << BG_LAYER_MAIN_2)) != 0) {
-        LoadBgVRAMScr(BG_LAYER_MAIN_2, bgConfig->bgs[BG_LAYER_MAIN_2].tilemapBuffer, bgConfig->bgs[BG_LAYER_MAIN_2].baseTile * 0x2, bgConfig->bgs[BG_LAYER_MAIN_2].bufferSize);
+        LoadBgVRAMScr(BG_LAYER_MAIN_2, bgConfig->bgs[BG_LAYER_MAIN_2].tilemapBuffer, bgConfig->bgs[BG_LAYER_MAIN_2].baseTile * 0x2,
+                      bgConfig->bgs[BG_LAYER_MAIN_2].bufferSize);
     }
 
     if ((bgConfig->bufferTransferScheduled & (1 << BG_LAYER_MAIN_3)) != 0) {
-        LoadBgVRAMScr(BG_LAYER_MAIN_3, bgConfig->bgs[BG_LAYER_MAIN_3].tilemapBuffer, bgConfig->bgs[BG_LAYER_MAIN_3].baseTile * 0x2, bgConfig->bgs[BG_LAYER_MAIN_3].bufferSize);
+        LoadBgVRAMScr(BG_LAYER_MAIN_3, bgConfig->bgs[BG_LAYER_MAIN_3].tilemapBuffer, bgConfig->bgs[BG_LAYER_MAIN_3].baseTile * 0x2,
+                      bgConfig->bgs[BG_LAYER_MAIN_3].bufferSize);
     }
 
     if ((bgConfig->bufferTransferScheduled & (1 << BG_LAYER_SUB_0)) != 0) {
-        LoadBgVRAMScr(BG_LAYER_SUB_0, bgConfig->bgs[BG_LAYER_SUB_0].tilemapBuffer, bgConfig->bgs[BG_LAYER_SUB_0].baseTile * 0x2, bgConfig->bgs[BG_LAYER_SUB_0].bufferSize);
+        LoadBgVRAMScr(BG_LAYER_SUB_0, bgConfig->bgs[BG_LAYER_SUB_0].tilemapBuffer, bgConfig->bgs[BG_LAYER_SUB_0].baseTile * 0x2,
+                      bgConfig->bgs[BG_LAYER_SUB_0].bufferSize);
     }
 
     if ((bgConfig->bufferTransferScheduled & (1 << BG_LAYER_SUB_1)) != 0) {
-        LoadBgVRAMScr(BG_LAYER_SUB_1, bgConfig->bgs[BG_LAYER_SUB_1].tilemapBuffer, bgConfig->bgs[BG_LAYER_SUB_1].baseTile * 0x2, bgConfig->bgs[BG_LAYER_SUB_1].bufferSize);
+        LoadBgVRAMScr(BG_LAYER_SUB_1, bgConfig->bgs[BG_LAYER_SUB_1].tilemapBuffer, bgConfig->bgs[BG_LAYER_SUB_1].baseTile * 0x2,
+                      bgConfig->bgs[BG_LAYER_SUB_1].bufferSize);
     }
 
     if ((bgConfig->bufferTransferScheduled & (1 << BG_LAYER_SUB_2)) != 0) {
-        LoadBgVRAMScr(BG_LAYER_SUB_2, bgConfig->bgs[BG_LAYER_SUB_2].tilemapBuffer, bgConfig->bgs[BG_LAYER_SUB_2].baseTile * 0x2, bgConfig->bgs[BG_LAYER_SUB_2].bufferSize);
+        LoadBgVRAMScr(BG_LAYER_SUB_2, bgConfig->bgs[BG_LAYER_SUB_2].tilemapBuffer, bgConfig->bgs[BG_LAYER_SUB_2].baseTile * 0x2,
+                      bgConfig->bgs[BG_LAYER_SUB_2].bufferSize);
     }
 
     if ((bgConfig->bufferTransferScheduled & (1 << BG_LAYER_SUB_3)) != 0) {
-        LoadBgVRAMScr(BG_LAYER_SUB_3, bgConfig->bgs[BG_LAYER_SUB_3].tilemapBuffer, bgConfig->bgs[BG_LAYER_SUB_3].baseTile * 0x2, bgConfig->bgs[BG_LAYER_SUB_3].bufferSize);
+        LoadBgVRAMScr(BG_LAYER_SUB_3, bgConfig->bgs[BG_LAYER_SUB_3].tilemapBuffer, bgConfig->bgs[BG_LAYER_SUB_3].baseTile * 0x2,
+                      bgConfig->bgs[BG_LAYER_SUB_3].bufferSize);
     }
 }
 
-void Bg_ScheduleTilemapTransfer(BgConfig *bgConfig, u8 bgLayer)
-{
+void Bg_ScheduleTilemapTransfer(BgConfig *bgConfig, u8 bgLayer) {
     bgConfig->bufferTransferScheduled |= (1 << bgLayer);
 }
 
-static void RunScheduledScrolls(BgConfig *bgConfig)
-{
+static void RunScheduledScrolls(BgConfig *bgConfig) {
     if ((bgConfig->scrollScheduled & (1 << BG_LAYER_MAIN_0)) != 0) {
         G2_SetBG0Offset(bgConfig->bgs[BG_LAYER_MAIN_0].xOffset, bgConfig->bgs[BG_LAYER_MAIN_0].yOffset);
     }
@@ -2446,8 +2350,10 @@ static void RunScheduledScrolls(BgConfig *bgConfig)
             G2_SetBG2Offset(bgConfig->bgs[BG_LAYER_MAIN_2].xOffset, bgConfig->bgs[BG_LAYER_MAIN_2].yOffset);
         } else {
             MtxFx22 mtx;
-            CreateAffineTransformationMatrix(&mtx, bgConfig->bgs[BG_LAYER_MAIN_2].rotation, bgConfig->bgs[BG_LAYER_MAIN_2].xScale, bgConfig->bgs[BG_LAYER_MAIN_2].yScale, AFFINE_MODE_MAX_360);
-            G2_SetBG2Affine(&mtx, bgConfig->bgs[BG_LAYER_MAIN_2].xCenter, bgConfig->bgs[BG_LAYER_MAIN_2].yCenter, bgConfig->bgs[BG_LAYER_MAIN_2].xOffset, bgConfig->bgs[BG_LAYER_MAIN_2].yOffset);
+            CreateAffineTransformationMatrix(&mtx, bgConfig->bgs[BG_LAYER_MAIN_2].rotation, bgConfig->bgs[BG_LAYER_MAIN_2].xScale,
+                                             bgConfig->bgs[BG_LAYER_MAIN_2].yScale, AFFINE_MODE_MAX_360);
+            G2_SetBG2Affine(&mtx, bgConfig->bgs[BG_LAYER_MAIN_2].xCenter, bgConfig->bgs[BG_LAYER_MAIN_2].yCenter, bgConfig->bgs[BG_LAYER_MAIN_2].xOffset,
+                            bgConfig->bgs[BG_LAYER_MAIN_2].yOffset);
         }
     }
 
@@ -2456,8 +2362,10 @@ static void RunScheduledScrolls(BgConfig *bgConfig)
             G2_SetBG3Offset(bgConfig->bgs[BG_LAYER_MAIN_3].xOffset, bgConfig->bgs[BG_LAYER_MAIN_3].yOffset);
         } else {
             MtxFx22 mtx;
-            CreateAffineTransformationMatrix(&mtx, bgConfig->bgs[BG_LAYER_MAIN_3].rotation, bgConfig->bgs[BG_LAYER_MAIN_3].xScale, bgConfig->bgs[BG_LAYER_MAIN_3].yScale, AFFINE_MODE_MAX_360);
-            G2_SetBG3Affine(&mtx, bgConfig->bgs[BG_LAYER_MAIN_3].xCenter, bgConfig->bgs[BG_LAYER_MAIN_3].yCenter, bgConfig->bgs[BG_LAYER_MAIN_3].xOffset, bgConfig->bgs[BG_LAYER_MAIN_3].yOffset);
+            CreateAffineTransformationMatrix(&mtx, bgConfig->bgs[BG_LAYER_MAIN_3].rotation, bgConfig->bgs[BG_LAYER_MAIN_3].xScale,
+                                             bgConfig->bgs[BG_LAYER_MAIN_3].yScale, AFFINE_MODE_MAX_360);
+            G2_SetBG3Affine(&mtx, bgConfig->bgs[BG_LAYER_MAIN_3].xCenter, bgConfig->bgs[BG_LAYER_MAIN_3].yCenter, bgConfig->bgs[BG_LAYER_MAIN_3].xOffset,
+                            bgConfig->bgs[BG_LAYER_MAIN_3].yOffset);
         }
     }
 
@@ -2474,8 +2382,10 @@ static void RunScheduledScrolls(BgConfig *bgConfig)
             G2S_SetBG2Offset(bgConfig->bgs[BG_LAYER_SUB_2].xOffset, bgConfig->bgs[BG_LAYER_SUB_2].yOffset);
         } else {
             MtxFx22 mtx;
-            CreateAffineTransformationMatrix(&mtx, bgConfig->bgs[BG_LAYER_SUB_2].rotation, bgConfig->bgs[BG_LAYER_SUB_2].xScale, bgConfig->bgs[BG_LAYER_SUB_2].yScale, AFFINE_MODE_MAX_360);
-            G2S_SetBG2Affine(&mtx, bgConfig->bgs[BG_LAYER_SUB_2].xCenter, bgConfig->bgs[BG_LAYER_SUB_2].yCenter, bgConfig->bgs[BG_LAYER_SUB_2].xOffset, bgConfig->bgs[BG_LAYER_SUB_2].yOffset);
+            CreateAffineTransformationMatrix(&mtx, bgConfig->bgs[BG_LAYER_SUB_2].rotation, bgConfig->bgs[BG_LAYER_SUB_2].xScale,
+                                             bgConfig->bgs[BG_LAYER_SUB_2].yScale, AFFINE_MODE_MAX_360);
+            G2S_SetBG2Affine(&mtx, bgConfig->bgs[BG_LAYER_SUB_2].xCenter, bgConfig->bgs[BG_LAYER_SUB_2].yCenter, bgConfig->bgs[BG_LAYER_SUB_2].xOffset,
+                             bgConfig->bgs[BG_LAYER_SUB_2].yOffset);
         }
     }
 
@@ -2484,122 +2394,116 @@ static void RunScheduledScrolls(BgConfig *bgConfig)
             G2S_SetBG3Offset(bgConfig->bgs[BG_LAYER_SUB_3].xOffset, bgConfig->bgs[BG_LAYER_SUB_3].yOffset);
         } else {
             MtxFx22 mtx;
-            CreateAffineTransformationMatrix(&mtx, bgConfig->bgs[BG_LAYER_SUB_3].rotation, bgConfig->bgs[BG_LAYER_SUB_3].xScale, bgConfig->bgs[BG_LAYER_SUB_3].yScale, AFFINE_MODE_MAX_360);
-            G2S_SetBG3Affine(&mtx, bgConfig->bgs[BG_LAYER_SUB_3].xCenter, bgConfig->bgs[BG_LAYER_SUB_3].yCenter, bgConfig->bgs[BG_LAYER_SUB_3].xOffset, bgConfig->bgs[BG_LAYER_SUB_3].yOffset);
+            CreateAffineTransformationMatrix(&mtx, bgConfig->bgs[BG_LAYER_SUB_3].rotation, bgConfig->bgs[BG_LAYER_SUB_3].xScale,
+                                             bgConfig->bgs[BG_LAYER_SUB_3].yScale, AFFINE_MODE_MAX_360);
+            G2S_SetBG3Affine(&mtx, bgConfig->bgs[BG_LAYER_SUB_3].xCenter, bgConfig->bgs[BG_LAYER_SUB_3].yCenter, bgConfig->bgs[BG_LAYER_SUB_3].xOffset,
+                             bgConfig->bgs[BG_LAYER_SUB_3].yOffset);
         }
     }
 }
 
-void Bg_ScheduleScroll(BgConfig *bgConfig, u8 bgLayer, u8 bgUpdateOffsetOp, int val)
-{
+void Bg_ScheduleScroll(BgConfig *bgConfig, u8 bgLayer, u8 bgUpdateOffsetOp, int val) {
     UpdateBgOffsetWithVal(&bgConfig->bgs[bgLayer], bgUpdateOffsetOp, val);
     bgConfig->scrollScheduled |= (1 << bgLayer);
 }
 
-void Bg_ScheduleAffineRotation(BgConfig *bgConfig, u8 bgLayer, u8 bgAffineUpdateOp, u16 val)
-{
+void Bg_ScheduleAffineRotation(BgConfig *bgConfig, u8 bgLayer, u8 bgAffineUpdateOp, u16 val) {
     UpdateBgRotationWithVal(&bgConfig->bgs[bgLayer], bgAffineUpdateOp, val);
     bgConfig->scrollScheduled |= (1 << bgLayer);
 }
 
-static void UpdateBgRotationWithVal(Background *bg, enum BgAffineUpdateOp op, u16 val)
-{
+static void UpdateBgRotationWithVal(Background *bg, enum BgAffineUpdateOp op, u16 val) {
     switch (op) {
-    case BG_AFFINE_UPDATE_SET_ROTATION:
-        bg->rotation = val;
-        break;
+        case BG_AFFINE_UPDATE_SET_ROTATION:
+            bg->rotation = val;
+            break;
 
-    case BG_AFFINE_UPDATE_ADD_ROTATION:
-        bg->rotation += val;
-        break;
+        case BG_AFFINE_UPDATE_ADD_ROTATION:
+            bg->rotation += val;
+            break;
 
-    case BG_AFFINE_UPDATE_SUB_ROTATION:
-        bg->rotation -= val;
-        break;
+        case BG_AFFINE_UPDATE_SUB_ROTATION:
+            bg->rotation -= val;
+            break;
 
-    default:
-        break;
+        default:
+            break;
     }
 }
 
-void Bg_ScheduleAffineScale(BgConfig *bgConfig, u8 bgLayer, u8 bgAffineUpdateOp, fx32 val)
-{
+void Bg_ScheduleAffineScale(BgConfig *bgConfig, u8 bgLayer, u8 bgAffineUpdateOp, fx32 val) {
     UpdateBgAffineScaleWithVal(&bgConfig->bgs[bgLayer], bgAffineUpdateOp, val);
     bgConfig->scrollScheduled |= (1 << bgLayer);
 }
 
-static void UpdateBgAffineScaleWithVal(Background *bg, enum BgAffineUpdateOp op, fx32 val)
-{
+static void UpdateBgAffineScaleWithVal(Background *bg, enum BgAffineUpdateOp op, fx32 val) {
     switch (op) {
-    case BG_AFFINE_UPDATE_SET_X_SCALE:
-        bg->xScale = val;
-        break;
+        case BG_AFFINE_UPDATE_SET_X_SCALE:
+            bg->xScale = val;
+            break;
 
-    case BG_AFFINE_UPDATE_ADD_X_SCALE:
-        bg->xScale += val;
-        break;
+        case BG_AFFINE_UPDATE_ADD_X_SCALE:
+            bg->xScale += val;
+            break;
 
-    case BG_AFFINE_UPDATE_SUB_X_SCALE:
-        bg->xScale -= val;
-        break;
+        case BG_AFFINE_UPDATE_SUB_X_SCALE:
+            bg->xScale -= val;
+            break;
 
-    case BG_AFFINE_UPDATE_SET_Y_SCALE:
-        bg->yScale = val;
-        break;
+        case BG_AFFINE_UPDATE_SET_Y_SCALE:
+            bg->yScale = val;
+            break;
 
-    case BG_AFFINE_UPDATE_ADD_Y_SCALE:
-        bg->yScale += val;
-        break;
+        case BG_AFFINE_UPDATE_ADD_Y_SCALE:
+            bg->yScale += val;
+            break;
 
-    case BG_AFFINE_UPDATE_SUB_Y_SCALE:
-        bg->yScale -= val;
-        break;
+        case BG_AFFINE_UPDATE_SUB_Y_SCALE:
+            bg->yScale -= val;
+            break;
 
-    default:
-        break;
+        default:
+            break;
     }
 }
 
-void Bg_ScheduleAffineRotationCenter(BgConfig *bgConfig, u8 bgLayer, u8 bgAffineUpdateOp, int val)
-{
+void Bg_ScheduleAffineRotationCenter(BgConfig *bgConfig, u8 bgLayer, u8 bgAffineUpdateOp, int val) {
     UpdateBgAffineRotationCenterWithVal(&bgConfig->bgs[bgLayer], bgAffineUpdateOp, val);
     bgConfig->scrollScheduled |= (1 << bgLayer);
 }
 
-static void UpdateBgAffineRotationCenterWithVal(Background *bg, enum BgAffineUpdateOp op, int val)
-{
+static void UpdateBgAffineRotationCenterWithVal(Background *bg, enum BgAffineUpdateOp op, int val) {
     switch (op) {
-    case BG_AFFINE_UPDATE_SET_X_CENTER:
-        bg->xCenter = val;
-        break;
+        case BG_AFFINE_UPDATE_SET_X_CENTER:
+            bg->xCenter = val;
+            break;
 
-    case BG_AFFINE_UPDATE_ADD_X_CENTER:
-        bg->xCenter += val;
-        break;
+        case BG_AFFINE_UPDATE_ADD_X_CENTER:
+            bg->xCenter += val;
+            break;
 
-    case BG_AFFINE_UPDATE_SUB_X_CENTER:
-        bg->xCenter -= val;
-        break;
+        case BG_AFFINE_UPDATE_SUB_X_CENTER:
+            bg->xCenter -= val;
+            break;
 
-    case BG_AFFINE_UPDATE_SET_Y_CENTER:
-        bg->yCenter = val;
-        break;
+        case BG_AFFINE_UPDATE_SET_Y_CENTER:
+            bg->yCenter = val;
+            break;
 
-    case BG_AFFINE_UPDATE_ADD_Y_CENTER:
-        bg->yCenter += val;
-        break;
+        case BG_AFFINE_UPDATE_ADD_Y_CENTER:
+            bg->yCenter += val;
+            break;
 
-    case BG_AFFINE_UPDATE_SUB_Y_CENTER:
-        bg->yCenter -= val;
-        break;
+        case BG_AFFINE_UPDATE_SUB_Y_CENTER:
+            bg->yCenter -= val;
+            break;
 
-    default:
-        break;
+        default:
+            break;
     }
 }
 
-u8 Bg_DoesPixelAtXYMatchVal(BgConfig *bgConfig, u8 bgLayer, u16 x, u16 y, u16 *src)
-{
+u8 Bg_DoesPixelAtXYMatchVal(BgConfig *bgConfig, u8 bgLayer, u16 x, u16 y, u16 *src) {
     u8 *charPtr;
     u16 tilemapIndex;
     u8 xPixelOffset, yPixelOffset;
@@ -2654,7 +2558,7 @@ u8 Bg_DoesPixelAtXYMatchVal(BgConfig *bgConfig, u8 bgLayer, u16 x, u16 y, u16 *s
                 break;
             }
 
-            if (pixelVal == (u8)*src) {
+            if (pixelVal == (u8) *src) {
                 return TRUE;
             }
         }
@@ -2663,8 +2567,7 @@ u8 Bg_DoesPixelAtXYMatchVal(BgConfig *bgConfig, u8 bgLayer, u16 x, u16 y, u16 *s
     return FALSE;
 }
 
-static void ApplyFlipFlagsToTile(BgConfig *bgConfig, u8 flags, u8 *tile)
-{
+static void ApplyFlipFlagsToTile(BgConfig *bgConfig, u8 flags, u8 *tile) {
     if (flags == 0) {
         return;
     }

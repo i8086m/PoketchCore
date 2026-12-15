@@ -16,19 +16,33 @@ enum PatchShakeType {
 };
 
 void RadarChain_Free(RadarChain *chain);
+
 void RadarChain_Clear(RadarChain *chain);
+
 BOOL RadarSpawnPatches(FieldSystem *fieldSystem, const int param1, const int param2, RadarChain *chain);
+
 void SetupGrassPatches(FieldSystem *fieldSystem, const int param1, RadarChain *chain);
+
 void FieldSystem_CreateShakingRadarPatches(FieldSystem *fieldSystem, RadarChain *chain);
+
 BOOL sub_02069690(RadarChain *chain);
+
 int PokeRadar_ShouldDoRadarEncounter(const int param0, const int param1, FieldSystem *fieldSystem, RadarChain *chain, int *param4, BOOL *param5, BOOL *param6);
+
 void SetRadarMon(RadarChain *chain, const int species, const int level);
+
 void GetRadarMon(RadarChain *chain, int *species, int *level);
+
 const BOOL sub_02069798(const RadarChain *chain);
+
 void PokeRadar_ClearIfAllOutOfView(FieldSystem *fieldSystem);
+
 BOOL GetRadarChainActive(const RadarChain *chain);
+
 void RadarChain_Increment(FieldSystem *fieldSystem);
+
 int GetChainCount(FieldSystem *fieldSystem);
+
 void RadarChargeStep(FieldSystem *fieldSystem);
 
 #endif // POKEPLATINUM_POKERADAR_H

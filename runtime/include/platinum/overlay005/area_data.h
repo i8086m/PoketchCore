@@ -38,15 +38,25 @@ typedef struct AreaDataManager {
 } AreaDataManager;
 
 AreaDataManager *AreaDataManager_Alloc(int areaDataArchiveID, MapPropAnimationManager *mapPropAnimMan);
+
 void AreaDataManager_Load(AreaDataManager *areaDataManager);
+
 NNSG3dResFileHeader **AreaDataManager_GetMapPropModelFile(const int mapPropModelID, AreaDataManager *const areaDataManager);
+
 void AreaDataManager_Free(AreaDataManager **areaDataManager);
+
 NNSG3dResTex *AreaDataManager_GetMapTexture(const AreaDataManager *areaDataManager);
+
 NNSG3dResTex *AreaDataManager_GetMapPropTexture(const AreaDataManager *areaDataManager);
+
 const MapPropMaterialShape *AreaDataManager_GetMapPropMaterialShape(const AreaDataManager *areaDataManager);
+
 BOOL AreaDataManager_IsOutdoorsLighting(const AreaDataManager *areaDataManager);
+
 u8 AreaDataManager_GetAreaLightArchiveID(const AreaDataManager *areaDataManager);
+
 int AreaDataManager_GetMapPropModelID(const AreaDataManager *areaDataManager, const int index);
+
 BOOL AreaDataManager_HasMapPropModelFile(const AreaDataManager *areaDataManager, const int mapPropModelID);
 
 #endif // POKEPLATINUM_OV5_AREA_DATA_H

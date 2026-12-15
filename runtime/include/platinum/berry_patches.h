@@ -41,20 +41,35 @@ typedef struct BerryGrowthData {
 } BerryGrowthData;
 
 void BerryPatches_Clear(BerryPatch *patches);
+
 void BerryPatches_Init(BerryPatch *patches, enum HeapID heapID, const u16 *initPatches, int initSize);
+
 BerryGrowthData *BerryGrowthData_Init(enum HeapID heapID);
+
 enum BerryGrowthStage BerryPatches_GetPatchGrowthStage(const BerryPatch *patches, int patchID);
+
 int BerryPatches_GetPatchBerryID(const BerryPatch *patches, int patchID);
+
 enum SoilMoisture BerryPatches_GetPatchMoisture(const BerryPatch *patches, int patchID);
+
 int BerryPatches_GetPatchYieldRating(const BerryPatch *patches, int patchID);
+
 void BerryPatches_PlantInPatch(BerryPatch *patches, int patchID, const BerryGrowthData *growthData, int berryID);
+
 void BerryPatches_ResetPatchMoisture(BerryPatch *patches, int patchID);
+
 BOOL BerryPatches_IsPatchGrowing(const BerryPatch *patches, int patchID);
+
 void BerryPatches_SetIsPatchGrowing(BerryPatch *patches, int patchID, BOOL isGrowing);
+
 enum MulchType BerryPatches_GetPatchMulchType(const BerryPatch *patches, int patchID);
+
 void BerryPatches_SetPatchMulchType(BerryPatch *patches, int patchID, enum MulchType mulchType);
+
 int BerryPatches_GetPatchYield(const BerryPatch *patches, int patchID);
+
 int BerryPatches_HarvestPatch(BerryPatch *patches, int patchID);
+
 void BerryPatches_ElapseMinutes(BerryPatch *patches, const BerryGrowthData *growthData, int minutesPassed);
 
 #endif // POKEPLATINUM_BERRY_PATCHES_H

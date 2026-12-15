@@ -29,27 +29,43 @@ typedef struct PokemonCryDurationParam {
 } PokemonCryDurationParam;
 
 static void Sound_Impl_HandleBGMChange(u16 param0, enum SoundHandleType param1);
+
 static BOOL Sound_Impl_PlayBGM(u16 seqID, u8 playerID, enum SoundHandleType handleType);
+
 static BOOL Sound_Impl_PlayFieldBGM(u16 seqID, u8 playerID, enum SoundHandleType handleType);
+
 static void Sound_Impl_ResetBGM(void);
+
 void Sound_StopAll(void);
+
 static void Sound_Impl_SetPokemonCryVolume(u16 param0, enum SoundHandleType param1, int param2);
+
 void Sound_StopPokemonCries(int param0);
+
 void Sound_SetPokemonCryDuration(int param0, enum HeapID heapID);
+
 static void Sound_Impl_CryDurationTask(SysTask *param0, void *param1);
+
 void Sound_Impl_DestroyCryDurationTask(void);
+
 static BOOL Sound_Impl_IsShayminSkyForm(u16 species, u8 form);
+
 void Sound_ClearPokemonCryParams(void);
+
 static BOOL Sound_Impl_PlayPokemonCryEcho(u16 species, s8 pitch, u8 form);
+
 static BOOL Sound_PlayPokemonCryReversedEcho(u16 param0, s8 param1, int param2, int param3, enum HeapID heapID);
+
 BOOL Sound_UpdateFanfareDelay(void);
+
 static void Sound_Impl_StopFanfare(int param0);
+
 BOOL Sound_IsBGMPausedByFanfare(void);
+
 static void Sound_Impl_SetFanfareDelay(u16 param0);
 
 // "Basic" BGM refers to BGM stored in BANK_BASIC
-BOOL Sound_PlayBasicBGM(u16 seqID)
-{
+BOOL Sound_PlayBasicBGM(u16 seqID) {
     u8 playerID = Sound_GetPlayerForSequence(seqID);
     enum SoundHandleType handleType = SoundSystem_GetSoundHandleTypeFromPlayerID(playerID);
 
@@ -59,8 +75,7 @@ BOOL Sound_PlayBasicBGM(u16 seqID)
     return result;
 }
 
-BOOL Sound_PlayBGM(u16 bgmID)
-{
+BOOL Sound_PlayBGM(u16 bgmID) {
     BOOL result;
     u8 player = Sound_GetPlayerForSequence(bgmID);
     enum SoundHandleType handleType = SoundSystem_GetSoundHandleTypeFromPlayerID(player);
@@ -81,15 +96,13 @@ BOOL Sound_PlayBGM(u16 bgmID)
     return result;
 }
 
-static void Sound_Impl_HandleBGMChange(u16 seqID, enum SoundHandleType handleType)
-{
+static void Sound_Impl_HandleBGMChange(u16 seqID, enum SoundHandleType handleType) {
     Sound_SetCurrentBGM(seqID);
     Sound_AdjustVolumeForVoiceChatEx(seqID, handleType);
     SoundSystem_SetState(SOUND_SYSTEM_STATE_PLAY);
 }
 
-static BOOL Sound_Impl_PlayBGM(u16 seqID, u8 playerID, enum SoundHandleType handleType)
-{
+static BOOL Sound_Impl_PlayBGM(u16 seqID, u8 playerID, enum SoundHandleType handleType) {
     SoundSystem_LoadHeapState(Sound_GetHeapState(SOUND_HEAP_STATE_SFX));
     SoundSystem_LoadSequence(seqID);
     SoundSystem_SaveHeapState(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_HEAP_STATE_BGM));
@@ -97,24 +110,17 @@ static BOOL Sound_Impl_PlayBGM(u16 seqID, u8 playerID, enum SoundHandleType hand
     return NNS_SndArcPlayerStartSeq(SoundSystem_GetSoundHandle(handleType), seqID);
 }
 
-static BOOL Sound_Impl_PlayFieldBGM(u16 seqID, u8 playerID, enum SoundHandleType handleType)
-{
+static BOOL Sound_Impl_PlayFieldBGM(u16 seqID, u8 playerID, enum SoundHandleType handleType) {
     UNUSED(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FIELD_BGM_BANK_STATE));
     u16 *newFieldBGM = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FIELD_BGM);
 
     int currentSeqID = Sound_GetSequenceIDFromSoundHandle(SoundSystem_GetSoundHandle(SOUND_HANDLE_TYPE_FIELD_BGM));
     Sound_LoadSoundDataForFieldBGM(seqID, Sound_GetBankIDFromSequenceID(currentSeqID));
 
-    return NNS_SndArcPlayerStartSeqEx(
-        SoundSystem_GetSoundHandle(handleType),
-        -1,
-        Sound_GetBankIDFromSequenceID(*newFieldBGM),
-        -1,
-        seqID);
+    return NNS_SndArcPlayerStartSeqEx(SoundSystem_GetSoundHandle(handleType), -1, Sound_GetBankIDFromSequenceID(*newFieldBGM), -1, seqID);
 }
 
-BOOL Sound_SetBGM(u8 scene, u16 seqID)
-{
+BOOL Sound_SetBGM(u8 scene, u16 seqID) {
     if (scene != SOUND_SCENE_FIELD) {
         GF_ASSERT(FALSE);
         return FALSE;
@@ -134,8 +140,7 @@ BOOL Sound_SetBGM(u8 scene, u16 seqID)
     return success;
 }
 
-void Sound_StopBGM(u16 bgmID, int fadeOutFrames)
-{
+void Sound_StopBGM(u16 bgmID, int fadeOutFrames) {
     NNS_SndPlayerStopSeqBySeqNo(bgmID, fadeOutFrames);
 
     u8 playerID = Sound_GetPlayerForSequence(bgmID);
@@ -148,15 +153,13 @@ void Sound_StopBGM(u16 bgmID, int fadeOutFrames)
     Sound_Impl_ResetBGM();
 }
 
-static void Sound_Impl_ResetBGM(void)
-{
+static void Sound_Impl_ResetBGM(void) {
     Sound_SetCurrentBGM(SEQ_NONE);
     Sound_SetNextBGM(SEQ_NONE);
     SoundSystem_SetState(SOUND_SYSTEM_STATE_IDLE);
 }
 
-void Sound_FadeInBGM(int targetVolume, int frames, enum BGMFadeInType fadeInType)
-{
+void Sound_FadeInBGM(int targetVolume, int frames, enum BGMFadeInType fadeInType) {
     u16 currentBGM = Sound_GetCurrentBGM();
     u8 playerID = Sound_GetPlayerForSequence(currentBGM);
     if (playerID == SOUND_PLAYER_INVALID) {
@@ -174,8 +177,7 @@ void Sound_FadeInBGM(int targetVolume, int frames, enum BGMFadeInType fadeInType
     SoundSystem_SetState(SOUND_SYSTEM_STATE_FADE_IN);
 }
 
-void Sound_FadeOutBGM(int targetVolume, int frames)
-{
+void Sound_FadeOutBGM(int targetVolume, int frames) {
     u16 currentBGM = Sound_GetCurrentBGM();
     u8 playerID = Sound_GetPlayerForSequence(currentBGM);
     if (playerID == SOUND_PLAYER_INVALID) {
@@ -191,8 +193,7 @@ void Sound_FadeOutBGM(int targetVolume, int frames)
     SoundSystem_SetState(SOUND_SYSTEM_STATE_FADE_OUT);
 }
 
-BOOL Sound_IsFadeActive()
-{
+BOOL Sound_IsFadeActive() {
     u16 *param = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FADE_COUNTER);
     return *param;
 }
@@ -200,14 +201,12 @@ BOOL Sound_IsFadeActive()
 // Only "kind of" actually does what the function name says
 // Because it also returns >0 if a different sequence is playing
 // on the same player.
-BOOL Sound_IsSequencePlaying(u16 seqID)
-{
+BOOL Sound_IsSequencePlaying(u16 seqID) {
     u8 playerID = Sound_GetPlayerForSequence(seqID);
     return Sound_GetNumberOfPlayingSequencesForPlayer(playerID);
 }
 
-void Sound_StopWaveOutAndSequences(void)
-{
+void Sound_StopWaveOutAndSequences(void) {
     u8 *primaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *secondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
 
@@ -224,8 +223,7 @@ void Sound_StopWaveOutAndSequences(void)
     SoundSystem_SetState(SOUND_SYSTEM_STATE_IDLE);
 }
 
-void Sound_StopAll(void)
-{
+void Sound_StopAll(void) {
     u8 *primaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *secondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
 
@@ -247,16 +245,14 @@ void Sound_StopAll(void)
     }
 }
 
-BOOL Sound_PlayPannedEffect(u16 seqID, int pan)
-{
+BOOL Sound_PlayPannedEffect(u16 seqID, int pan) {
     int result = Sound_PlayEffect(seqID);
     Sound_PanEffect(seqID, SOUND_PLAYBACK_TRACK_ALL, pan);
 
     return result;
 }
 
-BOOL Sound_PlayEffect(u16 seqID)
-{
+BOOL Sound_PlayEffect(u16 seqID) {
     enum SoundHandleType handleType = SoundSystem_GetSoundHandleTypeFromPlayerID(Sound_GetPlayerForSequence(seqID));
     BOOL result = NNS_SndArcPlayerStartSeq(SoundSystem_GetSoundHandle(handleType), seqID);
 
@@ -265,8 +261,7 @@ BOOL Sound_PlayEffect(u16 seqID)
     return result;
 }
 
-BOOL Sound_PlayEffectOnPlayer(u16 seqID, int playerID)
-{
+BOOL Sound_PlayEffectOnPlayer(u16 seqID, int playerID) {
     enum SoundHandleType handleType = SoundSystem_GetSoundHandleTypeFromPlayerID(playerID);
     BOOL result = NNS_SndArcPlayerStartSeqEx(SoundSystem_GetSoundHandle(handleType), playerID, -1, -1, seqID);
 
@@ -275,30 +270,25 @@ BOOL Sound_PlayEffectOnPlayer(u16 seqID, int playerID)
     return result;
 }
 
-void Sound_StopEffect(u16 seqID, int fadeOutFrames)
-{
+void Sound_StopEffect(u16 seqID, int fadeOutFrames) {
     NNS_SndPlayerStopSeqBySeqNo(seqID, fadeOutFrames);
 }
 
-void Sound_StopEffectFromHandle(enum SoundHandleType handleType, int fadeOutFrames)
-{
+void Sound_StopEffectFromHandle(enum SoundHandleType handleType, int fadeOutFrames) {
     NNS_SndPlayerStopSeq(SoundSystem_GetSoundHandle(handleType), fadeOutFrames);
 }
 
-void Sound_StopAllEffects(int fadeOutFrames)
-{
+void Sound_StopAllEffects(int fadeOutFrames) {
     for (int i = 0; i < NUM_SFX_HANDLES; i++) {
         Sound_StopEffectFromHandle(SOUND_HANDLE_TYPE_SFX_1 + i, 0);
     }
 }
 
-BOOL Sound_IsEffectPlaying(u16 seqID)
-{
+BOOL Sound_IsEffectPlaying(u16 seqID) {
     return Sound_GetNumberOfPlayingSequencesForPlayer(Sound_GetPlayerForSequence(seqID));
 }
 
-BOOL Sound_IsAnyEffectPlaying()
-{
+BOOL Sound_IsAnyEffectPlaying() {
     for (int i = 0; i < NUM_SFX_HANDLES; i++) {
         if (Sound_GetNumberOfPlayingSequencesForPlayer(PLAYER_SE_1 + i) == 1) {
             return TRUE;
@@ -308,14 +298,12 @@ BOOL Sound_IsAnyEffectPlaying()
     return FALSE;
 }
 
-void Sound_PanEffect(u16 seqID, u16 tracks, int pan)
-{
+void Sound_PanEffect(u16 seqID, u16 tracks, int pan) {
     enum SoundHandleType handleType = SoundSystem_GetSoundHandleTypeFromPlayerID(Sound_GetPlayerForSequence(seqID));
     NNS_SndPlayerSetTrackPan(SoundSystem_GetSoundHandle(handleType), tracks, pan);
 }
 
-void Sound_PanAllEffects(int pan)
-{
+void Sound_PanAllEffects(int pan) {
     enum SoundHandleType handleType = SoundSystem_GetSoundHandleTypeFromPlayerID(PLAYER_SE_1);
 
     for (int i = 0; i < NUM_SFX_HANDLES; i++) {
@@ -323,8 +311,7 @@ void Sound_PanAllEffects(int pan)
     }
 }
 
-BOOL Sound_PlayPokemonCry(u16 species, u8 form)
-{
+BOOL Sound_PlayPokemonCry(u16 species, u8 form) {
     BOOL success;
     u8 *echoEnabled = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_ECHO_ENABLED);
     ChatotCry **chatotCry = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CHATOT_CRY);
@@ -365,14 +352,12 @@ BOOL Sound_PlayPokemonCry(u16 species, u8 form)
     return success;
 }
 
-BOOL Sound_PlayDelayedPokemonCry(u16 species, u8 delay, u8 form)
-{
+BOOL Sound_PlayDelayedPokemonCry(u16 species, u8 delay, u8 form) {
     Sound_PlayDelayedPokemonCryEx(POKECRY_NORMAL, species, 0, SOUND_VOLUME_MAX, HEAP_ID_FIELD2, delay, form);
     return TRUE;
 }
 
-void Sound_StopPokemonCries(int fadeOutFrames)
-{
+void Sound_StopPokemonCries(int fadeOutFrames) {
     u8 *primaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *secondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
     UNUSED(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_REVERSED_PLAYBACK));
@@ -394,8 +379,7 @@ void Sound_StopPokemonCries(int fadeOutFrames)
     Sound_ClearPokemonCryParams();
 }
 
-BOOL Sound_IsPokemonCryPlaying(void)
-{
+BOOL Sound_IsPokemonCryPlaying(void) {
     u8 *primaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *secondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
     UNUSED(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_REVERSED_PLAYBACK));
@@ -412,8 +396,7 @@ BOOL Sound_IsPokemonCryPlaying(void)
     return Sound_GetNumberOfPlayingSequencesForPlayer(PLAYER_PV);
 }
 
-BOOL Sound_PlayPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int volume, enum HeapID heapID, u8 form)
-{
+BOOL Sound_PlayPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int volume, enum HeapID heapID, u8 form) {
     int waveOutPan, echoVolume; // Need to be declared up here to match
     u8 *wavePrimaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *waveSecondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
@@ -452,156 +435,154 @@ BOOL Sound_PlayPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int
 
     if (species == SPECIES_CHATOT) {
         switch (cryMod) {
-        case POKECRY_NORMAL:
-        case POKECRY_HALF_DURATION:
-        case POKECRY_FIELD_EVENT:
-        case POKECRY_FAINT:
-        case POKECRY_PINCH_NORMAL:
-        case POKECRY_PINCH_HALF_DURATION:
-            Sound_PlayPokemonCry(SPECIES_CHATOT, form);
+            case POKECRY_NORMAL:
+            case POKECRY_HALF_DURATION:
+            case POKECRY_FIELD_EVENT:
+            case POKECRY_FAINT:
+            case POKECRY_PINCH_NORMAL:
+            case POKECRY_PINCH_HALF_DURATION:
+                Sound_PlayPokemonCry(SPECIES_CHATOT, form);
 
-            if (*chatotCryPlaying == FALSE) {
-                Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-                Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-            } else {
-                if (*wavePrimaryAllocated == TRUE) {
-                    Sound_SetWaveOutPan(WAVE_OUT_CHANNEL_PRIMARY, waveOutPan);
-                    Sound_SetWaveOutVolume(WAVE_OUT_CHANNEL_PRIMARY, volume);
-                } else {
+                if (*chatotCryPlaying == FALSE) {
                     Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
                     Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+                } else {
+                    if (*wavePrimaryAllocated == TRUE) {
+                        Sound_SetWaveOutPan(WAVE_OUT_CHANNEL_PRIMARY, waveOutPan);
+                        Sound_SetWaveOutVolume(WAVE_OUT_CHANNEL_PRIMARY, volume);
+                    } else {
+                        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+                        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+                    }
                 }
-            }
 
-            return TRUE;
-        default:
-            Sound_SetUsingDefaultChatotCry(TRUE);
-            break;
+                return TRUE;
+            default:
+                Sound_SetUsingDefaultChatotCry(TRUE);
+                break;
         }
     }
 
     switch (cryMod) {
-    case POKECRY_NORMAL:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        break;
-    case POKECRY_HALF_DURATION:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        Sound_SetPokemonCryDuration(20, heapID);
-        break;
-    case POKECRY_FIELD_EVENT:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(1));
+        case POKECRY_NORMAL:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            break;
+        case POKECRY_HALF_DURATION:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            Sound_SetPokemonCryDuration(20, heapID);
+            break;
+        case POKECRY_FIELD_EVENT:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(1));
 
-        Sound_Impl_PlayPokemonCryEcho(species, SOUND_SEMITONES(0.3125), form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_ECHO, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_ECHO, echoVolume);
-        break;
-    case POKECRY_MID_MOVE:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        Sound_SetPokemonCryDuration(30, heapID);
-        Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(3));
+            Sound_Impl_PlayPokemonCryEcho(species, SOUND_SEMITONES(0.3125), form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_ECHO, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_ECHO, echoVolume);
+            break;
+        case POKECRY_MID_MOVE:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            Sound_SetPokemonCryDuration(30, heapID);
+            Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(3));
 
-        Sound_Impl_PlayPokemonCryEcho(species, SOUND_SEMITONES(0.25), form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_ECHO, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_ECHO, echoVolume);
-        break;
-    case POKECRY_HYPERVOICE_1:
-        Sound_AllocateWaveOutChannel(WAVE_OUT_CHANNEL_PRIMARY);
-        Sound_PlayWaveOutReversed(species, volume, waveOutPan, WAVE_OUT_CHANNEL_PRIMARY, heapID);
-        Sound_SetWaveOutPan(WAVE_OUT_CHANNEL_PRIMARY, waveOutPan);
-        Sound_SetPokemonCryDuration(15, heapID);
-        Sound_SetWaveOutSpeed(WAVE_OUT_CHANNEL_PRIMARY, WAVE_OUT_SPEED_HYPERVOICE_1);
-        Sound_PlayPokemonCryReversedEcho(species, SOUND_SEMITONES(-1), echoVolume, waveOutPan, heapID);
-        Sound_SetWaveOutSpeed(WAVE_OUT_CHANNEL_SECONDARY, WAVE_OUT_SPEED_HYPERVOICE_1);
-        break;
-    case POKECRY_FAINT:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(-3.5));
-        break;
-    case POKECRY_HYPERVOICE_2:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(0.6875));
+            Sound_Impl_PlayPokemonCryEcho(species, SOUND_SEMITONES(0.25), form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_ECHO, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_ECHO, echoVolume);
+            break;
+        case POKECRY_HYPERVOICE_1:
+            Sound_AllocateWaveOutChannel(WAVE_OUT_CHANNEL_PRIMARY);
+            Sound_PlayWaveOutReversed(species, volume, waveOutPan, WAVE_OUT_CHANNEL_PRIMARY, heapID);
+            Sound_SetWaveOutPan(WAVE_OUT_CHANNEL_PRIMARY, waveOutPan);
+            Sound_SetPokemonCryDuration(15, heapID);
+            Sound_SetWaveOutSpeed(WAVE_OUT_CHANNEL_PRIMARY, WAVE_OUT_SPEED_HYPERVOICE_1);
+            Sound_PlayPokemonCryReversedEcho(species, SOUND_SEMITONES(-1), echoVolume, waveOutPan, heapID);
+            Sound_SetWaveOutSpeed(WAVE_OUT_CHANNEL_SECONDARY, WAVE_OUT_SPEED_HYPERVOICE_1);
+            break;
+        case POKECRY_FAINT:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(-3.5));
+            break;
+        case POKECRY_HYPERVOICE_2:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(0.6875));
 
-        Sound_Impl_PlayPokemonCryEcho(species, SOUND_SEMITONES(-1), form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_ECHO, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_ECHO, echoVolume);
-        break;
-    case POKECRY_HOWL_1:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        Sound_SetPokemonCryDuration(11, heapID);
-        Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(-2));
-        break;
-    case POKECRY_HOWL_2:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        Sound_SetPokemonCryDuration(60, heapID);
-        Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(0.9375));
-        break;
-    case POKECRY_UPROAR_1:
-        Sound_AllocateWaveOutChannel(WAVE_OUT_CHANNEL_PRIMARY);
-        Sound_PlayWaveOutReversed(species, volume, waveOutPan, WAVE_OUT_CHANNEL_PRIMARY, heapID);
-        Sound_SetWaveOutPan(WAVE_OUT_CHANNEL_PRIMARY, waveOutPan);
-        Sound_SetPokemonCryDuration(13, heapID);
-        Sound_SetWaveOutSpeed(WAVE_OUT_CHANNEL_PRIMARY, WAVE_OUT_SPEED_UPROAR_1);
-        break;
-    case POKECRY_UPROAR_2:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        Sound_SetPokemonCryDuration(100, heapID);
-        Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(-0.6875));
-        break;
-    case POKECRY_PINCH_NORMAL:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(-1.5));
-        break;
-    case POKECRY_PINCH_HALF_DURATION:
-        Sound_PlayPokemonCry(species, form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
-        Sound_SetPokemonCryDuration(20, heapID);
-        Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(-1.5));
-        break;
-    case POKECRY_POKEDEX_CHORUS:
-        Sound_PlayPokemonCry(species, form);
-        Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_VOLUME_MAX);
-        Sound_Impl_PlayPokemonCryEcho(species, SOUND_SEMITONES(0.3125), form);
-        Sound_SetPanForHandle(SOUND_HANDLE_TYPE_ECHO, SOUND_PLAYBACK_TRACK_ALL, pan);
-        Sound_FadeVolumeForHandle(SOUND_HANDLE_TYPE_ECHO, volume, 0);
-        break;
-    case POKECRY_POKEDEX:
-        Sound_PlayPokemonCry(species, form);
-        break;
+            Sound_Impl_PlayPokemonCryEcho(species, SOUND_SEMITONES(-1), form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_ECHO, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_ECHO, echoVolume);
+            break;
+        case POKECRY_HOWL_1:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            Sound_SetPokemonCryDuration(11, heapID);
+            Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(-2));
+            break;
+        case POKECRY_HOWL_2:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            Sound_SetPokemonCryDuration(60, heapID);
+            Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(0.9375));
+            break;
+        case POKECRY_UPROAR_1:
+            Sound_AllocateWaveOutChannel(WAVE_OUT_CHANNEL_PRIMARY);
+            Sound_PlayWaveOutReversed(species, volume, waveOutPan, WAVE_OUT_CHANNEL_PRIMARY, heapID);
+            Sound_SetWaveOutPan(WAVE_OUT_CHANNEL_PRIMARY, waveOutPan);
+            Sound_SetPokemonCryDuration(13, heapID);
+            Sound_SetWaveOutSpeed(WAVE_OUT_CHANNEL_PRIMARY, WAVE_OUT_SPEED_UPROAR_1);
+            break;
+        case POKECRY_UPROAR_2:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            Sound_SetPokemonCryDuration(100, heapID);
+            Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(-0.6875));
+            break;
+        case POKECRY_PINCH_NORMAL:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(-1.5));
+            break;
+        case POKECRY_PINCH_HALF_DURATION:
+            Sound_PlayPokemonCry(species, form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, volume);
+            Sound_SetPokemonCryDuration(20, heapID);
+            Sound_SetPitchForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_PLAYBACK_TRACK_ALL, SOUND_SEMITONES(-1.5));
+            break;
+        case POKECRY_POKEDEX_CHORUS:
+            Sound_PlayPokemonCry(species, form);
+            Sound_Impl_SetPokemonCryVolume(species, SOUND_HANDLE_TYPE_POKEMON_CRY, SOUND_VOLUME_MAX);
+            Sound_Impl_PlayPokemonCryEcho(species, SOUND_SEMITONES(0.3125), form);
+            Sound_SetPanForHandle(SOUND_HANDLE_TYPE_ECHO, SOUND_PLAYBACK_TRACK_ALL, pan);
+            Sound_FadeVolumeForHandle(SOUND_HANDLE_TYPE_ECHO, volume, 0);
+            break;
+        case POKECRY_POKEDEX:
+            Sound_PlayPokemonCry(species, form);
+            break;
     }
 
     return TRUE;
 }
 
-static void Sound_Impl_SetPokemonCryVolume(u16 species, enum SoundHandleType handleType, int volume)
-{
+static void Sound_Impl_SetPokemonCryVolume(u16 species, enum SoundHandleType handleType, int volume) {
     Sound_SetInitialVolumeForHandle(handleType, volume);
     Sound_AdjustVolumeForVoiceChatEx(species, handleType);
 }
 
-void Sound_SetPokemonCryDuration(int duration, enum HeapID heapID)
-{
+void Sound_SetPokemonCryDuration(int duration, enum HeapID heapID) {
     PokemonCryDurationParam *param = NULL;
     SysTask **task = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CRY_DURATION_TASK);
 
@@ -620,11 +601,10 @@ void Sound_SetPokemonCryDuration(int duration, enum HeapID heapID)
     *task = param->task;
 }
 
-static void Sound_Impl_CryDurationTask(SysTask *task, void *arg)
-{
+static void Sound_Impl_CryDurationTask(SysTask *task, void *arg) {
     u8 *wavePrimaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *waveSecondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
-    PokemonCryDurationParam *param = (PokemonCryDurationParam *)arg;
+    PokemonCryDurationParam *param = (PokemonCryDurationParam *) arg;
 
     if (param->remainingFrames == 10) {
         Sound_FadeVolumeForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY, 0, param->remainingFrames);
@@ -654,8 +634,7 @@ static void Sound_Impl_CryDurationTask(SysTask *task, void *arg)
     }
 }
 
-void Sound_Impl_DestroyCryDurationTask()
-{
+void Sound_Impl_DestroyCryDurationTask() {
     SysTask **task = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CRY_DURATION_TASK);
 
     if (*task != NULL) {
@@ -667,8 +646,7 @@ void Sound_Impl_DestroyCryDurationTask()
     *task = NULL;
 }
 
-void Sound_PlayDelayedPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int volume, enum HeapID heapID, u8 delay, u8 form)
-{
+void Sound_PlayDelayedPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int volume, enum HeapID heapID, u8 delay, u8 form) {
     int *paramMod;
     u16 *paramWaveID;
     int *paramPan;
@@ -720,8 +698,7 @@ void Sound_PlayDelayedPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int p
     *paramDelay = delay;
 }
 
-static BOOL Sound_Impl_IsShayminSkyForm(u16 species, u8 form)
-{
+static BOOL Sound_Impl_IsShayminSkyForm(u16 species, u8 form) {
     if (species == SPECIES_SHAYMIN) {
         if (form == 1) {
             return TRUE;
@@ -735,8 +712,7 @@ static BOOL Sound_Impl_IsShayminSkyForm(u16 species, u8 form)
     return FALSE;
 }
 
-void Sound_ClearPokemonCryParams(void)
-{
+void Sound_ClearPokemonCryParams(void) {
     int *modA = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CRY_A_MOD);
     u16 *waveIDA = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CRY_A_WAVE_ID);
     int *panA = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CRY_A_PAN);
@@ -766,8 +742,7 @@ void Sound_ClearPokemonCryParams(void)
     *delayB = 0;
 }
 
-static BOOL Sound_Impl_PlayPokemonCryEcho(u16 species, s8 pitch, u8 form)
-{
+static BOOL Sound_Impl_PlayPokemonCryEcho(u16 species, s8 pitch, u8 form) {
     u8 *echoEnabled = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_ECHO_ENABLED);
     *echoEnabled = TRUE;
 
@@ -778,8 +753,7 @@ static BOOL Sound_Impl_PlayPokemonCryEcho(u16 species, s8 pitch, u8 form)
     return success;
 }
 
-static BOOL Sound_PlayPokemonCryReversedEcho(u16 species, s8 unused, int volume, int pan, enum HeapID heapID)
-{
+static BOOL Sound_PlayPokemonCryReversedEcho(u16 species, s8 unused, int volume, int pan, enum HeapID heapID) {
     u8 *echoEnabled = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_ECHO_ENABLED);
     *echoEnabled = TRUE;
 
@@ -789,8 +763,7 @@ static BOOL Sound_PlayPokemonCryReversedEcho(u16 species, s8 unused, int volume,
     return success;
 }
 
-BOOL Sound_PlayFanfare(u16 seqID)
-{
+BOOL Sound_PlayFanfare(u16 seqID) {
     const NNSSndArcBankInfo *bankInfo = Sound_GetBankInfoForSequence(seqID);
 
     Sound_Impl_SetFanfareDelay(seqID);
@@ -810,8 +783,7 @@ BOOL Sound_PlayFanfare(u16 seqID)
     return success;
 }
 
-BOOL Sound_UpdateFanfareDelay(void)
-{
+BOOL Sound_UpdateFanfareDelay(void) {
     u16 *fanfareDelay = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FANFARE_DELAY);
 
     if (Sound_GetNumberOfPlayingSequencesForPlayer(PLAYER_ME) != 0) {
@@ -826,14 +798,12 @@ BOOL Sound_UpdateFanfareDelay(void)
     return FALSE;
 }
 
-static void Sound_Impl_StopFanfare(int frames)
-{
+static void Sound_Impl_StopFanfare(int frames) {
     NNS_SndPlayerStopSeq(SoundSystem_GetSoundHandle(SOUND_HANDLE_TYPE_FANFARE), frames);
     SoundSystem_LoadHeapState(Sound_GetHeapState(SOUND_HEAP_STATE_FANFARE));
 }
 
-BOOL Sound_IsBGMPausedByFanfare(void)
-{
+BOOL Sound_IsBGMPausedByFanfare(void) {
     UNUSED(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FANFARE_DELAY));
 
     if (Sound_UpdateFanfareDelay() == TRUE) {
@@ -851,8 +821,7 @@ BOOL Sound_IsBGMPausedByFanfare(void)
     return FALSE;
 }
 
-static void Sound_Impl_SetFanfareDelay(u16 unused)
-{
+static void Sound_Impl_SetFanfareDelay(u16 unused) {
     u16 *param = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FANFARE_DELAY);
     *param = DEFAULT_FANFARE_DELAY;
 }

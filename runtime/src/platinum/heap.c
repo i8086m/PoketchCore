@@ -19,16 +19,15 @@ typedef struct HeapInfo {
 
 typedef struct MemoryBlock {
     u8 filler_00[12];
-    u32 heapID : 8;
-    u32 filler_0D : 24;
+    u32 heapID: 8;
+    u32 filler_0D: 24;
 } MemoryBlock;
 
 static HeapInfo sHeapInfo;
 
 static BOOL CreateHeapInternal(enum HeapID parent, enum HeapID child, u32 size, s32 alignment);
 
-void Heap_InitSystem(const HeapParam *templates, u32 nTemplates, u32 totalNumHeaps, u32 preSize)
-{
+void Heap_InitSystem(const HeapParam *templates, u32 nTemplates, u32 totalNumHeaps, u32 preSize) {
     void *ptr;
     u32 i;
     u32 usableHeaps = nTemplates + 24;
@@ -46,35 +45,30 @@ void Heap_InitSystem(const HeapParam *templates, u32 nTemplates, u32 totalNumHea
     }
 
     sHeapInfo.heapHandles = OS_AllocFromMainArenaLo(
-        (usableHeaps + 1) * sizeof(NNSFndHeapHandle)
-            + usableHeaps * sizeof(NNSFndHeapHandle)
-            + usableHeaps * sizeof(void *)
-            + totalNumHeaps * sizeof(u16)
-            + totalNumHeaps,
-        4);
+        (usableHeaps + 1) * sizeof(NNSFndHeapHandle) + usableHeaps * sizeof(NNSFndHeapHandle) + usableHeaps * sizeof(void *) + totalNumHeaps * sizeof(u16) +
+        totalNumHeaps, 4);
     sHeapInfo.parentHeapHandles = sHeapInfo.heapHandles + (usableHeaps + 1);
-    sHeapInfo.subHeapRawPtrs = (void **)(sHeapInfo.parentHeapHandles + usableHeaps);
-    sHeapInfo.numMemBlocks = (u16 *)(sHeapInfo.subHeapRawPtrs + usableHeaps);
-    sHeapInfo.heapIdxs = (u8 *)(sHeapInfo.numMemBlocks + totalNumHeaps);
-    sHeapInfo.totalNumHeaps = (u16)totalNumHeaps;
-    sHeapInfo.nTemplates = (u16)nTemplates;
-    sHeapInfo.unallocatedHeapID = (u16)usableHeaps;
-    sHeapInfo.maxHeaps = (u16)usableHeaps;
+    sHeapInfo.subHeapRawPtrs = (void **) (sHeapInfo.parentHeapHandles + usableHeaps);
+    sHeapInfo.numMemBlocks = (u16 *) (sHeapInfo.subHeapRawPtrs + usableHeaps);
+    sHeapInfo.heapIdxs = (u8 *) (sHeapInfo.numMemBlocks + totalNumHeaps);
+    sHeapInfo.totalNumHeaps = (u16) totalNumHeaps;
+    sHeapInfo.nTemplates = (u16) nTemplates;
+    sHeapInfo.unallocatedHeapID = (u16) usableHeaps;
+    sHeapInfo.maxHeaps = (u16) usableHeaps;
 
     for (i = 0; i < nTemplates; i++) {
         switch (templates[i].arena) {
-        case OS_ARENA_MAIN:
-        default:
-            ptr = OS_AllocFromMainArenaLo(templates[i].size, 4);
-            break;
-        case OS_ARENA_MAINEX:
-            ptr = OS_AllocFromMainExArenaHi(templates[i].size, 4);
-            break;
+            case OS_ARENA_MAIN: default:
+                ptr = OS_AllocFromMainArenaLo(templates[i].size, 4);
+                break;
+            case OS_ARENA_MAINEX:
+                ptr = OS_AllocFromMainExArenaHi(templates[i].size, 4);
+                break;
         }
 
         if (ptr != NULL) {
             sHeapInfo.heapHandles[i] = NNS_FndCreateExpHeap(ptr, templates[i].size);
-            sHeapInfo.heapIdxs[i] = (u8)i;
+            sHeapInfo.heapIdxs[i] = (u8) i;
         } else {
             GF_ASSERT(FALSE);
         }
@@ -82,11 +76,11 @@ void Heap_InitSystem(const HeapParam *templates, u32 nTemplates, u32 totalNumHea
 
     for (i = nTemplates; i < usableHeaps + 1; i++) {
         sHeapInfo.heapHandles[i] = NNS_FND_HEAP_INVALID_HANDLE;
-        sHeapInfo.heapIdxs[i] = (u8)sHeapInfo.unallocatedHeapID;
+        sHeapInfo.heapIdxs[i] = (u8) sHeapInfo.unallocatedHeapID;
     }
 
     while (i < totalNumHeaps) {
-        sHeapInfo.heapIdxs[i++] = (u8)sHeapInfo.unallocatedHeapID;
+        sHeapInfo.heapIdxs[i++] = (u8) sHeapInfo.unallocatedHeapID;
     }
 
     for (i = 0; i < totalNumHeaps; i++) {
@@ -94,8 +88,7 @@ void Heap_InitSystem(const HeapParam *templates, u32 nTemplates, u32 totalNumHea
     }
 }
 
-static s32 FindFirstAvailableHeapHandle(void)
-{
+static s32 FindFirstAvailableHeapHandle(void) {
     s32 i;
 
     for (i = sHeapInfo.nTemplates; i < sHeapInfo.maxHeaps; i++) {
@@ -107,18 +100,15 @@ static s32 FindFirstAvailableHeapHandle(void)
     return -1;
 }
 
-BOOL Heap_Create(enum HeapID parent, enum HeapID child, u32 size)
-{
+BOOL Heap_Create(enum HeapID parent, enum HeapID child, u32 size) {
     return CreateHeapInternal(parent, child, size, 4);
 }
 
-BOOL Heap_CreateAtEnd(enum HeapID parent, enum HeapID child, u32 size)
-{
+BOOL Heap_CreateAtEnd(enum HeapID parent, enum HeapID child, u32 size) {
     return CreateHeapInternal(parent, child, size, -4);
 }
 
-static BOOL CreateHeapInternal(enum HeapID parent, enum HeapID child, u32 size, s32 alignment)
-{
+static BOOL CreateHeapInternal(enum HeapID parent, enum HeapID child, u32 size, s32 alignment) {
     GF_ASSERT(OS_GetProcMode() != OS_PROCMODE_IRQ);
 
     u8 *ptr = sHeapInfo.heapIdxs;
@@ -134,7 +124,7 @@ static BOOL CreateHeapInternal(enum HeapID parent, enum HeapID child, u32 size, 
                     if (sHeapInfo.heapHandles[i] != NNS_FND_HEAP_INVALID_HANDLE) {
                         sHeapInfo.parentHeapHandles[i] = parentHeap;
                         sHeapInfo.subHeapRawPtrs[i] = newHeapAddr;
-                        sHeapInfo.heapIdxs[child] = (u8)i;
+                        sHeapInfo.heapIdxs[child] = (u8) i;
 
                         return TRUE;
                     } else {
@@ -155,8 +145,7 @@ static BOOL CreateHeapInternal(enum HeapID parent, enum HeapID child, u32 size, 
     return FALSE;
 }
 
-void Heap_Destroy(enum HeapID heapID)
-{
+void Heap_Destroy(enum HeapID heapID) {
     GF_ASSERT(OS_GetProcMode() != OS_PROCMODE_IRQ);
 
     NNSFndHeapHandle handle = sHeapInfo.heapHandles[sHeapInfo.heapIdxs[heapID]];
@@ -177,12 +166,11 @@ void Heap_Destroy(enum HeapID heapID)
         sHeapInfo.parentHeapHandles[sHeapInfo.heapIdxs[heapID]] = NULL;
         sHeapInfo.subHeapRawPtrs[sHeapInfo.heapIdxs[heapID]] = NULL;
 
-        sHeapInfo.heapIdxs[heapID] = (u8)sHeapInfo.unallocatedHeapID;
+        sHeapInfo.heapIdxs[heapID] = (u8) sHeapInfo.unallocatedHeapID;
     }
 }
 
-static void *AllocFromHeapInternal(NNSFndHeapHandle heap, u32 size, s32 alignment, enum HeapID heapID)
-{
+static void *AllocFromHeapInternal(NNSFndHeapHandle heap, u32 size, s32 alignment, enum HeapID heapID) {
     GF_ASSERT(heap != NNS_FND_HEAP_INVALID_HANDLE);
 
     OSIntrMode intrMode = OS_DisableInterrupts();
@@ -191,7 +179,7 @@ static void *AllocFromHeapInternal(NNSFndHeapHandle heap, u32 size, s32 alignmen
 
     OS_RestoreInterrupts(intrMode);
     if (ptr != NULL) {
-        ((MemoryBlock *)ptr)->heapID = heapID;
+        ((MemoryBlock *) ptr)->heapID = heapID;
 
         ptr += sizeof(MemoryBlock);
     }
@@ -199,16 +187,14 @@ static void *AllocFromHeapInternal(NNSFndHeapHandle heap, u32 size, s32 alignmen
     return ptr;
 }
 
-static void AllocFail(void)
-{
+static void AllocFail(void) {
     // TODO
 }
 
-void *Heap_Alloc(u32 heapID, u32 size)
-{
+void *Heap_Alloc(u32 heapID, u32 size) {
     void *ptr = NULL;
 
-    if ((u32)heapID < sHeapInfo.totalNumHeaps) {
+    if ((u32) heapID < sHeapInfo.totalNumHeaps) {
         u8 index = sHeapInfo.heapIdxs[heapID];
         ptr = AllocFromHeapInternal(sHeapInfo.heapHandles[index], size, 4, heapID);
     }
@@ -222,11 +208,10 @@ void *Heap_Alloc(u32 heapID, u32 size)
     return ptr;
 }
 
-void *Heap_AllocAtEnd(u32 heapID, u32 size)
-{
+void *Heap_AllocAtEnd(u32 heapID, u32 size) {
     void *ptr = NULL;
 
-    if ((u32)heapID < sHeapInfo.totalNumHeaps) {
+    if ((u32) heapID < sHeapInfo.totalNumHeaps) {
         u8 index = sHeapInfo.heapIdxs[heapID];
         ptr = AllocFromHeapInternal(sHeapInfo.heapHandles[index], size, -4, heapID);
     }
@@ -240,12 +225,11 @@ void *Heap_AllocAtEnd(u32 heapID, u32 size)
     return ptr;
 }
 
-void Heap_Free(void *ptr)
-{
+void Heap_Free(void *ptr) {
     ptr -= sizeof(MemoryBlock);
-    enum HeapID heapID = (enum HeapID)((MemoryBlock *)ptr)->heapID;
+    enum HeapID heapID = (enum HeapID) ((MemoryBlock *) ptr)->heapID;
 
-    if ((u32)heapID < sHeapInfo.totalNumHeaps) {
+    if ((u32) heapID < sHeapInfo.totalNumHeaps) {
         u8 index = sHeapInfo.heapIdxs[heapID];
         NNSFndHeapHandle heap = sHeapInfo.heapHandles[index];
 
@@ -268,11 +252,10 @@ void Heap_Free(void *ptr)
     GF_ASSERT(FALSE);
 }
 
-void Heap_FreeExplicit(u32 heapID, void *ptr)
-{
+void Heap_FreeExplicit(u32 heapID, void *ptr) {
     GF_ASSERT(OS_GetProcMode() != OS_PROCMODE_IRQ);
 
-    if ((u32)heapID < sHeapInfo.totalNumHeaps) {
+    if ((u32) heapID < sHeapInfo.totalNumHeaps) {
         u8 index = sHeapInfo.heapIdxs[heapID];
         NNSFndHeapHandle heap = sHeapInfo.heapHandles[index];
 
@@ -290,9 +273,8 @@ void Heap_FreeExplicit(u32 heapID, void *ptr)
     GF_ASSERT(FALSE);
 }
 
-u32 HeapExp_FndGetTotalFreeSize(u32 heapID)
-{
-    if ((u32)heapID < sHeapInfo.totalNumHeaps) {
+u32 HeapExp_FndGetTotalFreeSize(u32 heapID) {
+    if ((u32) heapID < sHeapInfo.totalNumHeaps) {
         u8 index = sHeapInfo.heapIdxs[heapID];
         return NNS_FndGetTotalFreeSizeForExpHeap(sHeapInfo.heapHandles[index]);
     }
@@ -301,9 +283,8 @@ u32 HeapExp_FndGetTotalFreeSize(u32 heapID)
     return 0;
 }
 
-void HeapExp_FndInitAllocator(NNSFndAllocator *pAllocator, u32 heapID, int alignment)
-{
-    if ((u32)heapID < sHeapInfo.totalNumHeaps) {
+void HeapExp_FndInitAllocator(NNSFndAllocator *pAllocator, u32 heapID, int alignment) {
+    if ((u32) heapID < sHeapInfo.totalNumHeaps) {
         u8 index = sHeapInfo.heapIdxs[heapID];
         NNS_FndInitAllocatorForExpHeap(pAllocator, sHeapInfo.heapHandles[index], alignment);
         return;
@@ -312,15 +293,14 @@ void HeapExp_FndInitAllocator(NNSFndAllocator *pAllocator, u32 heapID, int align
     GF_ASSERT(FALSE);
 }
 
-void Heap_Realloc(void *ptr, u32 newSize)
-{
+void Heap_Realloc(void *ptr, u32 newSize) {
     GF_ASSERT(OS_GetProcMode() != OS_PROCMODE_IRQ);
 
     newSize += sizeof(MemoryBlock);
     ptr -= sizeof(MemoryBlock);
 
     if (NNS_FndGetSizeForMBlockExpHeap(ptr) >= newSize) {
-        u32 heapID = ((MemoryBlock *)ptr)->heapID;
+        u32 heapID = ((MemoryBlock *) ptr)->heapID;
         u8 index = sHeapInfo.heapIdxs[heapID];
 
         NNS_FndResizeForMBlockExpHeap(sHeapInfo.heapHandles[index], ptr, newSize);
@@ -329,7 +309,6 @@ void Heap_Realloc(void *ptr, u32 newSize)
     GF_ASSERT(FALSE);
 }
 
-BOOL GF_heap_c_dummy_return_true(u32 heapID)
-{
+BOOL GF_heap_c_dummy_return_true(u32 heapID) {
     return TRUE;
 }

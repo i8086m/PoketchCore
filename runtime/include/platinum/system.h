@@ -7,6 +7,7 @@
 #include "sys_task_manager.h"
 
 typedef void (*Callback)(void *);
+
 typedef void (*UnkCallback)(void);
 
 enum ButtonMode {
@@ -68,24 +69,43 @@ typedef struct System {
 extern System gSystem;
 
 void SetDummyVBlankIntr(void);
+
 void SetVBlankCallback(Callback cb, void *data);
+
 void DisableHBlank(void);
+
 BOOL SetHBlankCallback(Callback cb, void *data);
+
 void InitSystem(void);
+
 void InitVRAM(void);
+
 void *ReadFileToHeap(enum HeapID heapID, const char *filename);
+
 void ReadFileToBuffer(const char *filename, void **buf);
+
 void ClearUnusedSystemCache(void);
+
 void InitKeypadAndTouchpad(void);
+
 void SetGBACartridgeVersion(int version);
+
 void SleepLock(u8 mask);
+
 void SleepUnlock(u8 mask);
+
 void ReadKeypadAndTouchpad(void);
+
 void SetAutorepeat(int rate, int delay);
+
 void ResetLock(u8 mask);
+
 void ResetUnlock(u8 mask);
+
 void InitHeapCanary(enum HeapID param0);
+
 void FreeHeapCanary(void);
+
 BOOL HeapCanaryOK(void);
 
 #endif // POKEPLATINUM_SYSTEM_H

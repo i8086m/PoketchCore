@@ -15,9 +15,13 @@ typedef struct PlayTime {
 } PlayTime;
 
 void PlayTime_Init(PlayTime *playTime);
+
 void PlayTime_Increment(PlayTime *playTime, u32 seconds);
+
 u16 PlayTime_GetHours(const PlayTime *playTime);
+
 u8 PlayTime_GetMinutes(const PlayTime *playTime);
+
 u8 PlayTime_GetSeconds(const PlayTime *playTime);
 
 #endif // POKEPLATINUM_PLAYTIME_H

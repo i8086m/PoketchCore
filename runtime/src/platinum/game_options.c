@@ -9,52 +9,44 @@
 #include "system.h"
 #include "text.h"
 
-Options *Options_New(enum HeapID heapID)
-{
+Options *Options_New(enum HeapID heapID) {
     Options *options = Heap_Alloc(heapID, sizeof(Options));
 
     return options;
 }
 
-void Options_Copy(const Options *src, Options *dest)
-{
+void Options_Copy(const Options *src, Options *dest) {
     MI_CpuCopy8(src, dest, sizeof(Options));
 }
 
 
-
-void Options_SetSystemButtonMode(SaveData *saveData, enum OptionsButtonMode mode)
-{
+void Options_SetSystemButtonMode(SaveData *saveData, enum OptionsButtonMode mode) {
     if (saveData != NULL) {
         mode = 0;
     }
 
     switch (mode) {
-    case OPTIONS_BUTTON_MODE_START_IS_X:
-        gSystem.buttonMode = BUTTON_MODE_START_IS_X;
-        break;
-    case OPTIONS_BUTTON_MODE_L_IS_A:
-        gSystem.buttonMode = BUTTON_MODE_L_IS_A;
-        break;
-    case OPTIONS_BUTTON_MODE_NORMAL:
-    default:
-        gSystem.buttonMode = BUTTON_MODE_NORMAL;
-        break;
+        case OPTIONS_BUTTON_MODE_START_IS_X:
+            gSystem.buttonMode = BUTTON_MODE_START_IS_X;
+            break;
+        case OPTIONS_BUTTON_MODE_L_IS_A:
+            gSystem.buttonMode = BUTTON_MODE_L_IS_A;
+            break;
+        case OPTIONS_BUTTON_MODE_NORMAL: default:
+            gSystem.buttonMode = BUTTON_MODE_NORMAL;
+            break;
     }
 }
 
-int Options_TextSpeed(const Options *options)
-{
+int Options_TextSpeed(const Options *options) {
     return options->textSpeed;
 }
 
-void Options_SetTextSpeed(Options *options, enum OptionsTextSpeed speed)
-{
+void Options_SetTextSpeed(Options *options, enum OptionsTextSpeed speed) {
     options->textSpeed = speed;
 }
 
-u8 Options_TextFrameDelay(const Options *options)
-{
+u8 Options_TextFrameDelay(const Options *options) {
     int speed = Options_TextSpeed(options);
 
     if (speed == OPTIONS_TEXT_SPEED_SLOW) {
@@ -66,52 +58,42 @@ u8 Options_TextFrameDelay(const Options *options)
     }
 }
 
-int Options_SoundMode(const Options *options)
-{
+int Options_SoundMode(const Options *options) {
     return options->soundMode;
 }
 
-void Options_SetSoundMode(Options *options, enum OptionsSoundMode mode)
-{
+void Options_SetSoundMode(Options *options, enum OptionsSoundMode mode) {
     options->soundMode = mode;
 }
 
-int Options_BattleScene(const Options *options)
-{
+int Options_BattleScene(const Options *options) {
     return options->battleScene;
 }
 
-void Options_SetBattleScene(Options *options, enum OptionsBattleScene scene)
-{
+void Options_SetBattleScene(Options *options, enum OptionsBattleScene scene) {
     options->battleScene = scene;
 }
 
-int Options_BattleStyle(const Options *options)
-{
+int Options_BattleStyle(const Options *options) {
     return options->battleStyle;
 }
 
-void Options_SetBattleStyle(Options *options, enum OptionsBattleStyle style)
-{
+void Options_SetBattleStyle(Options *options, enum OptionsBattleStyle style) {
     options->battleStyle = style;
 }
 
-int Options_ButtonMode(const Options *options)
-{
+int Options_ButtonMode(const Options *options) {
     return options->buttonMode;
 }
 
-void Options_SetButtonMode(Options *options, enum OptionsButtonMode mode)
-{
+void Options_SetButtonMode(Options *options, enum OptionsButtonMode mode) {
     options->buttonMode = mode;
 }
 
-int Options_Frame(const Options *options)
-{
+int Options_Frame(const Options *options) {
     return options->frame;
 }
 
-void Options_SetFrame(Options *options, enum OptionsFrame frame)
-{
+void Options_SetFrame(Options *options, enum OptionsFrame frame) {
     options->frame = frame;
 }

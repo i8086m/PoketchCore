@@ -29,21 +29,23 @@ enum PoketchScreenColor {
  * @brief All of the Poketch's internally tracked data including settings, registered apps, and the data for some apps (eg. pedometer, alarm clock).
  */
 typedef struct Poketch {
-    u8 poketchEnabled : 1;
-    u8 pedometerEnabled : 1; //!< Whether or not the pedometer is registered and will take step count updates.
-    u8 dotArtModifiedByPlayer : 1; //!< Whether or not the dot art data has ever been modified by the user. This flag can never be set to FALSE.
-    u8 screenColor : 3; //!< Screen palette color (see PoketchScreenColor enum above)
+    u8 poketchEnabled: 1;
+    u8 pedometerEnabled: 1; //!< Whether or not the pedometer is registered and will take step count updates.
+    u8 dotArtModifiedByPlayer: 1;
+    //!< Whether or not the dot art data has ever been modified by the user. This flag can never be set to FALSE.
+    u8 screenColor: 3; //!< Screen palette color (see PoketchScreenColor enum above)
     // u8 padding : 2;
 
     s8 appCount; //!< Number of currently registered apps
     s8 appIndex; //!< Currently selected app
-    u8 appRegistry[POKETCH_REGISTRY_SIZE]; //!< Registration status of all apps. Indices 0-24 correspond to the App IDs in poketch.h. Indices 25-31 are unused.
+    u8 appRegistry[POKETCH_REGISTRY_SIZE];
+    //!< Registration status of all apps. Indices 0-24 correspond to the App IDs in poketch.h. Indices 25-31 are unused.
 
     u32 stepCount;
 
-    u16 alarmSet : 1;
-    u16 alarmHour : 5;
-    u16 alarmMinute : 6;
+    u16 alarmSet: 1;
+    u16 alarmHour: 5;
+    u16 alarmMinute: 6;
     // u16 padding : 4;
 
     u8 dotArtData[POKETCH_DOTART_SIZE_BYTES]; //!< All pixel information for the Dot Art app

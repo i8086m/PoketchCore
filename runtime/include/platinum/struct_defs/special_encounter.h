@@ -18,7 +18,6 @@ typedef struct TrophyGardenMons {
 } TrophyGardenMons;
 
 
-
 typedef struct Roamer {
     int currentMapId;
     u32 ivs;
@@ -42,7 +41,8 @@ typedef struct SpecialEncounter {
     RadarChainRecords chainRecords;
     PlayerRecentRoutes recentRoutes; // Used to prevent roamers from trolling you by moving to the route you just left
     Roamer roamers[ROAMING_SLOT_MAX];
-    u8 roamerRouteIndexes[ROAMING_SLOT_MAX]; // Not a map ID. Actually index into RoamingPokemonRoutes in roaming_pokemon.c
+    u8 roamerRouteIndexes[ROAMING_SLOT_MAX];
+    // Not a map ID. Actually index into RoamingPokemonRoutes in roaming_pokemon.c
     u8 swarmEnabled;
     u8 repelSteps;
     u8 radarCharge;

@@ -9,23 +9,18 @@
 #include "savedata.h"
 #include "trainer_info.h"
 
-int Player_SaveSize(void)
-{
+int Player_SaveSize(void) {
     return sizeof(PlayerSave);
 }
 
-void Player_Init(PlayerSave *player)
-{
+void Player_Init(PlayerSave *player) {
     MI_CpuClearFast(player, sizeof(PlayerSave));
 
     PlayTime_Init(&player->playTime);
 }
 
 
-
-
-PlayTime *SaveData_GetPlayTime(SaveData *saveData)
-{
+PlayTime *SaveData_GetPlayTime(SaveData *saveData) {
     PlayTime *playtime = nullptr;
     return playtime;
 }

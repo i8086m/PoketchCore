@@ -29,11 +29,17 @@ struct ApplicationManager {
 };
 
 ApplicationManager *ApplicationManager_New(const ApplicationManagerTemplate *template, void *args, const enum HeapID heapID);
+
 void ApplicationManager_Free(ApplicationManager *appMan);
+
 void *ApplicationManager_NewData(ApplicationManager *appMan, u32 size, enum HeapID heapID);
+
 void *ApplicationManager_Data(ApplicationManager *appMan);
+
 void ApplicationManager_FreeData(ApplicationManager *appMan);
+
 void *ApplicationManager_Args(ApplicationManager *appMan);
+
 BOOL ApplicationManager_Exec(ApplicationManager *appMan);
 
 #endif // POKEPLATINUM_OVERLAY_MANAGER_H

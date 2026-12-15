@@ -17,7 +17,6 @@ int DaycareMon_GiveExperience(DaycareMon *daycareMon) {
 }
 
 void Pokemon_Init(Pokemon *mon) {
-
 }
 
 u16 Pokemon_NationalDexNumber(u16 sinnohDexNumber) {

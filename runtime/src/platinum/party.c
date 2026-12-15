@@ -14,26 +14,22 @@
         GF_ASSERT(slot < (party)->capacity);     \
     }
 
-int Party_SaveSize(void)
-{
+int Party_SaveSize(void) {
     return sizeof(Party);
 }
 
-Party *Party_New(enum HeapID heapID)
-{
+Party *Party_New(enum HeapID heapID) {
     Party *party = Heap_Alloc(heapID, sizeof(Party));
     Party_Init(party);
 
     return party;
 }
 
-void Party_Init(Party *party)
-{
+void Party_Init(Party *party) {
     Party_InitWithCapacity(party, MAX_PARTY_SIZE);
 }
 
-void Party_InitWithCapacity(Party *party, int capacity)
-{
+void Party_InitWithCapacity(Party *party, int capacity) {
     int i;
 
     GF_ASSERT(capacity <= MAX_PARTY_SIZE);
@@ -47,8 +43,7 @@ void Party_InitWithCapacity(Party *party, int capacity)
     }
 }
 
-BOOL Party_AddPokemon(Party *party, Pokemon *mon)
-{
+BOOL Party_AddPokemon(Party *party, Pokemon *mon) {
     if (party->currentCount >= party->capacity) {
         return FALSE;
     }
@@ -59,8 +54,7 @@ BOOL Party_AddPokemon(Party *party, Pokemon *mon)
     return TRUE;
 }
 
-BOOL Party_RemovePokemonBySlotIndex(Party *party, int slot)
-{
+BOOL Party_RemovePokemonBySlotIndex(Party *party, int slot) {
     int i;
 
     PARTY_ASSERT_SLOT(party, slot);
@@ -76,25 +70,20 @@ BOOL Party_RemovePokemonBySlotIndex(Party *party, int slot)
     return TRUE;
 }
 
-int Party_GetCapacity(const Party *party)
-{
+int Party_GetCapacity(const Party *party) {
     return party->capacity;
 }
 
-int Party_GetCurrentCount(const Party *party)
-{
+int Party_GetCurrentCount(const Party *party) {
     return party->currentCount;
 }
 
-Pokemon *Party_GetPokemonBySlotIndex(const Party *party, int slot)
-{
+Pokemon *Party_GetPokemonBySlotIndex(const Party *party, int slot) {
     PARTY_ASSERT_SLOT(party, slot);
-    return (Pokemon *)&party->pokemon[slot];
+    return (Pokemon *) &party->pokemon[slot];
 }
 
-void Party_AddPokemonBySlotIndex(Party *party, int slot, Pokemon *mon)
-{
-
+void Party_AddPokemonBySlotIndex(Party *party, int slot, Pokemon *mon) {
     PARTY_ASSERT_SLOT(party, slot);
 
     int addOrRemoveSlots = Pokemon_GetValue(&(party->pokemon[slot]), MON_DATA_SPECIES_EXISTS, NULL) - Pokemon_GetValue(mon, MON_DATA_SPECIES_EXISTS, NULL);
@@ -102,8 +91,7 @@ void Party_AddPokemonBySlotIndex(Party *party, int slot, Pokemon *mon)
     party->currentCount += addOrRemoveSlots;
 }
 
-BOOL Party_SwapSlots(Party *party, int slotA, int slotB)
-{
+BOOL Party_SwapSlots(Party *party, int slotA, int slotB) {
     Pokemon *tempPokemon;
 
     PARTY_ASSERT_SLOT(party, slotA);
@@ -120,17 +108,15 @@ BOOL Party_SwapSlots(Party *party, int slotA, int slotB)
     return FALSE;
 }
 
-void Party_Copy(const Party *src, Party *dest)
-{
+void Party_Copy(const Party *src, Party *dest) {
     *dest = *src;
 }
 
-BOOL Party_HasSpecies(const Party *party, int species)
-{
+BOOL Party_HasSpecies(const Party *party, int species) {
     int i;
 
     for (i = 0; i < party->currentCount; i++) {
-        if (Pokemon_GetValue((Pokemon *)&party->pokemon[i], MON_DATA_SPECIES, NULL) == species) {
+        if (Pokemon_GetValue((Pokemon *) &party->pokemon[i], MON_DATA_SPECIES, NULL) == species) {
             break;
         }
     }
@@ -138,8 +124,7 @@ BOOL Party_HasSpecies(const Party *party, int species)
     return i != party->currentCount;
 }
 
-Party *SaveData_GetParty(SaveData *saveData)
-{
+Party *SaveData_GetParty(SaveData *saveData) {
     Party *party = nullptr;
     return party;
 }

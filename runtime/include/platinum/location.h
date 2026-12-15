@@ -24,8 +24,7 @@ typedef struct Location {
     int faceDirection;
 } Location;
 
-static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection)
-{
+static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
     location->mapHeaderID = mapHeaderID;
     location->warpId = warpId;
     location->x = x;
@@ -34,7 +33,9 @@ static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID
 }
 
 void SetPlayerStartLocation(Location *outLocation);
+
 void SetPlayerFirstRespawnLocation(Location *outLocation);
+
 void InitPlayerStartLocation(SaveData *saveData);
 
 #endif // POKEPLATINUM_LOCATION_H

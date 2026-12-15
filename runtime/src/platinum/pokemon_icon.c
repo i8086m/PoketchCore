@@ -11,23 +11,19 @@
 #include "res/pokemon/pl_poke_icon.naix"
 #include "res/pokemon/species_icon_palettes.h"
 
-static inline u32 IconTilesIndex(u32 icon)
-{
+static inline u32 IconTilesIndex(u32 icon) {
     return icon + icon_00000_NCGR;
 }
 
-u32 BoxPokemon_IconSpriteIndex(const BoxPokemon *boxMon)
-{
+u32 BoxPokemon_IconSpriteIndex(const BoxPokemon *boxMon) {
     return 0;
 }
 
-u32 Pokemon_IconSpriteIndex(Pokemon *mon)
-{
+u32 Pokemon_IconSpriteIndex(Pokemon *mon) {
     return 0;
 }
 
-u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form)
-{
+u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form) {
     if (isEgg == TRUE) {
         if (species == SPECIES_MANAPHY) {
             return IconTilesIndex(ICON_MANAPHY_EGG);
@@ -83,8 +79,7 @@ u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form)
 }
 
 
-const u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg)
-{
+const u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg) {
     if (isEgg == TRUE) {
         if (species == SPECIES_MANAPHY) {
             species = ICON_MANAPHY_EGG;
@@ -118,52 +113,42 @@ const u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg)
     return sPokemonIconPaletteIndex[species];
 }
 
-const u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon)
-{
-
+const u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon) {
     u32 form = BoxPokemon_IconFormOffset(boxMon);
-    u32 species = BoxPokemon_GetValue((BoxPokemon *)boxMon, MON_DATA_SPECIES, NULL);
-    u32 isEgg = BoxPokemon_GetValue((BoxPokemon *)boxMon, MON_DATA_IS_EGG, NULL);
+    u32 species = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_SPECIES, NULL);
+    u32 isEgg = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_IS_EGG, NULL);
 
     return PokeIconPaletteIndex(species, form, isEgg);
 }
 
-const u8 Pokemon_IconPaletteIndex(Pokemon *mon)
-{
-    return BoxPokemon_IconPaletteIndex((const BoxPokemon *)Pokemon_GetBoxPokemon(mon));
+const u8 Pokemon_IconPaletteIndex(Pokemon *mon) {
+    return BoxPokemon_IconPaletteIndex((const BoxPokemon *) Pokemon_GetBoxPokemon(mon));
 }
 
-u32 PokeIconPalettesFileIndex(void)
-{
+u32 PokeIconPalettesFileIndex(void) {
     return shared_pals_NCLR;
 }
 
-u32 PokeIconCellsFileIndex(void)
-{
+u32 PokeIconCellsFileIndex(void) {
     return shared_cell_NCER;
 }
 
-u32 PokeIcon32KCellsFileIndex(void)
-{
+u32 PokeIcon32KCellsFileIndex(void) {
     return shared_cell_32k_NCER;
 }
 
-u32 PokeIcon64KCellsFileIndex(void)
-{
+u32 PokeIcon64KCellsFileIndex(void) {
     return shared_cell_64k_NCER;
 }
 
-u32 PokeIconAnimationFileIndex(void)
-{
+u32 PokeIconAnimationFileIndex(void) {
     return shared_anim_NANR;
 }
 
-u32 PokeIcon32KAnimationFileIndex(void)
-{
+u32 PokeIcon32KAnimationFileIndex(void) {
     return shared_anim_32k_NANR;
 }
 
-u32 PokeIcon64KAnimationFileIndex(void)
-{
+u32 PokeIcon64KAnimationFileIndex(void) {
     return shared_anim_64k_NANR;
 }

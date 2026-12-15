@@ -20,11 +20,17 @@ typedef struct ResourceHeap {
 } ResourceHeap;
 
 ResourceHeap *ResourceHeap_New(enum HeapID parentHeapID, enum HeapID heapID, u32 itemPoolSize, u32 itemCount);
+
 void ResourceHeap_Free(ResourceHeap *resHeap);
+
 void *ResourceHeap_AllocItem(ResourceHeap *resHeap, u32 id, u32 dataSize, BOOL allocAtEnd);
+
 void ResourceHeap_FreeItem(ResourceHeap *resHeap, u32 id);
+
 void *ResourceHeap_GetItemData(ResourceHeap *resHeap, u32 id);
+
 BOOL ResourceHeap_HasItem(ResourceHeap *resHeap, u32 id);
+
 void *ResourceHeap_LoadMemberFromNARC(ResourceHeap *resHeap, u32 id, NARC *narc, u32 memberIndex, BOOL allocAtEnd);
 
 #endif // POKEPLATINUM_RESOURCE_HEAP_H

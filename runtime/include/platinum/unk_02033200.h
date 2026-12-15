@@ -2,7 +2,6 @@
 #define POKEPLATINUM_UNK_02033200_H
 
 
-
 int sub_02034120(int param0);
 
 #endif // POKEPLATINUM_UNK_02033200_H

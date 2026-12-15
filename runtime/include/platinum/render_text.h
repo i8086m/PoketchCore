@@ -45,13 +45,13 @@ typedef struct TextPrinterTemplate {
 typedef BOOL (*TextPrinterCallback)(TextPrinterTemplate *, u16);
 
 typedef struct TextPrinterSubstruct {
-    u8 fontID : 4;
-    u8 speedUp : 1;
-    u8 dummy : 3;
-    u8 scrollArrowDelay : 5;
-    u8 scrollArrowYPosIdx : 2;
-    u8 fontIDSet : 1;
-    u8 autoScrollDelay : 8;
+    u8 fontID: 4;
+    u8 speedUp: 1;
+    u8 dummy: 3;
+    u8 scrollArrowDelay: 5;
+    u8 scrollArrowYPosIdx: 2;
+    u8 fontIDSet: 1;
+    u8 autoScrollDelay: 8;
 } TextPrinterSubstruct;
 
 typedef struct TextPrinter {
@@ -60,8 +60,8 @@ typedef struct TextPrinter {
     u8 substruct[7];
     u8 active;
     u8 state;
-    u8 textSpeedBottom : 7;
-    u8 textSpeedTop : 1;
+    u8 textSpeedBottom: 7;
+    u8 textSpeedTop: 1;
     u8 delayCounter;
     u8 scrollDistance;
     u8 id;
@@ -83,19 +83,33 @@ enum RenderResult {
 #define AUTO_SCROLL_NO_WAIT  ((1 << 1) | AUTO_SCROLL_ENABLED)
 
 enum RenderResult RenderText(TextPrinter *printer);
+
 void TextPrinter_SetScrollArrowBaseTile(u16 tile);
+
 void TextPrinter_InitScrollArrowAnim(TextPrinter *printer);
+
 void TextPrinter_DrawScrollArrow(TextPrinter *printer);
+
 void TextPrinter_ClearScrollArrow(TextPrinter *printer);
+
 BOOL TextPrinter_WaitAutoMode(TextPrinter *printer);
+
 BOOL TextPrinter_WaitWithScrollArrow(TextPrinter *printer);
+
 BOOL TextPrinter_Wait(TextPrinter *printer);
+
 void RenderControlFlags_SetCanABSpeedUpPrint(BOOL val);
+
 void RenderControlFlags_SetAutoScrollFlags(int flags);
+
 void RenderControlFlags_SetSpeedUpOnTouch(BOOL val);
+
 u8 RenderControlFlags_GetSpeedUpBattle(void);
+
 void RenderControlFlags_ZeroSpeedUpBattle(void);
+
 u8 RenderControlFlags_GetWaitBattle(void);
+
 void RenderControlFlags_ZeroWaitBattle(void);
 
 #endif // POKEPLATINUM_RENDER_TEXT_H

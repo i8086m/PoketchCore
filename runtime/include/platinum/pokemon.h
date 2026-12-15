@@ -92,8 +92,11 @@ Pokemon *Pokemon_New(enum HeapID heapID);
 
 
 void sub_02074044(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 monNature);
+
 void sub_02074088(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 gender, u8 param5, u8 param6);
+
 u32 sub_02074128(u16 monSpecies, u8 gender, u8 param2);
+
 void Pokemon_InitAndCalcStats(Pokemon *mon, u16 monSpecies, u8 monLevel, u32 monCombinedIVs, u32 monPersonality);
 
 /**
@@ -316,9 +319,11 @@ s8 Pokemon_GetStatAffinityOf(u8 monNature, u8 statType);
 
 
 BOOL BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon);
+
 BOOL BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, BOOL reencrypt);
 
 BOOL Pokemon_EnterDecryptionContext(Pokemon *boxMon);
+
 BOOL Pokemon_ExitDecryptionContext(Pokemon *boxMon, BOOL reencrypt);
 
 
@@ -476,8 +481,11 @@ u8 BoxPokemon_GetForm(BoxPokemon *boxMon);
 BoxPokemon *Pokemon_GetBoxPokemon(Pokemon *mon);
 
 BOOL Pokemon_ShouldLevelUp(Pokemon *mon);
+
 u16 Pokemon_GetEvolutionTargetSpecies(Party *party, Pokemon *mon, u8 evoClass, u16 evoParam, int *evoTypeResult);
+
 u16 Pokemon_GetBaseSpeciesFromPersonalData(const u16 species);
+
 u16 Pokemon_GetBaseSpeciesForBattle(const u16 species);
 
 /**
@@ -571,7 +579,9 @@ u16 Pokemon_SinnohDexNumber(u16 species);
 u16 Pokemon_NationalDexNumber(u16 sinnohDexNumber);
 
 void Pokemon_Copy(Pokemon *src, Pokemon *dest);
+
 void BoxPokemon_Copy(BoxPokemon *src, BoxPokemon *dest);
+
 void BoxPokemon_FromPokemon(Pokemon *src, BoxPokemon *dest);
 
 /**
@@ -603,10 +613,15 @@ s8 Pokemon_GetFlavorAffinityOf(u32 monPersonality, enum Flavor flavor);
 int Pokemon_LoadLevelUpMoveIdsOf(int monSpecies, int monForm, u16 *monLevelUpMoveIDs);
 
 void Pokemon_ApplyPokerus(Party *party);
+
 u8 Pokemon_HasPokerus(Party *party, u8 param1);
+
 void Party_UpdatePokerusStatus(Party *party, s32 daysPassed);
+
 void Pokemon_ValidatePokerus(Party *party);
+
 BOOL Pokemon_InfectedWithPokerus(Pokemon *mon);
+
 BOOL Pokemon_HasCuredPokerus(Pokemon *mon);
 
 /**
@@ -755,11 +770,15 @@ void PlayCryWithParams(ChatotCry *chatotCry, enum PokemonCryMod cryMod, u16 spec
  * @param heapID
  * @param delay                 Number of frames until playback will begin.
  */
-void Species_PlayDelayedCry(ChatotCry *chatotCry, enum PokemonCryMod cryMod, u16 species, int form, int pan, int volume, int forceDefaultChatot, enum HeapID heapID, u8 delay);
+void Species_PlayDelayedCry(ChatotCry *chatotCry, enum PokemonCryMod cryMod, u16 species, int form, int pan, int volume, int forceDefaultChatot,
+                            enum HeapID heapID, u8 delay);
+
 BOOL Pokemon_PlayCry(Pokemon *mon);
 
 void Pokemon_GiveHeldItem(Pokemon *mon, u32 battleType, int itemRates);
+
 BOOL Pokemon_CanLearnTM(Pokemon *mon, u8 tmID);
+
 BOOL CanPokemonFormLearnTM(u16 monSpecies, int monForm, u8 tmID);
 
 /**
@@ -772,11 +791,15 @@ void Pokemon_CalcAbility(Pokemon *mon);
 void sub_020780C4(Pokemon *mon, u32 monPersonality);
 
 BOOL Pokemon_IsOnBattleFrontierBanlist(u16 species);
+
 u16 Pokemon_GetBattleFrontierBanlistEntry(u8 index);
+
 BOOL Pokemon_IsBannedFromBattleFrontier(Pokemon *mon);
 
 int SpriteSystem_TrainerClassBackSpriteIndex(enum TrainerClass trainerClass);
+
 void Pokemon_ClearBallCapsuleData(Pokemon *mon);
+
 void BoxPokemon_RestorePP(BoxPokemon *boxMon);
 
 /**
@@ -841,8 +864,11 @@ void PokemonSprite_LoadXOffsetShadow(NARC *narc, s8 *xOffsetShadow, u16 species)
  * @param clientType        Client-type of who made the load request
  */
 void PokemonSprite_LoadShadowSize(NARC *narc, u8 *shadowSize, u16 species);
+
 BOOL Pokemon_SetBallSeal(int param0, Pokemon *mon, enum HeapID heapID);
+
 void sub_02078B40(Pokemon *mon, UnkStruct_02078B40 *param1);
+
 void sub_02078E0C(UnkStruct_02078B40 *param0, Pokemon *mon);
 
 #endif // POKEPLATINUM_POKEMON_H

@@ -26,13 +26,21 @@ enum FogParameterFlags {
 };
 
 FogManager *FogManager_New(void);
+
 void FogManager_Free(FogManager **fogMan);
+
 BOOL FogManager_IsEnabled(FogManager *fogMan);
+
 int FogManager_GetSlope(FogManager *fogMan);
+
 int FogManager_GetOffset(FogManager *fogMan);
+
 GXRgb FogManager_GetColor(FogManager *fogMan);
+
 void FogManager_ApplyParameters(FogManager *fogMan, enum FogParameterFlags paramFlags, BOOL enabled, GXFogBlend mode, GXFogSlope slope, int offset);
+
 void FogManager_ApplyColor(FogManager *fogMan, enum FogParameterFlags paramFlags, GXRgb color, int alpha);
+
 void FogManager_ApplyDensityTable(FogManager *fogMan, const char *densityTable);
 
 #endif // POKEPLATINUM_FOG_MANAGER_H

@@ -116,6 +116,7 @@
 #define FIELD_CONDITION_HAILING_TEMP   (1 << 6)
 #define FIELD_CONDITION_HAILING_PERM   (1 << 7)
 #define FIELD_CONDITION_UPROAR         ((1 << 8) | (1 << 9) | (1 << 10) | (1 << 11)) // mask for which clients are in an Uproar
+
 #define FIELD_CONDITION_GRAVITY_0      (1 << 12)
 #define FIELD_CONDITION_GRAVITY_1      (1 << 13)
 #define FIELD_CONDITION_GRAVITY_2      (1 << 14)

@@ -3,8 +3,7 @@
 
 #include "berry_patches.h"
 
-BerryPatch *MiscSaveBlock_GetBerryPatches(SaveData *saveData)
-{
+BerryPatch *MiscSaveBlock_GetBerryPatches(SaveData *saveData) {
     BerryPatch *berryPatch = nullptr;
     return berryPatch;
 }

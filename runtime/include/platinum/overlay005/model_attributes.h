@@ -72,18 +72,31 @@ enum ModelAttributesBit {
 };
 
 ModelAttributes *ModelAttributes_New(void);
+
 void ModelAttributes_Free(ModelAttributes **modelAttrs);
+
 void ModelAttributes_ApplyGlobal(ModelAttributes *modelAttrs, int attributes);
+
 void ModelAttributes_ApplyToModel(ModelAttributes *modelAttrs, NNSG3dResMdl *model, int attributes);
+
 void ModelAttributes_SetLightVector(ModelAttributes *modelAttrs, int index, fx16 x, fx16 y, fx16 z);
+
 void ModelAttributes_SetLightColor(ModelAttributes *modelAttrs, int index, GXRgb lightColor);
+
 void ModelAttributes_SetDiffuseReflection(ModelAttributes *modelAttrs, GXRgb diffuseReflectColor, BOOL setDiffuseColorAsVertexColor, BOOL applyGlobal);
+
 void ModelAttributes_SetAmbientReflection(ModelAttributes *modelAttrs, GXRgb ambientReflectColor, BOOL applyGlobal);
+
 void ModelAttributes_SetSpecularReflection(ModelAttributes *modelAttrs, GXRgb specularReflectColor, BOOL enableSpecularReflectShininessTable, BOOL applyGlobal);
+
 void ModelAttributes_SetEmissionColor(ModelAttributes *modelAttrs, GXRgb emissionColor, BOOL applyGlobal);
+
 void ModelAttributes_SetPolygonMode(ModelAttributes *modelAttrs, GXPolygonMode polygonMode, BOOL applyGlobal);
+
 void ModelAttributes_SetCullMode(ModelAttributes *modelAttrs, GXCull cullMode, BOOL applyGlobal);
+
 void ModelAttributes_SetAlpha(ModelAttributes *modelAttrs, int alpha, BOOL applyGlobal);
+
 void ModelAttributes_SetMiscAttrEnabled(ModelAttributes *modelAttrs, int miscFlagsMask, BOOL enable, BOOL applyGlobal);
 
 #endif // POKEPLATINUM_OV5_MODEL_ATTRIBUTES_H
