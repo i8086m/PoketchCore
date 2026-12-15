@@ -1,71 +1,31 @@
-#ifndef NITRO_H_
-#define NITRO_H_
+#pragma once
 
-#ifdef SDK_ASM
-    #include <nitro/spec.h>
-    #include <nitro/types.h>
-    #include <nitro/memorymap.h>
-    #include <nitro/hw/common/armArch.h>
-#else
-    #ifdef __MWERKS__
-        #ifdef __cplusplus
-            #ifndef __embedded_cplusplus
-                #define __embedded_cplusplus    0
-            #endif
 
-            #ifndef __VEC__
-                #define __VEC__    0
-            #endif
-        #endif
+#include <nitro/types.h>
 
-        #if !defined(_MSL_USE_INLINE) && __option(dont_inline)
-            #define _MSL_USE_INLINE    0
-        #endif
-    #endif
+#include <nitro/types.h>
 
-    #include <nitro/spec.h>
-    #include <nitro/misc.h>
-    #include <nitro/init/crt0.h>
+#include <nitro/os.h>
 
-    #include <nitro/types.h>
-    #include <nitro/memorymap.h>
-    #include <nitro/hw/common/armArch.h>
-    #include <nitro/hw/common/lcd.h>
+#include <nitro/fx/fx.h>
+#include <nitro/fx/fx_trig.h>
+#include <nitro/fx/fx_cp.h>
+#include <nitro/fx/fx_vec.h>
+#include "nnsys/g2d/g2d_CellAnimation.h"
 
-    #include <nitro/os.h>
-    #include <nitro/mi.h>
-    #include <nitro/pxi.h>
-    #include <nitro/snd.h>
-    #include <nitro/pad.h>
-    #include <nitro/spi.h>
-    #include <nitro/card.h>
-    #include <nitro/fs.h>
-    #include <nitro/rtc.h>
-    #include <nitro/gx.h>
-    #include <nitro/wm.h>
-    #include <nitro/wvr.h>
-    #include <nitro/ctrdg.h>
-    #include <nitro/math.h>
-    #include <nitro/utest.h>
-    #include <nitro/std.h>
+#include "nitro/fx/fx_mtx22.h"
+#include "nnsys/g2d/g2d_RendererCore.h"
+#include "nnsys/g2d/load/g2d_NAN_load.h"
+#include "nnsys/g2d/load/g2d_NCE_load.h"
 
-    #ifdef SDK_ARM9
-        #include <nitro/fx/fx.h>
-        #include <nitro/fx/fx_const.h>
-        #include <nitro/fx/fx_trig.h>
-        #include <nitro/fx/fx_cp.h>
-        #include <nitro/fx/fx_vec.h>
-        #include <nitro/fx/fx_mtx.h>
-        #include <nitro/cp.h>
-        #include <nitro/ext.h>
-        #include <nitro/mb.h>
-        #include <nitro/wbt.h>
-        #include <nitro/wfs.h>
-        #include <nitro/env.h>
-        #include <nitro/vib.h>
-    #else
-        #include <nitro/exi.h>
-    #endif
-#endif
+#include "nitro/gx/g2.h"
+#include "nitro/gx/gx_bgcnt.h"
+#include "nitro/gx/gx_load.h"
 
-#endif
+#include "nnsys/g2d/load/g2d_NCG_load.h"
+
+#include "nitro/spi/ARM9/pm.h"
+
+#include "nitro/pad/common/pad.h"
+
+#include "nitro/gx/struct_2d.h"

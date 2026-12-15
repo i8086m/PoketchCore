@@ -1,22 +1,10 @@
-#ifndef NITRO_OS_TICK_H_
-#define NITRO_OS_TICK_H_
+#pragma once
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-#include <nitro/misc.h>
 #include <nitro/types.h>
-#include <nitro/ioreg.h>
 
-typedef u64 OSTick;
+#define HW_SYSTEM_CLOCK             33514000
 
 #define OS_SYSTEM_CLOCK                   HW_SYSTEM_CLOCK
-
-#define OSi_BOUND_SEC1                    128154
-#define OSi_BOUND_SEC2                    128
-#define OSi_BOUND_TICK1                   67108
-#define OSi_BOUND_TICK2                   67108863
 
 #define OS_MicroSecondsToTicks(usec)      ((OSTick)(((OS_SYSTEM_CLOCK / 1000) * (u64)(usec)) / 64 / 1000))
 #define OS_MicroSecondsToTicks32(usec)    ((OSTick)(((OS_SYSTEM_CLOCK / 1000) * (u32)(usec)) / 64 / 1000))
@@ -35,17 +23,3 @@ typedef u64 OSTick;
 
 #define OS_TicksToSeconds(tick)           (((u64)(tick) * 64) / OS_SYSTEM_CLOCK)
 #define OS_TicksToSeconds32(tick)         (((u32)(tick) * 64) / OS_SYSTEM_CLOCK)
-
-void OS_InitTick();
-BOOL OS_IsTickAvailable();
-
-OSTick OS_GetTick();
-u16 OS_GetTickLo();
-
-void OS_SetTick(OSTick count);
-
-#ifdef __cplusplus
-}
-#endif
-
-#endif

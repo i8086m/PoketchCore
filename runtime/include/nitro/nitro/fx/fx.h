@@ -1,15 +1,7 @@
-#ifndef NITRO_FX_H_
-#define NITRO_FX_H_
+#pragma once
 
-#if !(defined(SDK_WIN32) || defined(SDK_FROM_TOOL))
-    #include <nitro/misc.h>
-#endif
 
 #include <nitro/types.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef s32 fx32;
 #define FX32_SHIFT          12
@@ -96,153 +88,32 @@ typedef s16 fx16;
 
 #define FX16_CONST(x)       FX_F32_TO_FX16(x)
 
+
+#define FX_Mul(v1, v2) FX_MulFunc(v1, v2)
+
+typedef union {
+    struct {
+        fx32 _00, _01;
+        fx32 _10, _11;
+    };
+
+    fx32 m[2][2];
+    fx32 a[4];
+} MtxFx22;
+
 typedef struct {
     fx32 x;
     fx32 y;
     fx32 z;
 } VecFx32;
 
-typedef struct {
-    fx16 x;
-    fx16 y;
-    fx16 z;
-} VecFx16;
 
-#ifdef SDK_ADS
-    typedef struct {
-        fx32 _00, _01, _02, _03;
-        fx32 _10, _11, _12, _13;
-        fx32 _20, _21, _22, _23;
-        fx32 _30, _31, _32, _33;
-    }
-    MtxFx44;
-#else
-    typedef union {
-        struct {
-            fx32 _00, _01, _02, _03;
-            fx32 _10, _11, _12, _13;
-            fx32 _20, _21, _22, _23;
-            fx32 _30, _31, _32, _33;
-        };
-        fx32 m[4][4];
-        fx32 a[16];
-    } MtxFx44;
-#endif
+void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z);
 
-#ifdef SDK_ADS
-    typedef struct {
-        fx32 _00, _01, _02;
-        fx32 _10, _11, _12;
-        fx32 _20, _21, _22;
-        fx32 _30, _31, _32;
-    } MtxFx43;
-#else
-    typedef union {
-        struct {
-            fx32 _00, _01, _02;
-            fx32 _10, _11, _12;
-            fx32 _20, _21, _22;
-            fx32 _30, _31, _32;
-        };
-        fx32 m[4][3];
-        fx32 a[12];
-    } MtxFx43;
-#endif
+fx32 FX_MulFunc(fx32 v1, fx32 v2);
 
-#ifdef SDK_ADS
-    typedef struct {
-        fx32 _00, _01, _02;
-        fx32 _10, _11, _12;
-        fx32 _20, _21, _22;
-    } MtxFx33;
-#else
-    typedef union {
-        struct {
-            fx32 _00, _01, _02;
-            fx32 _10, _11, _12;
-            fx32 _20, _21, _22;
-        };
-        fx32 m[3][3];
-        fx32 a[9];
-    } MtxFx33;
-#endif
+fx16 FX_SinIdx(int idx);
 
-#ifdef SDK_ADS
-    typedef struct {
-        fx32 _00, _01;
-        fx32 _10, _11;
-    } MtxFx22;
-#else
-    typedef union {
-        struct {
-            fx32 _00, _01;
-            fx32 _10, _11;
-        };
-        fx32 m[2][2];
-        fx32 a[4];
-    } MtxFx22;
-#endif
+fx16 FX_CosIdx(int idx);
 
-#if !(defined(SDK_WIN32) || defined(SDK_FROM_TOOL))
-    void FX_Init();
-
-    SDK_DECL_INLINE s32 FX_Whole(fx32 v);
-    SDK_DECL_INLINE fx32 FX_Floor(fx32 v);
-
-    fx32 FX_Modf(fx32 x, fx32 * iPtr);
-
-    SDK_INLINE s32 FX_Whole (fx32 v)
-    {
-        return (s32)(v >> FX32_SHIFT);
-    }
-
-    SDK_INLINE fx32 FX_Floor (fx32 v)
-    {
-        return (fx32)(v & (FX32_INT_MASK | FX32_SIGN_MASK));
-    }
-
-    SDK_INLINE fx32 FX32_CAST (s64 res)
-    {
-        SDK_WARNING(res >= FX32_MIN && res <= FX32_MAX, "FX_Mul: Overflow/Underflow");
-        return (fx32)res;
-    }
-
-    fx32 FX_MulFunc(fx32 v1, fx32 v2);
-    SDK_DECL_INLINE fx32 FX_MulInline(fx32 v1, fx32 v2);
-
-    SDK_INLINE fx32 FX_MulInline (fx32 v1, fx32 v2)
-    {
-        return FX32_CAST(((s64)(v1) * v2 + 0x800LL) >> FX32_SHIFT);
-    }
-
-    #ifndef FX_Mul
-        #ifdef SDK_CODE_ARM
-            #define FX_Mul(v1, v2) FX_MulInline(v1, v2)
-        #else
-            #define FX_Mul(v1, v2) FX_MulFunc(v1, v2)
-        #endif
-    #endif
-
-    #ifndef FX_Mul32x64c
-        #ifdef SDK_CODE_ARM
-            #define FX_Mul32x64c(v32, v64c) FX_Mul32x64cInline(v32, v64c)
-        #else
-            #define FX_Mul32x64c(v32, v64c) FX_Mul32x64cFunc(v32, v64c)
-        #endif
-    #endif
-
-    fx32 FX_Mul32x64cFunc(fx32 v32, fx64c v64c);
-    SDK_DECL_INLINE fx32 FX_Mul32x64cInline(fx32 v32, fx64c v64c);
-
-    SDK_INLINE fx32 FX_Mul32x64cInline (fx32 v32, fx64c v64c)
-    {
-        fx64c tmp = v64c * v32 + 0x80000000LL;
-        return FX32_CAST(tmp >> FX64C_SHIFT);
-    }
-#endif
-
-#ifdef __cplusplus
-}
-#endif
-
-#endif
+int FX_IAbs(int a);

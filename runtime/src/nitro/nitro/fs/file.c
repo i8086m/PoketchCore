@@ -6,6 +6,11 @@
 #define BASE_ASSET_PATH "C:\\Users\\Admin\\WORKSPACE\\PoketchCore\\runtime_assets\\"
 
 
+u32 FS_GetLength(const FSFile *p_file) {
+    return p_file->prop.file.bottom - p_file->prop.file.top;
+}
+
+
 // Helper to extract/store FILE* safely inside the existing FSFile struct memory
 static FILE *GetNativeFile(FSFile *p_file) {
     FILE *fp = NULL;

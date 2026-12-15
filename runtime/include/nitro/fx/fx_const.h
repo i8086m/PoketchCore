@@ -1,5 +1,5 @@
-#ifndef FX_CONST_H
-#define FX_CONST_H
+#pragma once
+
 
 #define FX64C_E              ((fx64c) 0x00000002b7e15163LL)         // 2.718281828459
 #define FX64C_LOG2E          ((fx64c) 0x0000000171547653LL)         // 1.442695040889
@@ -862,5 +862,3 @@
 #define FX32_COS357          ((fx32) 0x0000000000000ffaL)         // 0.998629534755
 #define FX32_COS358          ((fx32) 0x0000000000000ffeL)         // 0.999390827019
 #define FX32_COS359          ((fx32) 0x0000000000000fffL)         // 0.999847695156
-
-#endif // FX_CONST_H

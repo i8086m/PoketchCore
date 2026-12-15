@@ -1,12 +1,9 @@
-#ifndef NNSYS_H_
-#define NNSYS_H_
+#pragma once
 
-#include <nnsys/misc.h>
+#include "nitro/fs/overlay.h"
 
-#include <nnsys/fnd.h>
-#include <nnsys/snd.h>
-#include <nnsys/gfd.h>
-#include <nnsys/g2d.h>
-#include <nnsys/g3d.h>
+#include "nnsys/g2d/g2d_OAM.h"
 
-#endif
+#include "nnsys/g2d/fmt/g2d_Character_data.h"
+
+#include "nitro/rtc/ARM9/api.h"

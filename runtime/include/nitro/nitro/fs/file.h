@@ -1,12 +1,7 @@
-#if !defined(NITRO_FS_FILE_H_)
-#define NITRO_FS_FILE_H_
+#pragma once
 
-#include <nitro/misc.h>
 #include <nitro/types.h>
-#include <nitro/mi.h>
 #include <nitro/fs/archive.h>
-#include <nitro/card.h>
-
 
 #define FS_FILE_NAME_MAX    127
 
@@ -145,9 +140,7 @@ typedef struct FSFile {
     } arg;
 } FSFile;
 
-static inline u32 FS_GetLength(const FSFile *p_file) {
-    return p_file->prop.file.bottom - p_file->prop.file.top;
-}
+u32 FS_GetLength(const FSFile *p_file);
 
 
 void FS_Init(u32 default_dma_no);
@@ -166,6 +159,3 @@ u32 FS_SetDefaultDMA(u32 dma_no);
 
 
 s32 FS_WriteFile(FSFile *p_file, const void *src, s32 len);
-
-
-#endif
