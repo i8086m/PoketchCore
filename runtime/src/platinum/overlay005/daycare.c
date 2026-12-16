@@ -1,4 +1,4 @@
-#include "../../include/platinum/daycare.h"
+#include "../../../include/platinum/overlay005/daycare.h"
 
 #include "struct_defs/pokemon.h"
 

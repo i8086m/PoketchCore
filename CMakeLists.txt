@@ -70,7 +70,7 @@ add_executable(poketchcore
         runtime/src/platinum/chatot_cry.c
         runtime/src/platinum/berry_patches.c
         runtime/src/platinum/pokemon.c
-        runtime/src/platinum/daycare.c
+        runtime/src/platinum/overlay005/daycare.c
         runtime/src/platinum/trainer_info.c
         runtime/src/platinum/inlines.c
         runtime/src/platinum/game_overlay.c

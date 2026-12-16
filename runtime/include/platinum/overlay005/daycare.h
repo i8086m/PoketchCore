@@ -1,8 +1,8 @@
 #pragma once
 
-#include "struct_defs/daycare.h"
+#include "../struct_defs/daycare.h"
 
-#include "party.h"
+#include "../party.h"
 
 u8 Daycare_CountMons(Daycare *daycare);
 
