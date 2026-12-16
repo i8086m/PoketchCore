@@ -236,7 +236,7 @@ static void *AllocAndReadFromNarcMemberByPathAndIndex(const char *path, int memb
 }
 
 void NARC_ReadWholeMemberByIndexPair(void *dest, enum NarcID narcID, int memberIndex) {
-    printf("Reading narc with path: %s\n", sNarcPaths[narcID]);
+    printf("Reading narc (id=%d, path='%s')\n", narcID, sNarcPaths[narcID]);
     ReadFromNarcMemberByPathAndIndex(dest, sNarcPaths[narcID], memberIndex, 0, 0);
 }
 
@@ -261,8 +261,6 @@ void *NARC_AllocAtEndAndReadFromMemberByIndexPair(enum NarcID narcID, int member
 }
 
 u32 NARC_GetMemberSizeByIndexPair(enum NarcID narcID, int memberIndex) {
-    printf("Trying to get size for narc with ID: %d\n", narcID);
-
     FSFile file;
     u32 chunkSize = 0;
     u32 btafStart = 0;

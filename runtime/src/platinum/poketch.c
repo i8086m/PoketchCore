@@ -22,12 +22,16 @@ void Poketch_Init(Poketch *poketch) {
     int i;
 
     for (i = 0; i < POKETCH_REGISTRY_SIZE; i++) {
-        poketch->appRegistry[i] = 0;
+        poketch->appRegistry[i] = FALSE; // Init first
     }
 
-    poketch->appCount = 0;
+    for (i = 0; i < 25; i++) {
+        poketch->appRegistry[i] = TRUE; // Register all apps!
+    }
+
+    poketch->appCount = 25;
     poketch->appIndex = 0;
-    poketch->poketchEnabled = 0;
+    poketch->poketchEnabled = TRUE;
     poketch->screenColor = 0;
     poketch->pedometerEnabled = 0;
     poketch->stepCount = 0;
@@ -269,16 +273,12 @@ u32 Poketch_PokemonHistoryForm(const Poketch *poketch, int index) {
 }
 
 Poketch *SaveData_GetPoketch(SaveData *saveData) {
+    // TODO this is stupid
     static Poketch poketch = {0};
     static BOOL initialized = FALSE;
 
     if (!initialized) {
-        poketch.poketchEnabled = TRUE;
-        poketch.screenColor = 0;
-        poketch.appRegistry[0] = 1; // TODO
-        poketch.appCount = 1;
-        poketch.appIndex = 0;
-        initialized = TRUE;
+        Poketch_Init(&poketch);
     }
 
     return &poketch;

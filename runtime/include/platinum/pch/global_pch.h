@@ -7,8 +7,6 @@ typedef unsigned short wchar_t;
 #include <nitro.h>
 #pragma thumb on
 #include <nnsys.h>
-#include <stddef.h>
-#include <string.h>
 
 #define UNUSED(EXPR) (void)(EXPR)
 #define GF_ASSERT(...) ((void)0)

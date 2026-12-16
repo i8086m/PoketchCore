@@ -31,7 +31,6 @@ add_executable(poketchcore
         runtime/src/platinum/math_util.c
         runtime/src/platinum/message.c
         runtime/src/platinum/narc.c
-        runtime/src/platinum/overlay_manager.c
         runtime/src/platinum/palette.c
         runtime/src/platinum/hardware_palette.c
         runtime/src/platinum/party.c
@@ -144,6 +143,8 @@ add_executable(poketchcore
         system/src/applications/poketch/unused/4/graphics.c
         system/src/applications/poketch/unused/4/main.c
         tests/main.c
+        tests/util/sleep.c
+        tests/util/sleep.h
 )
 
 target_sources(poketchcore PRIVATE ${RUNTIME_STUB_SOURCES})

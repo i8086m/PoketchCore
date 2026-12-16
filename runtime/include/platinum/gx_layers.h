@@ -16,6 +16,4 @@ void GXLayers_EngineBSetLayers(int layers);
 
 void GXLayers_TurnBothDispOn();
 
-void GXLayers_SwapDisplay();
-
 int GXLayers_EngineAGetLayers();

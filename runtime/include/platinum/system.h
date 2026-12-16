@@ -28,20 +28,11 @@ enum SleepType {
 #define JOY_HELD_ONLY(buttons) (JOY_HELD(buttons) == (buttons))
 
 typedef struct System {
-    Callback vblankCallback;
-    void *vblankCallbackData;
-    Callback hblankCallback;
-    void *hblankCallbackData;
-    UnkCallback dummyCallback_10;
-    UnkCallback dummyCallback_14;
     SysTaskManager *mainTaskMgr;
     SysTaskManager *vBlankTaskMgr;
     SysTaskManager *postVBlankTaskMgr;
     SysTaskManager *printTaskMgr;
-    u32 *unused_28;
-    u32 vblankCounter;
-    u32 frameCounter;
-    enum ButtonMode buttonMode;
+    enum ButtonMode buttonMode; // TODO remove
     u32 heldKeysRaw;
     u32 pressedKeysRaw;
     u32 pressedKeysRepeatableRaw;
@@ -56,52 +47,19 @@ typedef struct System {
     u16 touchPressed;
     u16 touchHeld;
     u8 touchAutoSampling;
-    u8 whichScreenIs3D;
-    u8 gbaCartridgeVersion;
-    u8 inhibitSleep;
-    u8 inhibitReset;
-    u8 padding_69[3];
-    BOOL showTitleScreenIntro;
-    u32 *heapCanary;
 } System;
 
 extern System gSystem;
 
-void SetDummyVBlankIntr();
-
-void SetVBlankCallback(Callback cb, void *data);
-
-void DisableHBlank();
-
-BOOL SetHBlankCallback(Callback cb, void *data);
-
 void InitSystem();
-
 
 void *ReadFileToHeap(enum HeapID heapID, const char *filename);
 
-void ReadFileToBuffer(const char *filename, void **buf);
-
-void ClearUnusedSystemCache();
-
 void InitKeypadAndTouchpad();
-
-void SetGBACartridgeVersion(int version);
-
-void SleepLock(u8 mask);
-
-void SleepUnlock(u8 mask);
 
 void ReadKeypadAndTouchpad();
 
 void SetAutorepeat(int rate, int delay);
 
-void ResetLock(u8 mask);
 
-void ResetUnlock(u8 mask);
 
-void InitHeapCanary(enum HeapID param0);
-
-void FreeHeapCanary();
-
-BOOL HeapCanaryOK();

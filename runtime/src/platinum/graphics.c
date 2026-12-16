@@ -82,7 +82,7 @@ void *Graphics_GetScrnData(enum NarcID narcID, u32 narcMemberIdx, BOOL compresse
     void *data = GetScreenData(nscrBuffer, outScreenData);
 
     if (data == NULL) {
-        printf("Graphics_GetScrnData recieved null, this is fatal\n");
+        printf("Graphics_GetScrnData will return null, this is fatal\n");
     }
 
     return data;
@@ -442,7 +442,6 @@ static void *GetScreenData(void *nscrBuffer, NNSG2dScreenData **outScreenData) {
             return NULL;
         }
     }
-
 
     return nscrBuffer;
 }

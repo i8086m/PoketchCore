@@ -28,92 +28,23 @@ static void VBlankIntr();
 
 static void DummyVBlankIntr();
 
-static void HBlankIntr();
-
-static void SetHBlankEnabled(BOOL param0);
-
 static void ApplyButtonModeToInput();
 
 System gSystem;
 
 
-// Should be running every frame I guess?
+// Frame IRq
 static void VBlankIntr() {
     //OS_SetIrqCheckFlag(OS_IE_V_BLANK);
     //MI_WaitDma(GX_DEFAULT_DMAID);
     SysTaskManager_ExecuteTasks(gSystem.vBlankTaskMgr);
-    gSystem.frameCounter++;
 }
-
-static void DummyVBlankIntr() {
-    //OS_SetIrqCheckFlag(OS_IE_V_BLANK);
-    //MI_WaitDma(GX_DEFAULT_DMAID);
-}
-
-void SetDummyVBlankIntr() {
-    // OS_DisableIrqMask(// OS_IE_V_BLANK);
-    //OS_SetIrqFunction(OS_IE_V_BLANK, DummyVBlankIntr);
-    // OS_EnableIrqMask(// OS_IE_V_BLANK);
-}
-
-void SetVBlankCallback(Callback cb, void *data) {
-    gSystem.vblankCallback = cb;
-    gSystem.vblankCallbackData = data;
-}
-
-void DisableHBlank() {
-    SetHBlankEnabled(FALSE);
-    gSystem.hblankCallback = NULL;
-    gSystem.hblankCallbackData = NULL;
-}
-
-BOOL SetHBlankCallback(Callback cb, void *data) {
-    if (cb == NULL) {
-        SetHBlankEnabled(FALSE);
-        gSystem.hblankCallback = NULL;
-        gSystem.hblankCallbackData = NULL;
-        return TRUE;
-    } else {
-        if (gSystem.hblankCallback == NULL) {
-            gSystem.hblankCallbackData = data;
-            gSystem.hblankCallback = cb;
-            SetHBlankEnabled(TRUE);
-            return TRUE;
-        } else {
-            return FALSE;
-        }
-    }
-}
-
-static void HBlankIntr() {
-    if (gSystem.hblankCallback) {
-        gSystem.hblankCallback(gSystem.hblankCallbackData);
-    }
-}
-
-static void SetHBlankEnabled(BOOL enabled) {
-    // OS_DisableIrq();
-    // Set HBlank Enabled
-    // OS_EnableIrq();
-}
-
-
 
 void InitSystem() {
-
     gSystem.mainTaskMgr = SysTaskManager_Init(MAIN_TASK_MAX, Heap_Alloc_Nitro(SysTaskManager_GetRequiredSize(MAIN_TASK_MAX), 4));
     gSystem.vBlankTaskMgr = SysTaskManager_Init(VBLANK_TASK_MAX, Heap_Alloc_Nitro(SysTaskManager_GetRequiredSize(VBLANK_TASK_MAX), 4));
     gSystem.postVBlankTaskMgr = SysTaskManager_Init(POST_VBLANK_TASK_MAX, Heap_Alloc_Nitro(SysTaskManager_GetRequiredSize(POST_VBLANK_TASK_MAX), 4));
     gSystem.printTaskMgr = SysTaskManager_Init(PRINT_TASK_MAX, Heap_Alloc_Nitro(SysTaskManager_GetRequiredSize(PRINT_TASK_MAX), 4));
-
-    gSystem.vblankCallback = NULL;
-    gSystem.hblankCallback = NULL;
-    gSystem.dummyCallback_10 = NULL;
-    gSystem.dummyCallback_14 = NULL;
-    gSystem.heapCanary = NULL;
-    gSystem.vblankCounter = 0;
-    gSystem.whichScreenIs3D = DS_SCREEN_MAIN;
-
 }
 
 
@@ -140,33 +71,7 @@ void *ReadFileToHeap(enum HeapID heapID, const char *filename) {
     return buf;
 }
 
-void ReadFileToBuffer(const char *filename, void **buf) {
-    FSFile file;
-    FS_InitFile(&file);
 
-    if (FS_OpenFile(&file, filename)) {
-        u32 length = FS_GetLength(&file);
-        if (*buf != NULL) {
-            if (FS_ReadFile(&file, *buf, length) != length) {
-                /* error not handled */
-            }
-        }
-
-        FS_CloseFile(&file);
-    }
-}
-
-CacheEntry sCache[CACHE_ENTRY_MAX];
-
-void ClearUnusedSystemCache() {
-    for (int i = CACHE_ENTRY_MAX - 1; i > -1; i--) {
-        if (sCache[i].data != NULL) {
-            Heap_Free(sCache[i].data);
-            sCache[i].data = NULL;
-            sCache[i].hash = 0;
-        }
-    }
-}
 
 void InitKeypadAndTouchpad() {
     gSystem.buttonMode = 0;
@@ -186,34 +91,12 @@ void InitKeypadAndTouchpad() {
     gSystem.touchAutoSampling = FALSE;
 }
 
-void SetGBACartridgeVersion(int version) {
-    gSystem.gbaCartridgeVersion = version;
-}
-
-void SleepLock(u8 mask) {
-    gSystem.inhibitSleep |= mask;
-}
-
-void SleepUnlock(u8 mask) {
-    gSystem.inhibitSleep &= ~(mask);
-}
 
 void ReadKeypadAndTouchpad() {
     TPData tpRaw;
     TPData tp;
-    u32 padRead;
 
-    if (PAD_DetectFold()) {
-        // Can't press any buttons while the lid is closed.
-        gSystem.pressedKeys = 0;
-        gSystem.heldKeys = 0;
-        gSystem.pressedKeysRepeatable = 0;
-        gSystem.touchPressed = 0;
-        gSystem.touchHeld = 0;
-        return;
-    }
-
-    padRead = PAD_Read();
+    const u32 padRead = PAD_Read();
 
     gSystem.pressedKeysRaw = padRead & (padRead ^ gSystem.heldKeysRaw);
     gSystem.pressedKeysRepeatableRaw = gSystem.pressedKeysRaw;
@@ -325,35 +208,4 @@ void SetAutorepeat(int rate, int delay) {
     gSystem.autorepeatDelay = delay;
 }
 
-void ResetLock(u8 mask) {
-    gSystem.inhibitReset |= mask;
-}
 
-void ResetUnlock(u8 mask) {
-    gSystem.inhibitReset &= ~(mask);
-}
-
-#define HEAP_CANARY 0x2F93A1BC
-
-void InitHeapCanary(enum HeapID heapID) {
-    GF_ASSERT(gSystem.heapCanary == NULL);
-
-    gSystem.heapCanary = Heap_AllocAtEnd(heapID, sizeof(u32));
-    *(gSystem.heapCanary) = HEAP_CANARY;
-}
-
-void FreeHeapCanary() {
-    GF_ASSERT(gSystem.heapCanary != NULL);
-
-    *(gSystem.heapCanary) = 0;
-    Heap_Free(gSystem.heapCanary);
-    gSystem.heapCanary = NULL;
-}
-
-BOOL HeapCanaryOK() {
-    // Explicit if required to match.
-    if (gSystem.heapCanary && *gSystem.heapCanary == HEAP_CANARY) {
-        return TRUE;
-    }
-    return FALSE;
-}

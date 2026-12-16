@@ -66,14 +66,6 @@ void GXLayers_TurnBothDispOn() {
     GXS_DispOn();
 }
 
-void GXLayers_SwapDisplay() {
-    if (gSystem.whichScreenIs3D == DS_SCREEN_MAIN) {
-        GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
-    } else {
-        GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    }
-}
-
 int GXLayers_EngineAGetLayers() {
     return sEngineALayers;
 }

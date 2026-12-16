@@ -7,6 +7,7 @@
 
 
 typedef struct FieldSystem_t {
+    BgConfig *bgConfig;
     SaveData *saveData;
     Location *location;
     RadarChain *chain;
