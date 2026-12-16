@@ -6,6 +6,9 @@
 
 #include "narc.h"
 #include "resource_collection.h"
+#include "nnsys/g2d/g2d_Animation.h"
+#include "nnsys/g2d/g2d_Image.h"
+#include "nnsys/g2d/g2d_MultiCellAnimation.h"
 
 enum SpriteResourceType {
     SPRITE_RESOURCE_CHAR = 0,

@@ -2,6 +2,7 @@
 
 #include "constants/heap.h"
 #include "constants/narc.h"
+#include "nitro/fs/file.h"
 
 /*
  * The NARC struct wraps NitroSDK type FSFile and manages the important

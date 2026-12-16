@@ -8,6 +8,11 @@
 #include "gx_layers.h"
 #include "heap.h"
 #include "math_util.h"
+#include "fx/fx_const.h"
+#include "nitro/gx/gx_bgcnt.h"
+#include "nitro/gx/gx_load.h"
+#include "nitro/mi/memory.h"
+#include "nitro/mi/uncompress.h"
 
 static u8 ConvertToGxBgScreenSize(u8 bgScreenSize, u8 bgType);
 
@@ -95,26 +100,6 @@ enum HeapID BgConfig_GetHeapID(BgConfig *bgConfig) {
     return bgConfig->heapID;
 }
 
-void SetAllGraphicsModes(const GraphicsModes *graphicsModes) {
-    GX_SetGraphicsMode(graphicsModes->displayMode, graphicsModes->mainBgMode, graphicsModes->bg0As2DOr3D);
-    GXS_SetGraphicsMode(graphicsModes->subBgMode);
-
-    GX_SetBGScrOffset(GX_BGSCROFFSET_0x00000);
-    GX_SetBGCharOffset(GX_BGCHAROFFSET_0x00000);
-
-    GXLayers_DisableEngineALayers();
-    GXLayers_DisableEngineBLayers();
-}
-
-void SetScreenGraphicsModes(const GraphicsModes *graphicsModes, u8 screen) {
-    if (screen == DS_SCREEN_MAIN) {
-        GX_SetGraphicsMode(graphicsModes->displayMode, graphicsModes->mainBgMode, graphicsModes->bg0As2DOr3D);
-        GXLayers_DisableEngineALayers();
-    } else {
-        GXS_SetGraphicsMode(graphicsModes->subBgMode);
-        GXLayers_DisableEngineBLayers();
-    }
-}
 
 void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTemplate, u8 bgType) {
     u8 screenSize = ConvertToGxBgScreenSize(bgTemplate->screenSize, bgType);
@@ -144,7 +129,7 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
                 case BG_TYPE_AFFINE:
                     G2_SetBG2ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
                     break;
-                case BG_TYPE_STATIC_WITH_AFFINE: G2_SetBG2Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                case BG_TYPE_STATIC_WITH_AFFINE: G2_SetBG2Control256x16Affine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
                     break;
             }
 
@@ -162,7 +147,7 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
                 case BG_TYPE_AFFINE:
                     G2_SetBG3ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
                     break;
-                case BG_TYPE_STATIC_WITH_AFFINE: G2_SetBG3Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                case BG_TYPE_STATIC_WITH_AFFINE: G2_SetBG3Control256x16Affine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
                     break;
             }
 
@@ -194,7 +179,7 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
                 case BG_TYPE_AFFINE:
                     G2S_SetBG2ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
                     break;
-                case BG_TYPE_STATIC_WITH_AFFINE: G2S_SetBG2Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                case BG_TYPE_STATIC_WITH_AFFINE: G2S_SetBG2Control256x16Affine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
                     break;
             }
 
@@ -212,7 +197,7 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
                 case BG_TYPE_AFFINE:
                     G2S_SetBG3ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
                     break;
-                case BG_TYPE_STATIC_WITH_AFFINE: G2S_SetBG3Control256x16Pltt(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
+                case BG_TYPE_STATIC_WITH_AFFINE: G2S_SetBG3Control256x16Affine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
                     break;
             }
 
@@ -321,7 +306,7 @@ void Bg_SetControlParam(BgConfig *bgConfig, u8 bgLayer, enum BgControlParam bgCo
                         bgControl.charBase = val;
                     }
 
-                    G2_SetBG2Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                    G2_SetBG2Control256x16Affine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
                 }
                 break;
             }
@@ -363,7 +348,7 @@ void Bg_SetControlParam(BgConfig *bgConfig, u8 bgLayer, enum BgControlParam bgCo
                         bgControl.charBase = val;
                     }
 
-                    G2_SetBG3Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                    G2_SetBG3Control256x16Affine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
                 }
                 break;
             }
@@ -431,7 +416,7 @@ void Bg_SetControlParam(BgConfig *bgConfig, u8 bgLayer, enum BgControlParam bgCo
                         bgControl.charBase = val;
                     }
 
-                    G2S_SetBG2Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                    G2S_SetBG2Control256x16Affine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
                 }
                 break;
             }
@@ -473,7 +458,7 @@ void Bg_SetControlParam(BgConfig *bgConfig, u8 bgLayer, enum BgControlParam bgCo
                         bgControl.charBase = val;
                     }
 
-                    G2S_SetBG3Control256x16Pltt(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
+                    G2S_SetBG3Control256x16Affine(bgControl.screenSize, bgControl.areaOver, bgControl.screenBase, bgControl.charBase);
                 }
                 break;
             }
@@ -778,11 +763,6 @@ static void ResetBgAffineTransforms(BgConfig *bgConfig, u8 bgLayer) {
 static void CopyOrDecompressData(const void *src, void *dest, u32 size) {
     if (size == 0) {
         MI_UncompressLZ8(src, dest);
-        return;
-    }
-
-    if ((((u32) src % 4) == 0) && (((u32) dest % 4) == 0) && (((u16) size % 4) == 0)) {
-        MI_CpuCopy32(src, dest, size);
         return;
     }
 

@@ -4,25 +4,25 @@
 #include <string.h>
 
 u16 *GetHardwareMainBgPaletteAddress() {
-    return (u16 *) HW_BG_PLTT;
+    return nullptr;
 }
 
 u32 GetHardwareMainBgPaletteSize() {
-    return HW_BG_PLTT_SIZE;
+    return 0;
 }
 
 u16 *GetHardwareSubBgPaletteAddress() {
-    return (u16 *) HW_DB_BG_PLTT;
+    return nullptr;
 }
 
 u32 GetHardwareSubBgPaletteSize() {
-    return HW_DB_BG_PLTT_SIZE;
+    return 0;
 }
 
 u16 *GetHardwareMainObjPaletteAddress() {
-    return (u16 *) HW_OBJ_PLTT;
+    return nullptr;
 }
 
 u16 *GetHardwareSubObjPaletteAddress() {
-    return (u16 *) HW_DB_OBJ_PLTT;
+    return nullptr;
 }

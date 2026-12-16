@@ -3,7 +3,6 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "game_overlay.h"
 #include "heap.h"
 
 ApplicationManager *ApplicationManager_New(const ApplicationManagerTemplate *template, void *args, const enum HeapID heapID) {
@@ -53,7 +52,8 @@ BOOL ApplicationManager_Exec(ApplicationManager *appMan) {
     switch (appMan->execState) {
         case OVERLAY_EXEC_LOAD:
             if (appMan->template.overlayID != FS_OVERLAY_ID_NONE) {
-                Overlay_LoadByID(appMan->template.overlayID, 2);
+                // TODO load overlay
+                //Overlay_LoadByID(appMan->template.overlayID, 2);
             }
 
             appMan->execState = OVERLAY_EXEC_INIT;
@@ -75,7 +75,8 @@ BOOL ApplicationManager_Exec(ApplicationManager *appMan) {
         case OVERLAY_EXEC_EXIT:
             if (appMan->template.exit(appMan, &appMan->procState) == TRUE) {
                 if (appMan->template.overlayID != FS_OVERLAY_ID_NONE) {
-                    Overlay_UnloadByID(appMan->template.overlayID);
+                    // TODO load overlay
+                    //Overlay_UnloadByID(appMan->template.overlayID);
                 }
 
                 return TRUE;

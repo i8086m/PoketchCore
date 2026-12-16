@@ -4,10 +4,6 @@
 
 #include "constants/heap.h"
 
-typedef struct HeapParam {
-    u32 size; // maximum size of the heap
-    OSArenaId arena; // where to allocate the heap from
-} HeapParam;
 
 BOOL Heap_Create(enum HeapID parent, enum HeapID child, u32 size);
 

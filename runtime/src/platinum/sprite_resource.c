@@ -11,6 +11,11 @@
 #include "heap.h"
 #include "narc.h"
 #include "resource_collection.h"
+#include "nitro/mi/uncompress.h"
+#include "nnsys/g2d/load/g2d_NAN_load.h"
+#include "nnsys/g2d/load/g2d_NCE_load.h"
+#include "nnsys/g2d/load/g2d_NCG_load.h"
+#include "nnsys/g2d/load/g2d_NCL_load.h"
 
 #define SPRITE_VRAM_TYPE_DEFAULT NNS_G2D_VRAM_TYPE_3DMAIN
 #define NARC_INDEX_NONE          0xFFFFFFFE
@@ -653,14 +658,14 @@ static SpriteAnimResourceData *SpriteUtil_UnpackSpriteAnimResource(void *rawData
 
 static MultiSpriteResourceData *SpriteUtil_UnpackMultiSpriteResource(void *rawData, enum HeapID heapID) {
     MultiSpriteResourceData *multiSpriteData = Heap_Alloc(heapID, sizeof(MultiSpriteResourceData));
-    NNS_G2dGetUnpackedMultiCellBank(rawData, &multiSpriteData->multiSpriteBank);
+    //NNS_G2dGetUnpackedMultiCellBank(rawData, &multiSpriteData->multiSpriteBank);
 
     return multiSpriteData;
 }
 
 static MultiSpriteAnimResourceData *SpriteUtil_UnpackMultiSpriteAnimResource(void *rawData, enum HeapID heapID) {
     MultiSpriteAnimResourceData *multiSpriteAnimData = Heap_Alloc(heapID, sizeof(MultiSpriteAnimResourceData));
-    NNS_G2dGetUnpackedMCAnimBank(rawData, &multiSpriteAnimData->multiSpriteAnimBank);
+    //NNS_G2dGetUnpackedMCAnimBank(rawData, &multiSpriteAnimData->multiSpriteAnimBank);
 
     return multiSpriteAnimData;
 }

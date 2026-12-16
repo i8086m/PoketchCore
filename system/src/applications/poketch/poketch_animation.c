@@ -6,6 +6,8 @@
 #include "graphics.h"
 #include "heap.h"
 
+
+
 struct PoketchAnimation_AnimatedSpriteData {
     const NNSG2dCellDataBank *cell;
     const NNSG2dAnimBankData *anim;

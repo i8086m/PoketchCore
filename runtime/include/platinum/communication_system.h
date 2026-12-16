@@ -1,6 +1,5 @@
 #pragma once
 
-#include <nitro/math.h>
 
 #define MAX_CONNECTED_PLAYERS 8
 

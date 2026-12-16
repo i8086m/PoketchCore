@@ -14,6 +14,7 @@
 #include "string_gf.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
+#include "nitro/mi/memory.h"
 
 #include "res/fonts/pl_font.naix"
 

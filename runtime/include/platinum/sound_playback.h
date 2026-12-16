@@ -25,7 +25,6 @@ void Sound_FadeOutBGM(int targetVolume, int frames);
 
 BOOL Sound_IsFadeActive();
 
-BOOL Sound_IsSequencePlaying(u16 seqID);
 
 void Sound_StopWaveOutAndSequences();
 
@@ -42,7 +41,6 @@ void Sound_StopEffect(u16 seqID, int fadeOutFrames);
 void Sound_StopEffectFromHandle(enum SoundHandleType handleType, int fadeOutFrames);
 
 void Sound_StopAllEffects(int fadeOutFrames); // Fade parameter is not actually used
-BOOL Sound_IsEffectPlaying(u16 seqID);
 
 BOOL Sound_IsAnyEffectPlaying();
 
@@ -68,6 +66,5 @@ void Sound_ClearPokemonCryParams();
 
 BOOL Sound_PlayFanfare(u16 seqID);
 
-BOOL Sound_UpdateFanfareDelay();
 
 BOOL Sound_IsBGMPausedByFanfare();

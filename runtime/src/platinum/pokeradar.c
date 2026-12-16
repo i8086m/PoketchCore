@@ -19,6 +19,7 @@
 
 #include "sound_playback.h"
 #include "special_encounter.h"
+#include "nitro/mi/memory.h"
 
 typedef struct {
     int x;

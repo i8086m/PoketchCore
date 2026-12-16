@@ -9,6 +9,7 @@
 #include "play_time.h"
 #include "savedata.h"
 #include "trainer_info.h"
+#include "nitro/mi/memory.h"
 
 int Player_SaveSize() {
     return sizeof(PlayerSave);
@@ -23,5 +24,11 @@ void Player_Init(PlayerSave *player) {
 
 TrainerInfo *SaveData_GetTrainerInfo(SaveData *saveData) {
     static TrainerInfo trainerInfo = {.gender = GENDER_FEMALE};
+    static BOOL initialized = FALSE;
+
+    if (!initialized) {
+        trainerInfo.gender = GENDER_FEMALE;
+    }
+
     return &trainerInfo;
 }

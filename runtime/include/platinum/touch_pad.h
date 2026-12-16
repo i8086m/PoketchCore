@@ -2,6 +2,8 @@
 
 #include <nitro.h>
 
+#include "nitro/spi/ARM9/tp.h"
+
 #define MAX_TOUCH_BUFFER_SIZE 8
 
 typedef struct TouchPadDataBuffer {
@@ -32,9 +34,6 @@ BOOL InitializeTouchPad(u32 autoSamplingFrequency);
 
 u32 DisableTouchPad();
 
-u32 WriteAutoSamplingDataToBuffer(TouchPadDataBuffer *outBuffer, enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 changeThreshold);
-
-void ConvertTouchPadDataToScreenSpace(TPData *touchPadDataBuffer, u32 touchPadDataBufferSize);
 
 void AfterSleep();
 

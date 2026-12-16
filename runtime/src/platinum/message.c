@@ -6,6 +6,7 @@
 #include "heap.h"
 #include "narc.h"
 #include "string_gf.h"
+#include "nitro/mi/memory.h"
 
 #define KEY_START 596947
 #define KEY_INC   18749

@@ -129,10 +129,7 @@ static enum AutoSamplingOperationResult StopAutoSampling() {
     }
 
     do {
-        TP_RequestAutoSamplingStopAsync();
-        TP_WaitBusy(TP_REQUEST_COMMAND_FLAG_AUTO_OFF);
-
-        hasError = TP_CheckError(TP_REQUEST_COMMAND_FLAG_AUTO_OFF);
+        // Stop auto sampling
 
         if (hasError != FALSE) {
             errorCount++;
@@ -160,40 +157,9 @@ u32 DisableTouchPad() {
     return autoSamplingResult;
 }
 
-u32 WriteAutoSamplingDataToBuffer(TouchPadDataBuffer *outBuffer, enum TouchPadExternalBufferWriteMethod externalBufferWriteMethod, u32 changeThreshold) {
-    u32 result = AUTO_SAMPLING_OPERATION_RESULT_NO_DATA_WRITTEN;
-    u32 latestAutoSamplingIndex;
 
-    GF_ASSERT(touchPadState.touchPadDisabled == FALSE);
 
-    if (touchPadState.touchPadMode != TOUCH_PAD_MODE_INACTIVE) {
-        latestAutoSamplingIndex = TP_GetLatestIndexInAuto();
 
-        ConvertTouchPadDataToScreenSpace(touchPadState.autoSamplingBuffer, AUTO_SAMPLING_BUFFER_MAX_SIZE);
-
-        if (outBuffer != NULL) {
-            OutputAutoSamplingData(outBuffer, latestAutoSamplingIndex);
-        }
-
-        if (touchPadState.touchPadMode == TOUCH_PAD_MODE_ACTIVE_WITH_EXTERNAL_BUFFER) {
-            result = WriteAutoSamplingData(externalBufferWriteMethod, latestAutoSamplingIndex, changeThreshold);
-        } else {
-            result = AUTO_SAMPLING_OPERATION_RESULT_SUCCESS;
-        }
-    }
-
-    return result;
-}
-
-void ConvertTouchPadDataToScreenSpace(TPData *touchPadDataBuffer, u32 touchPadDataBufferSize) {
-    int i;
-    TPData convertedData;
-
-    for (i = 0; i < touchPadDataBufferSize; i++) {
-        TP_GetCalibratedPoint(&convertedData, &(touchPadDataBuffer[i]));
-        touchPadDataBuffer[i] = convertedData;
-    }
-}
 
 void AfterSleep() {
     enum AutoSamplingOperationResult autoSamplingResult;
@@ -226,10 +192,10 @@ static enum AutoSamplingOperationResult StartAutoSampling(u32 frequency) {
     BOOL hasError;
 
     do {
-        TP_RequestAutoSamplingStartAsync(0, frequency, touchPadState.autoSamplingBuffer, AUTO_SAMPLING_BUFFER_MAX_SIZE);
-        TP_WaitBusy(TP_REQUEST_COMMAND_FLAG_AUTO_ON);
+        //TP_RequestAutoSamplingStartAsync(0, frequency, touchPadState.autoSamplingBuffer, AUTO_SAMPLING_BUFFER_MAX_SIZE);
+        //TP_WaitBusy(TP_REQUEST_COMMAND_FLAG_AUTO_ON);
 
-        hasError = TP_CheckError(TP_REQUEST_COMMAND_FLAG_AUTO_ON);
+        //hasError = TP_CheckError(TP_REQUEST_COMMAND_FLAG_AUTO_ON);
 
         if (hasError != FALSE) {
             errorCount++;

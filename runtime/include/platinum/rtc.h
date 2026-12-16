@@ -1,8 +1,8 @@
 #pragma once
 
-#include <nitro/rtc.h>
 
 #include "constants/rtc.h"
+#include "nitro/rtc/ARM9/api.h"
 
 
 void RTC_GetCurrentTime(RTCTime *time);

@@ -1,11 +1,21 @@
 #include "graphics.h"
 
 #include <nitro.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "bg_window.h"
 #include "heap.h"
 #include "narc.h"
+#include "nitro/mi/uncompress.h"
+#include <nnsys/g2d/load/g2d_NCG_load.h>
+#include <nnsys/g2d/load/g2d_NSC_load.h>
+
+#include "nitro/gx/gx_load.h"
+#include "nnsys/g2d/load/g2d_NAN_load.h"
+#include "nnsys/g2d/load/g2d_NCE_load.h"
+#include "nnsys/g2d/load/g2d_NCL_load.h"
+
 
 static u32 LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size);
 
@@ -15,12 +25,8 @@ static u32 LoadObjectTiles(void *ncgrBuffer, enum DSScreen display, u32 offset, 
 
 static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, u32 srcOffset, u32 offset, u32 size);
 
-static void LoadPartialPalette(void *nclrBuffer, NNS_G2D_VRAM_TYPE vramType, u32 baseAddr, NNSG2dImagePaletteProxy *paletteProxy);
 
 static u32 LoadImageMapping(void *ncgrBuffer, enum ImageMappingLayout layout, u32 size, NNS_G2D_VRAM_TYPE vramType, u32 baseAddr, NNSG2dImageProxy *imageProxy);
-
-static void LoadImageMappingAndSetVramMode(void *ncgrBuffer, enum ImageMappingLayout layout, u32 size, NNS_G2D_VRAM_TYPE vramType, u32 baseAddr,
-                                           NNSG2dImageProxy *imageProxy);
 
 static void *GetCharacterData(void *ncgrBuffer, NNSG2dCharacterData **outCharData);
 
@@ -58,23 +64,13 @@ u32 Graphics_LoadObjectTiles(enum NarcID narcID, u32 narcMemberIdx, enum DSScree
     return LoadObjectTiles(ncgrBuffer, display, offset, size);
 }
 
-void Graphics_LoadPartialPalette(enum NarcID narcID, u32 narcMemberIdx, NNS_G2D_VRAM_TYPE vramType, u32 baseAddr, enum HeapID heapID,
-                                 NNSG2dImagePaletteProxy *paletteProxy) {
-    void *nclrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, FALSE, heapID, TRUE);
-    LoadPartialPalette(nclrBuffer, vramType, baseAddr, paletteProxy);
-}
-
 u32 Graphics_LoadImageMapping(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, enum ImageMappingLayout layout, u32 size, NNS_G2D_VRAM_TYPE vramType,
                               u32 baseAddr, enum HeapID heapID, NNSG2dImageProxy *imageProxy) {
     void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, heapID, TRUE);
     return LoadImageMapping(ncgrBuffer, layout, size, vramType, baseAddr, imageProxy);
 }
 
-void Graphics_LoadImageMappingAndSetVramMode(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, enum ImageMappingLayout layout, u32 size,
-                                             NNS_G2D_VRAM_TYPE vramType, u32 baseAddr, enum HeapID heapID, NNSG2dImageProxy *imageProxy) {
-    void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, heapID, TRUE);
-    LoadImageMappingAndSetVramMode(ncgrBuffer, layout, size, vramType, baseAddr, imageProxy);
-}
+
 
 void *Graphics_GetCharData(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, NNSG2dCharacterData **outCharData, enum HeapID heapID) {
     void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, heapID, FALSE);
@@ -200,11 +196,6 @@ void Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(NARC *narc, u32 narcMemberIdx
     LoadPaletteWithSrcOffset(nclrBuffer, loadLocation, srcOffset, offset, size);
 }
 
-void Graphics_LoadPartialPaletteFromOpenNARC(NARC *narc, u32 narcMemberIdx, NNS_G2D_VRAM_TYPE vramType, u32 baseAddr, enum HeapID heapID,
-                                             NNSG2dImagePaletteProxy *paletteProxy) {
-    void *nclrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, FALSE, heapID, TRUE);
-    LoadPartialPalette(nclrBuffer, vramType, baseAddr, paletteProxy);
-}
 
 u32 Graphics_LoadImageMappingFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, enum ImageMappingLayout layout, u32 size, NNS_G2D_VRAM_TYPE vramType,
                                           u32 baseAddr, enum HeapID heapID, NNSG2dImageProxy *imageProxy) {
@@ -232,10 +223,6 @@ void *Graphics_GetCellBankFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compr
     return GetCellBank(ncerBuffer, outCellBank);
 }
 
-void *Graphics_GetAnimBankFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, NNSG2dAnimBankData **outAnimBank, enum HeapID heapID) {
-    void *nanrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, heapID, 0);
-    return GetAnimBank(nanrBuffer, outAnimBank);
-}
 
 void *LoadMemberFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, enum HeapID heapID, BOOL allocAtEnd) {
     u32 tmp;
@@ -345,7 +332,7 @@ static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation 
         NNSG2dPaletteData *palette;
 
         if (NNS_G2dGetUnpackedPaletteData(nclrBuffer, &palette)) {
-            palette->pRawData = (void *) ((u32) palette->pRawData + srcOffset);
+            palette->pRawData = (u8 *)palette->pRawData + srcOffset;
 
             if (size == 0) {
                 size = palette->szByte - srcOffset;
@@ -436,31 +423,6 @@ static void (*const sImageLayoutLoadFuncs2[])(const NNSG2dCharacterData *, u32, 
     NNS_G2dLoadImage1DMapping, NNS_G2dLoadImage2DMapping
 };
 
-static void LoadImageMappingAndSetVramMode(void *ncgrBuffer, enum ImageMappingLayout layout, u32 size, NNS_G2D_VRAM_TYPE vramType, u32 baseAddr,
-                                           NNSG2dImageProxy *imageProxy) {
-    if (ncgrBuffer != NULL) {
-        NNSG2dCharacterData *tiles;
-
-        if (NNS_G2dGetUnpackedCharacterData(ncgrBuffer, &tiles)) {
-            if (size) {
-                tiles->szByte = size;
-            }
-
-            switch (vramType) {
-                case NNS_G2D_VRAM_TYPE_2DMAIN:
-                    tiles->mappingType = GX_GetOBJVRamModeChar();
-                    break;
-                case NNS_G2D_VRAM_TYPE_2DSUB:
-                    tiles->mappingType = GXS_GetOBJVRamModeChar();
-                    break;
-            }
-
-            sImageLayoutLoadFuncs2[layout](tiles, baseAddr, vramType, imageProxy);
-        }
-
-        Heap_Free(ncgrBuffer);
-    }
-}
 
 static void *GetCharacterData(void *ncgrBuffer, NNSG2dCharacterData **outCharData) {
     if (ncgrBuffer != NULL) {

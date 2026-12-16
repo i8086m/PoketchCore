@@ -4,6 +4,7 @@
 
 #include "heap.h"
 #include "savedata.h"
+#include "nitro/mi/memory.h"
 
 int ChatotCry_SaveSize() {
     return sizeof(ChatotCry);

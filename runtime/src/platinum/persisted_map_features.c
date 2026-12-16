@@ -2,6 +2,8 @@
 
 #include <nitro.h>
 
+#include "nitro/mi/memory.h"
+
 void PersistedMapFeatures_Init(PersistedMapFeatures *persistedMapFeatures) {
     MI_CpuClear8(persistedMapFeatures, sizeof(PersistedMapFeatures));
 }

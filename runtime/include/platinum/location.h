@@ -23,13 +23,7 @@ typedef struct Location {
     int faceDirection;
 } Location;
 
-static inline void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
-    location->mapHeaderID = mapHeaderID;
-    location->warpId = warpId;
-    location->x = x;
-    location->z = z;
-    location->faceDirection = faceDirection;
-}
+void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection);
 
 void SetPlayerStartLocation(Location *outLocation);
 

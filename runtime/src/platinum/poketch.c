@@ -7,6 +7,7 @@
 #include "pokemon.h"
 #include "pokemon_icon.h"
 #include "savedata.h"
+#include "nitro/mi/memory.h"
 
 int Poketch_SaveSize() {
     return sizeof(Poketch);

@@ -7,6 +7,7 @@
 
 #include "heap.h"
 #include "system.h"
+#include "nnsys/g3d/binres/res_struct_accessor.h"
 
 #define RESOURCE_ID_INVALID (-1)
 
@@ -18,7 +19,6 @@ static TextureResource *TextureResourceManager_AllocTexture(const TextureResourc
 
 static void TextureResource_Init(TextureResource *texResource);
 
-static void TexRes_AllocVRam(const NNSG3dResTex *texRes, NNSGfdTexKey *texKey, NNSGfdTexKey *tex4x4Key, NNSGfdPlttKey *paletteKey);
 
 static NNSG3dResTex *TextureResource_GetTexRes(const TextureResource *texResource);
 
@@ -357,7 +357,7 @@ void TextureResource_AllocVRam(TextureResource *texResource) {
     }
 
     NNSG3dResTex *texRes = TextureResource_GetTexResWithData(texResource);
-    TexRes_AllocVRam(texRes, &texResource->texKey, &texResource->tex4x4Key, &texResource->paletteKey);
+    //TexRes_AllocVRam(texRes, &texResource->texKey, &texResource->tex4x4Key, &texResource->paletteKey);
 }
 
 NNSGfdTexKey TextureResource_GetTexKey(const TextureResource *texResource) {
@@ -375,9 +375,6 @@ NNSGfdPlttKey TextureResource_GetPaletteKey(const TextureResource *texResource) 
     return texResource->paletteKey;
 }
 
-u32 Utility_GetStrippedTextureResourceSize(NNSG3dResFileHeader *resFile) {
-    return GetStrippedTextureResourceSize(resFile);
-}
 
 static TextureResource *TextureResourceManager_AllocTexture(const TextureResourceManager *texMgr) {
     for (int i = 0; i < texMgr->resources->capacity; i++) {
@@ -409,44 +406,27 @@ static NNSG3dResTex *TextureResource_GetTexResWithData(const TextureResource *te
     return NNS_G3dGetTex(texData);
 }
 
-static void TexRes_AllocVRam(const NNSG3dResTex *texRes, NNSGfdTexKey *texKey, NNSGfdTexKey *tex4x4Key, NNSGfdPlttKey *paletteKey) {
-    u32 texSize = NNS_G3dTexGetRequiredSize(texRes);
-    u32 tex4x4Size = NNS_G3dTex4x4GetRequiredSize(texRes);
-    u32 paletteSize = NNS_G3dPlttGetRequiredSize(texRes);
-
-    if (texSize != 0) {
-        *texKey = NNS_GfdAllocTexVram(texSize, FALSE, 0);
-    }
-
-    if (tex4x4Size != 0) {
-        *tex4x4Key = NNS_GfdAllocTexVram(tex4x4Size, TRUE, 0);
-    }
-
-    if (paletteSize != 0) {
-        *paletteKey = NNS_GfdAllocPlttVram(paletteSize, texRes->tex4x4Info.flag & NNS_G3D_RESPLTT_USEPLTT4, 0);
-    }
-}
 
 static void TexRes_UploadToVRam(NNSG3dResTex *texRes, TextureResource *texResource) {
     TexRes_AssignVRamKeys(texRes, texResource->texKey, texResource->tex4x4Key, texResource->paletteKey);
 
     DC_FlushRange(texRes, texRes->header.size);
 
-    NNS_G3dTexLoad(texRes, TRUE);
-    NNS_G3dPlttLoad(texRes, TRUE);
+    //NNS_G3dTexLoad(texRes, TRUE);
+    //NNS_G3dPlttLoad(texRes, TRUE);
 }
 
 static void TexRes_AssignVRamKeys(NNSG3dResTex *texRes, NNSGfdTexKey texKey, NNSGfdTexKey tex4x4Key, NNSGfdPlttKey paletteKey) {
-    NNS_G3dTexSetTexKey(texRes, texKey, tex4x4Key);
-    NNS_G3dPlttSetPlttKey(texRes, paletteKey);
+    //NNS_G3dTexSetTexKey(texRes, texKey, tex4x4Key);
+    //NNS_G3dPlttSetPlttKey(texRes, paletteKey);
 }
 
 static void TexRes_ReleaseVRamKeys(NNSG3dResTex *texRes) {
     NNSGfdTexKey texKey;
     NNSGfdTexKey tex4x4Key;
 
-    NNS_G3dTexReleaseTexKey(texRes, &texKey, &tex4x4Key);
-    NNS_G3dPlttReleasePlttKey(texRes);
+    //NNS_G3dTexReleaseTexKey(texRes, &texKey, &tex4x4Key);
+    //NNS_G3dPlttReleasePlttKey(texRes);
 }
 
 // Duplicates a texture resource without the actual texture data

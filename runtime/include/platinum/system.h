@@ -77,7 +77,6 @@ BOOL SetHBlankCallback(Callback cb, void *data);
 
 void InitSystem();
 
-void InitVRAM();
 
 void *ReadFileToHeap(enum HeapID heapID, const char *filename);
 

@@ -9,6 +9,8 @@
 #include "heap.h"
 #include "math_util.h"
 #include "sys_task_manager.h"
+#include "nitro/fs/file.h"
+#include "nitro/spi/ARM9/tp.h"
 
 #define MAIN_TASK_MAX        160
 #define VBLANK_TASK_MAX      32
@@ -91,22 +93,10 @@ static void HBlankIntr() {
 
 static void SetHBlankEnabled(BOOL enabled) {
     // OS_DisableIrq();
-    if (!enabled) {
-        OSIrqMask savedMask = // OS_GetIrqMask();
-                // OS_DisableIrqMask(// OS_IE_H_BLANK);
-                GX_HBlankIntr(FALSE);
-    } else {
-        OSIrqMask savedMask = // OS_GetIrqMask();
-                // OS_SetIrqFunction(// OS_IE_H_BLANK, HBlankIntr);
-                // OS_EnableIrqMask(// OS_IE_H_BLANK);
-                GX_HBlankIntr(TRUE);
-    }
+    // Set HBlank Enabled
     // OS_EnableIrq();
 }
 
-static const HeapParam sHeapInitParams[] = {
-    {HEAP_SIZE_SYSTEM, OS_ARENA_MAIN}, {HEAP_SIZE_SAVE, OS_ARENA_MAIN}, {HEAP_SIZE_DEBUG, OS_ARENA_MAIN}, {HEAP_SIZE_APPLICATION, OS_ARENA_MAIN}
-};
 
 
 void InitSystem() {
@@ -126,15 +116,6 @@ void InitSystem() {
 
 }
 
-void InitVRAM() {
-    GX_SetBankForLCDC(GX_VRAM_LCDC_ALL);
-    MI_CpuClearFast((void *) HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
-    GX_DisableBankForLCDC();
-    MI_CpuFillFast((void *) HW_OAM, 192, HW_OAM_SIZE);
-    MI_CpuFillFast((void *) HW_DB_OAM, 192, HW_DB_OAM_SIZE);
-    MI_CpuClearFast((void *) HW_PLTT, HW_PLTT_SIZE);
-    MI_CpuClearFast((void *) HW_DB_PLTT, HW_DB_PLTT_SIZE);
-}
 
 void *ReadFileToHeap(enum HeapID heapID, const char *filename) {
     FSFile file;
@@ -203,19 +184,6 @@ void InitKeypadAndTouchpad() {
     gSystem.touchPressed = 0;
     gSystem.touchHeld = 0;
     gSystem.touchAutoSampling = FALSE;
-
-    TP_Init();
-
-    TPCalibrateParam touchCalibration;
-    if (TP_GetUserInfo(&touchCalibration) == TRUE) {
-        TP_SetCalibrateParam(&touchCalibration);
-    } else {
-        touchCalibration.x0 = 0x02AE;
-        touchCalibration.y0 = 0x058C;
-        touchCalibration.xDotSize = 0x0E25;
-        touchCalibration.yDotSize = 0x1208;
-        TP_SetCalibrateParam(&touchCalibration);
-    }
 }
 
 void SetGBACartridgeVersion(int version) {
@@ -267,13 +235,16 @@ void ReadKeypadAndTouchpad() {
 
     ApplyButtonModeToInput();
 
+    /*
     if (gSystem.touchAutoSampling == FALSE) {
         while (TP_RequestRawSampling(&tpRaw) != FALSE);
     } else {
         TP_GetLatestRawPointInAuto(&tpRaw);
-    }
+    }*/
 
-    TP_GetCalibratedPoint(&tp, &tpRaw);
+    //TP_GetCalibratedPoint(&tp, &tpRaw);
+
+
 
     if (tp.validity == TP_VALIDITY_VALID) {
         gSystem.touchX = tp.x;

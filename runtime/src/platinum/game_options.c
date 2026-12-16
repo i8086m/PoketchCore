@@ -8,6 +8,7 @@
 #include "savedata.h"
 #include "system.h"
 #include "text.h"
+#include "nitro/mi/memory.h"
 
 Options *Options_New(enum HeapID heapID) {
     Options *options = Heap_Alloc(heapID, sizeof(Options));

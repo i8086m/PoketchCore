@@ -1,10 +1,11 @@
 #pragma once
 
 #include <nitro/fx/fx.h>
-#include <nitro/gx.h>
+#include "nitro/gx/gx.h"
 
 #include "constants/graphics.h"
 #include "constants/heap.h"
+
 
 
 #define TILEMAP_COPY_SRC_FLAT 0 // source dimensions are equal to dest dimensions
@@ -172,9 +173,7 @@ typedef struct GraphicsModes {
     GXBG0As bg0As2DOr3D;
 } GraphicsModes;
 
-void SetAllGraphicsModes(const GraphicsModes *graphicsModes);
 
-void SetScreenGraphicsModes(const GraphicsModes *graphicsModes, u8 screen);
 
 BgConfig *BgConfig_New(enum HeapID heapID);
 

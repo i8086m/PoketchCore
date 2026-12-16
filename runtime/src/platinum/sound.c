@@ -9,12 +9,17 @@
 #include "heap.h"
 #include "sound_playback.h"
 #include "sound_system.h"
+#include "nnsys/snd/sndarc_player.h"
 
 #define BGM_PLAYER_NORMAL_CHANNELS 0x7FF
 #define BGM_PLAYER_EXTRA_CHANNELS  0x7FFF
 
 #define WAVEFORM_SAMPLE_WINDOW 100 // Used to generate amplitude graphs from waveform data
 #define WAVEFORM_MAX_AMPLITUDE 9
+
+void Sound_AdjustVolumeForVoiceChatEx(int seqID, enum SoundHandleType handleType) {
+
+}
 
 static void Sound_LoadSoundEffectsForSceneWithState(u8 scene);
 
@@ -38,11 +43,9 @@ static void Sound_Impl_ReverseBuffer(u8 *buffer, u32 size);
 
 static void Sound_Impl_FadeToBGM(u8 unused1, u16 bgmID, int fadeOutFrames, int fadeInFrames, u8 bankState, void *unused2);
 
-static void Sound_SetBGMAllocatableChannels(u16 channels);
 
 static void Sound_Impl_PauseOrStopFieldBGM();
 
-static void Sound_Impl_FilterCallback(void *bufferL, void *bufferR, u32 length, NNSSndCaptureFormat format, void *arg);
 
 static s8 sWaveBuffer[SOUND_WAVE_BUFFER_SIZE] ATTRIBUTE_ALIGN(32);
 static int sPlaybackMode;
@@ -569,34 +572,7 @@ void Sound_SetInitialVolumeForHandle(enum SoundHandleType handleType, int volume
     NNS_SndPlayerSetInitialVolume(SoundSystem_GetSoundHandle(handleType), volume);
 }
 
-void Sound_AdjustVolumeForVoiceChat(int seqID) {
-    u8 playerID = Sound_GetPlayerForSequence(seqID);
-    enum SoundHandleType handleType = SoundSystem_GetSoundHandleTypeFromPlayerID(playerID);
 
-    Sound_AdjustVolumeForVoiceChatEx(seqID, handleType);
-}
-
-void Sound_AdjustVolumeForVoiceChatEx(int seqID, enum SoundHandleType handleType) {
-    u8 volume;
-    const NNSSndSeqParam *param = NNS_SndArcGetSeqParam(seqID);
-
-    switch (handleType) {
-        case SOUND_HANDLE_TYPE_POKEMON_CRY:
-        case SOUND_HANDLE_TYPE_ECHO:
-            volume = SOUND_VOLUME_MAX;
-            break;
-
-        default:
-            if (param == NULL) {
-                return;
-            }
-
-            volume = param->volume;
-            break;
-    }
-
-    Sound_SetInitialVolumeForHandle(handleType, (volume / 5));
-}
 
 void Sound_SetInitialVolumeForSequence(u16 seqID, int volume) {
     u8 playerID = Sound_GetPlayerForSequence(seqID);
@@ -609,29 +585,23 @@ BOOL Sound_PlaySequenceWithPlayer(enum SoundHandleType handleType, int playerID,
     return NNS_SndArcPlayerStartSeqEx(SoundSystem_GetSoundHandle(handleType), playerID, -1, -1, seqID);
 }
 
-int Sound_GetNumberOfPlayingSequencesForPlayer(int playerID) {
-    if (playerID < PLAYER_PV) {
-        GF_ASSERT(FALSE);
-    }
 
-    return NNS_SndPlayerCountPlayingSeqByPlayerNo(playerID);
-}
 
 u8 Sound_GetPlayerForSequence(u16 seqID) {
     if (seqID == 0) {
         return 0xFF;
     }
 
-    const NNSSndSeqParam *param = NNS_SndArcGetSeqParam(seqID);
-    if (param == NULL) {
-        return 0xff;
-    }
+    //const NNSSndSeqParam *param = NNS_SndArcGetSeqParam(seqID);
+    //if (param == NULL) {
+    //    return 0xff;
+    //}
 
-    return param->playerNo;
+    return 0;
 }
 
 int Sound_GetSequenceIDFromSoundHandle(NNSSndHandle *handle) {
-    return NNS_SndPlayerGetSeqNo(handle);
+    return 0;
 }
 
 const NNSSndArcBankInfo *Sound_GetBankInfoForSequence(int seqID) {
@@ -673,44 +643,6 @@ NNSSndWaveOutHandle *Sound_GetWaveOutHandle(enum WaveOutChannel channel) {
 }
 
 BOOL Sound_AllocateWaveOutChannel(enum WaveOutChannel channel) {
-    NNSSndWaveOutHandle *handle;
-
-    UNUSED(SoundSystem_Get());
-    u8 *primaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
-    u8 *secondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
-
-    if (channel != WAVE_OUT_CHANNEL_PRIMARY && channel != WAVE_OUT_CHANNEL_SECONDARY) {
-        GF_ASSERT(FALSE);
-    }
-
-    if (channel == WAVE_OUT_CHANNEL_PRIMARY) {
-        if (*primaryAllocated == FALSE) {
-            handle = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_HANDLE);
-            *handle = NNS_SndWaveOutAllocChannel(channel);
-
-            if (*handle == NNS_SND_WAVEOUT_INVALID_HANDLE) {
-                return FALSE;
-            }
-
-            *primaryAllocated = TRUE;
-        } else {
-            GF_ASSERT(FALSE);
-        }
-    } else {
-        if (*secondaryAllocated == FALSE) {
-            handle = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_HANDLE);
-            *handle = NNS_SndWaveOutAllocChannel(channel);
-
-            if (*handle == NNS_SND_WAVEOUT_INVALID_HANDLE) {
-                return FALSE;
-            }
-
-            *secondaryAllocated = TRUE;
-        } else {
-            GF_ASSERT(FALSE);
-        }
-    }
-
     return TRUE;
 }
 
@@ -727,14 +659,14 @@ void Sound_FreeWaveOutChannel(enum WaveOutChannel channel) {
 
     if (channel == WAVE_OUT_CHANNEL_PRIMARY) {
         if (*primaryAllocated == TRUE) {
-            NNS_SndWaveOutFreeChannel(*Sound_GetWaveOutHandle(channel));
+            //NNS_SndWaveOutFreeChannel(*Sound_GetWaveOutHandle(channel));
             *primaryAllocated = FALSE;
         } else {
             GF_ASSERT(FALSE);
         }
     } else {
         if (*secondaryAllocated == TRUE) {
-            NNS_SndWaveOutFreeChannel(*Sound_GetWaveOutHandle(channel));
+            //NNS_SndWaveOutFreeChannel(*Sound_GetWaveOutHandle(channel));
             *secondaryAllocated = FALSE;
         } else {
             GF_ASSERT(FALSE);
@@ -743,8 +675,10 @@ void Sound_FreeWaveOutChannel(enum WaveOutChannel channel) {
 }
 
 BOOL Sound_PlayWaveOut(WaveOutParam *param, enum WaveOutChannel channel) {
-    BOOL success = NNS_SndWaveOutStart(*param->handle, param->format, param->data, param->loop, param->loopStartSample, param->samples, param->sampleRate,
-                                       param->volume, param->speed, param->pan);
+    //BOOL success = NNS_SndWaveOutStart(*param->handle, param->format, param->data, param->loop, param->loopStartSample, param->samples, param->sampleRate,
+    //                                   param->volume, param->speed, param->pan);
+
+    BOOL success = TRUE;
 
     if (success == FALSE) {
         Sound_FreeWaveOutChannel(channel);
@@ -754,11 +688,12 @@ BOOL Sound_PlayWaveOut(WaveOutParam *param, enum WaveOutChannel channel) {
 }
 
 void Sound_StopWaveOut(enum WaveOutChannel channel) {
-    NNS_SndWaveOutStop(*Sound_GetWaveOutHandle(channel));
+    //NNS_SndWaveOutStop(*Sound_GetWaveOutHandle(channel));
 }
 
 BOOL Sound_IsWaveOutPlaying(enum WaveOutChannel channel) {
-    return NNS_SndWaveOutIsPlaying(*Sound_GetWaveOutHandle(channel));
+    //return NNS_SndWaveOutIsPlaying(*Sound_GetWaveOutHandle(channel));
+    return TRUE;
 }
 
 void Sound_SetWaveOutPan(enum WaveOutChannel channel, u8 pan) {
@@ -769,74 +704,20 @@ void Sound_SetWaveOutPan(enum WaveOutChannel channel, u8 pan) {
         clampedPan = pan;
     }
 
-    NNS_SndWaveOutSetPan(*Sound_GetWaveOutHandle(channel), clampedPan);
+    //NNS_SndWaveOutSetPan(*Sound_GetWaveOutHandle(channel), clampedPan);
 }
 
 void Sound_SetWaveOutSpeed(enum WaveOutChannel channel, u32 speed) {
-    NNS_SndWaveOutSetSpeed(*Sound_GetWaveOutHandle(channel), speed);
+    //NNS_SndWaveOutSetSpeed(*Sound_GetWaveOutHandle(channel), speed);
 }
 
 void Sound_SetWaveOutVolume(enum WaveOutChannel channel, int volume) {
-    NNS_SndWaveOutSetVolume(*Sound_GetWaveOutHandle(channel), volume / 5);
+    //NNS_SndWaveOutSetVolume(*Sound_GetWaveOutHandle(channel), volume / 5);
 }
 
 BOOL Sound_PlayWaveOutReversed(u16 waveArcID, int volume, int pan, enum WaveOutChannel channel, enum HeapID heapID) {
-    UNUSED(SoundSystem_Get());
-    void **reverseBuffer = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_REVERSE_BUFFER);
-
-    if (channel != WAVE_OUT_CHANNEL_PRIMARY && channel != WAVE_OUT_CHANNEL_SECONDARY) {
-        GF_ASSERT(FALSE);
-    }
-
-    const NNSSndArcWaveArcInfo *info = NNS_SndArcGetWaveArcInfo(waveArcID);
-    if (info == NULL) {
-        GF_ASSERT(FALSE);
-        return FALSE;
-    }
-
-    u32 fileSize = NNS_SndArcGetFileSize(info->fileId);
-    if (fileSize == 0) {
-        GF_ASSERT(FALSE);
-        return FALSE;
-    }
-
-    if (channel == WAVE_OUT_CHANNEL_PRIMARY) {
-        *reverseBuffer = Heap_Alloc(heapID, fileSize);
-        if (*reverseBuffer == NULL) {
-            GF_ASSERT(FALSE);
-            return FALSE;
-        }
-
-        memset(*reverseBuffer, 0, fileSize);
-
-        if (NNS_SndArcReadFile(info->fileId, *reverseBuffer, fileSize, 0) == -1) {
-            GF_ASSERT(FALSE);
-            return FALSE;
-        }
-
-        Sound_Impl_ReverseBuffer(*reverseBuffer, fileSize);
-    }
-
-    WaveOutParam param;
-    param.handle = Sound_GetWaveOutHandle(channel);
-    param.format = NNS_SND_WAVE_FORMAT_PCM8;
-    param.data = *reverseBuffer;
-    param.loop = FALSE;
-    param.loopStartSample = 0;
-    param.samples = fileSize;
-    param.sampleRate = 13379;
-    param.volume = volume;
-    param.speed = WAVE_OUT_SPEED(0.75);
-    param.pan = pan;
-
-    BOOL result = Sound_PlayWaveOut(&param, channel);
-
-    Sound_SetWaveOutVolume(channel, volume);
-
-    u8 *reversedPlayback = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_REVERSED_PLAYBACK);
-    *reversedPlayback = TRUE;
-
-    return result;
+    // TBD
+    return TRUE;
 }
 
 static void Sound_Impl_ReverseBuffer(u8 *buffer, u32 size) {
@@ -877,7 +758,7 @@ void Sound_SetFilterSize(int size) {
 }
 
 void Sound_SetPitchForHandle(enum SoundHandleType handleType, u16 tracks, int pitch) {
-    NNS_SndPlayerSetTrackPitch(SoundSystem_GetSoundHandle(handleType), tracks, pitch);
+    //NNS_SndPlayerSetTrackPitch(SoundSystem_GetSoundHandle(handleType), tracks, pitch);
 }
 
 void Sound_SetPitchForSequence(u16 seqID, u16 tracks, int pitch) {
@@ -895,10 +776,7 @@ void Sound_SetTempoRatioForHandle(enum SoundHandleType handleType, int tempoRati
     NNS_SndPlayerSetTempoRatio(SoundSystem_GetSoundHandle(handleType), tempoRatio);
 }
 
-void Sound_SetPlaybackMode(int mode) {
-    NNS_SndSetMonoFlag(mode);
-    sPlaybackMode = mode;
-}
+
 
 void Sound_SetFadeCounter(int frames) {
     int *param = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FADE_COUNTER);
@@ -921,9 +799,7 @@ BOOL Sound_UpdateFollowUpWaitFrames() {
     return *waitFrames;
 }
 
-void Sound_SetMasterVolume(int volume) {
-    NNS_SndSetMasterVolume(volume);
-}
+
 
 void *Sound_GetWaveBuffer() {
     return sWaveBuffer;
@@ -986,33 +862,7 @@ const u32 Sound_WaveData_GetLoopLength(const SNDWaveData *data) {
 }
 
 
-u32 Sound_GetNumberOfPlayedCrySamples(int unused, const SNDWaveData *data, int pitch) {
-    u32 ticks = Sound_GetTicksForHandle(SOUND_HANDLE_TYPE_POKEMON_CRY);
-    u32 maxSamples = data->param.looplen;
 
-    // Convert pitch to octaves
-    int scale = pitch / SOUND_SEMITONES(12);
-    scale = scale * 2;
-
-    if (scale < 0) {
-        scale = 32 / scale * -1;
-    } else if (scale == 0) {
-        scale = 32;
-    } else {
-        scale = 32 * scale;
-    }
-
-    u32 samples = (ticks * scale);
-    if (samples >= maxSamples) {
-        samples = 0;
-    }
-
-    return samples;
-}
-
-u32 Sound_GetTicksForHandle(enum SoundHandleType handleType) {
-    return NNS_SndPlayerGetTick(SoundSystem_GetSoundHandle(handleType));
-}
 
 // Maps the number of times the sample midpoint (128) is crossed in a certain window
 // (the values) to an amplitude from 0-8 (the indices)
@@ -1033,7 +883,7 @@ void Sound_WaveData_AccumulateAmplitudes(const SNDWaveData *data, u8 *amplitudes
     s8 level;
     int i, j, amplitude, numCrossings;
 
-    u32 samples = Sound_GetNumberOfPlayedCrySamples(1, data, pitch);
+    u32 samples = 0;
     startSample = samples - WAVEFORM_SAMPLE_WINDOW;
     if (startSample < 0) {
         startSample = 0;
@@ -1098,59 +948,8 @@ void Sound_WaveData_AccumulateAmplitudes(const SNDWaveData *data, u8 *amplitudes
     }
 }
 
-static void Sound_Impl_FilterCallback(void *bufferL, void *bufferR, u32 length, NNSSndCaptureFormat format, void *arg) {
-    enum Channel {
-        L,
-        R
-    };
 
-    s16 originalSamples[SOUND_FILTER_MAX_SIZE][2];
-    s16 *bufL = (s16 *) bufferL;
-    s16 *bufR = (s16 *) bufferR;
-    SoundFilterCallbackParam *param = (SoundFilterCallbackParam *) arg;
-    u8 *filterSize = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FILTER_SIZE);
-    int total, i, j; // Need to be declared here to match
 
-    int sampleCount = (format == NNS_SND_CAPTURE_FORMAT_PCM8) ? length : (length >> 1);
-
-    if (*filterSize == 0) {
-        return;
-    }
-
-    for (i = 0; i < *filterSize; i++) {
-        originalSamples[i][L] = bufL[sampleCount - *filterSize + i];
-        originalSamples[i][R] = bufR[sampleCount - *filterSize + i];
-    }
-
-    // The following applies a simple moving average low-pass filter to the audio
-    for (i = sampleCount - 1; i >= *filterSize - 1; i--) {
-        total = 0;
-        for (j = 0; j < *filterSize; j++) {
-            total += bufL[i - j];
-        }
-
-        bufL[i] = (s16) (total / *filterSize);
-
-        total = 0;
-        for (j = 0; j < *filterSize; j++) {
-            total += bufR[i - j];
-        }
-
-        bufR[i] = (s16) (total / (*filterSize));
-    }
-
-    for (i = 0; i < *filterSize; i++) {
-        param->samples[i][L] = originalSamples[i][L];
-        param->samples[i][R] = originalSamples[i][R];
-    }
-
-    DC_FlushRange(bufferL, sampleCount);
-    DC_FlushRange(bufferR, sampleCount);
-}
-
-static void Sound_SetBGMAllocatableChannels(u16 channels) {
-    NNS_SndPlayerSetAllocatableChannel(PLAYER_BGM, channels);
-}
 
 
 
@@ -1162,10 +961,6 @@ static void Sound_Impl_PauseOrStopFieldBGM() {
     } else {
         Sound_StopWaveOutAndSequences();
     }
-}
-
-void Sound_SetPlayerVolume(int playerID, int volume) {
-    NNS_SndPlayerSetPlayerVolume(playerID, volume);
 }
 
 void Sound_Set2PokemonCriesAllowed(BOOL allowed) {

@@ -1,7 +1,5 @@
 #pragma once
 
-#include <nitro/snd.h>
-#include <nitro/spi.h>
 #include <nnsys.h>
 
 #include "constants/sound_volume.h"
@@ -9,6 +7,8 @@
 #include "sound_system.h"
 
 #include "res/sound/pl_sound_data.naix"
+
+#include "nitro/snd/common/bank.h"
 
 #define FIELD_BGM_BANK_STATE_IDLE   0
 #define FIELD_BGM_BANK_STATE_SWITCH 1
@@ -179,7 +179,6 @@ void Sound_SetInitialVolumeForSequence(u16 seqID, int volume);
 
 BOOL Sound_PlaySequenceWithPlayer(enum SoundHandleType handleType, int playerID, u16 seqID);
 
-int Sound_GetNumberOfPlayingSequencesForPlayer(int playerID);
 
 u8 Sound_GetPlayerForSequence(u16 seqID);
 
@@ -220,14 +219,13 @@ void Sound_SetPitchForSequence(u16 seqID, u16 tracks, int pitch);
 void Sound_SetPanForHandle(enum SoundHandleType handleType, u16 tracks, int pan);
 
 void Sound_SetTempoRatioForHandle(enum SoundHandleType handleType, int tempoRatio); // See SOUND_TEMPO_RATIO(...)
-void Sound_SetPlaybackMode(int mode); // See SOUND_PLAYBACK_MODE_*
+
 void Sound_SetFadeCounter(int frames);
 
 void Sound_SetFollowUpWaitFrames(int frames);
 
 BOOL Sound_UpdateFollowUpWaitFrames();
 
-void Sound_SetMasterVolume(int volume);
 
 void *Sound_GetWaveBuffer();
 
@@ -240,14 +238,9 @@ const u8 *Sound_WaveData_GetSamples(const SNDWaveData *data);
 
 const u32 Sound_WaveData_GetLoopLength(const SNDWaveData *data);
 
-u32 Sound_GetNumberOfPlayedCrySamples(int unused, const SNDWaveData *data, int pitch);
-
-u32 Sound_GetTicksForHandle(enum SoundHandleType handleType);
 
 void Sound_WaveData_AccumulateAmplitudes(const SNDWaveData *data, u8 *amplitudes, int numAmplitudes, int pitch);
 
-
-void Sound_SetPlayerVolume(int playerID, int volume);
 
 void Sound_Set2PokemonCriesAllowed(BOOL allowed);
 

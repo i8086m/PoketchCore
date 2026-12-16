@@ -7,33 +7,11 @@
 #include "constants/graphics.h"
 
 #include "system.h"
+#include "nitro/gx/gx.h"
 
 static int sEngineALayers;
 static int sEngineBLayers;
 
-void GXLayers_SetBanks(const GXBanks *banks) {
-    GX_ResetBankForBG();
-    GX_ResetBankForBGExtPltt();
-    GX_ResetBankForSubBG();
-    GX_ResetBankForSubBGExtPltt();
-    GX_ResetBankForOBJ();
-    GX_ResetBankForOBJExtPltt();
-    GX_ResetBankForSubOBJ();
-    GX_ResetBankForSubOBJExtPltt();
-    GX_ResetBankForTex();
-    GX_ResetBankForTexPltt();
-
-    GX_SetBankForBG(banks->unk_00);
-    GX_SetBankForBGExtPltt(banks->unk_04);
-    GX_SetBankForSubBG(banks->unk_08);
-    GX_SetBankForSubBGExtPltt(banks->unk_0C);
-    GX_SetBankForOBJ(banks->unk_10);
-    GX_SetBankForOBJExtPltt(banks->unk_14);
-    GX_SetBankForSubOBJ(banks->unk_18);
-    GX_SetBankForSubOBJExtPltt(banks->unk_1C);
-    GX_SetBankForTex(banks->unk_20);
-    GX_SetBankForTexPltt(banks->unk_24);
-}
 
 void GXLayers_DisableEngineALayers() {
     sEngineALayers = 0;

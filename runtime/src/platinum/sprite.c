@@ -5,6 +5,10 @@
 
 #include "heap.h"
 #include "system.h"
+#include "fx/fx_const.h"
+#include "nitro/gx/gx_load.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/load/g2d_NAN_load.h"
 
 typedef void (*SpriteDrawFunc)(const SpriteList *, Sprite *);
 
@@ -24,9 +28,10 @@ static void Sprite_SetMultiCellAnimBank(const NNSG2dMultiCellAnimBankData *multi
 
 static void Sprite_CreateCellAnim(Sprite *sprite, enum HeapID heapID);
 
-static void Sprite_CreateVRamCellAnim(const SpriteResourcesHeader *resourceData, Sprite *sprite, enum HeapID heapID);
 
-static void Sprite_CreateMultiCellAnim(Sprite *sprite, enum HeapID heapID);
+static void Sprite_CreateMultiCellAnim(Sprite *sprite, enum HeapID heapID) {
+
+}
 
 static BOOL SpriteList_InitSprite(const SpriteList *list, const SpriteResourcesHeader *resourceData, Sprite *sprite, enum HeapID heapID);
 
@@ -71,7 +76,7 @@ SpriteList *SpriteList_New(const SpriteListParams *params) {
 
     list->sentinelData.prev = &list->sentinelData;
     list->sentinelData.next = &list->sentinelData;
-    list->renderer = params->renderer;
+    //list->renderer = params->renderer;
     list->rawAnimData = ReadFileToHeap(params->heapID, "data/clact_default.NANR");
 
     NNS_G2dGetUnpackedAnimBank(list->rawAnimData, &list->defaultAnimBank);
@@ -160,7 +165,7 @@ static void SpriteList_Reset(SpriteList *list) {
     list->capacity = 0;
     list->freeSprites = NULL;
     list->freeSpriteHead = 0;
-    list->renderer = NULL;
+    //list->renderer = NULL;
 
     Sprite_Reset(&list->sentinelData);
     list->active = FALSE;
@@ -189,14 +194,14 @@ Sprite *SpriteList_AddAffine(const AffineSpriteListTemplate *template) {
     sprite->affineZRotation = template->affineZRotation;
     sprite->vramType = template->vramType;
     sprite->priority = template->priority;
-    sprite->affineOverwriteMode = NNS_G2D_RND_AFFINE_OVERWRITE_NONE;
-    sprite->flip = NNS_G2D_RENDERERFLIP_NONE;
+    //sprite->affineOverwriteMode = NNS_G2D_RND_AFFINE_OVERWRITE_NONE;
+    //sprite->flip = NNS_G2D_RENDERERFLIP_NONE;
     sprite->explicitMosaic = FALSE;
     sprite->explicitOamMode = GX_OAM_MODE_NORMAL;
-    sprite->overwriteFlags = NNS_G2D_RND_OVERWRITE_PLTTNO_OFFS | NNS_G2D_RND_OVERWRITE_PRIORITY;
+    //sprite->overwriteFlags = NNS_G2D_RND_OVERWRITE_PLTTNO_OFFS | NNS_G2D_RND_OVERWRITE_PRIORITY;
 
-    NNS_G2dSetRndCoreAffineOverwriteMode(&template->list->renderer->rendererCore, sprite->affineOverwriteMode);
-    NNS_G2dSetRndCoreFlipMode(&template->list->renderer->rendererCore, sprite->flip & NNS_G2D_RENDERERFLIP_H, sprite->flip & NNS_G2D_RENDERERFLIP_V);
+    //NNS_G2dSetRndCoreAffineOverwriteMode(&template->list->renderer->rendererCore, sprite->affineOverwriteMode);
+    //NNS_G2dSetRndCoreFlipMode(&template->list->renderer->rendererCore, sprite->flip & NNS_G2D_RENDERERFLIP_H, sprite->flip & NNS_G2D_RENDERERFLIP_V);
 
     sprite->draw = TRUE;
     sprite->animate = FALSE;
@@ -244,9 +249,9 @@ void Sprite_Delete(Sprite *sprite) {
     if (sprite->type == CELL_ANIM_TYPE_VRAM_CELL) {
         VRamCellAnimationData *vramCellAnim = (VRamCellAnimationData *) &sprite->animData;
 
-        if (NNS_G2dGetImageLocation(&sprite->imageProxy, sprite->vramType) != NNS_G2D_VRAM_ADDR_NONE) {
-            NNS_G2dFreeCellTransferStateHandle(vramCellAnim->transferHandle);
-        }
+        //if (NNS_G2dGetImageLocation(&sprite->imageProxy, sprite->vramType) != NNS_G2D_VRAM_ADDR_NONE) {
+        //    NNS_G2dFreeCellTransferStateHandle(vramCellAnim->transferHandle);
+        //}
     }
 
     if (sprite->type == CELL_ANIM_TYPE_MULTI_CELL) {
@@ -319,7 +324,7 @@ void Sprite_SetAffineOverwriteMode(Sprite *sprite, enum AffineOverwriteMode mode
 void Sprite_SetFlipMode(Sprite *sprite, u32 mode) {
     GF_ASSERT(sprite);
     sprite->flip = mode;
-    sprite->affineOverwriteMode = NNS_G2D_RND_AFFINE_OVERWRITE_NONE;
+    //sprite->affineOverwriteMode = NNS_G2D_RND_AFFINE_OVERWRITE_NONE;
 }
 
 const VecFx32 *Sprite_GetPosition(const Sprite *sprite) {
@@ -361,15 +366,15 @@ void Sprite_SetAnim(Sprite *sprite, u32 animID) {
     if (sprite->type == CELL_ANIM_TYPE_CELL || sprite->type == CELL_ANIM_TYPE_VRAM_CELL) {
         CellAnimationData *cellAnim = (CellAnimationData *) &sprite->animData;
 
-        const NNSG2dAnimSequence *animSequence = NNS_G2dGetAnimSequenceByIdx(cellAnim->animBank, animID);
-        NNS_G2dSetCellAnimationSequence(&cellAnim->anim, animSequence);
-        NNS_G2dStartAnimCtrl(&cellAnim->anim.animCtrl);
+        //const NNSG2dAnimSequence *animSequence = NNS_G2dGetAnimSequenceByIdx(cellAnim->animBank, animID);
+        //NNS_G2dSetCellAnimationSequence(&cellAnim->anim, animSequence);
+        //NNS_G2dStartAnimCtrl(&cellAnim->anim.animCtrl);
     } else {
         MultiCellAnimationData *multiCellAnim = (MultiCellAnimationData *) &sprite->animData;
 
-        const NNSG2dAnimSequence *animSequence = NNS_G2dGetAnimSequenceByIdx(multiCellAnim->animBank, animID);
-        NNS_G2dSetAnimSequenceToMCAnimation(&multiCellAnim->anim, animSequence);
-        NNS_G2dStartAnimCtrl(&multiCellAnim->anim.animCtrl);
+        //const NNSG2dAnimSequence *animSequence = NNS_G2dGetAnimSequenceByIdx(multiCellAnim->animBank, animID);
+        //NNS_G2dSetAnimSequenceToMCAnimation(&multiCellAnim->anim, animSequence);
+        //NNS_G2dStartAnimCtrl(&multiCellAnim->anim.animCtrl);
     }
 }
 
@@ -383,14 +388,14 @@ void Sprite_RestartAnim(Sprite *sprite) {
     if (sprite->type == CELL_ANIM_TYPE_CELL || sprite->type == CELL_ANIM_TYPE_VRAM_CELL) {
         CellAnimationData *cellAnim = (CellAnimationData *) &sprite->animData;
 
-        NNS_G2dResetAnimCtrlState(&cellAnim->anim.animCtrl);
-        NNS_G2dStartAnimCtrl(&cellAnim->anim.animCtrl);
+        //NNS_G2dResetAnimCtrlState(&cellAnim->anim.animCtrl);
+        //NNS_G2dStartAnimCtrl(&cellAnim->anim.animCtrl);
         Sprite_SetAnimFrame(sprite, 0);
     } else {
         MultiCellAnimationData *multiCellAnim = (MultiCellAnimationData *) &sprite->animData;
 
-        NNS_G2dResetAnimCtrlState(&multiCellAnim->anim.animCtrl);
-        NNS_G2dStartAnimCtrl(&multiCellAnim->anim.animCtrl);
+        //NNS_G2dResetAnimCtrlState(&multiCellAnim->anim.animCtrl);
+        //NNS_G2dStartAnimCtrl(&multiCellAnim->anim.animCtrl);
         Sprite_SetAnimFrame(sprite, 0);
     }
 }
@@ -402,20 +407,20 @@ u32 Sprite_GetActiveAnim(const Sprite *sprite) {
 void Sprite_UpdateAnim(Sprite *sprite, fx32 frames) {
     if (sprite->type == CELL_ANIM_TYPE_CELL || sprite->type == CELL_ANIM_TYPE_VRAM_CELL) {
         CellAnimationData *cellAnim = (CellAnimationData *) &sprite->animData;
-        NNS_G2dTickCellAnimation(&cellAnim->anim, frames);
+        //NNS_G2dTickCellAnimation(&cellAnim->anim, frames);
     } else {
         MultiCellAnimationData *multiCellAnim = (MultiCellAnimationData *) &sprite->animData;
-        NNS_G2dTickMCAnimation(&multiCellAnim->anim, frames);
+        //NNS_G2dTickMCAnimation(&multiCellAnim->anim, frames);
     }
 }
 
 void Sprite_SetAnimFrame(Sprite *sprite, u16 frame) {
     if (sprite->type == CELL_ANIM_TYPE_CELL || sprite->type == CELL_ANIM_TYPE_VRAM_CELL) {
         CellAnimationData *cellAnim = (CellAnimationData *) &sprite->animData;
-        NNS_G2dSetCellAnimationCurrentFrame(&cellAnim->anim, frame);
+        //NNS_G2dSetCellAnimationCurrentFrame(&cellAnim->anim, frame);
     } else {
         MultiCellAnimationData *multiCellAnim = (MultiCellAnimationData *) &sprite->animData;
-        NNS_G2dSetMCAnimationCurrentFrame(&multiCellAnim->anim, frame);
+        //NNS_G2dSetMCAnimationCurrentFrame(&multiCellAnim->anim, frame);
     }
 }
 
@@ -424,13 +429,13 @@ u16 Sprite_GetAnimFrame(const Sprite *sprite) {
 
     if (sprite->type == CELL_ANIM_TYPE_CELL || sprite->type == CELL_ANIM_TYPE_VRAM_CELL) {
         CellAnimationData *cellAnim = (CellAnimationData *) &sprite->animData;
-        controller = NNS_G2dGetCellAnimationAnimCtrl(&cellAnim->anim);
+        //controller = NNS_G2dGetCellAnimationAnimCtrl(&cellAnim->anim);
     } else {
         MultiCellAnimationData *multiCellAnim = (MultiCellAnimationData *) &sprite->animData;
-        controller = NNS_G2dGetMCAnimAnimCtrl(&multiCellAnim->anim);
+        //controller = NNS_G2dGetMCAnimAnimCtrl(&multiCellAnim->anim);
     }
 
-    return NNS_G2dGetAnimCtrlCurrentFrame(controller);
+    //return NNS_G2dGetAnimCtrlCurrentFrame(controller);
 }
 
 void Sprite_SetExplicitPriority(Sprite *sprite, u8 priority) {
@@ -445,8 +450,8 @@ void Sprite_SetExplicitPalette(Sprite *sprite, u32 palette) {
     GF_ASSERT(sprite);
 
     sprite->explicitPalette = palette;
-    sprite->overwriteFlags |= NNS_G2D_RND_OVERWRITE_PLTTNO;
-    sprite->overwriteFlags &= ~NNS_G2D_RND_OVERWRITE_PLTTNO_OFFS;
+    //sprite->overwriteFlags |= NNS_G2D_RND_OVERWRITE_PLTTNO;
+    //sprite->overwriteFlags &= ~NNS_G2D_RND_OVERWRITE_PLTTNO_OFFS;
 }
 
 void Sprite_SetExplicitPaletteWithOffset(Sprite *sprite, u32 palette) {
@@ -462,8 +467,8 @@ void Sprite_SetExplicitPaletteOffset(Sprite *sprite, u32 paletteOffset) {
     GF_ASSERT(sprite);
 
     sprite->explicitPaletteOffset = paletteOffset;
-    sprite->overwriteFlags |= NNS_G2D_RND_OVERWRITE_PLTTNO_OFFS;
-    sprite->overwriteFlags &= ~NNS_G2D_RND_OVERWRITE_PLTTNO;
+    //sprite->overwriteFlags |= NNS_G2D_RND_OVERWRITE_PLTTNO_OFFS;
+    //sprite->overwriteFlags &= ~NNS_G2D_RND_OVERWRITE_PLTTNO;
 }
 
 void Sprite_SetExplicitPaletteOffsetAutoAdjust(Sprite *sprite, u32 paletteOffset) {
@@ -504,9 +509,9 @@ void Sprite_SetMosaicFlag(Sprite *sprite, BOOL mosaic) {
     sprite->explicitMosaic = mosaic;
 
     if (mosaic == TRUE) {
-        sprite->overwriteFlags |= NNS_G2D_RND_OVERWRITE_MOSAIC;
+        //sprite->overwriteFlags |= NNS_G2D_RND_OVERWRITE_MOSAIC;
     } else {
-        sprite->overwriteFlags ^= NNS_G2D_RND_OVERWRITE_MOSAIC;
+        //sprite->overwriteFlags ^= NNS_G2D_RND_OVERWRITE_MOSAIC;
     }
 }
 
@@ -514,17 +519,7 @@ NNS_G2D_VRAM_TYPE Sprite_GetVRamType(const Sprite *sprite) {
     return sprite->vramType;
 }
 
-BOOL Sprite_IsAnimated(Sprite *sprite) {
-    GF_ASSERT(sprite);
 
-    if (sprite->type == CELL_ANIM_TYPE_CELL || sprite->type == CELL_ANIM_TYPE_VRAM_CELL) {
-        CellAnimationData *cellAnim = (CellAnimationData *) &sprite->animData;
-        return NNS_G2dIsAnimCtrlActive(&cellAnim->anim.animCtrl);
-    } else {
-        MultiCellAnimationData *multiCellAnim = (MultiCellAnimationData *) &sprite->animData;
-        return NNS_G2dIsAnimCtrlActive(&multiCellAnim->anim.animCtrl);
-    }
-}
 
 void Sprite_SetExplicitOAMMode(Sprite *sprite, GXOamMode mode) {
     GF_ASSERT(sprite);
@@ -532,9 +527,9 @@ void Sprite_SetExplicitOAMMode(Sprite *sprite, GXOamMode mode) {
     sprite->explicitOamMode = mode;
 
     if (mode == GX_OAM_MODE_NORMAL) {
-        sprite->overwriteFlags ^= NNS_G2D_RND_OVERWRITE_OBJMODE;
+        //sprite->overwriteFlags ^= NNS_G2D_RND_OVERWRITE_OBJMODE;
     } else {
-        sprite->overwriteFlags |= NNS_G2D_RND_OVERWRITE_OBJMODE;
+        //sprite->overwriteFlags |= NNS_G2D_RND_OVERWRITE_OBJMODE;
     }
 }
 
@@ -558,41 +553,6 @@ void Utility_Clear2DSubOAM(enum HeapID heapID) {
     Heap_Free(oam);
 }
 
-u32 Sprite_GetUserAttrForAnimFrame(const Sprite *sprite, u32 animID, u32 frame) {
-    const NNSG2dAnimBankData *animBank;
-
-    if (sprite->type == CELL_ANIM_TYPE_CELL || sprite->type == CELL_ANIM_TYPE_VRAM_CELL) {
-        CellAnimationData *cellAnim = (CellAnimationData *) &sprite->animData;
-        animBank = cellAnim->animBank;
-    } else {
-        MultiCellAnimationData *multiCellAnim = (MultiCellAnimationData *) &sprite->animData;
-        animBank = multiCellAnim->animBank;
-    }
-
-    const NNSG2dUserExAnimAttrBank *animAttrBank = NNS_G2dGetUserExAnimAttrBank(animBank);
-
-    // Guard clauses don't match here so the nested if's are required
-    if (animAttrBank) {
-        const NNSG2dUserExAnimSequenceAttr *animAttr = NNS_G2dGetUserExAnimSequenceAttr(animAttrBank, animID);
-
-        if (animAttr) {
-            const NNSG2dUserExAnimFrameAttr *frameAttr = NNS_G2dGetUserExAnimFrameAttr(animAttr, frame);
-
-            if (frameAttr) {
-                return NNS_G2dGetUserExAnimFrmAttrValue(frameAttr);
-            }
-        }
-    }
-
-    return 0;
-}
-
-u32 Sprite_GetUserAttrForCurrentAnimFrame(const Sprite *sprite) {
-    u32 animID = Sprite_GetActiveAnim(sprite);
-    u32 frame = Sprite_GetAnimFrame(sprite);
-
-    return Sprite_GetUserAttrForAnimFrame(sprite, animID, frame);
-}
 
 static BOOL SpriteList_InitSprite(const SpriteList *list, const SpriteResourcesHeader *resourceData, Sprite *sprite, enum HeapID heapID) {
     sprite->type = SpriteResourcesHeader_GetCellType(resourceData);
@@ -612,7 +572,7 @@ static BOOL SpriteList_InitSprite(const SpriteList *list, const SpriteResourcesH
         Sprite_SetMultiCellAnimBank(resourceData->multiCellAnimBank, sprite);
         Sprite_CreateMultiCellAnim(sprite, heapID);
     } else if (sprite->type == CELL_ANIM_TYPE_VRAM_CELL) {
-        Sprite_CreateVRamCellAnim(resourceData, sprite, heapID);
+        //Sprite_CreateVRamCellAnim(resourceData, sprite, heapID);
     } else {
         Sprite_CreateCellAnim(sprite, heapID);
     }
@@ -656,32 +616,9 @@ static void Sprite_SetMultiCellAnimBank(const NNSG2dMultiCellAnimBankData *multi
 
 static void Sprite_CreateCellAnim(Sprite *sprite, enum HeapID heapID) {
     CellAnimationData *cellAnim = (CellAnimationData *) &sprite->animData;
-    NNS_G2dInitCellAnimation(&cellAnim->anim, NNS_G2dGetAnimSequenceByIdx(cellAnim->animBank, 0), cellAnim->cellBank);
+    //NNS_G2dInitCellAnimation(&cellAnim->anim, NNS_G2dGetAnimSequenceByIdx(cellAnim->animBank, 0), cellAnim->cellBank);
 }
 
-static void Sprite_CreateVRamCellAnim(const SpriteResourcesHeader *resourceData, Sprite *sprite, enum HeapID heapID) {
-    VRamCellAnimationData *vramCellAnim = (VRamCellAnimationData *) &sprite->animData;
-    vramCellAnim->transferHandle = NNS_G2dGetNewCellTransferStateHandle();
-    const NNSG2dCharacterData *charData = resourceData->charData;
-
-    NNS_G2dInitCellAnimationVramTransfered(&vramCellAnim->anim, NNS_G2dGetAnimSequenceByIdx(vramCellAnim->animBank, 0), vramCellAnim->cellBank,
-                                           vramCellAnim->transferHandle, NNS_G2D_VRAM_ADDR_NONE,
-                                           NNS_G2dGetImageLocation(&sprite->imageProxy, NNS_G2D_VRAM_TYPE_2DMAIN),
-                                           NNS_G2dGetImageLocation(&sprite->imageProxy, NNS_G2D_VRAM_TYPE_2DSUB), charData->pRawData, NULL, charData->szByte);
-}
-
-static void Sprite_CreateMultiCellAnim(Sprite *sprite, enum HeapID heapID) {
-    MultiCellAnimationData *multiCellAnim = (MultiCellAnimationData *) &sprite->animData;
-    const NNSG2dMultiCellAnimSequence *animSequence = NNS_G2dGetAnimSequenceByIdx(multiCellAnim->animBank, 0);
-    u16 maxNodes = NNS_G2dGetMCBankNumNodesRequired(multiCellAnim->cellBank);
-    multiCellAnim->nodes = Heap_Alloc(heapID, sizeof(NNSG2dNode) * maxNodes);
-    multiCellAnim->cellAnims = Heap_Alloc(heapID, sizeof(NNSG2dCellAnimation) * maxNodes);
-
-    NNS_G2dInitMCAnimation(&multiCellAnim->anim, multiCellAnim->nodes, multiCellAnim->cellAnims, maxNodes, multiCellAnim->individualAnimBank,
-                           multiCellAnim->individualCellBank, multiCellAnim->cellBank);
-
-    NNS_G2dSetAnimSequenceToMCAnimation(&multiCellAnim->anim, animSequence);
-}
 
 static u32 GetPaletteIndexForProxy(const NNSG2dImagePaletteProxy *paletteProxy, u32 vramType) {
     u32 paletteSize;
@@ -696,12 +633,13 @@ static u32 GetPaletteIndexForProxy(const NNSG2dImagePaletteProxy *paletteProxy, 
         }
     }
 
-    return paletteSize != 0 ? NNS_G2dGetImagePaletteLocation(paletteProxy, vramType) / paletteSize : 0;
+    //return paletteSize != 0 ? NNS_G2dGetImagePaletteLocation(paletteProxy, vramType) / paletteSize : 0;
+    return 0;
 }
 
 static void SpriteList_DrawSprite(const SpriteList *list, Sprite *sprite) {
     VecFx32 pos = sprite->position;
-
+/*
     NNS_G2dSetRendererImageProxy(list->renderer, &sprite->imageProxy, &sprite->paletteProxy);
     NNS_G2dBeginRendering(list->renderer);
     NNS_G2dPushMtx();
@@ -748,6 +686,7 @@ static void SpriteList_DrawSprite(const SpriteList *list, Sprite *sprite) {
 
     NNS_G2dPopMtx();
     NNS_G2dEndRendering();
+    */
 }
 
 static void SpriteList_DrawSprite_Stub(const SpriteList *list, Sprite *sprite) {

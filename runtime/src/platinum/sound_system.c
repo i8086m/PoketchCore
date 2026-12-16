@@ -10,6 +10,8 @@
 #include "sound_chatot.h"
 #include "sound_playback.h"
 #include "sys_task_manager.h"
+#include "nnsys/snd/sndarc_loader.h"
+#include "nnsys/snd/sndarc_player.h"
 
 #include "res/sound/pl_sound_data.naix"
 
@@ -27,12 +29,10 @@ static void SoundSystem_StopBGM();
 
 static SoundSystem sSoundSystem;
 static int sSoundSystemState;
-static NNSSndCaptureOutputEffectType sOutputEffectType;
 
 void SoundSystem_Init(ChatotCry *chatotCry, Options *options) {
     SoundSystem *soundSys = SoundSystem_Get();
 
-    NNS_SndInit();
 
     SoundSystem_InitHeapStates(soundSys);
 
@@ -44,22 +44,20 @@ void SoundSystem_Init(ChatotCry *chatotCry, Options *options) {
     SoundSystem_InitSoundHandles(soundSys);
     SoundSystem_LoadPersistentGroup(soundSys);
 
-    sOutputEffectType = NNS_SND_CAPTURE_OUTPUT_EFFECT_NORMAL;
     soundSys->chatotCry = chatotCry;
 
-    Sound_SetPlaybackMode(options->soundMode);
 }
 
 void SoundSystem_Tick() {
     SoundSystem *soundSys = SoundSystem_Get();
 
-    if (SoundSystem_IsFanfarePlaying() == FALSE) {
-        if (soundSys->fadeCounter > 0) {
-            soundSys->fadeCounter--;
-        }
 
-        SoundSystem_UpdateState();
+    if (soundSys->fadeCounter > 0) {
+        soundSys->fadeCounter--;
     }
+
+    SoundSystem_UpdateState();
+
 
     Sound_UpdateChatotCry();
 
@@ -74,7 +72,7 @@ void SoundSystem_Tick() {
         }
     }
 
-    NNS_SndMain();
+    //NNS_SndMain();
 }
 
 static void SoundSystem_UpdateState() {
@@ -125,19 +123,7 @@ void SoundSystem_SetState(enum SoundSystemState state) {
     sSoundSystemState = state;
 }
 
-static BOOL SoundSystem_IsFanfarePlaying() {
-    SoundSystem *soundSys = SoundSystem_Get();
 
-    if (Sound_GetNumberOfPlayingSequencesForPlayer(PLAYER_ME) != 0) {
-        return TRUE;
-    }
-
-    if (soundSys->fanfareDelay != 0) {
-        return TRUE;
-    }
-
-    return FALSE;
-}
 
 SoundSystem *SoundSystem_Get() {
     return &sSoundSystem;
@@ -213,8 +199,6 @@ void *SoundSystem_GetParam(enum SoundSystemParam param) {
             return &soundSys->usingDefaultChatotCry;
         case SOUND_SYSTEM_PARAM_FIELD_BGM:
             return &soundSys->currentFieldBGM;
-        case SOUND_SYSTEM_PARAM_CURRENT_WAVE_DATA:
-            return &soundSys->currentWaveData;
         case SOUND_SYSTEM_PARAM_WAVE_OUT_REVERSE_BUFFER:
             return &soundSys->waveOutReverseBuffer;
         case SOUND_SYSTEM_PARAM_CRY_DURATION_TASK:

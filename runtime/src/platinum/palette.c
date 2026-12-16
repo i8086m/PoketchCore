@@ -10,6 +10,8 @@
 #include "heap.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
+#include "nitro/gx/gx_load.h"
+#include "nitro/mi/memory.h"
 
 static u8 IsMaskedOn(u16 mask, u16 bit);
 
@@ -83,10 +85,6 @@ void PaletteData_LoadBufferFromFile(PaletteData *paletteData, enum NarcID narcID
     Heap_Free(ptr);
 }
 
-void PaletteData_LoadBufferFromFileStart(PaletteData *paletteData, enum NarcID narcID, u32 narcMemberIdx, enum HeapID heapID, enum PaletteBufferID bufferID,
-                                         u32 srcSize, u16 destStart) {
-    PaletteData_LoadBufferFromFile(paletteData, narcID, narcMemberIdx, heapID, bufferID, srcSize, destStart, 0);
-}
 
 void PaletteData_LoadBufferFromHardware(PaletteData *paletteData, enum PaletteBufferID bufferID, u16 start, u32 size) {
     GF_ASSERT(start * sizeof(start) + size <= paletteData->buffers[bufferID].size);
@@ -553,18 +551,3 @@ void TintPalette(u16 *palette, int numColorsToTint, int tintR, int tintG, int ti
     }
 }
 
-void PaletteData_LoadBufferFromFileStartWithTint(PaletteData *paletteData, enum NarcID narcID, u32 narcMemberIdx, enum HeapID heapID,
-                                                 enum PaletteBufferID bufferID, u32 size, u16 start, int r, int g, int b) {
-    NNSG2dPaletteData *palette;
-    void *ptr = Graphics_GetPlttData(narcID, narcMemberIdx, &palette, heapID);
-
-    GF_ASSERT(ptr != NULL);
-
-    if (size == 0) {
-        size = palette->szByte;
-    }
-
-    TintPalette(palette->pRawData, SLOTS_PER_PALETTE, r, g, b);
-    PaletteData_LoadBuffer(paletteData, palette->pRawData, bufferID, start, size);
-    Heap_Free(ptr);
-}

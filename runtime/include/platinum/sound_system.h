@@ -6,6 +6,9 @@
 
 #include "game_options.h"
 #include "sys_task.h"
+#include "nnsys/snd/player.h"
+#include "nnsys/snd/sndarc.h"
+#include "nnsys/snd/waveout.h"
 
 #define SOUND_SYSTEM_HEAP_SIZE           0xBBC00 // ~750kB
 #define SOUND_SYSTEM_CAPTURE_BUFFER_SIZE 0x1000
@@ -167,7 +170,6 @@ typedef struct SoundSystem {
     u8 chatotCryPlaying;
     u8 usingDefaultChatotCry;
     u16 currentFieldBGM;
-    const SNDWaveData *currentWaveData;
     void *waveOutReverseBuffer;
     int unused2;
     SysTask *pokemonCryDurationTask;

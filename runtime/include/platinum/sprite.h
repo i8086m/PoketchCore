@@ -1,11 +1,15 @@
 #pragma once
 
 #include <nitro/fx/fx.h>
-#include <nitro/gx.h>
 #include <nnsys.h>
 
 #include "constants/graphics.h"
 #include "constants/heap.h"
+#include "nnsys/g2d/g2d_Animation.h"
+#include "nnsys/g2d/g2d_CellAnimation.h"
+#include "nnsys/g2d/g2d_Image.h"
+#include "nnsys/g2d/g2d_MultiCellAnimation.h"
+#include "nnsys/g2d/fmt/g2d_Character_data.h"
 
 enum CellAnimType {
     CELL_ANIM_TYPE_NONE = 0,
@@ -83,7 +87,7 @@ struct SpriteList {
     Sprite **freeSprites; // Stack of currently unused sprites
     int freeSpriteHead;
     Sprite sentinelData;
-    NNSG2dRendererInstance *renderer;
+    //NNSG2dRendererInstance *renderer;
     void *rawAnimData;
     NNSG2dCellAnimBankData *defaultAnimBank;
     BOOL active;
@@ -91,7 +95,7 @@ struct SpriteList {
 
 typedef struct SpriteListParams {
     int maxElements;
-    NNSG2dRendererInstance *renderer;
+    //NNSG2dRendererInstance *renderer;
     enum HeapID heapID;
 } SpriteListParams;
 
@@ -236,7 +240,6 @@ void Sprite_SetMosaicFlag(Sprite *sprite, BOOL mosaic);
 
 enum NNS_G2D_VRAM_TYPE Sprite_GetVRamType(const Sprite *sprite);
 
-BOOL Sprite_IsAnimated(Sprite *sprite);
 
 void Sprite_SetExplicitOAMMode(Sprite *sprite, GXOamMode mode);
 
@@ -244,6 +247,4 @@ void Utility_Clear2DMainOAM(enum HeapID heapID);
 
 void Utility_Clear2DSubOAM(enum HeapID heapID);
 
-u32 Sprite_GetUserAttrForAnimFrame(const Sprite *sprite, u32 animID, u32 frame);
 
-u32 Sprite_GetUserAttrForCurrentAnimFrame(const Sprite *sprite);

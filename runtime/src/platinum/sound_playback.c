@@ -14,6 +14,7 @@
 #include "sound_system.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
+#include "nnsys/snd/sndarc_player.h"
 
 #include "res/sound/pl_sound_data.naix"
 
@@ -53,9 +54,8 @@ void Sound_ClearPokemonCryParams(void);
 
 static BOOL Sound_Impl_PlayPokemonCryEcho(u16 species, s8 pitch, u8 form);
 
-static BOOL Sound_PlayPokemonCryReversedEcho(u16 param0, s8 param1, int param2, int param3, enum HeapID heapID);
+static BOOL Sound_PlayPokemonCryReversedEcho(u16 species, s8 unused, int volume, int pan, enum HeapID heapID);
 
-BOOL Sound_UpdateFanfareDelay(void);
 
 static void Sound_Impl_StopFanfare(int param0);
 
@@ -197,13 +197,6 @@ BOOL Sound_IsFadeActive() {
     return *param;
 }
 
-// Only "kind of" actually does what the function name says
-// Because it also returns >0 if a different sequence is playing
-// on the same player.
-BOOL Sound_IsSequencePlaying(u16 seqID) {
-    u8 playerID = Sound_GetPlayerForSequence(seqID);
-    return Sound_GetNumberOfPlayingSequencesForPlayer(playerID);
-}
 
 void Sound_StopWaveOutAndSequences() {
     u8 *primaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
@@ -283,19 +276,9 @@ void Sound_StopAllEffects(int fadeOutFrames) {
     }
 }
 
-BOOL Sound_IsEffectPlaying(u16 seqID) {
-    return Sound_GetNumberOfPlayingSequencesForPlayer(Sound_GetPlayerForSequence(seqID));
-}
 
-BOOL Sound_IsAnyEffectPlaying() {
-    for (int i = 0; i < NUM_SFX_HANDLES; i++) {
-        if (Sound_GetNumberOfPlayingSequencesForPlayer(PLAYER_SE_1 + i) == 1) {
-            return TRUE;
-        }
-    }
 
-    return FALSE;
-}
+
 
 void Sound_PanEffect(u16 seqID, u16 tracks, int pan) {
     enum SoundHandleType handleType = SoundSystem_GetSoundHandleTypeFromPlayerID(Sound_GetPlayerForSequence(seqID));
@@ -381,9 +364,6 @@ void Sound_StopPokemonCries(int fadeOutFrames) {
 BOOL Sound_IsPokemonCryPlaying() {
     u8 *primaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_PRIMARY_ALLOCATED);
     u8 *secondaryAllocated = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_SECONDARY_ALLOCATED);
-    UNUSED(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_WAVE_OUT_REVERSED_PLAYBACK));
-    UNUSED(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_CRY_A_DELAY));
-
     if (*primaryAllocated == TRUE) {
         return Sound_IsWaveOutPlaying(WAVE_OUT_CHANNEL_PRIMARY);
     }
@@ -392,7 +372,7 @@ BOOL Sound_IsPokemonCryPlaying() {
         return Sound_IsWaveOutPlaying(WAVE_OUT_CHANNEL_SECONDARY);
     }
 
-    return Sound_GetNumberOfPlayingSequencesForPlayer(PLAYER_PV);
+    return FALSE;
 }
 
 BOOL Sound_PlayPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int volume, enum HeapID heapID, u8 form) {
@@ -782,43 +762,11 @@ BOOL Sound_PlayFanfare(u16 seqID) {
     return success;
 }
 
-BOOL Sound_UpdateFanfareDelay() {
-    u16 *fanfareDelay = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FANFARE_DELAY);
-
-    if (Sound_GetNumberOfPlayingSequencesForPlayer(PLAYER_ME) != 0) {
-        return TRUE;
-    }
-
-    if (*fanfareDelay > 0) {
-        (*fanfareDelay)--;
-        return TRUE;
-    }
-
-    return FALSE;
-}
-
 static void Sound_Impl_StopFanfare(int frames) {
     NNS_SndPlayerStopSeq(SoundSystem_GetSoundHandle(SOUND_HANDLE_TYPE_FANFARE), frames);
     SoundSystem_LoadHeapState(Sound_GetHeapState(SOUND_HEAP_STATE_FANFARE));
 }
 
-BOOL Sound_IsBGMPausedByFanfare() {
-    UNUSED(SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FANFARE_DELAY));
-
-    if (Sound_UpdateFanfareDelay() == TRUE) {
-        return TRUE;
-    }
-
-    Sound_Impl_StopFanfare(0);
-
-    u16 currentBGM = Sound_GetCurrentBGM();
-    u8 playerID = Sound_GetPlayerForSequence(currentBGM);
-    if (playerID != SOUND_PLAYER_INVALID) {
-        Sound_SetBGMPlayerPaused(playerID, FALSE);
-    }
-
-    return FALSE;
-}
 
 static void Sound_Impl_SetFanfareDelay(u16 unused) {
     u16 *param = SoundSystem_GetParam(SOUND_SYSTEM_PARAM_FANFARE_DELAY);

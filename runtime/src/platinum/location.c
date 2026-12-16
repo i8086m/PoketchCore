@@ -22,3 +22,11 @@ void SetPlayerFirstRespawnLocation(Location *outLocation) {
 
 void InitPlayerStartLocation(SaveData *saveData) {
 }
+
+void Location_Set(Location *location, enum MapHeaderID mapHeaderID, int warpId, int x, int z, int faceDirection) {
+    location->mapHeaderID = mapHeaderID;
+    location->warpId = warpId;
+    location->x = x;
+    location->z = z;
+    location->faceDirection = faceDirection;
+}

@@ -3,6 +3,9 @@
 #include <nnsys.h>
 
 #include "constants/heap.h"
+#include "nnsys/g3d/binres/res_struct.h"
+#include "nnsys/gfd/VramManager/gfd_PlttVramMan_Types.h"
+#include "nnsys/gfd/VramManager/gfd_TexVramMan_Types.h"
 
 // In TEX_RESOURCE_MODE_SEPARATED, texture data is stripped from the resource and stored in a separate buffer.
 // The main purpose of this is to allow freeing the texture data after the texture has been uploaded to VRAM,
@@ -98,5 +101,3 @@ NNSGfdTexKey TextureResource_GetTexKey(const TextureResource *texResource);
 NNSGfdTexKey TextureResource_GetTex4x4Key(const TextureResource *texResource);
 
 NNSGfdPlttKey TextureResource_GetPaletteKey(const TextureResource *texResource);
-
-u32 Utility_GetStrippedTextureResourceSize(NNSG3dResFileHeader *resFile);

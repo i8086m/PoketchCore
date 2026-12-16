@@ -1,8 +1,9 @@
 #include "math_util.h"
 
-#include <nitro/math/crc.h>
 
 #include "heap.h"
+#include "fx/fx_const.h"
+#include "nitro/fx/fx_mtx22.h"
 
 static u16 LCRNG_NextFrom(u32 *seed);
 
@@ -172,7 +173,7 @@ s32 ApproximateArcLength(s32 x0, s32 y0, s32 x1, s32 y1, u32 unused) {
 
     dotProduct = VEC_DotProduct(&vecResult, &cross);
     result = dotProduct >> FX32_SHIFT;
-    result = MATH_IAbs(result);
+    result = FX_IAbs(result);
 
     if (crossMagnitude <= 0) {
         result *= -1;
@@ -182,7 +183,7 @@ s32 ApproximateArcLength(s32 x0, s32 y0, s32 x1, s32 y1, u32 unused) {
 }
 
 s32 CalcRadialAngle(u16 radius, s32 distance) {
-    s32 circumference = FX_Mul((2 * radius) << FX32_SHIFT, FX32_CONST(3.140f)) >> FX32_SHIFT;
+    s32 circumference = FX_MulFunc((2 * radius) << FX32_SHIFT, FX32_CONST(3.140f)) >> FX32_SHIFT;
     return (distance * 0xFFFF) / circumference;
 }
 

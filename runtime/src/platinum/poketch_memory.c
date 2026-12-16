@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "generated/poketch_apps.h"
+#include "nitro/mi/memory.h"
 
 #define BUFFER_SIZE 12288
 
