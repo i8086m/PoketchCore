@@ -3,7 +3,7 @@
 
 #include <nnsys.h>
 
-#include "poketch_animation.h"
+#include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_system.h"
 
 #include "bg_window.h"

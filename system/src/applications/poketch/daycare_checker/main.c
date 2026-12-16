@@ -5,7 +5,7 @@
 
 #include "applications/poketch/daycare_checker/graphics.h"
 #include "applications/poketch/poketch_system.h"
-#include "../../../../../runtime/include/platinum/daycare.h"
+#include "overlay005/daycare.h"
 
 #include "bg_window.h"
 #include "daycare_save.h"

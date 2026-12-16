@@ -1,6 +1,7 @@
 #include <nitro.h>
 #include <nitro/sinit.h>
 
+#include "struct_defs/special_encounter.h"
 
 #include "applications/poketch/marking_map/graphics.h"
 #include "applications/poketch/poketch_system.h"
