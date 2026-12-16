@@ -27,5 +27,3 @@
 #define PAD_BUTTON_DEBUG        0x2000
 
 u16 PAD_Read();
-
-BOOL PAD_DetectFold();

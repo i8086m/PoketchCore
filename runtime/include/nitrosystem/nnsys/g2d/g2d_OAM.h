@@ -6,7 +6,7 @@
 
 
 typedef struct NNSG2dOamManagerInstance {
-    u16 GUID;
+    u32 dummy;
 } NNSG2dOamManagerInstance;
 
 u16 NNS_G2dGetOamManagerOamCapacity(NNSG2dOamManagerInstance *pMan);

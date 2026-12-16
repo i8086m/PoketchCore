@@ -54,7 +54,6 @@ void MI_CpuClear8(void *dest, u32 size) {
     MI_CpuFill8(dest, 0, size);
 }
 
-
 void MI_CpuCopyFast(const void *src, void *dest, u32 size) {
     MIi_CpuCopyFast(src, dest, size);
 }
