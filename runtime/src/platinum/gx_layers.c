@@ -31,11 +31,6 @@ void GXLayers_EngineAToggleLayers(u8 layerMask, u8 enable) {
     GX_SetVisiblePlane(sEngineALayers);
 }
 
-void GXLayers_EngineASetLayers(int layers) {
-    sEngineALayers = layers;
-    GX_SetVisiblePlane(sEngineALayers);
-}
-
 void GXLayers_DisableEngineBLayers() {
     sEngineBLayers = 0;
 }

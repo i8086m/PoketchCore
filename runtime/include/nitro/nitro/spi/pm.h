@@ -17,8 +17,6 @@ typedef enum {
 typedef void (*PMCallback)(u32 result, void *arg);
 
 
-u32 PM_SetBackLightAsync(PMLCDTarget target, PMBackLightSwitch sw, PMCallback callback, void *arg);
-
 u32 PM_SetBackLight(PMLCDTarget target, PMBackLightSwitch status);
 
 u32 PM_GetBackLight(PMBackLightSwitch *top, PMBackLightSwitch *bottom);

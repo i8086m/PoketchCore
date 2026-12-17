@@ -1,9 +1,22 @@
 #pragma once
 
-
 #include <nitro/g2d/fmt/g2d_SRTControl_data.h>
-#include <nitro/g2d/g2d_Animation.h>
+
+#include "fmt/g2d_Character_data.h"
 #include "nitro/gx/g2_oam.h"
+
+
+typedef NNSG2dAnimFrameData NNSG2dAnimFrame;
+typedef NNSG2dAnimSequenceData NNSG2dAnimSequence;
+
+typedef NNSG2dAnimSequence NNSG2dCellAnimSequence;
+typedef NNSG2dAnimBankData NNSG2dCellAnimBankData;
+
+// Dummy
+typedef u32 NNSG2dAnimController;
+
+BOOL NNS_G2dIsAnimCtrlActive(const NNSG2dAnimController *pAnimCtrl);
+
 
 typedef struct NNSG2dCellAnimation {
     NNSG2dAnimController animCtrl;

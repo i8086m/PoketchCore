@@ -2,16 +2,11 @@
 
 #include <nitro.h>
 #include <nitro/g2d/fmt/g2d_Character_data.h>
-#include "nitro/gx/g3.h"
 #include "nitro/gx/gx.h"
 
 
 typedef struct NNSG2dImageAttr {
-    GXTexSizeS sizeS;
-    GXTexSizeT sizeT;
-    GXTexFmt fmt;
     BOOL bExtendedPlt;
-    GXTexPlttColor0 plttUse;
     GXOBJVRamModeChar mappingType;
 } NNSG2dImageAttr;
 
@@ -35,7 +30,6 @@ typedef struct NNSG2dImageProxy {
 
 
 typedef struct NNSG2dImagePaletteProxy {
-    GXTexFmt fmt;
     BOOL bExtendedPlt;
     NNSG2dVRamLocation vramLocation;
 } NNSG2dImagePaletteProxy;
