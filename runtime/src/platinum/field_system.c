@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "heap.h"
 #include "applications/poketch/poketch_system.h"
 
 

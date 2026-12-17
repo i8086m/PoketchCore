@@ -40,8 +40,6 @@ add_executable(poketchcore
         runtime/src/platinum/poketch_memory.c
         runtime/src/platinum/render_text.c
         runtime/src/platinum/rtc.c
-        runtime/src/platinum/save_player.c
-        runtime/src/platinum/savedata.c
         runtime/src/platinum/savedata_misc.c
         runtime/src/platinum/script_manager.c
         runtime/src/platinum/sound_playback.c
@@ -59,8 +57,8 @@ add_executable(poketchcore
         runtime/src/platinum/vars_flags.c
         runtime/src/platinum/berry_patches.c
         runtime/src/platinum/pokemon.c
-        runtime/src/platinum/overlay005/daycare.c
         runtime/src/platinum/trainer_info.c
+        runtime/src/platinum/overlay005/daycare.c
         runtime/src/platinum/inlines.c
         runtime/src/platinum/game_overlay.c
         runtime/src/platinum/overlay006/radar_chain_records.c

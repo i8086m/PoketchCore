@@ -1,6 +1,5 @@
 #pragma once
 
-#include "constants/heap.h"
 #include "constants/pokemon.h"
 
 #include "struct_defs/pokemon.h"
@@ -12,12 +11,6 @@ typedef struct Party {
     int currentCount;
     Pokemon pokemon[MAX_PARTY_SIZE];
 } Party;
-
-Party *Party_New(enum HeapID heapID);
-
-void Party_Init(Party *party);
-
-void Party_InitWithCapacity(Party *party, int capacity);
 
 int Party_GetCurrentCount(const Party *party);
 

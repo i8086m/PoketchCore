@@ -6,6 +6,7 @@
 #include "field_system.h"
 #include "nitro/types.h"
 #include "game_overlay.h"
+#include "heap.h"
 #include "field/field_system.h"
 #include "pokeradar.h"
 #include "system.h"
