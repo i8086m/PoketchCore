@@ -28,8 +28,6 @@ static void Text_ZeroPrinterIconGfx(TextPrinter *printer);
 
 static void Text_FreePrinterIconGfx(TextPrinter *printer);
 
-static u8 *Text_LoadScreenIndicatorGfx();
-
 static void SysTask_RunTextPrinter(SysTask *task, void *data);
 
 static const FontAttributes *sFontAttributesPtr = NULL;
@@ -297,19 +295,6 @@ void Text_DecompressGlyph(u8 *src, u8 *dst) {
 
 static void Text_ZeroPrinterIconGfx(TextPrinter *printer) {
     printer->iconGfx = NULL;
-}
-
-static u8 *Text_LoadScreenIndicatorGfx() {
-    NNSG2dCharacterData *g2dCharData;
-
-    u8 *gfx = Heap_Alloc(HEAP_ID_SYSTEM, 24 * 64);
-    // These numbers are file dimensions. Curiously, this only loads the bottom-screen indicators.
-    void *ncgr = Graphics_GetCharData(NARC_INDEX_GRAPHIC__PL_FONT, screen_indicators_NCGR, FALSE, &g2dCharData, HEAP_ID_SYSTEM);
-
-    MI_CpuCopy32(g2dCharData->pRawData, gfx, 24 * 64);
-    Heap_Free(ncgr);
-
-    return gfx;
 }
 
 static void Text_FreePrinterIconGfx(TextPrinter *printer) {

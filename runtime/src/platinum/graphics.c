@@ -8,13 +8,7 @@
 #include "heap.h"
 #include "narc.h"
 #include "nitro/mi/uncompress.h"
-#include <nitro/g2d/load/g2d_NCG_load.h>
-#include <nitro/g2d/load/g2d_NSC_load.h>
-
 #include "nitro/gx/gx_load.h"
-#include "nitro/g2d/load/g2d_NAN_load.h"
-#include "nitro/g2d/load/g2d_NCE_load.h"
-#include "nitro/g2d/load/g2d_NCL_load.h"
 
 
 static u32 LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size);
@@ -27,15 +21,11 @@ static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation 
 
 static u32 LoadImageMapping(void *ncgrBuffer, enum ImageMappingLayout layout, u32 size, NNS_G2D_VRAM_TYPE vramType, u32 baseAddr, NNSG2dImageProxy *imageProxy);
 
-static void *GetCharacterData(void *ncgrBuffer, NNSG2dCharacterData **outCharData);
-
 static void *GetScreenData(void *nscrBuffer, NNSG2dScreenData **outScreenData);
 
 static void *GetPaletteData(void *nclrBuffer, NNSG2dPaletteData **outPaletteData);
 
 static void *GetCellBank(void *ncerBuffer, NNSG2dCellDataBank **outCellBank);
-
-static void *GetAnimBank(void *nanrBuffer, NNSG2dAnimBankData **outAnimBank);
 
 u32 Graphics_LoadTilesToBgLayer(enum NarcID narcID, u32 narcMemberIdx, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size, BOOL compressed, u32 heapID) {
     void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, heapID, FALSE);
@@ -70,11 +60,6 @@ u32 Graphics_LoadImageMapping(enum NarcID narcID, u32 narcMemberIdx, BOOL compre
 }
 
 
-void *Graphics_GetCharData(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, NNSG2dCharacterData **outCharData, enum HeapID heapID) {
-    void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, heapID, FALSE);
-    return GetCharacterData(ncgrBuffer, outCharData);
-}
-
 void *Graphics_GetScrnData(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, NNSG2dScreenData **outScreenData, enum HeapID heapID) {
     void *nscrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, heapID, FALSE);
     void *data = GetScreenData(nscrBuffer, outScreenData);
@@ -94,11 +79,6 @@ void *Graphics_GetPlttData(enum NarcID narcID, u32 narcMemberIdx, NNSG2dPaletteD
 void *Graphics_GetCellBank(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, NNSG2dCellDataBank **outCellBank, enum HeapID heapID) {
     void *ncerBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, heapID, FALSE);
     return GetCellBank(ncerBuffer, outCellBank);
-}
-
-void *Graphics_GetAnimBank(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, NNSG2dAnimBankData **outAnimBank, enum HeapID heapID) {
-    void *nanrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, heapID, FALSE);
-    return GetAnimBank(nanrBuffer, outAnimBank);
 }
 
 void *LoadCompressedMemberFromNARC(enum NarcID narcID, u32 narcMemberIdx, u32 heapID) {
@@ -138,41 +118,6 @@ void *LoadMemberFromNARC(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed,
     return data;
 }
 
-void *LoadMemberFromNARC_OutFileSize(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, enum HeapID heapID, BOOL allocAtEnd, u32 *fileSize) {
-    void *data;
-    *fileSize = NARC_GetMemberSizeByIndexPair(narcID, narcMemberIdx);
-
-    if (compressed || allocAtEnd == TRUE) {
-        data = Heap_AllocAtEnd(heapID, *fileSize);
-    } else {
-        data = Heap_Alloc(heapID, *fileSize);
-    }
-
-    if (data != NULL) {
-        NARC_ReadWholeMemberByIndexPair(data, narcID, narcMemberIdx);
-
-        if (compressed) {
-            *fileSize = MI_GetUncompressedSize(data);
-
-            void *uncompBuf;
-            if (allocAtEnd == FALSE) {
-                uncompBuf = Heap_Alloc(heapID, *fileSize);
-            } else {
-                uncompBuf = Heap_AllocAtEnd(heapID, *fileSize);
-            }
-
-            if (uncompBuf) {
-                MI_UncompressLZ8(data, uncompBuf);
-                Heap_Free(data);
-            }
-
-            data = uncompBuf;
-        }
-    }
-
-    return data;
-}
-
 u32 Graphics_LoadTilesToBgLayerFromOpenNARC(NARC *narc, u32 narcMemberIdx, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size, BOOL compressed, u32 heapID) {
     void *ncgrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, heapID, FALSE);
     return LoadTilesToBgLayer(ncgrBuffer, bgConfig, bgLayer, offset, size);
@@ -192,33 +137,6 @@ void Graphics_LoadPaletteWithSrcOffsetFromOpenNARC(NARC *narc, u32 narcMemberIdx
                                                    enum HeapID heapID) {
     void *nclrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, FALSE, heapID, TRUE);
     LoadPaletteWithSrcOffset(nclrBuffer, loadLocation, srcOffset, offset, size);
-}
-
-
-u32 Graphics_LoadImageMappingFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, enum ImageMappingLayout layout, u32 size, NNS_G2D_VRAM_TYPE vramType,
-                                          u32 baseAddr, enum HeapID heapID, NNSG2dImageProxy *imageProxy) {
-    void *ncgrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, heapID, TRUE);
-    return LoadImageMapping(ncgrBuffer, layout, size, vramType, baseAddr, imageProxy);
-}
-
-void *Graphics_GetCharDataFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, NNSG2dCharacterData **outCharData, enum HeapID heapID) {
-    void *ncgrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, heapID, FALSE);
-    return GetCharacterData(ncgrBuffer, outCharData);
-}
-
-void *Graphics_GetScrnDataFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, NNSG2dScreenData **outScreenData, enum HeapID heapID) {
-    void *nscrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, heapID, FALSE);
-    return GetScreenData(nscrBuffer, outScreenData);
-}
-
-void *Graphics_GetPlttDataFromOpenNARC(NARC *narc, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData, enum HeapID heapID) {
-    void *nclrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, FALSE, heapID, FALSE);
-    return GetPaletteData(nclrBuffer, outPaletteData);
-}
-
-void *Graphics_GetCellBankFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, NNSG2dCellDataBank **outCellBank, enum HeapID heapID) {
-    void *ncerBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, heapID, 0);
-    return GetCellBank(ncerBuffer, outCellBank);
 }
 
 
@@ -373,24 +291,6 @@ static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation 
     }
 }
 
-static void LoadPartialPalette(void *nclrBuffer, NNS_G2D_VRAM_TYPE vramType, u32 baseAddr, NNSG2dImagePaletteProxy *paletteProxy) {
-    if (nclrBuffer != NULL) {
-        NNSG2dPaletteData *palette;
-        NNSG2dPaletteCompressInfo *compPalette;
-        BOOL extended = NNS_G2dGetUnpackedPaletteCompressInfo(nclrBuffer, &compPalette);
-
-        if (NNS_G2dGetUnpackedPaletteData(nclrBuffer, &palette)) {
-            if (extended) {
-                NNS_G2dLoadPaletteEx(palette, compPalette, baseAddr, vramType, paletteProxy);
-            } else {
-                NNS_G2dLoadPalette(palette, baseAddr, vramType, paletteProxy);
-            }
-        }
-
-        Heap_Free(nclrBuffer);
-    }
-}
-
 static void (*const sImageLayoutLoadFuncs[])(const NNSG2dCharacterData *, u32, NNS_G2D_VRAM_TYPE, NNSG2dImageProxy *) = {
     NNS_G2dLoadImage1DMapping, NNS_G2dLoadImage2DMapping
 };
@@ -421,17 +321,6 @@ static void (*const sImageLayoutLoadFuncs2[])(const NNSG2dCharacterData *, u32, 
     NNS_G2dLoadImage1DMapping, NNS_G2dLoadImage2DMapping
 };
 
-
-static void *GetCharacterData(void *ncgrBuffer, NNSG2dCharacterData **outCharData) {
-    if (ncgrBuffer != NULL) {
-        if (NNS_G2dGetUnpackedBGCharacterData(ncgrBuffer, outCharData) == 0) {
-            Heap_Free(ncgrBuffer);
-            return NULL;
-        }
-    }
-
-    return ncgrBuffer;
-}
 
 static void *GetScreenData(void *nscrBuffer, NNSG2dScreenData **outScreenData) {
     if (nscrBuffer != NULL) {
@@ -464,15 +353,4 @@ static void *GetCellBank(void *ncerBuffer, NNSG2dCellDataBank **outCellBank) {
     }
 
     return ncerBuffer;
-}
-
-static void *GetAnimBank(void *nanrBuffer, NNSG2dAnimBankData **outAnimBank) {
-    if (nanrBuffer != NULL) {
-        if (NNS_G2dGetUnpackedAnimBank(nanrBuffer, outAnimBank) == 0) {
-            Heap_Free(nanrBuffer);
-            return NULL;
-        }
-    }
-
-    return nanrBuffer;
 }

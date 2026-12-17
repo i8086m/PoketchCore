@@ -1,13 +1,15 @@
 #pragma once
 
 #include <nitro.h>
-#include <nitro/g2d/load/g2d_NCE_load.h>
-#include <nitro/g2d/load/g2d_NAN_load.h>
-#include <nitro/g2d/load/g2d_NCG_load.h>
-#include <nitro/g2d/load/g2d_NCL_load.h>
-#include <nitro/g2d/load/g2d_NSC_load.h>
 
+#include "fmt/g2d_Screen_data.h"
 
-void NNS_G2dUnpackNCG(NNSG2dCharacterData *pCharData);
+const NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(const NNSG2dAnimBankData *pAnimBank, u16 idx);
 
-void NNS_G2dUnpackBGNCG(NNSG2dCharacterData *pCharData);
+BOOL NNS_G2dGetUnpackedBGCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData);
+BOOL NNS_G2dGetUnpackedCellBank(void *pNcerFile, NNSG2dCellDataBank **ppCellBank);
+BOOL NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData);
+BOOL NNS_G2dGetUnpackedMCAnimBank(void *pNanrFile, NNSG2dAnimBankData **ppAnimBank);
+
+BOOL NNS_G2dGetUnpackedPaletteData(void *pNclrFile, NNSG2dPaletteData **ppPltData);
+BOOL NNS_G2dGetUnpackedScreenData(void *pNscrFile, NNSG2dScreenData **ppScrData);

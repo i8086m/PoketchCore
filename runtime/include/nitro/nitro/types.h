@@ -38,3 +38,5 @@ typedef u32 FSOverlayID;
 #define NNS_G2D_RENDERERFLIP_NONE 0x00
 #define NNS_G2D_RENDERERFLIP_H 0x01
 #define NNS_G2D_RENDERERFLIP_V 0x02
+
+#define DC_FlushRange(addr, len) ((void)0)

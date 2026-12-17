@@ -3,7 +3,6 @@
 
 #include <nitro/types.h>
 #include <nitro/types.h>
-#include <nitro/os.h>
 #include "nitro/spi/pm.h"
 
 #include <nitro/fx/fx.h>
@@ -14,7 +13,5 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 
-#include "nitro/g2d/load/g2d_NAN_load.h"
-#include "nitro/g2d/load/g2d_NCE_load.h"
 #include "nitro/g2d/g2d_CellAnimation.h"
-#include "nitro/g2d/load/g2d_NCG_load.h"
+#include "nitro/g2d/g2d_Load.h"
