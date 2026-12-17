@@ -1,7 +1,7 @@
 #pragma once
 
 
-#include "constants/forms.h"
+#include "constants/species.h"
 #include "constants/pokemon.h"
 
 #include "struct_defs/pokemon.h"

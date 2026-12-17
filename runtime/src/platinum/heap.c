@@ -1,6 +1,7 @@
 #include "heap.h"
 
 
+#include <stdio.h>
 #include <stdlib.h>
 
 
@@ -13,6 +14,7 @@ BOOL Heap_CreateAtEnd(enum HeapID parent, enum HeapID child, u32 size) {
 }
 
 void Heap_Destroy(enum HeapID heapID) {
+    printf("Heap_Destroy called for heapID=%d\n", heapID);
     // Nothing here
 }
 

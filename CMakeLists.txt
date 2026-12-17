@@ -25,7 +25,6 @@ add_executable(poketchcore
         runtime/src/platinum/graphics.c
         runtime/src/platinum/gx_layers.c
         runtime/src/platinum/heap.c
-        runtime/src/platinum/location.c
         runtime/src/platinum/map_header.c
         runtime/src/platinum/math_util.c
         runtime/src/platinum/message.c

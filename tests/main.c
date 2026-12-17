@@ -93,9 +93,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
                                 NULL, NULL, instance, NULL);
 
 
-    printf("AAA");
     if (!hwnd) return 1;
-    printf("BBB");
 
     ShowWindow(hwnd, show_command);
 

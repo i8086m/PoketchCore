@@ -2,4 +2,4 @@
 #include "constants/fieldmap.h"
 
 
-BOOL MapHeader_IsPokemonCenter2(enum MapHeaderID mapHeaderID);
+BOOL MapHeader_IsPokemonCenter2(MapHeaderID mapHeaderID);

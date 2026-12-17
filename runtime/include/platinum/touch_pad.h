@@ -28,13 +28,6 @@ enum AutoSamplingOperationResult {
 
 void EnableTouchPad();
 
-BOOL InitializeTouchPadWithExternalBuffer(TPData *externalBuffer, u32 externalBufferSize, u32 autoSamplingFrequency);
+void InitializeTouchPad(u32 autoSamplingFrequency);
 
-BOOL InitializeTouchPad(u32 autoSamplingFrequency);
-
-u32 DisableTouchPad();
-
-
-void AfterSleep();
-
-void BeforeSleep();
+void DisableTouchPad();

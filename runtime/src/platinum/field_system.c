@@ -12,23 +12,17 @@ static FieldSystem *sFieldSystem;
 
 
 FieldSystem *InitFieldSystem() {
-    Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_FIELD2, HEAP_SIZE_FIELD2);
-    Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_FIELD3, HEAP_SIZE_FIELD3);
-    Heap_Create(HEAP_ID_SYSTEM, HEAP_ID_NETWORK_ICON, HEAP_SIZE_NETWORK_ICON);
+    BgConfig *bgConfig = BgConfig_New(HEAP_ID_APPLICATION);
 
-    BgConfig *bgConfig = BgConfig_New(HEAP_ID_FIELD2);
-
-    Location *location = Heap_Alloc(HEAP_ID_FIELD2, sizeof(Location));
-    location->mapHeaderID = MAP_HEADER_TWINLEAF_TOWN;
-    location->warpId = WARP_ID_NONE;
+    Location *location = Heap_Alloc(HEAP_ID_APPLICATION, sizeof(Location));
+    location->mapHeaderID = 0;
     location->x = 0;
     location->z = 0;
-    location->faceDirection = FACE_DOWN;
 
-    RadarChain *chain = Heap_Alloc(HEAP_ID_FIELD2, sizeof(RadarChain));
+    RadarChain *chain = Heap_Alloc(HEAP_ID_APPLICATION, sizeof(RadarChain));
     chain->dummy = 0xDEADBEEF; // Dummy value, this struct is reduntant
 
-    FieldSystem *fieldSystem = Heap_Alloc(HEAP_ID_FIELD2, sizeof(FieldSystem));
+    FieldSystem *fieldSystem = Heap_Alloc(HEAP_ID_APPLICATION, sizeof(FieldSystem));
 
     memset(fieldSystem, 0, sizeof(FieldSystem));
 

@@ -28,7 +28,6 @@ void InitKeypadAndTouchpad() {
     gSystem.touchY = 0;
     gSystem.touchPressed = 0;
     gSystem.touchHeld = 0;
-    gSystem.touchAutoSampling = FALSE;
 }
 
 

@@ -1,8 +1,0 @@
-#pragma once
-
-
-#define LEARNED_MOVES_MAX 4
-#define MOVE_NOT_SELECTED 0xFF
-
-#define GBA_NUM_VALID_MOVES MOVE_PSYCHO_BOOST
-#define NUM_VALID_MOVES     (MAX_MOVES - 1)
