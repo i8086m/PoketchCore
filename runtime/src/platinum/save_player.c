@@ -5,7 +5,6 @@
 
 
 #include "genders.h"
-#include "play_time.h"
 #include "savedata.h"
 #include "trainer_info.h"
 #include "nitro/mi/memory.h"
@@ -16,8 +15,6 @@ int Player_SaveSize() {
 
 void Player_Init(PlayerSave *player) {
     MI_CpuClearFast(player, sizeof(PlayerSave));
-
-    PlayTime_Init(&player->playTime);
 }
 
 

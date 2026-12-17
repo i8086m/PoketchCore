@@ -71,4 +71,3 @@ void ReadKeypadAndTouchpad() {
     gSystem.touchPressed = (u16) (tp.touch & (tp.touch ^ gSystem.touchHeld));
     gSystem.touchHeld = tp.touch;
 }
-

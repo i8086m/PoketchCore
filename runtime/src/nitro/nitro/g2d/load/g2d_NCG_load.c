@@ -1,4 +1,4 @@
-#include <nitrosystem/nnsys/g2d/load/g2d_NCG_load.h>
+#include <nitro/g2d/load/g2d_NCG_load.h>
 
 BOOL NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData) {
     return 0;

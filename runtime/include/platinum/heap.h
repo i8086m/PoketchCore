@@ -1,7 +1,5 @@
 #pragma once
 
-#include <nnsys.h>
-
 #include "constants/heap.h"
 
 
@@ -22,5 +20,3 @@ void Heap_Free(void *ptr);
 void Heap_FreeExplicit(u32 heapID, void *ptr);
 
 BOOL GF_heap_c_dummy_return_true(u32 heapID);
-
-

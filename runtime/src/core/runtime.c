@@ -1,4 +1,3 @@
-
 #include "core/runtime.h"
 
 #include <stdlib.h>
@@ -117,5 +116,4 @@ void RuntimeUpdate() {
     RuntimeRender();
 
     SysTaskManager_ExecuteTasks(gSystem.postVBlankTaskMgr);
-
 }

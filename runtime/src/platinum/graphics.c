@@ -8,13 +8,13 @@
 #include "heap.h"
 #include "narc.h"
 #include "nitro/mi/uncompress.h"
-#include <nnsys/g2d/load/g2d_NCG_load.h>
-#include <nnsys/g2d/load/g2d_NSC_load.h>
+#include <nitro/g2d/load/g2d_NCG_load.h>
+#include <nitro/g2d/load/g2d_NSC_load.h>
 
 #include "nitro/gx/gx_load.h"
-#include "nnsys/g2d/load/g2d_NAN_load.h"
-#include "nnsys/g2d/load/g2d_NCE_load.h"
-#include "nnsys/g2d/load/g2d_NCL_load.h"
+#include "nitro/g2d/load/g2d_NAN_load.h"
+#include "nitro/g2d/load/g2d_NCE_load.h"
+#include "nitro/g2d/load/g2d_NCL_load.h"
 
 
 static u32 LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size);
@@ -68,7 +68,6 @@ u32 Graphics_LoadImageMapping(enum NarcID narcID, u32 narcMemberIdx, BOOL compre
     void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, heapID, TRUE);
     return LoadImageMapping(ncgrBuffer, layout, size, vramType, baseAddr, imageProxy);
 }
-
 
 
 void *Graphics_GetCharData(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, NNSG2dCharacterData **outCharData, enum HeapID heapID) {
@@ -331,7 +330,7 @@ static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation 
         NNSG2dPaletteData *palette;
 
         if (NNS_G2dGetUnpackedPaletteData(nclrBuffer, &palette)) {
-            palette->pRawData = (u8 *)palette->pRawData + srcOffset;
+            palette->pRawData = (u8 *) palette->pRawData + srcOffset;
 
             if (size == 0) {
                 size = palette->szByte - srcOffset;

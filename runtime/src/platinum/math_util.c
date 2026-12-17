@@ -39,7 +39,7 @@ u16 CalcAngleRotationIdx(u16 degrees) {
         return 0;
     }
 
-    return (u16)((degrees * 65536 + 180) / 360);
+    return (u16) ((degrees * 65536 + 180) / 360);
 }
 
 fx32 CalcSineDegrees_FX32(fx32 degrees) {
@@ -135,4 +135,3 @@ static u16 LCRNG_NextFrom(u32 *seed) {
     *seed = *seed * LCRNG_MULTIPLIER + LCRNG_INCREMENT;
     return *seed >> 16;
 }
-

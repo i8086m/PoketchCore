@@ -7,7 +7,6 @@
 #include "constants/heap.h"
 
 
-
 #define TILEMAP_COPY_SRC_FLAT 0 // source dimensions are equal to dest dimensions
 #define TILEMAP_COPY_SRC_RECT 1 // dest dimensions carve a window from source
 
@@ -170,7 +169,6 @@ typedef struct GraphicsModes {
     GXBGMode mainBgMode;
     GXBGMode subBgMode;
 } GraphicsModes;
-
 
 
 BgConfig *BgConfig_New(enum HeapID heapID);

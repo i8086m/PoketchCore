@@ -103,6 +103,7 @@ typedef struct {
 
 typedef struct FSFile {
     u32 stat;
+
     union {
         struct {
             u32 own_id;

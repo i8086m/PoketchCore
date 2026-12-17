@@ -1,7 +1,6 @@
 #include "gx_layers.h"
 
 #include <nitro.h>
-#include <nnsys.h>
 #include <string.h>
 
 #include "constants/graphics.h"

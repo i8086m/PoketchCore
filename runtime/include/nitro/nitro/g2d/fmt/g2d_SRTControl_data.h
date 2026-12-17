@@ -1,7 +1,7 @@
 #pragma once
 
 #include <nitro/types.h>
-#include <nnsys/g2d/fmt/g2d_Vec_data.h>
+#include <nitro/g2d/fmt/g2d_Vec_data.h>
 
 typedef enum {
     NNS_G2D_SRTCONTROLTYPE_INVALID,

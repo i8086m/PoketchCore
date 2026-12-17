@@ -1,4 +1,3 @@
-
 #pragma once
 
 #define FB_WIDTH  256

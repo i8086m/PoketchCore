@@ -2,7 +2,7 @@
 
 #include <nitro.h>
 #include "nitro/gx/g2_oam.h"
-#include <nnsys/g2d/fmt/g2d_Vec_data.h>
+#include <nitro/g2d/fmt/g2d_Vec_data.h>
 
 
 typedef struct NNSG2dOamManagerInstance {

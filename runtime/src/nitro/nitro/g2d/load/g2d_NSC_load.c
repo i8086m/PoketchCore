@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include <nitrosystem/nnsys/g2d/load/g2d_NSC_load.h>
+#include <nitro/g2d/load/g2d_NSC_load.h>
 
 BOOL NNS_G2dGetUnpackedScreenData(void *pNscrFile, NNSG2dScreenData **ppScrData) {
     if (pNscrFile == NULL || ppScrData == NULL) {
@@ -19,4 +19,3 @@ BOOL NNS_G2dGetUnpackedScreenData(void *pNscrFile, NNSG2dScreenData **ppScrData)
     *ppScrData = (NNSG2dScreenData *) (bytes + 0x18);
     return TRUE;
 }
-

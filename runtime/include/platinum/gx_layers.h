@@ -1,7 +1,6 @@
 #pragma once
 
 
-
 void GXLayers_DisableEngineALayers();
 
 void GXLayers_EngineAToggleLayers(u8 layerMask, u8 enable);

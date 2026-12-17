@@ -158,9 +158,6 @@ u32 DisableTouchPad() {
 }
 
 
-
-
-
 void AfterSleep() {
     enum AutoSamplingOperationResult autoSamplingResult;
 

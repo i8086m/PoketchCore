@@ -33,7 +33,6 @@ add_executable(poketchcore
         runtime/src/platinum/palette.c
         runtime/src/platinum/hardware_palette.c
         runtime/src/platinum/party.c
-        runtime/src/platinum/play_time.c
         runtime/src/platinum/pokedex.c
         runtime/src/platinum/pokemon_icon.c
         runtime/src/platinum/pokeradar.c
@@ -149,8 +148,7 @@ target_include_directories(poketchcore PRIVATE
 )
 
 target_compile_options(poketchcore PRIVATE
-        "SHELL:-include ${CMAKE_SOURCE_DIR}/runtime/include/nitro/nitro/types.h"
-        "SHELL:-include ${CMAKE_SOURCE_DIR}/runtime/include/platinum/pch/global_pch.h"
+        -include ${CMAKE_SOURCE_DIR}/runtime/include/platinum/global.h
         -Wno-discarded-qualifiers
         -Wno-int-conversion
 )

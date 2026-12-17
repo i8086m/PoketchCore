@@ -1,6 +1,5 @@
 #pragma once
 
-#include <nitro.h>
 
 #include "fmt/g2d_Character_data.h"
 

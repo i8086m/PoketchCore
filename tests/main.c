@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#include "../runtime/include/core/runtime.h"
+#include "core/runtime.h"
 
 
 static bool mouse_left = false;

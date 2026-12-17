@@ -1,4 +1,4 @@
-#include <nitrosystem/nnsys/g2d/g2d_Image.h>
+#include <nitro/g2d/g2d_Image.h>
 
 void NNS_G2dLoadPalette(const NNSG2dPaletteData *pSrcData, u32 addr, NNS_G2D_VRAM_TYPE type, NNSG2dImagePaletteProxy *pPltProxy) {
 }

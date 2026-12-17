@@ -1,4 +1,4 @@
-#include <nitrosystem/nnsys/g2d/load/g2d_NCL_load.h>
+#include <nitro/g2d/load/g2d_NCL_load.h>
 
 BOOL NNS_G2dGetUnpackedPaletteData(void *pNclrFile, NNSG2dPaletteData **ppPltData) {
     return 0;

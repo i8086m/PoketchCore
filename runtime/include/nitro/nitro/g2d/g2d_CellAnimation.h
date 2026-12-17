@@ -1,9 +1,8 @@
 #pragma once
 
-#include <nitro.h>
-#include <nnsys/g2d/fmt/g2d_SRTControl_data.h>
-#include <nnsys/g2d/g2d_Animation.h>
 
+#include <nitro/g2d/fmt/g2d_SRTControl_data.h>
+#include <nitro/g2d/g2d_Animation.h>
 #include "nitro/gx/g2_oam.h"
 
 typedef struct NNSG2dCellAnimation {

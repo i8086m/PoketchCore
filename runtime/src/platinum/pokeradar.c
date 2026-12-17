@@ -13,4 +13,3 @@ void GetRadarMon(RadarChain *chain, int *species, int *level) {
 int GetChainCount(FieldSystem *fieldSystem) {
     return RADAR_CHAIN_MOCK_VALUE;
 }
-

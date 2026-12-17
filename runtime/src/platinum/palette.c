@@ -550,4 +550,3 @@ void TintPalette(u16 *palette, int numColorsToTint, int tintR, int tintG, int ti
         palette++;
     }
 }
-

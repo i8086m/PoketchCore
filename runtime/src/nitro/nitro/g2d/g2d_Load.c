@@ -1,4 +1,4 @@
-#include <nitrosystem/nnsys/g2d/g2d_Load.h>
+#include <nitro/g2d/g2d_Load.h>
 
 void NNS_G2dUnpackNCG(NNSG2dCharacterData *pCharData) {
 }

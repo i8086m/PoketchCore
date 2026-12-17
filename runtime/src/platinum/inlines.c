@@ -1,4 +1,3 @@
-
 #include "inlines.h"
 
 void PoketchMap_GetPlayerLocation(FieldSystem *fieldSystem, int *x, int *z) {

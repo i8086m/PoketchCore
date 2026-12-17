@@ -1,14 +1,13 @@
 #pragma once
 
-#include <nnsys.h>
 
 #include "constants/graphics.h"
 
 #include "bg_window.h"
 #include "narc.h"
-#include "nnsys/g2d/g2d_Image.h"
+#include "nitro/g2d/g2d_Image.h"
 
-#include "nnsys/g2d/fmt/g2d_Screen_data.h"
+#include "nitro/g2d/fmt/g2d_Screen_data.h"
 
 
 enum PaletteLoadLocation {

@@ -1,4 +1,4 @@
-#include <nitrosystem/nnsys/g2d/g2d_OAM.h>
+#include <nitro/g2d/g2d_OAM.h>
 
 u16 NNS_G2dGetOamManagerOamCapacity(NNSG2dOamManagerInstance *pMan) {
     return 0;
