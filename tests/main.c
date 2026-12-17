@@ -6,13 +6,6 @@
 
 #include "core/runtime.h"
 
-
-static bool mouse_left = false;
-static bool mouse_right = false;
-
-static int mouse_x = 0;
-static int mouse_y = 0;
-
 static bool running = true;
 
 
@@ -28,28 +21,17 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
             return 0;
 
         case WM_LBUTTONDOWN:
-            mouse_left = true;
+            setTouchpadTouch(true);
             SetCapture(hwnd);
             return 0;
 
         case WM_LBUTTONUP:
-            mouse_left = false;
-            ReleaseCapture();
-            return 0;
-
-        case WM_RBUTTONDOWN:
-            mouse_right = true;
-            SetCapture(hwnd);
-            return 0;
-
-        case WM_RBUTTONUP:
-            mouse_right = false;
+            setTouchpadTouch(false);
             ReleaseCapture();
             return 0;
 
         case WM_MOUSEMOVE:
-            mouse_x = GET_X_LPARAM(lparam);
-            mouse_y = GET_Y_LPARAM(lparam);
+            setTouchpadPosition(GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam));
             return 0;
         default:
             return DefWindowProcW(hwnd, msg, wparam, lparam);

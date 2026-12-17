@@ -27,4 +27,4 @@ void InitSystem();
 
 void InitKeypadAndTouchpad();
 
-void ReadKeypadAndTouchpad();
+void SetTouchpad(u16 x, u16 y, u16 touch);

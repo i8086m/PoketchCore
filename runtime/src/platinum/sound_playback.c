@@ -1,4 +1,7 @@
 #include "sound_playback.h"
+
+#include <stdio.h>
+
 #include "constants/species.h"
 #include "res/sound/pl_sound_data.naix"
 
@@ -19,6 +22,7 @@ static BOOL Sound_Impl_IsShayminSkyForm(u16 species, u8 form) {
 BOOL Sound_PlayEffect(u16 seqID) {
     // TODO Implement
     //BOOL result = Sound_PlaySequence(seqID);
+    printf("Sound_PlayEffect called: not implemented. Requested sequence id: %d\n", seqID);
     BOOL result = TRUE;
     return result;
 }
@@ -40,6 +44,7 @@ BOOL Sound_PlayPokemonCry(u16 species, u8 form) {
     Sound_StopPokemonCries();
 
     // TODO Implement
+    printf("Sound_PlayPokemonCry called: not implemented\n");
     //success = Sound_PlayWave(waveID);
     success = TRUE;
 
@@ -48,9 +53,11 @@ BOOL Sound_PlayPokemonCry(u16 species, u8 form) {
 
 void Sound_StopPokemonCries() {
     // TODO Implement
+    printf("Sound_StopPokemonCries called: not implemented\n");
 }
 
 BOOL Sound_IsPokemonCryPlaying() {
     // TODO Implement
+    printf("Sound_IsPokemonCryPlaying called: not implemented\n");
     return TRUE;
 }

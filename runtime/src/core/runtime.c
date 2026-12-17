@@ -15,6 +15,26 @@
 
 static uint32_t framebuffer[FB_WIDTH * FB_HEIGHT];
 
+static TPData tpData = {
+    .x = 0,
+    .y = 0,
+    .touch = 0,
+};
+
+void setTouchpadData(const u16 x, const u16 y, const u16 isTouching) {
+    tpData.x = x;
+    tpData.y = y;
+    tpData.touch = isTouching;
+}
+
+void setTouchpadPosition(const u16 x, const u16 y) {
+    tpData.x = x;
+    tpData.y = y;
+}
+
+void setTouchpadTouch(const u16 isTouching) {
+    tpData.touch = isTouching;
+}
 
 uint32_t *getFramebuffer() {
     return framebuffer;
@@ -50,22 +70,21 @@ static void RuntimeRender() {
         framebuffer[i] = 0x00101010;
     }
 
-
-    /*
-    // Debug mouse input
-    if (mouse_x >= 0 && mouse_x < FB_WIDTH && mouse_y >= 0 && mouse_y < FB_HEIGHT) {
-        if (mouse_left) {
-            framebuffer[mouse_y * FB_WIDTH + mouse_x] = 0x0000FF00;
-            printf("Touch: x=%d, y=%d\n", mouse_x, mouse_y);
+    if (tpData.x < FB_WIDTH && tpData.y < FB_HEIGHT) {
+        if (tpData.touch) {
+            framebuffer[tpData.y * FB_WIDTH + tpData.x] = 0x0000FF00;
         } else {
-            framebuffer[mouse_y * FB_WIDTH + mouse_x] = 0x00FF0000;
+            framebuffer[tpData.y * FB_WIDTH + tpData.x] = 0x00FF0000;
         }
-    }*/
+    }
 }
+
+
 
 void RuntimeInit() {
     InitSystem();
     //InitVRAM();
+
     InitKeypadAndTouchpad();
 
     //InitRTC();
@@ -98,7 +117,7 @@ void RuntimeUpdate() {
     }
     cc++;
 
-    ReadKeypadAndTouchpad();
+    SetTouchpad(tpData.x, tpData.y, tpData.touch);
 
     //RunApplication();
 
