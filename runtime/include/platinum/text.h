@@ -22,10 +22,6 @@ typedef u32 TextColor;
 #define MAX_TEXT_PRINTERS 8
 
 #define TEXT_SPEED_INSTANT     0
-#define TEXT_SPEED_FAST        1
-#define TEXT_SPEED_QUICK       2
-#define TEXT_SPEED_NORMAL      4
-#define TEXT_SPEED_SLOW        8
 #define TEXT_SPEED_NO_TRANSFER 0xFF
 
 enum TextAlignment {
@@ -55,5 +51,3 @@ u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPri
 void Text_GenerateFontHalfRowLookupTable(u8 fgColor, u8 bgColor, u8 shadowColor);
 
 void Text_DecompressGlyph(u8 *src, u8 *dst);
-
-void Text_RenderScreenIndicator(TextPrinter *printer, u16 unusedX, u16 unusedY, u16 indicator);

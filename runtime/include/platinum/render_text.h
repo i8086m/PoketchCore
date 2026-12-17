@@ -58,11 +58,6 @@ typedef struct TextPrinter {
     TextPrinterCallback callback;
     u8 substruct[7];
     u8 active;
-    u8 state;
-    u8 textSpeedBottom: 7;
-    u8 textSpeedTop: 1;
-    u8 delayCounter;
-    u8 scrollDistance;
     u8 id;
     u8 callbackResult;
     u16 callbackParam;
@@ -76,37 +71,5 @@ enum RenderResult {
     RENDER_UPDATE,
 };
 
-// The NO_WAIT flag is dependent on ENABLED, so it does not have a unique constant for bitflag 2.
-#define AUTO_SCROLL_DISABLED 0
-#define AUTO_SCROLL_ENABLED  (1 << 0)
-#define AUTO_SCROLL_NO_WAIT  ((1 << 1) | AUTO_SCROLL_ENABLED)
 
 enum RenderResult RenderText(TextPrinter *printer);
-
-void TextPrinter_SetScrollArrowBaseTile(u16 tile);
-
-void TextPrinter_InitScrollArrowAnim(TextPrinter *printer);
-
-void TextPrinter_DrawScrollArrow(TextPrinter *printer);
-
-void TextPrinter_ClearScrollArrow(TextPrinter *printer);
-
-BOOL TextPrinter_WaitAutoMode(TextPrinter *printer);
-
-BOOL TextPrinter_WaitWithScrollArrow(TextPrinter *printer);
-
-BOOL TextPrinter_Wait(TextPrinter *printer);
-
-void RenderControlFlags_SetCanABSpeedUpPrint(BOOL val);
-
-void RenderControlFlags_SetAutoScrollFlags(int flags);
-
-void RenderControlFlags_SetSpeedUpOnTouch(BOOL val);
-
-u8 RenderControlFlags_GetSpeedUpBattle();
-
-void RenderControlFlags_ZeroSpeedUpBattle();
-
-u8 RenderControlFlags_GetWaitBattle();
-
-void RenderControlFlags_ZeroWaitBattle();

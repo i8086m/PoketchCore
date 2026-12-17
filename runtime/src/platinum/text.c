@@ -174,10 +174,6 @@ u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPri
     TextPrinter *printer = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(TextPrinter));
 
     printer->active = TRUE;
-    printer->state = 0;
-    printer->textSpeedBottom = renderDelay;
-    printer->delayCounter = 0;
-    printer->scrollDistance = 0;
     printer->callbackResult = 0;
 
     for (int i = 0; i < 7; i++) {
@@ -190,16 +186,6 @@ u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPri
 
     sPausePrinter = FALSE;
     Text_ZeroPrinterIconGfx(printer);
-
-    if (renderDelay != TEXT_SPEED_NO_TRANSFER && renderDelay != TEXT_SPEED_INSTANT) {
-        printer->textSpeedBottom--;
-        printer->textSpeedTop = 1;
-        printer->id = Text_CreatePrinterTask(SysTask_RunTextPrinter, printer, 1);
-        return printer->id;
-    }
-
-    printer->textSpeedBottom = 0;
-    printer->textSpeedTop = 0;
 
     u32 i = 0;
     Text_GenerateFontHalfRowLookupTable(template->fgColor, template->bgColor, template->shadowColor);
@@ -324,20 +310,6 @@ static u8 *Text_LoadScreenIndicatorGfx() {
     Heap_Free(ncgr);
 
     return gfx;
-}
-
-void Text_RenderScreenIndicator(TextPrinter *printer, u16 unusedX, u16 unusedY, u16 indicator) {
-    Window *window = printer->template.window;
-
-    if (printer->iconGfx == NULL) {
-        printer->iconGfx = Text_LoadScreenIndicatorGfx();
-    }
-
-    u8 *tiles = printer->iconGfx;
-    tiles = &tiles[indicator * 24 * 16];
-    unusedX = (Window_GetWidth(window) - 3) * 8;
-
-    Window_BlitBitmapRect(window, tiles, 0, 0, 24, 32, unusedX, 0, 24, 32);
 }
 
 static void Text_FreePrinterIconGfx(TextPrinter *printer) {
