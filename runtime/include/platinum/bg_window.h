@@ -167,10 +167,8 @@ typedef struct Window {
 } Window;
 
 typedef struct GraphicsModes {
-    GXDispMode displayMode;
     GXBGMode mainBgMode;
     GXBGMode subBgMode;
-    GXBG0As bg0As2DOr3D;
 } GraphicsModes;
 
 
@@ -181,11 +179,7 @@ enum HeapID BgConfig_GetHeapID(BgConfig *bgConfig);
 
 void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTemplate, u8 bgType);
 
-void Bg_SetControlParam(BgConfig *bgConfig, u8 bgLayer, enum BgControlParam bgControlParam, u8 val);
-
 void Bg_FreeTilemapBuffer(BgConfig *bgConfig, u8 bgLayer);
-
-void Bg_SetPriority(u8 bgLayer, u8 priority);
 
 void Bg_ToggleLayer(u8 bgLayer, u8 enable);
 
@@ -233,15 +227,11 @@ void Bg_FillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal);
 
 void Bg_ScheduleFillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal);
 
-void *Bg_GetCharPtr(u8 bgLayer);
-
 void *Bg_GetTilemapBuffer(BgConfig *bgConfig, u8 bgLayer);
 
 int Bg_GetXOffset2(BgConfig *bgConfig, u8 bgLayer);
 
 u16 Bg_GetRotation(BgConfig *bgConfig, u8 bgLayer);
-
-u8 Bg_GetPriority(BgConfig *bgConfig, u8 bgLayer);
 
 void Bg_RunScheduledUpdates(BgConfig *bgConfig);
 
@@ -254,8 +244,6 @@ void Bg_ScheduleAffineRotation(BgConfig *bgConfig, u8 bgLayer, u8 bgAffineUpdate
 void Bg_ScheduleAffineScale(BgConfig *bgConfig, u8 bgLayer, u8 bgAffineUpdateOp, fx32 val);
 
 void Bg_ScheduleAffineRotationCenter(BgConfig *bgConfig, u8 bgLayer, u8 bgAffineUpdateOp, int val);
-
-u8 Bg_DoesPixelAtXYMatchVal(BgConfig *bgConfig, u8 bgLayer, u16 x, u16 y, u16 *src);
 
 void Bitmap_BlitRect4bpp(const Bitmap *src, const Bitmap *dest, u16 srcX, u16 srcY, u16 destX, u16 destY, u16 width, u16 height, u16 transparent);
 

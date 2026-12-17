@@ -2,7 +2,6 @@
 
 
 #include "heap.h"
-#include "fx/fx_const.h"
 #include "nitro/fx/fx_mtx22.h"
 
 static u16 LCRNG_NextFrom(u32 *seed);
@@ -40,12 +39,7 @@ u16 CalcAngleRotationIdx(u16 degrees) {
         return 0;
     }
 
-    return FX_DEG_TO_IDX(degrees * FX32_ONE);
-}
-
-u16 CalcAngleRotationIdx_Wraparound(u16 degrees) {
-    degrees %= 360;
-    return CalcAngleRotationIdx(degrees);
+    return (u16)((degrees * 65536 + 180) / 360);
 }
 
 fx32 CalcSineDegrees_FX32(fx32 degrees) {
@@ -59,19 +53,6 @@ fx32 CalcCosineDegrees_FX32(fx32 degrees) {
 }
 
 static u32 sLCRNGState;
-
-u32 LCRNG_GetSeed() {
-    return sLCRNGState;
-}
-
-void LCRNG_SetSeed(u32 seed) {
-    sLCRNGState = seed;
-}
-
-u16 LCRNG_Next() {
-    sLCRNGState = sLCRNGState * LCRNG_MULTIPLIER + LCRNG_INCREMENT;
-    return sLCRNGState >> 16;
-}
 
 // Matsumoto, M. & Nishimura, T. 1998. "Mersenne Twister: A 623-Dimensionally Equidistributed Uniform Pseudo-Random Number Generator."
 #define MT19937_N 624 // degree of recurrence (number of total words)
@@ -90,10 +71,6 @@ u16 LCRNG_Next() {
 #define MT19937_UMASK        (0xFFFFFFFF << MT19937_R)
 #define MT19937_LMASK        (0xFFFFFFFF >> (MT19937_W - MT19937_R))
 #define MT19937_DEFAULT_SEED 5489
-
-u32 ARNG_Next(u32 seed) {
-    return seed * MT19937_F + 1;
-}
 
 static u32 sMTRNGState[MT19937_N];
 static int sMTRNGIndex = MT19937_N + 1;
@@ -152,59 +129,6 @@ static inline void CalcCrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 
     outResult->x = 0;
     outResult->y = 0;
     outResult->z = a->x * b->y - b->x * a->y;
-}
-
-s32 ApproximateArcLength(s32 x0, s32 y0, s32 x1, s32 y1, u32 unused) {
-    VecFx32 vec0, vec1, vecResult, cross;
-    fx32 crossMagnitude;
-    fx32 dotProduct;
-    s32 result;
-
-    VEC_Set(&vec0, x0 << FX32_SHIFT, y0 << FX32_SHIFT, 0);
-    VEC_Set(&vec1, x1 << FX32_SHIFT, y1 << FX32_SHIFT, 0);
-    CalcCrossProduct(&vec0, &vec1, &cross);
-    crossMagnitude = cross.x + cross.y + cross.z;
-
-    VEC_Set(&vec0, y0 << FX32_SHIFT, x0 << FX32_SHIFT, 0);
-    VEC_Normalize(&vec0, &vecResult);
-    VEC_Set(&vec0, x0 << FX32_SHIFT, y0 << FX32_SHIFT, 0);
-    VEC_Set(&vec1, x1 << FX32_SHIFT, y1 << FX32_SHIFT, 0);
-    VEC_Subtract(&vec1, &vec0, &cross);
-
-    dotProduct = VEC_DotProduct(&vecResult, &cross);
-    result = dotProduct >> FX32_SHIFT;
-    result = FX_IAbs(result);
-
-    if (crossMagnitude <= 0) {
-        result *= -1;
-    }
-
-    return result;
-}
-
-s32 CalcRadialAngle(u16 radius, s32 distance) {
-    s32 circumference = FX_MulFunc((2 * radius) << FX32_SHIFT, FX32_CONST(3.140f)) >> FX32_SHIFT;
-    return (distance * 0xFFFF) / circumference;
-}
-
-u32 SumBytes(const void *data, u32 size) {
-    u32 sum = 0;
-    for (int i = 0; i < size; i++) {
-        sum += ((const u8 *) data)[i];
-    }
-
-    return sum;
-}
-
-void EncodeData(void *data, u32 size, u32 seed) {
-    u16 *halfWords = (u16 *) data;
-    for (int i = 0; i < size / 2; i++) {
-        halfWords[i] ^= LCRNG_NextFrom(&seed);
-    }
-}
-
-void DecodeData(void *data, u32 size, u32 seed) {
-    EncodeData(data, size, seed);
 }
 
 static u16 LCRNG_NextFrom(u32 *seed) {

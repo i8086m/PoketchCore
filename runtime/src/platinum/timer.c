@@ -3,7 +3,10 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "nitro/os/common/tick.h"
+#define OS_SYSTEM_CLOCK                   33514000
+#define OS_TicksToMilliSeconds(tick)      (((u64)(tick) * 64) / (OS_SYSTEM_CLOCK / 1000))
+#define OS_TicksToMilliSeconds32(tick)    (((u32)(tick) * 64) / (OS_SYSTEM_CLOCK / 1000))
+#define OS_TicksToSeconds(tick)           (((u64)(tick) * 64) / OS_SYSTEM_CLOCK)
 
 static void UpdateTimer();
 
@@ -21,12 +24,10 @@ void Timer_Start() {
 
 static void UpdateTimer() {
     sTimerValue++;
-
     if (sShouldResetTimer) {
         // Reset timer here
         sShouldResetTimer = FALSE;
     }
-
     //OS_SetIrqCheckFlag(OS_IE_TIMER3);
     //OS_SetIrqFunction(OS_IE_TIMER3, UpdateTimer);
 }
@@ -35,13 +36,9 @@ static u64 CalculateCurrentTimestamp() {
     vu16 timerLow;
     vu64 timerHigh;
     //OSIntrMode irqState = OS_DisableInterrupts();
-
     timerLow = 0;
     timerHigh = 0;
-
-
     //OS_RestoreInterrupts(irqState);
-
     return (timerHigh << 16) | timerLow;
 }
 

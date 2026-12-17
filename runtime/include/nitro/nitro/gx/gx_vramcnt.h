@@ -1,51 +1,18 @@
 #pragma once
 
-#include <nitro/gx/gxcommon.h>
-
-
-#define OS_VRAM_BANK_ID_A       0x0001
-#define OS_VRAM_BANK_ID_B       0x0002
-#define OS_VRAM_BANK_ID_C       0x0004
-#define OS_VRAM_BANK_ID_D       0x0008
-#define OS_VRAM_BANK_ID_E       0x0010
-#define OS_VRAM_BANK_ID_F       0x0020
-#define OS_VRAM_BANK_ID_G       0x0040
-#define OS_VRAM_BANK_ID_H       0x0080
-#define OS_VRAM_BANK_ID_I       0x0100
-#define OS_VRAM_BANK_ID_ALL     0x01ff
 
 typedef enum {
-    GX_VRAM_A = OS_VRAM_BANK_ID_A,
-    GX_VRAM_B = OS_VRAM_BANK_ID_B,
-    GX_VRAM_C = OS_VRAM_BANK_ID_C,
-    GX_VRAM_D = OS_VRAM_BANK_ID_D,
-    GX_VRAM_E = OS_VRAM_BANK_ID_E,
-    GX_VRAM_F = OS_VRAM_BANK_ID_F,
-    GX_VRAM_G = OS_VRAM_BANK_ID_G,
-    GX_VRAM_H = OS_VRAM_BANK_ID_H,
-    GX_VRAM_I = OS_VRAM_BANK_ID_I,
-    GX_VRAM_ALL = OS_VRAM_BANK_ID_ALL
+    GX_VRAM_A = 0x0001,
+    GX_VRAM_B = 0x0002,
+    GX_VRAM_C = 0x0004,
+    GX_VRAM_D = 0x0008,
+    GX_VRAM_E = 0x0010,
+    GX_VRAM_F = 0x0020,
+    GX_VRAM_G = 0x0040,
+    GX_VRAM_H = 0x0080,
+    GX_VRAM_I = 0x0100,
+    GX_VRAM_ALL = 0x01ff
 } GXVRam;
-
-typedef enum {
-    GX_VRAM_TEX_NONE = 0x0000,
-    GX_VRAM_TEX_0_A = GX_VRAM_A,
-    GX_VRAM_TEX_0_B = GX_VRAM_B,
-    GX_VRAM_TEX_0_C = GX_VRAM_C,
-    GX_VRAM_TEX_0_D = GX_VRAM_D,
-    GX_VRAM_TEX_01_AB = GX_VRAM_A | GX_VRAM_B,
-    GX_VRAM_TEX_01_BC = GX_VRAM_B | GX_VRAM_C,
-    GX_VRAM_TEX_01_CD = GX_VRAM_C | GX_VRAM_D,
-    GX_VRAM_TEX_012_ABC = GX_VRAM_A | GX_VRAM_B | GX_VRAM_C,
-    GX_VRAM_TEX_012_BCD = GX_VRAM_B | GX_VRAM_C | GX_VRAM_D,
-    GX_VRAM_TEX_0123_ABCD = GX_VRAM_A | GX_VRAM_B | GX_VRAM_C | GX_VRAM_D,
-    GX_VRAM_TEX_01_AC = GX_VRAM_A | GX_VRAM_C,
-    GX_VRAM_TEX_01_AD = GX_VRAM_A | GX_VRAM_D,
-    GX_VRAM_TEX_01_BD = GX_VRAM_B | GX_VRAM_D,
-    GX_VRAM_TEX_012_ABD = GX_VRAM_A | GX_VRAM_B | GX_VRAM_D,
-    GX_VRAM_TEX_012_ACD = GX_VRAM_A | GX_VRAM_C | GX_VRAM_D
-} GXVRamTex;
-
 
 typedef enum {
     GX_VRAM_SUB_BG_NONE = 0x0000,
@@ -60,7 +27,7 @@ typedef enum {
     GX_VRAM_SUB_OBJ_16_I = GX_VRAM_I
 } GXVRamSubOBJ;
 
-void GX_SetBankForSubBG(GXVRamSubBG sub_bg);
 
+void GX_SetBankForSubBG(GXVRamSubBG sub_bg);
 
 void GX_SetBankForSubOBJ(GXVRamSubOBJ sub_obj);

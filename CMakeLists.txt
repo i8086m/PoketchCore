@@ -22,7 +22,6 @@ add_executable(poketchcore
         runtime/src/platinum/field_system.c
         runtime/src/platinum/font.c
         runtime/src/platinum/font_manager.c
-        runtime/src/platinum/game_options.c
         runtime/src/platinum/graphics.c
         runtime/src/platinum/gx_layers.c
         runtime/src/platinum/heap.c
@@ -34,26 +33,20 @@ add_executable(poketchcore
         runtime/src/platinum/palette.c
         runtime/src/platinum/hardware_palette.c
         runtime/src/platinum/party.c
-        runtime/src/platinum/persisted_map_features.c
         runtime/src/platinum/play_time.c
         runtime/src/platinum/pokedex.c
-        runtime/src/platinum/pokedex_memory.c
         runtime/src/platinum/pokemon_icon.c
         runtime/src/platinum/pokeradar.c
         runtime/src/platinum/poketch.c
         runtime/src/platinum/poketch_memory.c
         runtime/src/platinum/render_text.c
-        runtime/src/platinum/resource_collection.c
         runtime/src/platinum/rtc.c
         runtime/src/platinum/save_player.c
         runtime/src/platinum/savedata.c
         runtime/src/platinum/savedata_misc.c
         runtime/src/platinum/script_manager.c
         runtime/src/platinum/sound_playback.c
-        runtime/src/platinum/sound_system.c
         runtime/src/platinum/special_encounter.c
-        runtime/src/platinum/sprite.c
-        runtime/src/platinum/sprite_resource.c
         runtime/src/platinum/string_gf.c
         runtime/src/platinum/sys_task.c
         runtime/src/platinum/sys_task_manager.c
@@ -65,9 +58,6 @@ add_executable(poketchcore
         runtime/src/platinum/touch_screen.c
         runtime/src/platinum/unk_02033200.c
         runtime/src/platinum/vars_flags.c
-        runtime/src/platinum/sound.c
-        runtime/src/platinum/sound_chatot.c
-        runtime/src/platinum/chatot_cry.c
         runtime/src/platinum/berry_patches.c
         runtime/src/platinum/pokemon.c
         runtime/src/platinum/overlay005/daycare.c

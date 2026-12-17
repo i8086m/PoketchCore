@@ -10,7 +10,7 @@
 #define SIZEOF_STRING_HEADER (sizeof(String) - sizeof(charcode_t))
 #define STRING_MAGIC_NUMBER  (0xB6F8D2EC)
 
-static inline void String_Check(const String *string) {
+static void String_Check(const String *string) {
     GF_ASSERT(string != NULL);
     GF_ASSERT(string->integrity == STRING_MAGIC_NUMBER);
 }
@@ -40,31 +40,6 @@ void String_Clear(String *string) {
 
     string->size = 0;
     string->data[0] = CHAR_EOS;
-}
-
-void String_Copy(String *dst, const String *src) {
-    String_Check(dst);
-    String_Check(src);
-
-    if (dst->maxSize > src->size) {
-        memcpy(dst->data, src->data, (src->size + 1) * sizeof(charcode_t));
-        dst->size = src->size;
-        return;
-    }
-
-    GF_ASSERT(FALSE);
-}
-
-String *String_Clone(const String *src, u32 heapID) {
-    String_Check(src);
-
-    String *string = String_Init(src->size + 1, heapID);
-
-    if (string) {
-        String_Copy(string, src);
-    }
-
-    return string;
 }
 
 void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode paddingMode, enum CharsetMode charsetMode) {
@@ -113,99 +88,6 @@ void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode padd
     GF_ASSERT(FALSE);
 }
 
-void String_FormatU64(String *dst, u64 num, u32 maxDigits, enum PaddingMode paddingMode, enum CharsetMode charsetMode) {
-    static const u64 sPowersOfTen[] = {
-        1ULL, 10ULL, 100ULL, 1000ULL, 10000ULL, 100000ULL, 1000000ULL, 10000000ULL, 100000000ULL, 1000000000ULL, 10000000000ULL, 100000000000ULL,
-        1000000000000ULL, 10000000000000ULL, 100000000000000ULL, 1000000000000000ULL, 10000000000000000ULL, 100000000000000000ULL, 1000000000000000000ULL,
-        10000000000000000000ULL
-    };
-    static const charcode_t sDigits_JP[] = {
-        CHAR_WIDE_0, CHAR_WIDE_1, CHAR_WIDE_2, CHAR_WIDE_3, CHAR_WIDE_4, CHAR_WIDE_5, CHAR_WIDE_6, CHAR_WIDE_7, CHAR_WIDE_8, CHAR_WIDE_9,
-    };
-    static const charcode_t sDigits_EN[] = {CHAR_0, CHAR_1, CHAR_2, CHAR_3, CHAR_4, CHAR_5, CHAR_6, CHAR_7, CHAR_8, CHAR_9,};
-
-    String_Check(dst);
-
-    BOOL negative = (num < 0);
-
-    if (dst->maxSize > (maxDigits + negative)) {
-        const charcode_t *digitSet = (charsetMode == CHARSET_MODE_JP) ? sDigits_JP : sDigits_EN;
-
-        String_Clear(dst);
-
-        if (negative) {
-            num *= -1;
-            dst->data[dst->size++] = (charsetMode == CHARSET_MODE_JP) ? CHAR_WIDE_MINUS : CHAR_MINUS;
-        }
-
-        u64 div = sPowersOfTen[maxDigits - 1];
-        while (div != 0) {
-            u64 digit = num / div;
-            num -= div * digit;
-
-            if (paddingMode == PADDING_MODE_ZEROES) {
-                dst->data[dst->size++] = (digit < 10) ? digitSet[digit] : CHAR_WIDE_QUESTION;
-            } else if ((digit != 0) || (div == 1)) {
-                paddingMode = PADDING_MODE_ZEROES;
-                dst->data[dst->size++] = (digit < 10) ? digitSet[digit] : CHAR_WIDE_QUESTION;
-            } else if (paddingMode == PADDING_MODE_SPACES) {
-                dst->data[dst->size++] = (charsetMode == CHARSET_MODE_JP) ? CHAR_WIDE_SPACE : CHAR_SPACE;
-            }
-
-            div /= 10;
-        }
-
-        dst->data[dst->size] = CHAR_EOS;
-        return;
-    }
-
-    GF_ASSERT(FALSE);
-}
-
-u64 String_AtoI(const String *src, BOOL *success) {
-    u64 result = 0, pow = 1;
-    if (src->size > 18) {
-        return 0;
-    }
-
-    for (int i = (src->size - 1); i >= 0; i--) {
-        u64 digit = src->data[i] - CHAR_WIDE_0;
-        if (digit >= 10) {
-            digit = src->data[i] - CHAR_0;
-
-            if (digit >= 10) {
-                *success = FALSE;
-                return result;
-            }
-        }
-
-        digit *= pow;
-        result += digit;
-        pow *= 10;
-    }
-
-    *success = TRUE;
-    return result;
-}
-
-int String_Compare(const String *str1, const String *str2) {
-    String_Check(str1);
-    String_Check(str2);
-
-    for (int i = 0; str1->data[i] == str2->data[i]; i++) {
-        if (str1->data[i] == CHAR_EOS) {
-            return 0;
-        }
-    }
-
-    return 1;
-}
-
-u32 String_Length(const String *string) {
-    String_Check(string);
-    return string->size;
-}
-
 u32 String_NumLines(const String *string) {
     String_Check(string);
 
@@ -217,49 +99,6 @@ u32 String_NumLines(const String *string) {
     }
 
     return count;
-}
-
-void String_CopyLineNum(String *dst, const String *src, u32 lineNum) {
-    String_Check(src);
-    String_Check(dst);
-
-    int i = 0;
-
-    if (lineNum) {
-        for (i = 0; i < src->size; i++) {
-            if (src->data[i] == CHAR_CR && --lineNum == 0) {
-                i++;
-                break;
-            }
-        }
-    }
-
-    String_Clear(dst);
-
-    for (; i < src->size; i++) {
-        if (src->data[i] == CHAR_CR) {
-            break;
-        }
-
-        String_AppendChar(dst, src->data[i]);
-    }
-}
-
-void String_CopyChars(String *dst, const charcode_t *src) {
-    String_Check(dst);
-
-    dst->size = 0;
-
-    while (*src != CHAR_EOS) {
-        if (dst->size >= (dst->maxSize - 1)) {
-            GF_ASSERT(FALSE);
-            break;
-        }
-
-        dst->data[dst->size++] = *src++;
-    }
-
-    dst->data[dst->size] = CHAR_EOS;
 }
 
 void String_CopyNumChars(String *dst, const charcode_t *src, u32 num) {
@@ -286,103 +125,11 @@ void String_CopyNumChars(String *dst, const charcode_t *src, u32 num) {
     GF_ASSERT(FALSE);
 }
 
-void String_ToChars(const String *src, charcode_t *dst, u32 dstSize) {
-    String_Check(src);
-
-    if ((src->size + 1) <= dstSize) {
-        memcpy(dst, src->data, (src->size + 1) * sizeof(charcode_t));
-        return;
-    }
-
-    GF_ASSERT(FALSE);
-}
-
 const charcode_t *String_GetData(const String *src) {
     String_Check(src);
 
     return src->data;
 }
 
-void String_Concat(String *dst, const String *src) {
-    String_Check(dst);
-    String_Check(src);
-
-    if ((dst->size + src->size + 1) <= dst->maxSize) {
-        memcpy(dst->data + dst->size, src->data, (src->size + 1) * sizeof(charcode_t));
-        dst->size += src->size;
-        return;
-    }
-
-    GF_ASSERT(FALSE);
-}
-
-void String_AppendChar(String *dst, charcode_t c) {
-    String_Check(dst);
-
-    if ((dst->size + 1) < dst->maxSize) {
-        dst->data[dst->size++] = c;
-        dst->data[dst->size] = CHAR_EOS;
-        return;
-    }
-
-    GF_ASSERT(FALSE);
-}
-
 #define COMPRESSED_MASK (0x01FF)
 #define COMPRESSED_EOS  (0x01FF) // 0xFFFF & 0x01FF
-
-BOOL String_IsTrainerName(String *string) {
-    return string->size > 0 && string->data[0] == CHAR_COMPRESSED_MARK;
-}
-
-void String_ConcatTrainerName(String *dst, String *src) {
-    // Trainer names are expressed using a format with a designating leader
-    // code followed by compression algorithm that trims individual characters
-    // from 16 bits to 10 bits.
-    //
-    // TODO: This process could do with some more documentation, i.e. why this
-    // is done.
-    if (String_IsTrainerName(src)) {
-        charcode_t *dstChar = &dst->data[dst->size];
-        charcode_t *srcChar = &src->data[1];
-        s32 shift = 0;
-        s32 charsAdded = 0;
-        charcode_t curChar = 0;
-
-        while (TRUE) {
-            curChar = (*srcChar >> shift) & COMPRESSED_MASK;
-            shift += 9;
-
-            if (shift >= 15) {
-                srcChar++;
-                shift -= 15;
-
-                if (shift) {
-                    curChar |= (*srcChar << (9 - shift)) & COMPRESSED_MASK;
-                }
-            }
-
-            if (curChar == COMPRESSED_EOS) {
-                break;
-            }
-
-            *dstChar++ = curChar;
-            charsAdded++;
-        }
-
-        *dstChar = CHAR_EOS;
-        dst->size += charsAdded;
-    } else {
-        String_Concat(dst, src);
-    }
-}
-
-void String_UpperChar(String *string, int i) {
-    String_Check(string);
-
-    if (string->size > i) {
-        if (string->data[i] >= CHAR_a && string->data[i] <= CHAR_z) {
-            string->data[i] -= (CHAR_a - CHAR_A);
-        }
-    }
-}

@@ -1,4 +1,4 @@
-#include <nitro/nitro/spi/ARM9/pm.h>
+#include "nitro/spi/pm.h"
 
 u32 PM_SetBackLightAsync(PMLCDTarget target, PMBackLightSwitch sw, PMCallback callback, void *arg) {
     return 0;

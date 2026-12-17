@@ -1,7 +1,5 @@
 #pragma once
 
-#include <nitro/gx/gxcommon.h>
-
 
 typedef enum {
     GX_TEXSIZE_S8 = 0,

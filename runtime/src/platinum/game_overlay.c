@@ -1,6 +1,6 @@
 #include "game_overlay.h"
 
-#include "../../../system/src/applications/poketch/digital_watch/main.c"
+#include "../src/applications/poketch/digital_watch/main.c"
 
 
 #include <stdio.h>

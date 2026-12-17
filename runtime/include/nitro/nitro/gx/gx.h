@@ -1,16 +1,20 @@
 #pragma once
 
-#include <nitro/gx/gxcommon.h>
+
+#include <nitro/types.h>
+#include <nitro/fx/fx.h>
 
 
-typedef enum {
-    GX_DISPMODE_GRAPHICS = 0x01,
-    GX_DISPMODE_VRAM_A = 0x02,
-    GX_DISPMODE_VRAM_B = 0x06,
-    GX_DISPMODE_VRAM_C = 0x0a,
-    GX_DISPMODE_VRAM_D = 0x0e,
-    GX_DISPMODE_MMEM = 0x03
-} GXDispMode;
+#define GX_RGB_R_SHIFT            (0)
+#define GX_RGB_R_MASK             (0x001f)
+#define GX_RGB_G_SHIFT            (5)
+#define GX_RGB_G_MASK             (0x03e0)
+#define GX_RGB_B_SHIFT            (10)
+#define GX_RGB_B_MASK             (0x7c00)
+#define GX_RGB(r, g, b)           ((GXRgb)(((r) << GX_RGB_R_SHIFT) | \
+	                                       ((g) << GX_RGB_G_SHIFT) | \
+	                                       ((b) << GX_RGB_B_SHIFT)))
+
 
 typedef enum {
     GX_BGMODE_0 = 0,
@@ -21,11 +25,6 @@ typedef enum {
     GX_BGMODE_5 = 5,
     GX_BGMODE_6 = 6
 } GXBGMode;
-
-typedef enum {
-    GX_BG0_AS_2D = 0,
-    GX_BG0_AS_3D = 1
-} GXBG0As;
 
 typedef enum {
     GX_BG_SCRSIZE_256BMP_128x128 = 0,
@@ -236,14 +235,7 @@ void G2_SetBG2ControlText(GXBGScrSizeText screenSize, GXBGColorMode colorMode, G
 
 void G2_SetBG2ControlAffine(GXBGScrSizeAffine screenSize, GXBGAreaOver areaOver, GXBGScrBase screenBase, GXBGCharBase charBase);
 
-
 void G2_SetBG2Control256x16Affine(GXBGScrSize256x16Pltt screenSize, GXBGAreaOver areaOver, GXBGScrBase screenBase, GXBGCharBase charBase);
-
-void G2_SetBG2Control256Bmp(GXBGScrSize256Bmp screenSize, GXBGAreaOver areaOver, GXBGBmpScrBase screenBase);
-
-void G2_SetBG2ControlDCBmp(GXBGScrSizeDcBmp screenSize, GXBGAreaOver areaOver, GXBGBmpScrBase screenBase);
-
-void G2_SetBG2ControlLargeBmp(GXBGScrSizeLargeBmp screenSize, GXBGAreaOver areaOver);
 
 void G2_SetBG3ControlText(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase);
 
@@ -271,24 +263,6 @@ void G2_BG2Mosaic(BOOL enable);
 
 void G2_BG3Mosaic(BOOL enable);
 
-void *G2_GetBG0ScrPtr();
-
-void *G2_GetBG1ScrPtr();
-
-void *G2_GetBG2ScrPtr();
-
-void *G2_GetBG3ScrPtr();
-
-void *G2_GetBG0CharPtr();
-
-void *G2_GetBG1CharPtr();
-
-void *G2_GetBG2CharPtr();
-
-void *G2_GetBG3CharPtr();
-
-void *G2_GetOBJCharPtr();
-
 void G2S_SetBG0Control(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt);
 
 void G2S_SetBG1Control(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt);
@@ -299,19 +273,11 @@ void G2S_SetBG2ControlAffine(GXBGScrSizeAffine screenSize, GXBGAreaOver areaOver
 
 void G2S_SetBG2Control256x16Affine(GXBGScrSize256x16Pltt screenSize, GXBGAreaOver areaOver, GXBGScrBase screenBase, GXBGCharBase charBase);
 
-void G2S_SetBG2Control256Bmp(GXBGScrSize256Bmp screenSize, GXBGAreaOver areaOver, GXBGBmpScrBase screenBase);
-
-void G2S_SetBG2ControlDCBmp(GXBGScrSizeDcBmp screenSize, GXBGAreaOver areaOver, GXBGBmpScrBase screenBase);
-
 void G2S_SetBG3ControlText(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase);
 
 void G2S_SetBG3ControlAffine(GXBGScrSizeAffine screenSize, GXBGAreaOver areaOver, GXBGScrBase screenBase, GXBGCharBase charBase);
 
 void G2S_SetBG3Control256x16Affine(GXBGScrSize256x16Pltt screenSize, GXBGAreaOver areaOver, GXBGScrBase screenBase, GXBGCharBase charBase);
-
-void G2S_SetBG3Control256Bmp(GXBGScrSize256Bmp screenSize, GXBGAreaOver areaOver, GXBGBmpScrBase screenBase);
-
-void G2S_SetBG3ControlDCBmp(GXBGScrSizeDcBmp screenSize, GXBGAreaOver areaOver, GXBGBmpScrBase screenBase);
 
 void G2S_SetBG0Priority(int priority);
 
@@ -329,36 +295,11 @@ void G2S_BG2Mosaic(BOOL enable);
 
 void G2S_BG3Mosaic(BOOL enable);
 
-void *G2S_GetBG0ScrPtr();
-
-void *G2S_GetBG1ScrPtr();
-
-void *G2S_GetBG2ScrPtr();
-
-void *G2S_GetBG3ScrPtr();
-
-void *G2S_GetBG0CharPtr();
-
-void *G2S_GetBG1CharPtr();
-
-void *G2S_GetBG2CharPtr();
-
-void *G2S_GetBG3CharPtr();
-
-void *G2S_GetOBJCharPtr();
-
 void GX_SetVisiblePlane(int plane);
 
 void GXS_SetVisiblePlane(int plane);
 
-void GX_DispOn();
-
-void GXS_DispOn();
-
-void GX_SetDispSelect(GXDispSelect sel);
-
 GXSDispCnt GXS_GetDispCnt();
-
 
 void GXS_SetGraphicsMode(GXBGMode bgMode);
 

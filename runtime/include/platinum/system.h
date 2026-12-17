@@ -53,13 +53,6 @@ extern System gSystem;
 
 void InitSystem();
 
-void *ReadFileToHeap(enum HeapID heapID, const char *filename);
-
 void InitKeypadAndTouchpad();
 
 void ReadKeypadAndTouchpad();
-
-void SetAutorepeat(int rate, int delay);
-
-
-

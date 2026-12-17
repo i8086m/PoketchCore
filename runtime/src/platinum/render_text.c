@@ -12,7 +12,7 @@
 #include "sound_playback.h"
 #include "system.h"
 #include "text.h"
-#include "nitro/pad/common/pad.h"
+#include "nitro/pad/pad.h"
 
 #define SPEED_UP_ON_TOUCH_PRESS (gSystem.touchPressed && sRenderControlFlags.speedUpOnTouch)
 #define SPEED_UP_ON_TOUCH_HOLD  (gSystem.touchHeld && sRenderControlFlags.speedUpOnTouch)

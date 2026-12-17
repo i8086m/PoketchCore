@@ -1,6 +1,5 @@
 #pragma once
 
-#include "fx/fx_const.h"
 #include <stdarg.h>
 #include <stdint.h>
 
@@ -30,4 +29,20 @@ typedef int BOOL;
 #define FALSE    0
 //#define NULL 0
 
+#define FX32_HALF ((fx32)0x800L)
+#define FX32_ONE ((fx32)0x1000L)
+
+#define GX_SCRFMT_TEXT_HF_MASK (0x0400)
+
 #define ATTRIBUTE_ALIGN(num) __attribute__ ((aligned(num)))
+
+typedef u32 FSOverlayID;
+
+#define FS_EXTERN_OVERLAY(name)
+#define FS_OVERLAY_ID(name) 0
+
+typedef enum NNSG2dRendererFlip {
+    NNS_G2D_RENDERERFLIP_NONE = 0x00,
+    NNS_G2D_RENDERERFLIP_H = 0x01,
+    NNS_G2D_RENDERERFLIP_V = 0x02
+} NNSG2dRendererFlip;

@@ -25,7 +25,6 @@ static u32 LoadObjectTiles(void *ncgrBuffer, enum DSScreen display, u32 offset, 
 
 static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, u32 srcOffset, u32 offset, u32 size);
 
-
 static u32 LoadImageMapping(void *ncgrBuffer, enum ImageMappingLayout layout, u32 size, NNS_G2D_VRAM_TYPE vramType, u32 baseAddr, NNSG2dImageProxy *imageProxy);
 
 static void *GetCharacterData(void *ncgrBuffer, NNSG2dCharacterData **outCharData);

@@ -45,40 +45,12 @@ fx32 CalcCosineDegrees_Wraparound(u16 degrees);
 
 u16 CalcAngleRotationIdx(u16 degrees);
 
-u16 CalcAngleRotationIdx_Wraparound(u16 degrees);
-
 fx32 CalcSineDegrees_FX32(fx32 degrees);
 
 fx32 CalcCosineDegrees_FX32(fx32 degrees);
-
-u32 LCRNG_GetSeed();
-
-void LCRNG_SetSeed(u32 seed);
-
-u16 LCRNG_Next();
-
-u32 ARNG_Next(u32 seed);
 
 void MTRNG_SetSeed(u32 seed);
 
 u32 MTRNG_Next();
 
 void CreateAffineTransformationMatrix(MtxFx22 *matrix, u16 degrees, fx32 xScale, fx32 yScale, u8 mode);
-
-/*
- * Computes an approximation of the (signed) arc length spanned by the (signed)
- * angle from (x0, y0) to (x1, y1) on a circle of radius length((x0, y0)). The
- * last argument was most likely intended to be the radius, but went unused in
- * the final version.
- */
-s32 ApproximateArcLength(s32 x0, s32 y0, s32 x1, s32 y1, u32 unused_radius);
-
-s32 CalcRadialAngle(u16 radius, s32 distance);
-
-u32 SumBytes(const void *data, u32 size);
-
-void EncodeData(void *data, u32 size, u32 seed);
-
-void DecodeData(void *data, u32 size, u32 seed);
-
-void InitCRC16Table(enum HeapID heapID);

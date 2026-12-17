@@ -4,7 +4,6 @@
 #include <string.h>
 
 
-#include "game_options.h"
 #include "genders.h"
 #include "play_time.h"
 #include "savedata.h"

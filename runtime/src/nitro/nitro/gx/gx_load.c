@@ -107,33 +107,3 @@ void GXS_LoadOBJExtPltt(const void *pSrc, u32 destSlotAddr, u32 szByte) {
 
 void GXS_EndLoadOBJExtPltt() {
 }
-
-void GX_BeginLoadTex() {
-}
-
-void GX_LoadTex(const void *pSrc, u32 destSlotAddr, u32 szByte) {
-}
-
-void GX_EndLoadTex() {
-}
-
-void GX_BeginLoadTexPltt() {
-}
-
-void GX_LoadTexPltt(const void *pSrc, u32 destSlotAddr, u32 szByte) {
-}
-
-void GX_EndLoadTexPltt() {
-}
-
-void GX_BeginLoadClearImage() {
-}
-
-void GX_LoadClearImageColor(const void *pSrc, u32 szByte) {
-}
-
-void GX_LoadClearImageDepth(const void *pSrc, u32 szByte) {
-}
-
-void GX_EndLoadClearImage() {
-}

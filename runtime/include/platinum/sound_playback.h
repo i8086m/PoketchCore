@@ -1,8 +1,5 @@
 #pragma once
 
-#include "constants/sound.h"
-
-#include "sound_system.h"
 
 #include "res/sound/pl_sound_data.naix"
 
@@ -11,60 +8,12 @@ enum BGMFadeInType {
     BGM_FADE_IN_TYPE_FROM_CURRENT = 1, // Fade in from the current volume
 };
 
-BOOL Sound_PlayBasicBGM(u16 bgmID);
-
-BOOL Sound_PlayBGM(u16 bgmID);
-
-BOOL Sound_SetBGM(u8 scene, u16 seqID);
-
-void Sound_StopBGM(u16 bgmID, int fadeOutFrames);
-
-void Sound_FadeInBGM(int targetVolume, int frames, enum BGMFadeInType fadeInType);
-
-void Sound_FadeOutBGM(int targetVolume, int frames);
-
-BOOL Sound_IsFadeActive();
-
-
-void Sound_StopWaveOutAndSequences();
-
-void Sound_StopAll();
-
-BOOL Sound_PlayPannedEffect(u16 seqID, int pan);
-
 BOOL Sound_PlayEffect(u16 seqID);
-
-BOOL Sound_PlayEffectOnPlayer(u16 seqID, int playerID);
-
-void Sound_StopEffect(u16 seqID, int fadeOutFrames);
-
-void Sound_StopEffectFromHandle(enum SoundHandleType handleType, int fadeOutFrames);
-
-void Sound_StopAllEffects(int fadeOutFrames); // Fade parameter is not actually used
-
-BOOL Sound_IsAnyEffectPlaying();
-
-// Pans the given sound effect sequence either to the left (pan < 0) or to the right (pan > 0)
-// tracks is for example (SOUND_PLAYBACK_TRACK(10) | SOUND_PLAYBACK_TRACK(2)) or SOUND_PLAYBACK_TRACK_ALL
-void Sound_PanEffect(u16 seqID, u16 tracks, int pan);
-
-void Sound_PanAllEffects(int pan);
 
 BOOL Sound_PlayPokemonCry(u16 species, u8 form);
 
-BOOL Sound_PlayDelayedPokemonCry(u16 species, u8 delay, u8 form);
-
-void Sound_StopPokemonCries(int fadeOutFrames);
+void Sound_StopPokemonCries();
 
 BOOL Sound_IsPokemonCryPlaying();
 
-BOOL Sound_PlayPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int volume, enum HeapID heapID, u8 form);
-
-void Sound_PlayDelayedPokemonCryEx(enum PokemonCryMod cryMod, u16 species, int pan, int volume, enum HeapID heapID, u8 delay, u8 form);
-
 void Sound_ClearPokemonCryParams();
-
-BOOL Sound_PlayFanfare(u16 seqID);
-
-
-BOOL Sound_IsBGMPausedByFanfare();

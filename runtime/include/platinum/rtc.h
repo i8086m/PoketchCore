@@ -2,7 +2,7 @@
 
 
 #include "constants/rtc.h"
-#include "nitro/rtc/ARM9/api.h"
+#include "nitro/rtc/api.h"
 
 
 void RTC_GetCurrentTime(RTCTime *time);

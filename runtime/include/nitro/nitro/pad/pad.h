@@ -3,15 +3,6 @@
 #include <nitro/types.h>
 
 
-#define PAD_PLUS_KEY_MASK       0x00f0
-#define PAD_BUTTON_MASK         0x2f0f
-#define PAD_DEBUG_BUTTON_MASK   0x2000
-#define PAD_ALL_MASK            0x2fff
-#define PAD_RCNTPORT_MASK       0x2c00
-#define PAD_KEYPORT_MASK        0x03ff
-
-#define PAD_DETECT_FOLD_MASK    0x8000
-
 #define PAD_BUTTON_A            0x0001
 #define PAD_BUTTON_B            0x0002
 #define PAD_BUTTON_SELECT       0x0004

@@ -2,7 +2,6 @@
 #include <stdio.h>
 
 #include "field_system.h"
-#include "sound_system.h"
 #include "nitro/types.h"
 #include "util/sleep.h"
 
@@ -51,7 +50,6 @@ void RuntimeMain() {
     //Font_InitManager(FONT_MESSAGE, HEAP_ID_APPLICATION);
     //Font_InitManager(FONT_UNOWN, HEAP_ID_APPLICATION);
 
-    //SoundSystem_Init(SaveData_GetChatotCry(sApplication.args.saveData), SaveData_GetOptions(sApplication.args.saveData));
     //Timer_Start();
 
     // ApplicationManagerTemplate.init
@@ -90,7 +88,6 @@ void RuntimeMain() {
 
         util_sleep_ms(16); // TODO Dirty
 
-        SoundSystem_Tick();
         SysTaskManager_ExecuteTasks(gSystem.postVBlankTaskMgr);
     }
 }

@@ -1,7 +1,5 @@
 #pragma once
 
-#include <nitro/gx/gxcommon.h>
-
 
 typedef enum {
     GX_BLEND_PLANEMASK_NONE = 0x0000,

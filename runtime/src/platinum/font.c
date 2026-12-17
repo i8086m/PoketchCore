@@ -121,15 +121,6 @@ u32 Font_CalcStringWidth(enum Font font, const String *string, u32 letterSpacing
     return FontManager_CalcStringWidth(sFontWork->fontManagers[font], String_GetData(string), letterSpacing);
 }
 
-u32 Font_AreAllCharsValid(enum Font font, String *string, String *tmpbuf) {
-    GF_ASSERT(sFontWork->fontManagers[font] != NULL);
-
-    String_Clear(tmpbuf);
-    String_ConcatTrainerName(tmpbuf, string);
-
-    return FontManager_AreAllCharsValid(sFontWork->fontManagers[font], String_GetData(tmpbuf));
-}
-
 u8 Font_GetAttribute(u8 font, u8 attribute) {
     u8 result = 0;
 

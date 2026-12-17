@@ -1,7 +1,5 @@
 #pragma once
 
-#include <nitro/gx/gxcommon.h>
-
 typedef enum {
     GX_OAM_MODE_NORMAL = 0,
     GX_OAM_MODE_XLU = 1,

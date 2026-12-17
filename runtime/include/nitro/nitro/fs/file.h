@@ -1,7 +1,6 @@
 #pragma once
 
 #include <nitro/types.h>
-#include <nitro/fs/archive.h>
 
 #define FS_FILE_NAME_MAX    127
 
@@ -103,16 +102,7 @@ typedef struct {
 } FSWriteFileInfo;
 
 typedef struct FSFile {
-    FSFileLink link;
-    struct FSArchive *arc;
     u32 stat;
-    FSCommandType command;
-    FSResult error;
-#ifndef SDK_THREAD_INFINITY
-    OSThreadQueue queue[4 / sizeof(OSThreadQueue)];
-#else
-    OSThreadQueue queue[1];
-#endif
     union {
         struct {
             u32 own_id;
@@ -140,8 +130,8 @@ typedef struct FSFile {
     } arg;
 } FSFile;
 
-u32 FS_GetLength(const FSFile *p_file);
 
+u32 FS_GetLength(const FSFile *p_file);
 
 void FS_Init(u32 default_dma_no);
 
@@ -156,6 +146,5 @@ s32 FS_ReadFile(FSFile *p_file, void *dst, s32 len);
 BOOL FS_CloseFile(FSFile *p_file);
 
 u32 FS_SetDefaultDMA(u32 dma_no);
-
 
 s32 FS_WriteFile(FSFile *p_file, const void *src, s32 len);

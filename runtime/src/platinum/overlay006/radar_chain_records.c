@@ -62,22 +62,6 @@ int GetRadarSpecies(FieldSystem *fieldSystem) {
     return species;
 }
 
-void RadarChainRecords_SortSavedRecords(RadarChainRecords *recordsData) {
-    int i;
-    ChainRecord recordsCopy[NUM_RADAR_RECORDS];
-    ChainRecord *sortedRecords[NUM_RADAR_RECORDS];
-
-    SortChainRecords(recordsData, sortedRecords);
-
-    for (i = 0; i < NUM_RADAR_RECORDS; i++) {
-        recordsCopy[i] = *(sortedRecords[i]);
-    }
-
-    for (i = 0; i < NUM_RADAR_RECORDS; i++) {
-        recordsData->records[i] = recordsCopy[i];
-    }
-}
-
 // Sorts RadarChainRecords data in descending order.
 static void SortChainRecords(RadarChainRecords *data, ChainRecord **sorted) {
     if (data->records[0].chainCount < data->records[1].chainCount) {

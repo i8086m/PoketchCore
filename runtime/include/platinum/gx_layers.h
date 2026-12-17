@@ -14,6 +14,4 @@ void GXLayers_EngineBToggleLayers(u8 layerMask, u8 enable);
 
 void GXLayers_EngineBSetLayers(int layers);
 
-void GXLayers_TurnBothDispOn();
-
 int GXLayers_EngineAGetLayers();

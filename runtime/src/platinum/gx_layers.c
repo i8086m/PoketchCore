@@ -61,11 +61,6 @@ void GXLayers_EngineBSetLayers(int layers) {
     GXS_SetVisiblePlane(sEngineBLayers);
 }
 
-void GXLayers_TurnBothDispOn() {
-    GX_DispOn();
-    GXS_DispOn();
-}
-
 int GXLayers_EngineAGetLayers() {
     return sEngineALayers;
 }

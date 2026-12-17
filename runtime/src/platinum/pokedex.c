@@ -19,3 +19,7 @@ BOOL Pokedex_IsNationalDexObtained(const Pokedex *pokedex) {
 BOOL Pokedex_HasSeenSpecies(const Pokedex *pokedex, u16 species) {
     return TRUE;
 }
+
+u32 SpeciesData_GetFormValue(int monSpecies, int monForm, enum SpeciesDataParam param) {
+    return 0;
+}

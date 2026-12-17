@@ -2,7 +2,7 @@
 
 #include <nitro.h>
 
-#include "nitro/spi/ARM9/tp.h"
+#include "nitro/spi/tp.h"
 
 #define MAX_TOUCH_BUFFER_SIZE 8
 
