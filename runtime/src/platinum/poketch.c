@@ -22,11 +22,7 @@ void Poketch_Init(Poketch *poketch) {
     int i;
 
     for (i = 0; i < POKETCH_REGISTRY_SIZE; i++) {
-        poketch->appRegistry[i] = FALSE; // Init first
-    }
-
-    for (i = 0; i < 25; i++) {
-        poketch->appRegistry[i] = TRUE; // Register all apps!
+        poketch->appRegistry[i] = FALSE; // Init app registy
     }
 
     poketch->appCount = 25;

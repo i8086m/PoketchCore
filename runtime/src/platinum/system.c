@@ -1,7 +1,5 @@
 #include "system.h"
 
-#include "nitro/pad/pad.h"
-
 
 #include "heap.h"
 #include "sys_task_manager.h"
@@ -26,16 +24,6 @@ void InitSystem() {
 
 
 void InitKeypadAndTouchpad() {
-    gSystem.buttonMode = 0;
-    gSystem.heldKeysRaw = 0;
-    gSystem.pressedKeysRaw = 0;
-    gSystem.pressedKeysRepeatableRaw = 0;
-    gSystem.heldKeys = 0;
-    gSystem.pressedKeys = 0;
-    gSystem.pressedKeysRepeatable = 0;
-    gSystem.autorepeatTimer = 0;
-    gSystem.autorepeatRate = 4;
-    gSystem.autorepeatDelay = 8;
     gSystem.touchX = 0;
     gSystem.touchY = 0;
     gSystem.touchPressed = 0;
@@ -47,27 +35,6 @@ void InitKeypadAndTouchpad() {
 void ReadKeypadAndTouchpad() {
     TPData tpRaw;
     TPData tp;
-
-    const u32 padRead = PAD_Read();
-
-    gSystem.pressedKeysRaw = padRead & (padRead ^ gSystem.heldKeysRaw);
-    gSystem.pressedKeysRepeatableRaw = gSystem.pressedKeysRaw;
-
-    if (padRead != 0 && gSystem.heldKeysRaw == padRead) {
-        if (--gSystem.autorepeatTimer == 0) {
-            gSystem.pressedKeysRepeatableRaw = padRead;
-            gSystem.autorepeatTimer = gSystem.autorepeatRate;
-        }
-    } else {
-        gSystem.autorepeatTimer = gSystem.autorepeatDelay;
-    }
-
-    gSystem.heldKeysRaw = padRead;
-
-    gSystem.pressedKeys = gSystem.pressedKeysRaw;
-    gSystem.heldKeys = gSystem.heldKeysRaw;
-    gSystem.pressedKeysRepeatable = gSystem.pressedKeysRepeatableRaw;
-
 
     /*
     if (gSystem.touchAutoSampling == FALSE) {

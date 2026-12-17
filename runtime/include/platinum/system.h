@@ -20,28 +20,20 @@ enum SleepType {
     SLEEP_TYPE_SAVE_DATA = 1,
 };
 
-#define PAD_KEY                (PAD_KEY_UP | PAD_KEY_DOWN | PAD_KEY_LEFT | PAD_KEY_RIGHT)
-#define JOY_NEW(buttons)       (gSystem.pressedKeys & (buttons))
-#define JOY_HELD(buttons)      (gSystem.heldKeys & (buttons))
-#define JOY_REPEAT(buttons)    (gSystem.pressedKeysRepeatable & (buttons))
-#define JOY_NEW_ONLY(buttons)  (JOY_NEW(buttons) == (buttons))
-#define JOY_HELD_ONLY(buttons) (JOY_HELD(buttons) == (buttons))
+
+// Dummy, remove after dealing with render_text.c
+
+#define PAD_BUTTON_A 0x0001
+#define PAD_BUTTON_B 0x0002
+#define JOY_NEW(buttons) FALSE
+#define JOY_HELD(buttons) FALSE
 
 typedef struct System {
     SysTaskManager *mainTaskMgr;
     SysTaskManager *vBlankTaskMgr;
     SysTaskManager *postVBlankTaskMgr;
     SysTaskManager *printTaskMgr;
-    enum ButtonMode buttonMode; // TODO remove
-    u32 heldKeysRaw;
-    u32 pressedKeysRaw;
-    u32 pressedKeysRepeatableRaw;
     u32 heldKeys;
-    u32 pressedKeys;
-    u32 pressedKeysRepeatable;
-    int autorepeatTimer;
-    int autorepeatRate;
-    int autorepeatDelay;
     u16 touchX;
     u16 touchY;
     u16 touchPressed;

@@ -22,5 +22,3 @@
 #include "nnsys/g2d/load/g2d_NCG_load.h"
 
 #include "nitro/spi/pm.h"
-
-#include "nitro/pad/pad.h"

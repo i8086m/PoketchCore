@@ -132,9 +132,8 @@ add_executable(poketchcore
         system/src/applications/poketch/unused/3/main.c
         system/src/applications/poketch/unused/4/graphics.c
         system/src/applications/poketch/unused/4/main.c
+        runtime/src/core/runtime.c
         tests/main.c
-        tests/util/sleep.c
-        tests/util/sleep.h
 )
 
 target_sources(poketchcore PRIVATE ${RUNTIME_STUB_SOURCES})
