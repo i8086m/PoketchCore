@@ -3,12 +3,9 @@
 #include <stdio.h>
 #include <string.h>
 
+
+// TODO dirty
 #define BASE_ASSET_PATH "C:\\Users\\Admin\\WORKSPACE\\PoketchCore\\runtime_assets\\"
-
-
-u32 FS_GetLength(const FSFile *p_file) {
-    return p_file->prop.file.bottom - p_file->prop.file.top;
-}
 
 
 // Helper to extract/store FILE* safely inside the existing FSFile struct memory
@@ -100,8 +97,4 @@ BOOL FS_CloseFile(FSFile *p_file) {
     int res = fclose(fp);
     SetNativeFile(p_file, NULL);
     return (res == 0) ? TRUE : FALSE;
-}
-
-u32 FS_SetDefaultDMA(u32 dma_no) {
-    return dma_no;
 }

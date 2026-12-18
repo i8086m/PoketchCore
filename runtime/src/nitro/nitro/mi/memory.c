@@ -1,65 +1,65 @@
+#include <string.h>
 #include <nitro/nitro/mi/memory.h>
 
-void MIi_CpuClear16(u16 data, void *destp, u32 size) {
+
+// CPU Copy (8, 16, 32, FAST32)
+
+void MI_CpuCopy8(const void *src, void *dest, const u32 size) {
+    if (src == nullptr || dest == nullptr || size == 0u) return;
+    memcpy(dest, src, size);
 }
 
-void MIi_CpuCopy16(const void *srcp, void *destp, u32 size) {
+void MI_CpuCopy16(const void *src, void *dest, const u32 size) {
+    if (src == nullptr || dest == nullptr || size == 0u) return;
+    const size_t aligned_bytes = (size & ~(u32) (sizeof(u16) - 1u));
+    if (aligned_bytes != 0u) {
+        memcpy(dest, src, aligned_bytes);
+    }
 }
 
-void MIi_CpuClear32(u32 data, void *destp, u32 size) {
+void MI_CpuCopy32(const void *src, void *dest, const u32 size) {
+    if (src == nullptr || dest == nullptr || size == 0u) return;
+    const size_t aligned_bytes = size & ~(u32) (sizeof(u32) - 1u);
+    if (aligned_bytes != 0u) {
+        memcpy(dest, src, aligned_bytes);
+    }
 }
 
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size) {
+void MI_CpuCopyFast(const void *src, void *dest, const u32 size) {
+    MI_CpuCopy32(src, dest, size);
 }
 
-void MIi_CpuClearFast(u32 data, void *destp, u32 size) {
+// CPU Clear (8, 16, 32)
+
+void MI_CpuClear8(void *dest, const u32 size) {
+    if (dest == nullptr || size == 0u) return;
+    memset(dest, 0, size);
 }
 
-void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size) {
-}
-
-void MI_CpuCopy8(const void *src, void *dest, u32 size) {
-}
-
-void MI_CpuFill8(void *dest, u8 data, u32 size) {
-}
-
-void MI_CpuCopy32(const void *src, void *dest, u32 size) {
-    MIi_CpuCopy32(src, dest, size);
-}
-
-void MI_CpuFill16(void *dest, u16 data, u32 size) {
-    MIi_CpuClear16(data, dest, size);
-}
-
-void MI_CpuClear16(void *dest, u32 size) {
+void MI_CpuClear16(void *dest, const u32 size) {
     MI_CpuFill16(dest, 0, size);
 }
 
-void MI_CpuCopy16(const void *src, void *dest, u32 size) {
-    MIi_CpuCopy16(src, dest, size);
-}
-
-void MI_CpuFillFast(void *dest, u32 data, u32 size) {
-    MIi_CpuClearFast(data, dest, size);
-}
-
-void MI_CpuClear8(void *dest, u32 size) {
-    MI_CpuFill8(dest, 0, size);
-}
-
-void MI_CpuCopyFast(const void *src, void *dest, u32 size) {
-    MIi_CpuCopyFast(src, dest, size);
-}
-
-void MI_CpuClearFast(void *dest, u32 size) {
+void MI_CpuClear32(void *dest, const u32 size) {
     MI_CpuFillFast(dest, 0, size);
 }
 
-void MI_CpuFill32(void *dest, u32 data, u32 size) {
-    MIi_CpuClear32(data, dest, size);
+// CPU Fill (16, FAST32)
+
+void MI_CpuFill16(void *dest, const u16 data, const u32 size) {
+    if (dest == nullptr || size == 0u) return;
+    const size_t count = size / sizeof(u16);
+    u16 *dst = dest;
+    for (size_t i = 0; i < count; ++i) {
+        dst[i] = data;
+    }
 }
 
-void MI_CpuClear32(void *dest, u32 size) {
-    MI_CpuFill32(dest, 0, size);
+void MI_CpuFillFast(void *dest, const u32 data, const u32 size) {
+    if (dest == nullptr || size == 0u) return;
+    const size_t count = (size / sizeof(u32));
+    u32 *dst = dest;
+    for (size_t i = 0; i < count; ++i) {
+        dst[i] = data;
+    }
 }

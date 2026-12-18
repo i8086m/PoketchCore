@@ -132,8 +132,6 @@ typedef struct FSFile {
 } FSFile;
 
 
-u32 FS_GetLength(const FSFile *p_file);
-
 void FS_Init(u32 default_dma_no);
 
 void FS_InitFile(FSFile *p_file);
@@ -145,7 +143,5 @@ BOOL FS_SeekFile(FSFile *p_file, s32 offset, FSSeekFileMode origin);
 s32 FS_ReadFile(FSFile *p_file, void *dst, s32 len);
 
 BOOL FS_CloseFile(FSFile *p_file);
-
-u32 FS_SetDefaultDMA(u32 dma_no);
 
 s32 FS_WriteFile(FSFile *p_file, const void *src, s32 len);
