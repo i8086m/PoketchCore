@@ -20,15 +20,11 @@
 
 static enum RenderResult TextPrinter_Render(TextPrinter *printer);
 
-static u8 Text_CreatePrinterTask(SysTaskFunc taskFunc, TextPrinter *printer, u32 priority);
-
 static void Text_DestroyPrinterTask(u8 printerID);
 
 static void Text_ZeroPrinterIconGfx(TextPrinter *printer);
 
 static void Text_FreePrinterIconGfx(TextPrinter *printer);
-
-static void SysTask_RunTextPrinter(SysTask *task, void *data);
 
 static const FontAttributes *sFontAttributesPtr = NULL;
 
@@ -39,23 +35,6 @@ static u16 sBgColor, sFgColor, sShadowColor;
 
 void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes) {
     sFontAttributesPtr = fontAttributes;
-}
-
-static u8 Text_CreatePrinterTask(SysTaskFunc taskFunc, TextPrinter *printer, u32 priority) {
-    int i;
-    for (i = 0; i < MAX_TEXT_PRINTERS; i++) {
-        if (sTextPrinterTasks[i] == NULL) {
-            sTextPrinterTasks[i] = SysTask_CreateOnPrintQueue(taskFunc, printer, priority);
-
-            if (sTextPrinterTasks[i] == NULL) {
-                i = MAX_TEXT_PRINTERS;
-            }
-
-            break;
-        }
-    }
-
-    return i;
 }
 
 static void Text_DestroyPrinterTask(u8 printerID) {
@@ -206,37 +185,6 @@ u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPri
     return MAX_TEXT_PRINTERS;
 }
 
-static void SysTask_RunTextPrinter(SysTask *task, void *data) {
-    if (sPausePrinter) {
-        return;
-    }
-
-    TextPrinter *printer = (TextPrinter *) data;
-
-    if (printer->callbackResult == 0) {
-        printer->callbackParam = 0;
-        Text_GenerateFontHalfRowLookupTable(printer->template.fgColor, printer->template.bgColor, printer->template.shadowColor);
-
-        switch (TextPrinter_Render(printer)) {
-            case RENDER_PRINT:
-                Window_CopyToVRAM(printer->template.window);
-            // fall-through
-
-            case RENDER_UPDATE:
-                if (printer->callback != NULL) {
-                    printer->callbackResult = (printer->callback)(&printer->template, printer->callbackParam);
-                }
-                return;
-
-            case RENDER_FINISH:
-                Text_DestroyPrinterTask(printer->id);
-                return;
-        }
-    } else {
-        printer->callbackResult = (printer->callback)(&printer->template, printer->callbackParam);
-    }
-}
-
 static enum RenderResult TextPrinter_Render(TextPrinter *printer) {
     enum RenderResult result;
 
@@ -271,7 +219,7 @@ void Text_GenerateFontHalfRowLookupTable(u8 fgColor, u8 bgColor, u8 shadowColor)
     }
 }
 
-void Text_DecompressGlyph(u8 *src, u8 *dst) {
+void Text_DecompressGlyph(const u8 *src, u8 *dst) {
     u16 *src16 = (u16 *) src;
     u16 *dst16 = (u16 *) dst;
 

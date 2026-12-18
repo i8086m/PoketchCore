@@ -50,4 +50,4 @@ u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPri
 
 void Text_GenerateFontHalfRowLookupTable(u8 fgColor, u8 bgColor, u8 shadowColor);
 
-void Text_DecompressGlyph(u8 *src, u8 *dst);
+void Text_DecompressGlyph(const u8 *src, u8 *dst);

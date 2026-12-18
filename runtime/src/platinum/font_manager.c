@@ -182,7 +182,7 @@ static void DecompressGlyph_FromRAM(const FontManager *fontManager, charcode_t c
 
 static void DecompressGlyph_FromNARC(const FontManager *fontManager, charcode_t c, TextGlyph *outGlyph) {
     NARC_ReadFromMember(fontManager->narc, fontManager->arcFileIdx, fontManager->header.size + c * fontManager->glyphSize, fontManager->glyphSize,
-                        fontManager->glyphBuf);
+                        (void*)fontManager->glyphBuf);
 
     switch (fontManager->glyphShape) {
         case GLYPH_SHAPE_8x8:

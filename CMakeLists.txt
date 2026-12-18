@@ -123,9 +123,8 @@ target_include_directories(poketchcore PRIVATE
 
 target_compile_options(poketchcore PRIVATE
         -include ${CMAKE_SOURCE_DIR}/runtime/include/platinum/global.h
-        -Wno-discarded-qualifiers
         -Wno-int-conversion
+        -Wno-multichar
 )
-
 
 target_link_options(poketchcore PRIVATE)

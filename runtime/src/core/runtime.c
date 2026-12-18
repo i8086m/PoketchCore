@@ -38,7 +38,7 @@ uint32_t *getFramebuffer() {
 
 // Please future me find a way to remove this shit
 static NNSG2dOamManagerInstance *createOam(enum HeapID heapID) {
-    NNSG2dOamManagerInstance *oam = Heap_Alloc(heapID, sizeof(FieldSystem));
+    NNSG2dOamManagerInstance *oam = Heap_Alloc(heapID, sizeof(NNSG2dOamManagerInstance));
     oam->dummy = 0xDEADBEEF;
     return oam;
 }
@@ -58,7 +58,6 @@ void createPoketch(FieldSystem *fieldSystem) {
     }
 }
 
-constexpr enum HeapID heap_id = 0;
 
 static void RuntimeRender() {
     // Clear the frame

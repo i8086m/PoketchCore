@@ -57,20 +57,6 @@ void Font_InitManager(enum Font font, enum HeapID heapID) {
                                                     sFontArchiveData[font].isMonospace, heapID);
 }
 
-void Font_UseImmediateGlyphAccess(enum Font font, enum HeapID heapID) {
-    GF_ASSERT(font < FONT_MAX);
-    GF_ASSERT(sFontWork->fontManagers[font]);
-
-    FontManager_SwitchGlyphAccessMode(sFontWork->fontManagers[font], GLYPH_ACCESS_MODE_IMMEDIATE, heapID);
-}
-
-void Font_UseLazyGlyphAccess(enum Font font) {
-    GF_ASSERT(font < FONT_MAX);
-    GF_ASSERT(sFontWork->fontManagers[font]);
-
-    FontManager_SwitchGlyphAccessMode(sFontWork->fontManagers[font], GLYPH_ACCESS_MODE_LAZY, HEAP_ID_SYSTEM);
-}
-
 void Font_Free(enum Font font) {
     GF_ASSERT(font < FONT_MAX);
 
@@ -109,11 +95,6 @@ enum RenderResult Font_RenderText(enum Font font, TextPrinter *printer) {
     }
 
     return RenderText(printer);
-}
-
-u32 Font_CalcCharArrayWidth(enum Font font, const charcode_t *str, u32 letterSpacing) {
-    GF_ASSERT(sFontWork->fontManagers[font] != NULL);
-    return FontManager_CalcStringWidth(sFontWork->fontManagers[font], str, letterSpacing);
 }
 
 u32 Font_CalcStringWidth(enum Font font, const String *string, u32 letterSpacing) {
@@ -161,14 +142,6 @@ u8 Font_GetAttribute(u8 font, u8 attribute) {
     return result;
 }
 
-void Font_LoadTextPalette(enum PaletteLoadLocation palLocation, u32 palSlotOffset, enum HeapID heapID) {
-    Graphics_LoadPalette(NARC_INDEX_GRAPHIC__PL_FONT, font_NCLR, palLocation, palSlotOffset, PALETTE_SIZE_BYTES, heapID);
-}
-
-void Font_LoadScreenIndicatorsPalette(enum PaletteLoadLocation palLocation, u32 palSlotOffset, enum HeapID heapID) {
-    Graphics_LoadPalette(NARC_INDEX_GRAPHIC__PL_FONT, screen_indicators_NCLR, palLocation, palSlotOffset, PALETTE_SIZE_BYTES, heapID);
-}
-
 u32 Font_CalcMaxLineWidth(enum Font font, const String *string, u32 letterSpacing) {
     GF_ASSERT(sFontWork->fontManagers[font] != NULL);
     return FontManager_CalcMaxLineWidth(sFontWork->fontManagers[font], String_GetData(string), letterSpacing);
@@ -178,9 +151,4 @@ u32 Font_CalcCenterAlignment(enum Font font, const String *string, u32 letterSpa
     u32 width = Font_CalcStringWidth(font, string, letterSpacing);
 
     return width < windowWidth ? (windowWidth - width) / 2 : 0;
-}
-
-u32 Font_CalcStringWidthWithCursorControl(enum Font font, const String *string) {
-    GF_ASSERT(sFontWork->fontManagers[font] != NULL);
-    return FontManager_CalcStringWidthWithCursorControl(sFontWork->fontManagers[font], String_GetData(string));
 }

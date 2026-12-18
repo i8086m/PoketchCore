@@ -4,7 +4,7 @@
 
 #define FORMAT_ARG_TYPE_MASK 0xFF00
 
-charcode_t *CharCode_SkipFormatArg(const charcode_t *cstr) {
+const charcode_t *CharCode_SkipFormatArg(const charcode_t *cstr) {
     GF_ASSERT(*cstr == CHAR_FORMAT_ARG);
 
     if (*cstr == CHAR_FORMAT_ARG) {

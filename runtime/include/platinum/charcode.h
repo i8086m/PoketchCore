@@ -2,7 +2,7 @@
 
 typedef u16 charcode_t;
 
-charcode_t *CharCode_SkipFormatArg(const charcode_t *cstr);
+const charcode_t *CharCode_SkipFormatArg(const charcode_t *cstr);
 
 u32 CharCode_FormatArgType(const charcode_t *cstr);
 
