@@ -1,9 +1,14 @@
 #include "nitro/spi/pm.h"
 
-u32 PM_SetBackLight(PMLCDTarget target, PMBackLightSwitch status) {
-    return 0;
+
+static PMBackLightSwitch backlightState;
+
+
+void PM_SetBackLight(PMLCDTarget target, const PMBackLightSwitch status) {
+    backlightState = status;
 }
 
-u32 PM_GetBackLight(PMBackLightSwitch *top, PMBackLightSwitch *bottom) {
-    return 0;
+PMBackLightSwitch PM_GetBackLight(PMBackLightSwitch *top, PMBackLightSwitch *bottom) {
+    if (top != NULL) *top = PM_BACKLIGHT_ON;
+    if (bottom != NULL) *bottom = backlightState;
 }

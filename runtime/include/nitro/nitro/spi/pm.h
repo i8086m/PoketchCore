@@ -4,9 +4,7 @@
 #include <nitro/types.h>
 
 typedef enum {
-    PM_LCD_TOP = 0,
     PM_LCD_BOTTOM = 1,
-    PM_LCD_ALL = 2
 } PMLCDTarget;
 
 typedef enum {
@@ -17,6 +15,6 @@ typedef enum {
 typedef void (*PMCallback)(u32 result, void *arg);
 
 
-u32 PM_SetBackLight(PMLCDTarget target, PMBackLightSwitch status);
+void PM_SetBackLight(PMLCDTarget target, PMBackLightSwitch status);
 
-u32 PM_GetBackLight(PMBackLightSwitch *top, PMBackLightSwitch *bottom);
+PMBackLightSwitch PM_GetBackLight(PMBackLightSwitch *top, PMBackLightSwitch *bottom);
