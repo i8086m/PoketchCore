@@ -9,27 +9,27 @@ const NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(const NNSG2dAnimBankDa
 
 BOOL NNS_G2dGetUnpackedBGCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData) {
     printf("NNS_G2dGetUnpackedBGCharacterData called. Not implemented!\n");
-    return FALSE;
+    return TRUE;
 }
 
 BOOL NNS_G2dGetUnpackedCellBank(void *pNcerFile, NNSG2dCellDataBank **ppCellBank) {
     printf("NNS_G2dGetUnpackedCellBank called. Not implemented!\n");
-    return FALSE;
+    return TRUE;
 }
 
 BOOL NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData) {
     printf("NNS_G2dGetUnpackedCharacterData called. Not implemented!\n");
-    return FALSE;
+    return TRUE;
 }
 
 BOOL NNS_G2dGetUnpackedMCAnimBank(void *pNanrFile, NNSG2dAnimBankData **ppAnimBank) {
     printf("NNS_G2dGetUnpackedMCAnimBank called. Not implemented!\n");
-    return FALSE;
+    return TRUE;
 }
 
 BOOL NNS_G2dGetUnpackedPaletteData(void *pNclrFile, NNSG2dPaletteData **ppPltData) {
     printf("NNS_G2dGetUnpackedPaletteData called. Not implemented!\n");
-    return FALSE;
+    return TRUE;
 }
 
 BOOL NNS_G2dGetUnpackedScreenData(void *pNscrFile, NNSG2dScreenData **ppScrData) {

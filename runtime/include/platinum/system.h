@@ -3,9 +3,6 @@
 
 #include "sys_task_manager.h"
 
-typedef void (*Callback)(void *);
-
-
 // Used by friendship checker's debug code
 #define PAD_BUTTON_B 0x0
 

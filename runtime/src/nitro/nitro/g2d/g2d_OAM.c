@@ -1,7 +1,7 @@
 #include <nitro/g2d/g2d_OAM.h>
 
 u16 NNS_G2dGetOamManagerOamCapacity(NNSG2dOamManagerInstance *pMan) {
-    return 0;
+    return 128;
 }
 
 u16 NNS_G2dEntryOamManagerAffine(NNSG2dOamManagerInstance *pMan, const MtxFx22 *mtx) {

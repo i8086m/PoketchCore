@@ -10,4 +10,3 @@
 #define GF_ASSERT(...) ((void)0)
 
 #define NELEMS(a) (sizeof(a) / sizeof(*(a)))
-

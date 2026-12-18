@@ -6,14 +6,48 @@ set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
 
-file(GLOB_RECURSE RUNTIME_STUB_SOURCES
+file(GLOB_RECURSE NITRO_SORCES
         CONFIGURE_DEPENDS
         runtime/src/nitro/*.c
-        runtime/src/nitrosystem/*.c
 )
 
-#add_library(poketchcore OBJECT
-add_executable(poketchcore
+
+file(GLOB_RECURSE SYSTEM_SORCES
+        CONFIGURE_DEPENDS
+        system/src/applications/poketch/*.c
+        runtime/src/nitro/*.c
+)
+
+set(OVERLAY_SOURCES
+        runtime/src/core/overlays/overlay_digital_watch.c
+        runtime/src/core/overlays/overlay_stopwatch.c
+        runtime/src/core/overlays/overlay_calculator.c
+        runtime/src/core/overlays/overlay_memo_pad.c
+        runtime/src/core/overlays/overlay_analog_watch.c
+        runtime/src/core/overlays/overlay_dot_artist.c
+        runtime/src/core/overlays/overlay_party_status.c
+        runtime/src/core/overlays/overlay_friendship_checker.c
+        runtime/src/core/overlays/overlay_dowsing_machine.c
+        runtime/src/core/overlays/overlay_counter.c
+        runtime/src/core/overlays/overlay_pedometer.c
+        runtime/src/core/overlays/overlay_daycare_checker.c
+        runtime/src/core/overlays/overlay_roulette.c
+        runtime/src/core/overlays/overlay_coin_toss.c
+        runtime/src/core/overlays/overlay_move_tester.c
+        runtime/src/core/overlays/overlay_matchup_checker.c
+        runtime/src/core/overlays/overlay_alarm_clock.c
+        runtime/src/core/overlays/overlay_kitchen_timer.c
+        runtime/src/core/overlays/overlay_marking_map.c
+        runtime/src/core/overlays/overlay_berry_searcher.c
+        runtime/src/core/overlays/overlay_color_changer.c
+        runtime/src/core/overlays/overlay_calendar.c
+        runtime/src/core/overlays/overlay_link_searcher.c
+        runtime/src/core/overlays/overlay_trainer_counter.c
+        runtime/src/core/overlays/overlay_pokemon_history.c
+)
+
+
+set(PLATINUM_SOURCES
         runtime/src/platinum/bg_window.c
         runtime/src/platinum/charcode.c
         runtime/src/platinum/comm_manager.c
@@ -61,83 +95,26 @@ add_executable(poketchcore
         runtime/src/platinum/inlines.c
         runtime/src/platinum/game_overlay.c
         runtime/src/platinum/overlay006/radar_chain_records.c
-        system/src/applications/poketch/poketch_animation.c
-        system/src/applications/poketch/poketch_button.c
-        system/src/applications/poketch/poketch_graphics.c
-        system/src/applications/poketch/poketch_map.c
-        system/src/applications/poketch/poketch_system.c
-        system/src/applications/poketch/poketch_task.c
-        system/src/applications/poketch/alarm_clock/graphics.c
-        system/src/applications/poketch/alarm_clock/main.c
-        system/src/applications/poketch/analog_watch/graphics.c
-        system/src/applications/poketch/analog_watch/main.c
-        system/src/applications/poketch/backlight_toggle/graphics.c
-        system/src/applications/poketch/backlight_toggle/main.c
-        system/src/applications/poketch/berry_searcher/graphics.c
-        system/src/applications/poketch/berry_searcher/main.c
-        system/src/applications/poketch/calculator/graphics.c
-        system/src/applications/poketch/calculator/main.c
-        system/src/applications/poketch/calculator/value.c
-        system/src/applications/poketch/calendar/graphics.c
-        system/src/applications/poketch/calendar/main.c
-        system/src/applications/poketch/coin_toss/graphics.c
-        system/src/applications/poketch/coin_toss/main.c
-        system/src/applications/poketch/color_changer/graphics.c
-        system/src/applications/poketch/color_changer/main.c
-        system/src/applications/poketch/counter/graphics.c
-        system/src/applications/poketch/counter/main.c
-        system/src/applications/poketch/daycare_checker/graphics.c
-        system/src/applications/poketch/daycare_checker/main.c
-        system/src/applications/poketch/digital_watch/graphics.c
-        system/src/applications/poketch/dot_artist/graphics.c
-        system/src/applications/poketch/dot_artist/main.c
-        system/src/applications/poketch/dowsing_machine/graphics.c
-        system/src/applications/poketch/dowsing_machine/main.c
-        system/src/applications/poketch/friendship_checker/graphics.c
-        system/src/applications/poketch/friendship_checker/main.c
-        system/src/applications/poketch/kitchen_timer/graphics.c
-        system/src/applications/poketch/kitchen_timer/main.c
-        system/src/applications/poketch/link_searcher/graphics.c
-        system/src/applications/poketch/link_searcher/main.c
-        system/src/applications/poketch/marking_map/graphics.c
-        system/src/applications/poketch/marking_map/main.c
-        system/src/applications/poketch/matchup_checker/graphics.c
-        system/src/applications/poketch/matchup_checker/main.c
-        system/src/applications/poketch/memo_pad/graphics.c
-        system/src/applications/poketch/memo_pad/main.c
-        system/src/applications/poketch/move_tester/graphics.c
-        system/src/applications/poketch/move_tester/main.c
-        system/src/applications/poketch/party_status/graphics.c
-        system/src/applications/poketch/party_status/main.c
-        system/src/applications/poketch/pedometer/graphics.c
-        system/src/applications/poketch/pedometer/main.c
-        system/src/applications/poketch/pokemon_history/graphics.c
-        system/src/applications/poketch/pokemon_history/main.c
-        system/src/applications/poketch/roulette/graphics.c
-        system/src/applications/poketch/roulette/main.c
-        system/src/applications/poketch/stopwatch/graphics.c
-        system/src/applications/poketch/stopwatch/main.c
-        system/src/applications/poketch/trainer_counter/graphics.c
-        system/src/applications/poketch/trainer_counter/main.c
-        system/src/applications/poketch/unavailable/graphics.c
-        system/src/applications/poketch/unused/1/graphics.c
-        system/src/applications/poketch/unused/1/main.c
-        system/src/applications/poketch/unused/2/graphics.c
-        system/src/applications/poketch/unused/2/main.c
-        system/src/applications/poketch/unused/3/graphics.c
-        system/src/applications/poketch/unused/3/main.c
-        system/src/applications/poketch/unused/4/graphics.c
-        system/src/applications/poketch/unused/4/main.c
+)
+
+
+set(CORE_SOURCES
         runtime/src/core/runtime.c
+)
+
+add_executable(poketchcore
+        ${NITRO_SORCES}
+        ${SYSTEM_SORCES}
+        ${OVERLAY_SOURCES}
+        ${PLATINUM_SOURCES}
+        ${CORE_SOURCES}
         tests/main.c
 )
 
-target_sources(poketchcore PRIVATE ${RUNTIME_STUB_SOURCES})
 
 target_include_directories(poketchcore PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include
         ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/nitro
-        ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/nitrosystem
         ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/platinum
         ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/generated
         ${CMAKE_CURRENT_SOURCE_DIR}/system/include

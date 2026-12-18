@@ -1,8 +1,6 @@
 #include <nitro/g2d/g2d_CellAnimation.h>
 
 
-
-
 void NNS_G2dTickCellAnimation(NNSG2dCellAnimation *pCellAnim, fx32 frames) {
 }
 

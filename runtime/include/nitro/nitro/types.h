@@ -2,6 +2,8 @@
 
 #include <stdint.h>
 
+#include "poketch_apps.h"
+
 typedef uint8_t u8;
 typedef uint16_t u16;
 typedef uint32_t u32;
@@ -25,18 +27,44 @@ typedef int BOOL;
 #define FALSE    0
 //#define NULL 0
 
+
 #define FX32_HALF ((fx32)0x800L)
 #define FX32_ONE ((fx32)0x1000L)
-
 #define GX_SCRFMT_TEXT_HF_MASK (0x0400)
-
-typedef u32 FSOverlayID;
-
-#define FS_EXTERN_OVERLAY(name)
-#define FS_OVERLAY_ID(name) 0
+#define DC_FlushRange(addr, len) ((void)0)
 
 #define NNS_G2D_RENDERERFLIP_NONE 0x00
 #define NNS_G2D_RENDERERFLIP_H 0x01
 #define NNS_G2D_RENDERERFLIP_V 0x02
 
-#define DC_FlushRange(addr, len) ((void)0)
+
+typedef u32 FSOverlayID;
+
+#define FS_EXTERN_OVERLAY(name)
+#define FS_OVERLAY_ID(name) name
+
+#define poketch_digital_watch 0
+#define poketch_stopwatch 1
+#define poketch_calculator 2
+#define poketch_memo_pad 3
+#define poketch_analog_watch 4
+#define poketch_dot_artist 5
+#define poketch_party_status 6
+#define poketch_friendship_checker 7
+#define poketch_dowsing_machine 8
+#define poketch_counter 9
+#define poketch_pedometer 10
+#define poketch_daycare_checker 11
+#define poketch_roulette 12
+#define poketch_coin_toss 13
+#define poketch_move_tester 14
+#define poketch_matchup_checker 15
+#define poketch_alarm_clock 16
+#define poketch_kitchen_timer 17
+#define poketch_marking_map 18
+#define poketch_berry_searcher 19
+#define poketch_color_changer 20
+#define poketch_calendar 21
+#define poketch_link_searcher 22
+#define poketch_trainer_counter 23
+#define poketch_pokemon_history 24

@@ -25,7 +25,7 @@ void Poketch_Init(Poketch *poketch) {
         poketch->appRegistry[i] = FALSE; // Init app registy
     }
 
-    poketch->appCount = 25;
+    poketch->appCount = 0;
     poketch->appIndex = 0;
     poketch->poketchEnabled = TRUE;
     poketch->screenColor = 0;
@@ -50,6 +50,10 @@ void Poketch_Init(Poketch *poketch) {
 
     poketch->dotArtModifiedByPlayer = 0;
     Poketch_RegisterApp(poketch, POKETCH_APPID_DIGITALWATCH);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_STOPWATCH);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_CALCULATOR);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_MEMOPAD);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_ANALOGWATCH);
 }
 
 void Poketch_Enable(Poketch *poketch) {

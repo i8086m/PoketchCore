@@ -15,11 +15,7 @@
 
 static uint32_t framebuffer[FB_WIDTH * FB_HEIGHT];
 
-static TPData tpData = {
-    .x = 0,
-    .y = 0,
-    .touch = 0,
-};
+static TPData tpData = {.x = 0, .y = 0, .touch = 0,};
 
 void setTouchpadData(const u16 x, const u16 y, const u16 isTouching) {
     tpData.x = x;
@@ -57,7 +53,7 @@ void createPoketch(FieldSystem *fieldSystem) {
         PoketchSystem_Create(fieldSystem, &fieldSystem->poketchSystem, fieldSystem->saveData, fieldSystem->bgConfig, createOam(1));
     } else {
         // The Pokétch is difficult to obtain!?
-        Overlay_LoadByID(FS_OVERLAY_ID(poketch_unavailable), 2);
+        //Overlay_LoadByID(FS_OVERLAY_ID(poketch_unavailable), 2);
         PoketchUnavailableScreen_Init(fieldSystem->bgConfig);
     }
 }
@@ -78,7 +74,6 @@ static void RuntimeRender() {
         }
     }
 }
-
 
 
 void RuntimeInit() {
@@ -107,16 +102,6 @@ void RuntimeInit() {
 }
 
 void RuntimeUpdate() {
-    static int cc = 0;
-    static int sc = 0;
-
-    if (cc % 60 == 0) {
-        cc = 0;
-        sc++;
-        printf("Running... %d seconds\n", sc);
-    }
-    cc++;
-
     SetTouchpad(tpData.x, tpData.y, tpData.touch);
 
     //RunApplication();

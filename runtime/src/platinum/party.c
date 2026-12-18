@@ -12,10 +12,7 @@ Pokemon *Party_GetPokemonBySlotIndex(const Party *party, int slot) {
 }
 
 Party *SaveData_GetParty(SaveData *saveData) {
-    static Party party =  {
-        .capacity = 6,
-        .currentCount = 0
-    };
+    static Party party = {.capacity = 6, .currentCount = 0};
 
     static bool pokemonInitialized = false;
 
