@@ -105,9 +105,10 @@ static void Task_Main(SysTask *task, void *appData)
 
     if (daycareChecker->state < NELEMS(stateFuncs)) {
         if (stateFuncs[daycareChecker->state](daycareChecker)) {
+            PoketchSystem *ps = daycareChecker->poketchSys;
             Free(daycareChecker);
             SysTask_Done(task);
-            PoketchSystem_NotifyAppUnloaded(daycareChecker->poketchSys);
+            PoketchSystem_NotifyAppUnloaded(ps);
         }
     }
 }

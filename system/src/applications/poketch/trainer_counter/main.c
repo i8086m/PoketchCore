@@ -131,9 +131,10 @@ static void Task_Main(SysTask *task, void *appData)
         PoketechSystem_UpdateButtonManager(trainerCounter->poketchSys, trainerCounter->buttonManager);
 
         if (stateFuncs[trainerCounter->state](trainerCounter)) {
+            PoketchSystem *ps = trainerCounter->poketchSys;
             Free(trainerCounter);
             SysTask_Done(task);
-            PoketchSystem_NotifyAppUnloaded(trainerCounter->poketchSys);
+            PoketchSystem_NotifyAppUnloaded(ps);
         }
     }
 }

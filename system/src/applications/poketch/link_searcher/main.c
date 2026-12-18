@@ -132,9 +132,10 @@ static void Task_Main(SysTask *task, void *appData)
         UpdateCommState(linkSearcher);
 
         if (stateFuncs[linkSearcher->state](linkSearcher)) {
+            PoketchSystem *ps = linkSearcher->poketchSys;
             Free(linkSearcher);
             SysTask_Done(task);
-            PoketchSystem_NotifyAppUnloaded(linkSearcher->poketchSys);
+            PoketchSystem_NotifyAppUnloaded(ps);
         }
     }
 }

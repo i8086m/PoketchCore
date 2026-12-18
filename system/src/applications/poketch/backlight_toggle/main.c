@@ -125,9 +125,10 @@ static void Task_Main(SysTask *task, void *appData)
         PoketechSystem_UpdateButtonManager(backlightToggle->poketchSys, backlightToggle->buttonManager);
 
         if (stateFuncs[backlightToggle->state](backlightToggle)) {
+            PoketchSystem *ps = backlightToggle->poketchSys;
             Free(backlightToggle);
             SysTask_Done(task);
-            PoketchSystem_NotifyAppUnloaded(backlightToggle->poketchSys);
+            PoketchSystem_NotifyAppUnloaded(ps);
         }
     }
 }

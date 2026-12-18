@@ -123,9 +123,10 @@ static void Task_Main(SysTask *task, void *appData)
         PoketechSystem_UpdateButtonManager(pedometer->poketchSys, pedometer->buttonManager);
 
         if (stateFuncs[pedometer->state](pedometer)) {
+            PoketchSystem *ps = pedometer->poketchSys;
             Free(pedometer);
             SysTask_Done(task);
-            PoketchSystem_NotifyAppUnloaded(pedometer->poketchSys);
+            PoketchSystem_NotifyAppUnloaded(ps);
         }
     }
 }

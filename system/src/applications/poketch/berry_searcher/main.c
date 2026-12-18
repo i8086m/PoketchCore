@@ -232,9 +232,10 @@ static void Task_Main(SysTask *task, void *appData)
 
     if (berrySearcher->state < NELEMS(stateFuncs)) {
         if (stateFuncs[berrySearcher->state](berrySearcher)) {
+            PoketchSystem *ps = berrySearcher->poketchSys;
             Free(berrySearcher);
             SysTask_Done(task);
-            PoketchSystem_NotifyAppUnloaded(berrySearcher->poketchSys);
+            PoketchSystem_NotifyAppUnloaded(ps);
         }
     }
 }

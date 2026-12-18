@@ -103,9 +103,10 @@ static void Task_Main(SysTask *task, void *appData)
 
     if (colorChanger->state < NELEMS(stateFuncs)) {
         if (stateFuncs[colorChanger->state](colorChanger)) {
+            PoketchSystem *ps = colorChanger->poketchSys;
             Free(colorChanger);
             SysTask_Done(task);
-            PoketchSystem_NotifyAppUnloaded(colorChanger->poketchSys);
+            PoketchSystem_NotifyAppUnloaded(ps);
         }
     }
 }

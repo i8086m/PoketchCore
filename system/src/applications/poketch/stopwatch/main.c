@@ -179,9 +179,10 @@ static void Task_Main(SysTask *task, void *appData)
         CalcTimerValues(stopwatch, &stopwatch->timerState);
 
         if (stateFuncs[stopwatch->state](stopwatch)) {
+            PoketchSystem *ps = stopwatch->poketchSys;
             Free(stopwatch);
             SysTask_Done(task);
-            PoketchSystem_NotifyAppUnloaded(stopwatch->poketchSys);
+            PoketchSystem_NotifyAppUnloaded(ps);
         }
     }
 }
