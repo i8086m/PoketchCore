@@ -1,8 +1,8 @@
 #pragma once
 
 #include <stdint.h>
+#include <assert.h>
 
-#include "poketch_apps.h"
 
 typedef uint8_t u8;
 typedef uint16_t u16;
@@ -26,6 +26,10 @@ typedef int32_t BOOL;
 #define TRUE     1
 #define FALSE    0
 
+#define RUNTIME_ASSERT(x) assert((x))
+#define RUNTIME_ASSERTMSG(x, y) assert((x))
+#define RUNTIME_NULL_ASSERT(x) assert(NULL != (x))
+#define RUNTIME_MINMAX_ASSERT(x, min, max) assert(((x) >= (min)) && ((x) <= (max)))
 
 #define FX32_HALF ((fx32)0x800L)
 #define FX32_ONE ((fx32)0x1000L)
