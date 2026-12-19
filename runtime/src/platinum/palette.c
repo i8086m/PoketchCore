@@ -384,43 +384,43 @@ void PaletteData_CommitFadedBuffers(PaletteData *paletteData) {
 
             case PLTTBUF_MAIN_EX_BG_3:
                 GX_BeginLoadBGExtPltt();
-                GX_LoadBGExtPltt((const void *) paletteData->buffers[bufferID].faded, 0x6000, paletteData->buffers[bufferID].size);
+                GX_LoadBGExtPltt(paletteData->buffers[bufferID].faded, 0x6000, paletteData->buffers[bufferID].size);
                 GX_EndLoadBGExtPltt();
                 break;
 
             case PLTTBUF_SUB_EX_BG_0:
                 GXS_BeginLoadBGExtPltt();
-                GXS_LoadBGExtPltt((const void *) paletteData->buffers[bufferID].faded, 0x0, paletteData->buffers[bufferID].size);
+                GXS_LoadBGExtPltt(paletteData->buffers[bufferID].faded, 0x0, paletteData->buffers[bufferID].size);
                 GXS_EndLoadBGExtPltt();
                 break;
 
             case PLTTBUF_SUB_EX_BG_1:
                 GXS_BeginLoadBGExtPltt();
-                GXS_LoadBGExtPltt((const void *) paletteData->buffers[bufferID].faded, 0x2000, paletteData->buffers[bufferID].size);
+                GXS_LoadBGExtPltt(paletteData->buffers[bufferID].faded, 0x2000, paletteData->buffers[bufferID].size);
                 GXS_EndLoadBGExtPltt();
                 break;
 
             case PLTTBUF_SUB_EX_BG_2:
                 GXS_BeginLoadBGExtPltt();
-                GXS_LoadBGExtPltt((const void *) paletteData->buffers[bufferID].faded, 0x4000, paletteData->buffers[bufferID].size);
+                GXS_LoadBGExtPltt(paletteData->buffers[bufferID].faded, 0x4000, paletteData->buffers[bufferID].size);
                 GXS_EndLoadBGExtPltt();
                 break;
 
             case PLTTBUF_SUB_EX_BG_3:
                 GXS_BeginLoadBGExtPltt();
-                GXS_LoadBGExtPltt((const void *) paletteData->buffers[bufferID].faded, 0x6000, paletteData->buffers[bufferID].size);
+                GXS_LoadBGExtPltt(paletteData->buffers[bufferID].faded, 0x6000, paletteData->buffers[bufferID].size);
                 GXS_EndLoadBGExtPltt();
                 break;
 
             case PLTTBUF_MAIN_EX_OBJ:
                 GX_BeginLoadOBJExtPltt();
-                GX_LoadOBJExtPltt((const void *) paletteData->buffers[bufferID].faded, 0, paletteData->buffers[bufferID].size);
+                GX_LoadOBJExtPltt(paletteData->buffers[bufferID].faded, 0, paletteData->buffers[bufferID].size);
                 GX_EndLoadOBJExtPltt();
                 break;
 
             case PLTTBUF_SUB_EX_OBJ:
                 GXS_BeginLoadOBJExtPltt();
-                GXS_LoadOBJExtPltt((const void *) paletteData->buffers[bufferID].faded, 0, paletteData->buffers[bufferID].size);
+                GXS_LoadOBJExtPltt(paletteData->buffers[bufferID].faded, 0, paletteData->buffers[bufferID].size);
                 GXS_EndLoadOBJExtPltt();
         }
     }

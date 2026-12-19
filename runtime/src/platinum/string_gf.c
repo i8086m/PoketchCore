@@ -125,10 +125,10 @@ void String_CopyNumChars(String *dst, const charcode_t *src, u32 num) {
     GF_ASSERT(FALSE);
 }
 
-const charcode_t *String_GetData(const String *src) {
-    String_Check(src);
+const charcode_t *String_GetData(const String *string) {
+    String_Check(string);
 
-    return src->data;
+    return string->data;
 }
 
 #define COMPRESSED_MASK (0x01FF)

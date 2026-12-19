@@ -11,7 +11,7 @@ void MI_CpuCopy8(const void *src, void *dest, const u32 size) {
 
 void MI_CpuCopy16(const void *src, void *dest, const u32 size) {
     if (src == nullptr || dest == nullptr || size == 0u) return;
-    const size_t aligned_bytes = (size & ~(u32) (sizeof(u16) - 1u));
+    const size_t aligned_bytes = (size & ~(sizeof(u16) - 1u));
     if (aligned_bytes != 0u) {
         memcpy(dest, src, aligned_bytes);
     }
@@ -19,7 +19,7 @@ void MI_CpuCopy16(const void *src, void *dest, const u32 size) {
 
 void MI_CpuCopy32(const void *src, void *dest, const u32 size) {
     if (src == nullptr || dest == nullptr || size == 0u) return;
-    const size_t aligned_bytes = size & ~(u32) (sizeof(u32) - 1u);
+    const size_t aligned_bytes = size & ~(sizeof(u32) - 1u);
     if (aligned_bytes != 0u) {
         memcpy(dest, src, aligned_bytes);
     }

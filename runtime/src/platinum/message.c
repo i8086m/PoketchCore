@@ -13,11 +13,11 @@
 
 static void MemCopyEntry(charcode_t *dst, const charcode_t *src, const MessageBankEntry *entry);
 
-static inline int EntryOffset(u32 bankIndex) {
+static int EntryOffset(u32 bankIndex) {
     return sizeof(MessageBank) + sizeof(MessageBankEntry) * bankIndex;
 }
 
-static inline void DecodeEntry(MessageBankEntry *entry, u32 entryID, u32 seed) {
+static void DecodeEntry(MessageBankEntry *entry, u32 entryID, u32 seed) {
     seed = (seed * 765 * (entryID + 1)) & 0xFFFF;
     seed |= seed << 16;
 
@@ -25,7 +25,7 @@ static inline void DecodeEntry(MessageBankEntry *entry, u32 entryID, u32 seed) {
     entry->length ^= seed;
 }
 
-static inline void DecodeString(charcode_t *str, u32 len, u32 entryID, u16 seed) {
+static void DecodeString(charcode_t *str, u32 len, u32 entryID, u16 seed) {
     seed = (entryID + 1) * KEY_START;
 
     while (len--) {
@@ -35,7 +35,7 @@ static inline void DecodeString(charcode_t *str, u32 len, u32 entryID, u16 seed)
     }
 }
 
-static inline u8 *EntryOffsetAddress(const MessageBank *bank, u32 bankIndex) {
+static u8 *EntryOffsetAddress(const MessageBank *bank, u32 bankIndex) {
     return (u8 *) bank + bankIndex;
 }
 

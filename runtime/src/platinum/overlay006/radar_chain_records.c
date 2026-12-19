@@ -10,7 +10,7 @@
 #include "pokeradar.h"
 #include "special_encounter.h"
 
-static void SortChainRecords(RadarChainRecords *param0, ChainRecord **param1);
+static void SortChainRecords(RadarChainRecords *data, ChainRecord **sorted);
 
 int RadarChainRecords_GetNumFilledSlots(FieldSystem *fieldSystem) {
     int i;

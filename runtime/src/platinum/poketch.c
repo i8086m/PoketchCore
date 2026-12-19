@@ -16,7 +16,7 @@ int Poketch_SaveSize() {
 static const struct {
     u8 x;
     u8 y;
-} sDefaultMapMarkers[POKETCH_MAPMARKER_COUNT] = {{104, 152}, {120, 152}, {136, 152}, {152, 152}, {168, 152}, {184, 152}};
+} sDefaultMapMarkers[POKETCH_MAPMARKER_COUNT] = {{.x = 104, .y = 152}, {.x = 120, .y = 152}, {.x = 136, .y = 152}, {.x = 152, .y = 152}, {.x = 168, .y = 152}, {.x = 184, .y = 152}};
 
 void Poketch_Init(Poketch *poketch) {
     int i;
@@ -166,8 +166,8 @@ void Poketch_AlarmTime(const Poketch *poketch, u32 *hour, u32 *minute) {
     *minute = poketch->alarmMinute;
 }
 
-void Poketch_SetAlarm(Poketch *poketch, BOOL enable, u32 hour, u32 minute) {
-    poketch->alarmSet = enable;
+void Poketch_SetAlarm(Poketch *poketch, BOOL enabled, u32 hour, u32 minute) {
+    poketch->alarmSet = enabled;
     poketch->alarmHour = hour;
     poketch->alarmMinute = minute;
 }

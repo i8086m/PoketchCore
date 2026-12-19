@@ -11,7 +11,7 @@
 #include "res/pokemon/pl_poke_icon.naix"
 #include "res/pokemon/species_icon_palettes.h"
 
-static inline u32 IconTilesIndex(u32 icon) {
+static u32 IconTilesIndex(u32 icon) {
     return icon + icon_00000_NCGR;
 }
 
@@ -79,7 +79,7 @@ u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form) {
 }
 
 
-const u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg) {
+u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg) {
     if (isEgg == TRUE) {
         if (species == SPECIES_MANAPHY) {
             species = ICON_MANAPHY_EGG;
@@ -113,7 +113,7 @@ const u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg) {
     return sPokemonIconPaletteIndex[species];
 }
 
-const u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon) {
+u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon) {
     u32 form = BoxPokemon_IconFormOffset(boxMon);
     u32 species = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_SPECIES, NULL);
     u32 isEgg = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_IS_EGG, NULL);
@@ -121,8 +121,8 @@ const u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon) {
     return PokeIconPaletteIndex(species, form, isEgg);
 }
 
-const u8 Pokemon_IconPaletteIndex(Pokemon *mon) {
-    return BoxPokemon_IconPaletteIndex((const BoxPokemon *) Pokemon_GetBoxPokemon(mon));
+u8 Pokemon_IconPaletteIndex(Pokemon *mon) {
+    return BoxPokemon_IconPaletteIndex(Pokemon_GetBoxPokemon(mon));
 }
 
 u32 PokeIconPalettesFileIndex() {

@@ -251,9 +251,8 @@ BOOL FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode
 static u8 GlyphWidthFunc_VariableWidth(const FontManager *fontManager, u32 glyphIdx) {
     if (glyphIdx < fontManager->header.numGlyphs) {
         return fontManager->glyphWidths[glyphIdx];
-    } else {
-        return fontManager->glyphWidths[CHAR_QUESTION - 1];
     }
+    return fontManager->glyphWidths[CHAR_QUESTION - 1];
 }
 
 static u8 GlyphWidthFunc_FixedWidth(const FontManager *fontManager, u32 glyphIdx) {

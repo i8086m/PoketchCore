@@ -4,8 +4,6 @@
 #include "heap.h"
 #include "nitro/fx/fx_mtx22.h"
 
-static u16 LCRNG_NextFrom(u32 *seed);
-
 fx32 CalcSineDegrees(u16 degrees) {
     if (degrees >= 360) {
         return 0;
@@ -123,15 +121,4 @@ void CreateAffineTransformationMatrix(MtxFx22 *matrix, u16 degrees, fx32 xScale,
 
     MTX_Rot22(matrix, FX_SinIdx(degrees), FX_CosIdx(degrees));
     MTX_ScaleApply22(matrix, matrix, xScale, yScale);
-}
-
-static inline void CalcCrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *outResult) {
-    outResult->x = 0;
-    outResult->y = 0;
-    outResult->z = a->x * b->y - b->x * a->y;
-}
-
-static u16 LCRNG_NextFrom(u32 *seed) {
-    *seed = *seed * LCRNG_MULTIPLIER + LCRNG_INCREMENT;
-    return *seed >> 16;
 }

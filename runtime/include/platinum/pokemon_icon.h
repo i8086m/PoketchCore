@@ -58,7 +58,7 @@ u16 BoxPokemon_IconFormOffset(const BoxPokemon *boxMon);
  * @param isEgg
  * @return Index in the shared palette file for all Pokemon icons.
  */
-const u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg);
+u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg);
 
 /**
  * @brief Get the index of the palette used by a given BoxPokemon.
@@ -66,7 +66,7 @@ const u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg);
  * @param mon
  * @return Index in the shared palette file for all Pokemon icons.
  */
-const u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon);
+u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon);
 
 /**
  * @brief Get the index of the palette used by a given Pokemon.
@@ -74,7 +74,7 @@ const u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon);
  * @param mon
  * @return Index in the shared palette file for all Pokemon icons.
  */
-const u8 Pokemon_IconPaletteIndex(Pokemon *mon);
+u8 Pokemon_IconPaletteIndex(Pokemon *mon);
 
 /**
  * @brief Get the file-index of the shared palettes file in pl_poke_icon.narc.

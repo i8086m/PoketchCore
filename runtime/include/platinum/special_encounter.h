@@ -26,6 +26,6 @@ RadarChainRecords *SpecialEncounter_GetRadarChainRecords(SpecialEncounter *speEn
 
 SpecialEncounter *SaveData_GetSpecialEncounters(SaveData *saveData);
 
-Roamer *SpecialEncounter_GetRoamer(SpecialEncounter *speEnc, const u8 slot);
+Roamer *SpecialEncounter_GetRoamer(SpecialEncounter *speEnc, u8 slot);
 
-u32 Roamer_GetData(const Roamer *roamer, const u8 dataType);
+u32 Roamer_GetData(const Roamer *roamer, u8 dataType);

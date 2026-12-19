@@ -255,8 +255,8 @@ void Bg_FreeTilemapBuffer(BgConfig *bgConfig, u8 bgLayer) {
     bgConfig->bgs[bgLayer].tilemapBuffer = NULL;
 }
 
-void Bg_SetOffset(BgConfig *bgConfig, u8 bgLayer, u8 bgUpdateOffsetOp, int val) {
-    UpdateBgOffsetWithVal(&bgConfig->bgs[bgLayer], bgUpdateOffsetOp, val);
+void Bg_SetOffset(BgConfig *bgConfig, u8 bgLayer, u8 bgOffsetUpdateOp, int val) {
+    UpdateBgOffsetWithVal(&bgConfig->bgs[bgLayer], bgOffsetUpdateOp, val);
 
     int hOffset = bgConfig->bgs[bgLayer].xOffset;
     int vOffset = bgConfig->bgs[bgLayer].yOffset;
@@ -796,10 +796,10 @@ void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 heig
     }
 }
 
-Window *Window_New(enum HeapID heapID, u8 winCount) {
-    Window *windows = Heap_Alloc(heapID, sizeof(Window) * winCount);
+Window *Window_New(enum HeapID heapID, u8 numWindows) {
+    Window *windows = Heap_Alloc(heapID, sizeof(Window) * numWindows);
 
-    for (u16 i = 0; i < winCount; i++) {
+    for (u16 i = 0; i < numWindows; i++) {
         Window_Init(&windows[i]);
     }
 

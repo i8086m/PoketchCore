@@ -53,7 +53,7 @@ static BOOL CheckAnimSequenceValidity_(const NNSG2dAnimSequenceData *pSeq) {
 }
 
 static NNSG2dCharacterFmt NNSi_G2dGetCharacterFmtType(const u32 characterFmt) {
-    return (NNSG2dCharacterFmt) (characterFmt & 0xFF);
+    return characterFmt & 0xFF;
 }
 
 static void NNS_G2dUnpackBGNCG(NNSG2dCharacterData *pCharData) {
@@ -229,7 +229,7 @@ static BOOL NNSi_G2dIsBinFileVersionValid(const NNSG2dBinaryFileHeader *pBinFile
 static NNSG2dBinaryBlockHeader *NNS_G2dFindBinaryBlock(NNSG2dBinaryFileHeader *pBinFileHeader, const u32 signature) {
     RUNTIME_NULL_ASSERT(pBinFileHeader);
 
-    auto pCursor = (NNSG2dBinaryBlockHeader *) ((u8 *) pBinFileHeader + pBinFileHeader->headerSize);
+    NNSG2dBinaryBlockHeader *pCursor = (NNSG2dBinaryBlockHeader *) ((u8 *) pBinFileHeader + pBinFileHeader->headerSize);
     u16 count = 0;
     while (count < pBinFileHeader->dataBlocks) {
         RUNTIME_NULL_ASSERT(pCursor);
@@ -249,7 +249,7 @@ static BOOL GetUnpackedAnimBankImpl_(void *pNanrFile, NNSG2dAnimBankData **ppAni
     RUNTIME_NULL_ASSERT(pNanrFile);
     RUNTIME_NULL_ASSERT(ppAnimBank);
     NNSG2dBinaryFileHeader *pBinFile = pNanrFile;
-    const auto pAnimBankBlk = (NNSG2dAnimBankDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BLKSIG_ANIMBANK);
+    NNSG2dAnimBankDataBlock *pAnimBankBlk = (NNSG2dAnimBankDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BLKSIG_ANIMBANK);
     if (pAnimBankBlk) {
         NNS_G2dUnpackNAN(&pAnimBankBlk->animBankData);
         *ppAnimBank = &pAnimBankBlk->animBankData;
@@ -319,7 +319,7 @@ BOOL NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCh
 
     NNSG2dBinaryFileHeader *pBinFile = pNcgrFile;
 
-    const auto pBinBlk = (NNSG2dCharacterDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BINBLK_SIG_CHARACTERDATA);
+    NNSG2dCharacterDataBlock *pBinBlk = (NNSG2dCharacterDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BINBLK_SIG_CHARACTERDATA);
     if (pBinBlk) {
         NNS_G2dUnpackNCG(&pBinBlk->characterData);
         *ppCharData = &pBinBlk->characterData;
@@ -342,7 +342,7 @@ BOOL NNS_G2dGetUnpackedBGCharacterData(void *pNcgrFile, NNSG2dCharacterData **pp
 
     NNSG2dBinaryFileHeader *pBinFile = pNcgrFile;
 
-    const auto pBinBlk = (NNSG2dCharacterDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BINBLK_SIG_CHARACTERDATA);
+    NNSG2dCharacterDataBlock *pBinBlk = (NNSG2dCharacterDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BINBLK_SIG_CHARACTERDATA);
     if (pBinBlk) {
         NNS_G2dUnpackBGNCG(&pBinBlk->characterData);
         *ppCharData = &pBinBlk->characterData;
@@ -364,7 +364,7 @@ BOOL NNS_G2dGetUnpackedCellBank(void *pNcerFile, NNSG2dCellDataBank **ppCellBank
 
 
     NNSG2dBinaryFileHeader *pBinFile = pNcerFile;
-    const auto pBinBlk = (NNSG2dCellDataBankBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BLKSIG_CELLBANK);
+    NNSG2dCellDataBankBlock *pBinBlk = (NNSG2dCellDataBankBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BLKSIG_CELLBANK);
     if (pBinBlk) {
         NNS_G2dUnpackNCE(&pBinBlk->cellDataBank);
         *ppCellBank = &pBinBlk->cellDataBank;
@@ -405,7 +405,7 @@ BOOL NNS_G2dGetUnpackedPaletteData(void *pNclrFile, NNSG2dPaletteData **ppPltDat
                       "Input file signature is invalid for this method.");
     RUNTIME_ASSERTMSG(NNSi_G2dIsBinFileVersionValid(pNclrFile, NNS_G2dMakeVersionData(1, 0)), "Input file is obsolete. Please use the new g2dcvtr.exe.");
 
-    const auto pBinBlk = (NNSG2dPaletteDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BINBLK_SIG_PALETTEDATA);
+    NNSG2dPaletteDataBlock *pBinBlk = (NNSG2dPaletteDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BINBLK_SIG_PALETTEDATA);
     if (pBinBlk) {
         NNS_G2dUnpackNCL(&pBinBlk->paletteData);
         *ppPltData = &pBinBlk->paletteData;
@@ -439,7 +439,7 @@ BOOL NNS_G2dGetUnpackedScreenData(void *pNscrFile, NNSG2dScreenData **ppScrData)
                       "Input file is obsolete. Please use the new g2dcvtr.exe.");
 
     NNSG2dBinaryFileHeader *pBinFile = pNscrFile;
-    const auto pBinBlk = (NNSG2dScreenDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BINBLK_SIG_SCRDATA);
+    NNSG2dScreenDataBlock *pBinBlk = (NNSG2dScreenDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BINBLK_SIG_SCRDATA);
     if (pBinBlk) {
         *ppScrData = &(pBinBlk->screenData);
         RUNTIME_NULL_ASSERT((*ppScrData));

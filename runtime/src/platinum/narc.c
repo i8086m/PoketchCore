@@ -330,9 +330,9 @@ NARC *NARC_ctor(enum NarcID narcID, enum HeapID heapID) {
     return narc;
 }
 
-void NARC_dtor(NARC *param0) {
-    FS_CloseFile(&(param0->file));
-    Heap_Free(param0);
+void NARC_dtor(NARC *narc) {
+    FS_CloseFile(&(narc->file));
+    Heap_Free(narc);
 }
 
 void *NARC_AllocAndReadWholeMember(NARC *narc, u32 memberIndex, enum HeapID heapID) {

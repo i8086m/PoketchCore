@@ -98,9 +98,8 @@ BOOL TouchScreen_LocationHeld(const TouchScreenHitTable *hitTable) {
     if (gSystem.touchHeld) {
         if (hitTable->circle.code == TOUCHSCREEN_USE_CIRCLE) {
             return IsTouchInCircle(hitTable, gSystem.touchX, gSystem.touchY);
-        } else {
-            return IsTouchInRectangle(hitTable, gSystem.touchX, gSystem.touchY);
         }
+        return IsTouchInRectangle(hitTable, gSystem.touchX, gSystem.touchY);
     }
 
     return FALSE;
@@ -110,9 +109,8 @@ BOOL TouchScreen_LocationPressed(const TouchScreenHitTable *hitTable) {
     if (gSystem.touchPressed) {
         if (hitTable->circle.code == TOUCHSCREEN_USE_CIRCLE) {
             return IsTouchInCircle(hitTable, gSystem.touchX, gSystem.touchY);
-        } else {
-            return IsTouchInRectangle(hitTable, gSystem.touchX, gSystem.touchY);
         }
+        return IsTouchInRectangle(hitTable, gSystem.touchX, gSystem.touchY);
     }
 
     return FALSE;
@@ -165,9 +163,6 @@ int TouchScreen_CheckTouchedHitTableID(const TouchScreenHitTable *hitTable, u32 
 BOOL TouchScreen_IsTouchInHitTable(const TouchScreenHitTable *hitTable, u32 touchX, u32 touchY) {
     if (hitTable->circle.code == TOUCHSCREEN_USE_CIRCLE) {
         return IsTouchInCircle(hitTable, touchX, touchY);
-    } else {
-        return IsTouchInRectangle(hitTable, touchX, touchY);
     }
-
-    return FALSE;
+    return IsTouchInRectangle(hitTable, touchX, touchY);
 }
