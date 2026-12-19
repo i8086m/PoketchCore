@@ -1,4 +1,4 @@
-#include <nitro/nitro/gx/gx_vramcnt.h>
+#include <nitro/nitro/gx/gx_load.h>
 
 void GX_SetBankForSubBG(GXVRamSubBG sub_bg) {
 }

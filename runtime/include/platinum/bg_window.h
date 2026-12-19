@@ -17,11 +17,7 @@
 #define PIXEL_FILL(color) (((color) << 4) | (color))
 
 enum BgLayer {
-    BG_LAYER_MAIN_0 = 0,
-    BG_LAYER_MAIN_1,
-    BG_LAYER_MAIN_2,
-    BG_LAYER_MAIN_3,
-    BG_LAYER_SUB_0,
+    BG_LAYER_SUB_0 = 4,
     BG_LAYER_SUB_1,
     BG_LAYER_SUB_2,
     BG_LAYER_SUB_3,
@@ -161,11 +157,6 @@ typedef struct Window {
     u16 colorMode: 1;
     void *pixels;
 } Window;
-
-typedef struct GraphicsModes {
-    GXBGMode mainBgMode;
-    GXBGMode subBgMode;
-} GraphicsModes;
 
 
 BgConfig *BgConfig_New(enum HeapID heapID);

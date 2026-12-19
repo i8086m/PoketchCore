@@ -1,23 +1,5 @@
 #include <nitro/nitro/gx/gx_bgcnt.h>
 
-void G2_SetBG0Offset(int hOffset, int vOffset) {
-}
-
-void G2_SetBG1Offset(int hOffset, int vOffset) {
-}
-
-void G2_SetBG2Offset(int hOffset, int vOffset) {
-}
-
-void G2_SetBG3Offset(int hOffset, int vOffset) {
-}
-
-void G2_SetBG2Affine(const MtxFx22 *mtx, int centerX, int centerY, int x1, int y1) {
-}
-
-void G2_SetBG3Affine(const MtxFx22 *mtx, int centerX, int centerY, int x1, int y1) {
-}
-
 void G2S_SetBG0Offset(int hOffset, int vOffset) {
 }
 

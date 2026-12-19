@@ -63,65 +63,11 @@ BgConfig *BgConfig_New(enum HeapID heapID) {
     return bgConfig;
 }
 
-enum HeapID BgConfig_GetHeapID(BgConfig *bgConfig) {
-    return bgConfig->heapID;
-}
-
 
 void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTemplate, u8 bgType) {
     u8 screenSize = ConvertToGxBgScreenSize(bgTemplate->screenSize, bgType);
 
     switch (bgLayer) {
-        case BG_LAYER_MAIN_0:
-            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG0, TRUE);
-            G2_SetBG0Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
-            G2_SetBG0Priority(bgTemplate->priority);
-            G2_BG0Mosaic(bgTemplate->mosaic);
-            break;
-
-        case BG_LAYER_MAIN_1:
-            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG1, TRUE);
-            G2_SetBG1Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
-            G2_SetBG1Priority(bgTemplate->priority);
-            G2_BG1Mosaic(bgTemplate->mosaic);
-            break;
-
-        case BG_LAYER_MAIN_2:
-            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG2, TRUE);
-
-            switch (bgType) {
-                default: case BG_TYPE_STATIC:
-                    G2_SetBG2ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-                case BG_TYPE_AFFINE:
-                    G2_SetBG2ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-                case BG_TYPE_STATIC_WITH_AFFINE: G2_SetBG2Control256x16Affine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-            }
-
-            G2_SetBG2Priority(bgTemplate->priority);
-            G2_BG2Mosaic(bgTemplate->mosaic);
-            break;
-
-        case BG_LAYER_MAIN_3:
-            GXLayers_EngineAToggleLayers(GX_PLANEMASK_BG3, TRUE);
-
-            switch (bgType) {
-                default: case BG_TYPE_STATIC:
-                    G2_SetBG3ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-                case BG_TYPE_AFFINE:
-                    G2_SetBG3ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-                case BG_TYPE_STATIC_WITH_AFFINE: G2_SetBG3Control256x16Affine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-            }
-
-            G2_SetBG3Priority(bgTemplate->priority);
-            G2_BG3Mosaic(bgTemplate->mosaic);
-            break;
-
         case BG_LAYER_SUB_0:
             GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG0, 1);
             G2S_SetBG0Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
@@ -316,30 +262,6 @@ void Bg_SetOffset(BgConfig *bgConfig, u8 bgLayer, u8 bgUpdateOffsetOp, int val) 
     int vOffset = bgConfig->bgs[bgLayer].yOffset;
 
     switch (bgLayer) {
-        case BG_LAYER_MAIN_0:
-            G2_SetBG0Offset(hOffset, vOffset);
-            return;
-
-        case BG_LAYER_MAIN_1:
-            G2_SetBG1Offset(hOffset, vOffset);
-            return;
-
-        case BG_LAYER_MAIN_2:
-            if (bgConfig->bgs[BG_LAYER_MAIN_2].type == BG_TYPE_STATIC) {
-                G2_SetBG2Offset(hOffset, vOffset);
-            } else {
-                ResetBgAffineTransforms(bgConfig, BG_LAYER_MAIN_2);
-            }
-            return;
-
-        case BG_LAYER_MAIN_3:
-            if (bgConfig->bgs[BG_LAYER_MAIN_3].type == BG_TYPE_STATIC) {
-                G2_SetBG3Offset(hOffset, vOffset);
-            } else {
-                ResetBgAffineTransforms(bgConfig, BG_LAYER_MAIN_3);
-            }
-            return;
-
         case BG_LAYER_SUB_0:
             G2S_SetBG0Offset(hOffset, vOffset);
             return;
@@ -396,14 +318,6 @@ static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int 
 
 void Bg_SetAffineParams(BgConfig *bgConfig, u8 bgLayer, const MtxFx22 *mtx, int centerX, int centerY) {
     switch (bgLayer) {
-        case BG_LAYER_MAIN_2:
-            G2_SetBG2Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
-            return;
-
-        case BG_LAYER_MAIN_3:
-            G2_SetBG3Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
-            return;
-
         case BG_LAYER_SUB_2:
             G2S_SetBG2Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
             return;
@@ -461,22 +375,6 @@ static void LoadBgVRAMScr(u8 bgLayer, void *src, u32 offset, u32 size) {
     DC_FlushRange(src, size);
 
     switch (bgLayer) {
-        case BG_LAYER_MAIN_0:
-            GX_LoadBG0Scr(src, offset, size);
-            return;
-
-        case BG_LAYER_MAIN_1:
-            GX_LoadBG1Scr(src, offset, size);
-            return;
-
-        case BG_LAYER_MAIN_2:
-            GX_LoadBG2Scr(src, offset, size);
-            return;
-
-        case BG_LAYER_MAIN_3:
-            GX_LoadBG3Scr(src, offset, size);
-            return;
-
         case BG_LAYER_SUB_0:
             GXS_LoadBG0Scr(src, offset, size);
             return;
@@ -519,29 +417,13 @@ void Bg_LoadTilesToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32
         return;
     }
 
-    LoadBgVRAMChar(bgLayer, (void *) src, offset, size);
+    LoadBgVRAMChar(bgLayer, src, offset, size);
 }
 
 static void LoadBgVRAMChar(u8 bgLayer, void *src, u32 offset, u32 size) {
     DC_FlushRange(src, size);
 
     switch (bgLayer) {
-        case BG_LAYER_MAIN_0:
-            GX_LoadBG0Char(src, offset, size);
-            return;
-
-        case BG_LAYER_MAIN_1:
-            GX_LoadBG1Char(src, offset, size);
-            return;
-
-        case BG_LAYER_MAIN_2:
-            GX_LoadBG2Char(src, offset, size);
-            return;
-
-        case BG_LAYER_MAIN_3:
-            GX_LoadBG3Char(src, offset, size);
-            return;
-
         case BG_LAYER_SUB_0:
             GXS_LoadBG0Char(src, offset, size);
             return;
@@ -915,7 +797,7 @@ void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 heig
 }
 
 Window *Window_New(enum HeapID heapID, u8 winCount) {
-    Window *windows = (Window *) Heap_Alloc(heapID, sizeof(Window) * winCount);
+    Window *windows = Heap_Alloc(heapID, sizeof(Window) * winCount);
 
     for (u16 i = 0; i < winCount; i++) {
         Window_Init(&windows[i]);
@@ -1091,9 +973,9 @@ void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width,
     bmp.height = window->height * 8;
 
     if (window->bgConfig->bgs[window->bgLayer].colorMode == GX_BG_COLORMODE_16) {
-        Bitmap_FillRect4bpp((const Bitmap *) &bmp, x, y, width, height, color);
+        Bitmap_FillRect4bpp(&bmp, x, y, width, height, color);
     } else {
-        Bitmap_FillRect8bpp((const Bitmap *) &bmp, x, y, width, height, color);
+        Bitmap_FillRect8bpp(&bmp, x, y, width, height, color);
     }
 }
 
