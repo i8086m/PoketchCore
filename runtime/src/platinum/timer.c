@@ -33,11 +33,9 @@ static void UpdateTimer() {
 }
 
 static u64 CalculateCurrentTimestamp() {
-    vu16 timerLow;
-    vu64 timerHigh;
     //OSIntrMode irqState = OS_DisableInterrupts();
-    timerLow = 0;
-    timerHigh = 0;
+    vu16 timerLow = 0;
+    vu64 timerHigh = 0;
     //OS_RestoreInterrupts(irqState);
     return (timerHigh << 16) | timerLow;
 }

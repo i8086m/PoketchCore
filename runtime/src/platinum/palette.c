@@ -144,9 +144,8 @@ u16 *PaletteData_GetFadedBuffer(PaletteData *palette, enum PaletteBufferID buffe
 u8 PaletteData_StartFade(PaletteData *paletteData, u16 buffersToFade, u16 palettesToFade, s8 wait, u8 cur, u8 end, u16 target) {
     u16 inPalettesToFade = palettesToFade;
     u8 palettesFaded = FALSE;
-    u8 bufferID;
 
-    for (bufferID = PLTTBUF_MAIN_BG; bufferID < PLTTBUF_MAX; bufferID++) {
+    for (u8 bufferID = PLTTBUF_MAIN_BG; bufferID < PLTTBUF_MAX; bufferID++) {
         if (IsMaskedOn(buffersToFade, bufferID) == TRUE && !IsMaskedOn(paletteData->selectedBuffers, bufferID)) {
             FilterMaskToValidPalettes(bufferID, &paletteData->buffers[bufferID], &palettesToFade);
             SetTimedFadeParams(&paletteData->buffers[bufferID].selected, palettesToFade, wait, cur, end, target);
@@ -293,13 +292,10 @@ static void ApplyBlendStepToPaletteBuffer(PaletteData *paletteData, u16 bufferID
 }
 
 static void ApplyBlendStepToSinglePalette(u16 *unfaded, u16 *faded, PaletteFadeControl *fade, u32 paletteSize) {
-    u32 i;
-    u8 r, g, b;
-
-    for (i = 0; i < paletteSize; i++) {
-        r = BlendColor(ColorR(unfaded[i]), ColorR(fade->target), fade->cur);
-        g = BlendColor(ColorG(unfaded[i]), ColorG(fade->target), fade->cur);
-        b = BlendColor(ColorB(unfaded[i]), ColorB(fade->target), fade->cur);
+    for (u32 i = 0; i < paletteSize; i++) {
+        u8 r = BlendColor(ColorR(unfaded[i]), ColorR(fade->target), fade->cur);
+        u8 g = BlendColor(ColorG(unfaded[i]), ColorG(fade->target), fade->cur);
+        u8 b = BlendColor(ColorB(unfaded[i]), ColorB(fade->target), fade->cur);
 
         faded[i] = RGB(r, g, b);
     }
@@ -471,16 +467,14 @@ u16 PaletteData_GetBufferIndexColor(PaletteData *paletteData, enum PaletteBuffer
 }
 
 void BlendPalette(const u16 *src, u16 *dest, u16 size, u8 fraction, u16 target) {
-    u16 i;
-    int srcR, srcG, srcB;
     int targetR = ((RgbColor *) &target)->r;
     int targetG = ((RgbColor *) &target)->g;
     int targetB = ((RgbColor *) &target)->b;
 
-    for (i = 0; i < size; i++) {
-        srcR = ((RgbColor *) &src[i])->r;
-        srcG = ((RgbColor *) &src[i])->g;
-        srcB = ((RgbColor *) &src[i])->b;
+    for (u16 i = 0; i < size; i++) {
+        int srcR = ((RgbColor *) &src[i])->r;
+        int srcG = ((RgbColor *) &src[i])->g;
+        int srcB = ((RgbColor *) &src[i])->b;
 
         dest[i] = BlendColor(srcR, targetR, fraction) | (BlendColor(srcG, targetG, fraction) << 5) | (BlendColor(srcB, targetB, fraction) << 10);
     }
@@ -519,16 +513,13 @@ void PaletteData_BlendMulti(PaletteData *paletteData, enum PaletteBufferID buffe
 }
 
 void TintPalette(u16 *palette, int numColorsToTint, int tintR, int tintG, int tintB) {
-    int i, r, g, b;
-    u32 gray;
-
-    for (i = 0; i < numColorsToTint; i++) {
-        r = ColorR(*palette);
-        g = ColorG(*palette);
-        b = ColorB(*palette);
+    for (int i = 0; i < numColorsToTint; i++) {
+        int r = ColorR(*palette);
+        int g = ColorG(*palette);
+        int b = ColorB(*palette);
 
         // 0.3 red + 0.59 g + 0.1133 b
-        gray = (76 * r + 151 * g + 29 * b) >> 8;
+        u32 gray = (76 * r + 151 * g + 29 * b) >> 8;
 
         r = (u16) (tintR * gray) >> 8;
         g = (u16) (tintG * gray) >> 8;

@@ -13,13 +13,11 @@
 static void SortChainRecords(RadarChainRecords *data, ChainRecord **sorted);
 
 int RadarChainRecords_GetNumFilledSlots(FieldSystem *fieldSystem) {
-    int i;
-    int filledSlots;
     RadarChainRecords *recordsData = SpecialEncounter_GetRadarChainRecords(SaveData_GetSpecialEncounters(fieldSystem->saveData));
 
-    filledSlots = 0;
+    int filledSlots = 0;
 
-    for (i = 0; i < NUM_RADAR_RECORDS; i++) {
+    for (int i = 0; i < NUM_RADAR_RECORDS; i++) {
         if (recordsData->records[0].chainCount) {
             filledSlots++;
         }
@@ -29,23 +27,21 @@ int RadarChainRecords_GetNumFilledSlots(FieldSystem *fieldSystem) {
 }
 
 int RadarChainRecords_GetSpecies(FieldSystem *fieldSystem, const u8 slot) {
-    RadarChainRecords *recordsData;
     ChainRecord *records[NUM_RADAR_RECORDS];
 
     GF_ASSERT(slot < NUM_RADAR_RECORDS);
 
-    recordsData = SpecialEncounter_GetRadarChainRecords(SaveData_GetSpecialEncounters(fieldSystem->saveData));
+    RadarChainRecords *recordsData = SpecialEncounter_GetRadarChainRecords(SaveData_GetSpecialEncounters(fieldSystem->saveData));
     SortChainRecords(recordsData, records);
 
     return records[slot]->species;
 }
 
 int RadarChainRecords_GetChainCount(FieldSystem *fieldSystem, const u8 slot) {
-    RadarChainRecords *recordsData;
     ChainRecord *records[NUM_RADAR_RECORDS];
 
     GF_ASSERT(slot < NUM_RADAR_RECORDS);
-    recordsData = SpecialEncounter_GetRadarChainRecords(SaveData_GetSpecialEncounters(fieldSystem->saveData));
+    RadarChainRecords *recordsData = SpecialEncounter_GetRadarChainRecords(SaveData_GetSpecialEncounters(fieldSystem->saveData));
 
     SortChainRecords(recordsData, records);
     return records[slot]->chainCount;

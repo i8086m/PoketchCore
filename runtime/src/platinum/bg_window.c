@@ -443,9 +443,8 @@ static void LoadBgVRAMChar(u8 bgLayer, void *src, u32 offset, u32 size) {
 }
 
 void Bg_FillTilesRange(BgConfig *bgConfig, u32 bgLayer, u32 fillVal, u32 numTiles, u32 offset) {
-    u32 *buf;
     u32 size = numTiles * bgConfig->bgs[bgLayer].tileSize;
-    buf = Heap_AllocAtEnd(bgConfig->heapID, size);
+    u32 *buf = Heap_AllocAtEnd(bgConfig->heapID, size);
 
     if (bgConfig->bgs[bgLayer].tileSize == TILE_SIZE_4BPP) {
         fillVal = (fillVal << 12) | (fillVal << 8) | (fillVal << 4) | fillVal;
@@ -659,13 +658,12 @@ static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 wi
     u8 widthTiles, heightTiles;
     GetBgScreenTileDimensions(bg->screenSize, &widthTiles, &heightTiles);
 
-    u8 i, j;
-    for (i = y; i < y + height; i++) {
+    for (u8 i = y; i < y + height; i++) {
         if (i >= heightTiles) {
             break;
         }
 
-        for (j = x; j < x + width; j++) {
+        for (u8 j = x; j < x + width; j++) {
             if (j >= widthTiles) {
                 break;
             }
@@ -691,13 +689,12 @@ static void FillBgTilemapRectAffine(Background *bg, u8 fillVal, u8 x, u8 y, u8 w
     u8 widthTiles, heightTiles;
     GetBgScreenTileDimensions(bg->screenSize, &widthTiles, &heightTiles);
 
-    u8 i, j;
-    for (i = y; i < y + height; i++) {
+    for (u8 i = y; i < y + height; i++) {
         if (i >= heightTiles) {
             break;
         }
 
-        for (j = x; j < x + width; j++) {
+        for (u8 j = x; j < x + width; j++) {
             if (j >= widthTiles) {
                 break;
             }
@@ -892,21 +889,20 @@ void Window_PutToTilemap(Window *window) {
 }
 
 static void PutWindowToTilemapText(Window *window) {
-    u32 x, y, tilemapRight, tilemapBottom, tile, idx, tilemapWidth;
     u16 *tilemap = window->bgConfig->bgs[window->bgLayer].tilemapBuffer;
 
     if (tilemap == NULL) {
         return;
     }
 
-    tilemapWidth = 32; // required to match
-    tile = window->baseTile;
-    tilemapRight = window->tilemapLeft + window->width;
-    tilemapBottom = window->tilemapTop + window->height;
+    u32 tile = window->baseTile;
+    u32 tilemapRight = window->tilemapLeft + window->width;
+    u32 tilemapBottom = window->tilemapTop + window->height;
 
-    for (y = window->tilemapTop; y < tilemapBottom; y++) {
-        for (x = window->tilemapLeft; x < tilemapRight; x++) {
-            idx = ((y & 0x20) * 32) + ((x & 0x20) * 32) + ((y & 0x1F) * tilemapWidth) + (x & 0x1F);
+    for (u32 y = window->tilemapTop; y < tilemapBottom; y++) {
+        for (u32 x = window->tilemapLeft; x < tilemapRight; x++) {
+            u32 tilemapWidth = 32;
+            u32 idx = ((y & 0x20) * 32) + ((x & 0x20) * 32) + ((y & 0x1F) * tilemapWidth) + (x & 0x1F);
             tilemap[idx] = tile | (window->palette << 12);
             tile++;
         }
@@ -918,15 +914,12 @@ static void PutWindowToTilemapAffine(Window *window) {
         return;
     }
 
-    int x, y, tile, tilemapWidth;
-    u8 *tilemap;
+    int tilemapWidth = sScreenSizeToTilemapWidth[window->bgConfig->bgs[window->bgLayer].screenSize];
+    u8 *tilemap = (u8 *) (window->bgConfig->bgs[window->bgLayer].tilemapBuffer) + window->tilemapTop * tilemapWidth + window->tilemapLeft;
+    int tile = window->baseTile;
 
-    tilemapWidth = sScreenSizeToTilemapWidth[window->bgConfig->bgs[window->bgLayer].screenSize];
-    tilemap = (u8 *) (window->bgConfig->bgs[window->bgLayer].tilemapBuffer) + window->tilemapTop * tilemapWidth + window->tilemapLeft;
-    tile = window->baseTile;
-
-    for (y = 0; y < window->height; y++) {
-        for (x = 0; x < window->width; x++) {
+    for (int y = 0; y < window->height; y++) {
+        for (int x = 0; x < window->width; x++) {
             tilemap[x] = tile++;
         }
 

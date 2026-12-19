@@ -28,8 +28,6 @@ BOOL Sound_PlayEffect(u16 seqID) {
 }
 
 BOOL Sound_PlayPokemonCry(u16 species, u8 form) {
-    BOOL success;
-
     u16 waveID = species;
     if (Sound_Impl_IsShayminSkyForm(species, form) == TRUE) {
         waveID = shaymin_forms_sky_cry_swar;
@@ -46,7 +44,7 @@ BOOL Sound_PlayPokemonCry(u16 species, u8 form) {
     // TODO Implement
     printf("Sound_PlayPokemonCry called: not implemented\n");
     //success = Sound_PlayWave(waveID);
-    success = TRUE;
+    BOOL success = TRUE;
 
     return success;
 }

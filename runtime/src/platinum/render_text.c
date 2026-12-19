@@ -13,9 +13,8 @@
 
 enum RenderResult RenderText(TextPrinter *printer) {
     TextPrinterSubstruct *substruct = (TextPrinterSubstruct *) printer->substruct;
-    charcode_t currChar;
 
-    currChar = *printer->template.toPrint.raw;
+    charcode_t currChar = *printer->template.toPrint.raw;
     printer->template.toPrint.raw++;
 
     GF_ASSERT(currChar != CHAR_COMPRESSED_MARK);

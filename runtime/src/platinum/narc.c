@@ -306,7 +306,6 @@ NARC *NARC_ctor(enum NarcID narcID, enum HeapID heapID) {
     NARC *narc = Heap_Alloc(heapID, sizeof(NARC));
 
     if (narc) {
-        u32 btnfStart;
         u32 chunkSize;
 
         narc->fatbStart = 0;
@@ -319,7 +318,7 @@ NARC *NARC_ctor(enum NarcID narcID, enum HeapID heapID) {
         FS_ReadFile(&narc->file, &chunkSize, 4);
         FS_ReadFile(&narc->file, &(narc->numFiles), 2);
 
-        btnfStart = narc->fatbStart + chunkSize;
+        u32 btnfStart = narc->fatbStart + chunkSize;
 
         FS_SeekFile(&narc->file, btnfStart + 4, FS_SEEK_SET);
         FS_ReadFile(&narc->file, &chunkSize, 4);
@@ -338,7 +337,6 @@ void NARC_dtor(NARC *narc) {
 void *NARC_AllocAndReadWholeMember(NARC *narc, u32 memberIndex, enum HeapID heapID) {
     u32 fileStart;
     u32 fileEnd;
-    void *dest;
 
     GF_ASSERT(narc->numFiles > memberIndex);
 
@@ -347,7 +345,7 @@ void *NARC_AllocAndReadWholeMember(NARC *narc, u32 memberIndex, enum HeapID heap
     FS_ReadFile(&narc->file, &fileEnd, 4);
     FS_SeekFile(&narc->file, narc->fimgStart + 8 + fileStart, FS_SEEK_SET);
 
-    dest = Heap_Alloc(heapID, fileEnd - fileStart);
+    void *dest = Heap_Alloc(heapID, fileEnd - fileStart);
 
     if (dest) {
         FS_ReadFile(&narc->file, dest, fileEnd - fileStart);
