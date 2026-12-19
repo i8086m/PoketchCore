@@ -2,7 +2,7 @@
 
 #include <nitro.h>
 
-#include "fmt/g2d_Screen_data.h"
+#include "fmt/g2d_Data.h"
 
 const NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(const NNSG2dAnimBankData *pAnimBank, u16 idx);
 

@@ -2,7 +2,7 @@
 
 #include <nitro/g2d/fmt/g2d_SRTControl_data.h>
 
-#include "fmt/g2d_Character_data.h"
+#include "fmt/g2d_Data.h"
 #include "nitro/gx/g2_oam.h"
 
 

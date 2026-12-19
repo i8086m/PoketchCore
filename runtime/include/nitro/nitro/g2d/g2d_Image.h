@@ -1,7 +1,7 @@
 #pragma once
 
 #include <nitro.h>
-#include <nitro/g2d/fmt/g2d_Character_data.h>
+#include <nitro/g2d/fmt/g2d_Data.h>
 #include "nitro/gx/gx.h"
 
 

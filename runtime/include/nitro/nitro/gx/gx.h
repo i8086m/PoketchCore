@@ -4,6 +4,8 @@
 #include <nitro/types.h>
 #include <nitro/fx/fx.h>
 
+#include "nitro/g2d/fmt/g2d_Data.h"
+
 
 #define GX_RGB_R_SHIFT            (0)
 #define GX_RGB_R_MASK             (0x001f)
