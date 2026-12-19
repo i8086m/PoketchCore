@@ -21,11 +21,10 @@ typedef volatile u64 vu64;
 
 typedef float f32;
 
-typedef int BOOL;
+typedef int32_t BOOL;
 
 #define TRUE     1
 #define FALSE    0
-//#define NULL 0
 
 
 #define FX32_HALF ((fx32)0x800L)
