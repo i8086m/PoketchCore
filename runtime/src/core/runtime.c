@@ -58,11 +58,6 @@ void createPoketch(FieldSystem *fieldSystem) {
 
 
 static void RuntimeRender() {
-    // Clear the frame
-    for (int i = 0; i < ROCKET_DISPLAY_WIDTH * ROCKET_DISPLAY_HEIGHT; ++i) {
-        rocketFramebuffer[i] = 0x00101010;
-    }
-
     rocketRenderFrame();
 
     // Mouse pointer for debug
