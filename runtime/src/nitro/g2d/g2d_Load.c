@@ -64,8 +64,6 @@ static void NNS_G2dUnpackBGNCG(NNSG2dCharacterData *pCharData) {
     RUNTIME_MINMAX_ASSERT(pCharData->pixelFmt, GX_TEXFMT_PLTT16, GX_TEXFMT_PLTT256);
     RUNTIME_MINMAX_ASSERT(pCharData->mappingType, GX_OBJVRAMMODE_CHAR_2D, GX_OBJVRAMMODE_CHAR_1D_256K);
     RUNTIME_ASSERT(NNSi_G2dGetCharacterFmtType(pCharData->characterFmt) == NNS_G2D_CHARACTER_FMT_CHAR);
-
-    printf("Unpacking NCGR file is successful.\n");
 }
 
 
@@ -114,8 +112,6 @@ static void NNS_G2dUnpackNAN(NNSG2dAnimBankData *pData) {
             }
         }
     }*/
-
-    printf("Unpacking NANR file is successful.\n");
 }
 
 static u16 NNS_G2dMakeVersionData(const u8 majorVer, const u8 minorVer) {
@@ -213,8 +209,6 @@ static void NNS_G2dUnpackNCE(NNSG2dCellDataBank *pCellData) {
         pCellData->pExtendedData = NNS_G2D_UNPACK_OFFSET_PTR(pCellData->pExtendedData, pCellData);
         UnPackExtendedData_(pCellData->pExtendedData);
     }*/
-
-    printf("Unpacking NCER file is successful.\n");
 }
 
 static BOOL NNSi_G2dIsBinFileVersionValid(const NNSG2dBinaryFileHeader *pBinFile, const u16 version) {
@@ -274,8 +268,6 @@ static void NNS_G2dUnpackNCG(NNSG2dCharacterData *pCharData) {
         RUNTIME_ASSERTMSG((pCharData->pixelFmt == GX_TEXFMT_PLTT16 && pCharData->W == 32) || (pCharData->pixelFmt == GX_TEXFMT_PLTT256 && pCharData->W == 16),
                           "Invalid OBJ character data size for 2D mapping mode.");
     }
-
-    printf("Unpacking NCGR file is successful.\n");
 }
 
 static BOOL NNS_G2dIsBinFileValid(const NNSG2dBinaryFileHeader *pBinFile, const u32 binFileSig, const u16 version) {
@@ -291,7 +283,6 @@ static void NNS_G2dUnpackNCL(NNSG2dPaletteData *pPlttData) {
     pPlttData->pRawData = NNS_G2D_UNPACK_OFFSET_PTR(pPlttData->pRawData, pPlttData);
 
     RUNTIME_MINMAX_ASSERT(pPlttData->fmt, GX_TEXFMT_PLTT16, GX_TEXFMT_PLTT256);
-    printf("Unpacking NCLR file is successful.\n");
 }
 
 
@@ -308,7 +299,6 @@ const NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(const NNSG2dAnimBankDa
 
 // NCG (Nintendo Character Graphic). 8x8 Tiles
 BOOL NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData) {
-    printf("Loading character data...\n");
     RUNTIME_NULL_ASSERT(pNcgrFile);
     RUNTIME_NULL_ASSERT(ppCharData);
 
@@ -331,7 +321,6 @@ BOOL NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCh
 
 // NCG_BG (Nintendo Character Graphic for BGs) 8x8 but for backgrounds I guess
 BOOL NNS_G2dGetUnpackedBGCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData) {
-    printf("Loading BG character data...\n");
     RUNTIME_NULL_ASSERT(pNcgrFile);
     RUNTIME_NULL_ASSERT(ppCharData);
 
@@ -354,7 +343,6 @@ BOOL NNS_G2dGetUnpackedBGCharacterData(void *pNcgrFile, NNSG2dCharacterData **pp
 
 // NCE (Nintendo CEll). Cells
 BOOL NNS_G2dGetUnpackedCellBank(void *pNcerFile, NNSG2dCellDataBank **ppCellBank) {
-    printf("Loading animation cell data...\n");
     RUNTIME_NULL_ASSERT(pNcerFile);
     RUNTIME_NULL_ASSERT(ppCellBank);
 
@@ -376,7 +364,6 @@ BOOL NNS_G2dGetUnpackedCellBank(void *pNcerFile, NNSG2dCellDataBank **ppCellBank
 
 // NAN (Nintendo ANimation). Gets either a cell or a multiCell animation bank
 BOOL NNS_G2dGetUnpackedMCAnimBank(void *pNanrFile, NNSG2dAnimBankData **ppAnimBank) {
-    printf("Loading animation bank data...\n");
     RUNTIME_NULL_ASSERT(pNanrFile);
     RUNTIME_NULL_ASSERT(ppAnimBank);
 
@@ -395,7 +382,6 @@ BOOL NNS_G2dGetUnpackedMCAnimBank(void *pNanrFile, NNSG2dAnimBankData **ppAnimBa
 
 // NCL (Nintendo CoLoR). Those are pallettes
 BOOL NNS_G2dGetUnpackedPaletteData(void *pNclrFile, NNSG2dPaletteData **ppPltData) {
-    printf("Loading palette data...\n");
     RUNTIME_NULL_ASSERT(pNclrFile);
     RUNTIME_NULL_ASSERT(ppPltData);
 
@@ -432,7 +418,6 @@ typedef enum NNSG2dScreenFormat {
 
 // NSC (Nintendo SCReen). Those are background tilemaps
 BOOL NNS_G2dGetUnpackedScreenData(void *pNscrFile, NNSG2dScreenData **ppScrData) {
-    printf("Loading screen data...\n");
     RUNTIME_NULL_ASSERT(pNscrFile);
     RUNTIME_NULL_ASSERT(ppScrData);
     RUNTIME_ASSERTMSG(NNS_G2dIsBinFileValid(pNscrFile, NNS_G2D_BINFILE_SIG_SCRDATA, NNS_G2dMakeVersionData(1, 0)),

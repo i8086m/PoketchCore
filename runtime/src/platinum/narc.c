@@ -235,7 +235,6 @@ static void *AllocAndReadFromNarcMemberByPathAndIndex(const char *path, int memb
 }
 
 void NARC_ReadWholeMemberByIndexPair(void *dest, enum NarcID narcID, int memberIndex) {
-    printf("Reading narc (id=%d, path='%s')\n", narcID, sNarcPaths[narcID]);
     ReadFromNarcMemberByPathAndIndex(dest, sNarcPaths[narcID], memberIndex, 0, 0);
 }
 
