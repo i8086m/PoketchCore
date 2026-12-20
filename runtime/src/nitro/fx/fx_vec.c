@@ -1,5 +1,5 @@
 #include <tgmath.h>
-#include <nitro/nitro/fx/fx_vec.h>
+#include <nitro/fx/fx_vec.h>
 
 #define VEC_FX32_SCALE (1u << FX32_SHIFT)
 

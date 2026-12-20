@@ -1,4 +1,4 @@
-#include <nitro/nitro/fx/fx_mtx22.h>
+#include <nitro/fx/fx_mtx22.h>
 
 void MTX_Identity22(MtxFx22 *pDst) {
     if (pDst == nullptr) return;

@@ -1,4 +1,4 @@
-#include <nitro/nitro/mi/uncompress.h>
+#include <nitro/mi/uncompress.h>
 
 
 void MI_UncompressLZ8(const void *srcp, void *destp) {

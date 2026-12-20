@@ -1,4 +1,4 @@
-#include <nitro/nitro/fx/fx.h>
+#include <nitro/fx/fx.h>
 
 #include <limits.h>
 #include <tgmath.h>

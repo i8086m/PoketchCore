@@ -1,4 +1,4 @@
-#include <nitro/nitro/gx/gx_bgcnt.h>
+#include <nitro/gx/gx_bgcnt.h>
 
 void G2S_SetBG0Offset(int hOffset, int vOffset) {
 }

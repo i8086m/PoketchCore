@@ -113,9 +113,6 @@ typedef enum {
 
 typedef enum {
     GX_WNDMASK_NONE = 0x00,
-    GX_WNDMASK_W0 = 0x01,
-    GX_WNDMASK_W1 = 0x02,
-    GX_WNDMASK_OW = 0x04
 } GXWndMask;
 
 typedef enum {
@@ -248,6 +245,6 @@ GXSDispCnt GXS_GetDispCnt();
 
 void GXS_SetGraphicsMode(GXBGMode bgMode);
 
-void GXS_SetVisibleWnd(int window);
+void GXS_SetVisibleWnd(GXWndMask window);
 
 void GXS_SetOBJVRamModeChar(GXOBJVRamModeChar mode);

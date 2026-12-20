@@ -1,4 +1,4 @@
-#include <nitro/nitro/gx/gx.h>
+#include <nitro/gx/gx.h>
 
 void G2S_SetBG0Control(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt) {
 }
@@ -47,7 +47,7 @@ GXSDispCnt GXS_GetDispCnt() {
 void GXS_SetGraphicsMode(GXBGMode bgMode) {
 }
 
-void GXS_SetVisibleWnd(int window) {
+void GXS_SetVisibleWnd(GXWndMask window) {
 }
 
 void GXS_SetOBJVRamModeChar(GXOBJVRamModeChar mode) {

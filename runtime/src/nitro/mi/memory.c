@@ -1,5 +1,5 @@
 #include <string.h>
-#include <nitro/nitro/mi/memory.h>
+#include <nitro/mi/memory.h>
 
 
 // CPU Copy (8, 16, 32, FAST32)
