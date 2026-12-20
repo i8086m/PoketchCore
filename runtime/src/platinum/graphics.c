@@ -224,10 +224,12 @@ static u32 LoadObjectTiles(void *ncgrBuffer, enum DSScreen display, u32 offset, 
 }
 
 static void (*const sPaletteLoadFuncs[])(const void *, u32, u32) = {
-    GXS_LoadBGPltt, GXS_LoadOBJPltt, GXS_LoadBGExtPltt, GXS_LoadOBJExtPltt
+    GXS_LoadBGPltt, GXS_LoadOBJPltt
 };
 
 static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, u32 srcOffset, u32 offset, u32 size) {
+    RUNTIME_ASSERT(loadLocation == PAL_LOAD_SUB_BG || loadLocation == PAL_LOAD_SUB_OBJ);
+
     if (nclrBuffer != NULL) {
         NNSG2dPaletteData *palette;
 
@@ -240,24 +242,7 @@ static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation 
 
             DC_FlushRange(palette->pRawData, size);
 
-            switch (loadLocation) {
-
-                case PAL_LOAD_SUB_BGEXT:
-                    GXS_BeginLoadBGExtPltt();
-                    sPaletteLoadFuncs[loadLocation](palette->pRawData, offset, size);
-                    GXS_EndLoadBGExtPltt();
-                    break;
-
-                case PAL_LOAD_SUB_OBJEXT:
-                    GXS_BeginLoadOBJExtPltt();
-                    sPaletteLoadFuncs[loadLocation](palette->pRawData, offset, size);
-                    GXS_EndLoadOBJExtPltt();
-                    break;
-
-                default:
-                    sPaletteLoadFuncs[loadLocation](palette->pRawData, offset, size);
-                    break;
-            }
+            sPaletteLoadFuncs[loadLocation](palette->pRawData, offset, size);
         }
 
         Heap_Free(nclrBuffer);

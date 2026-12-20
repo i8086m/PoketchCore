@@ -2,27 +2,21 @@
 
 #include <nitro.h>
 
+#include "core/rocket/rocket_state.h"
 #include "nitro/gx/gx.h"
 
-static int sEngineBLayers;
 
 
 void GXLayers_DisableEngineBLayers() {
-    sEngineBLayers = 0;
-    GXS_SetVisiblePlane(sEngineBLayers);
+    GXS_SetVisiblePlane(0);
 }
 
 void GXLayers_EngineBToggleLayers(u8 layerMask, u8 enable) {
     if (enable == 1) {
-        if (sEngineBLayers & layerMask) {
-            return;
-        }
-    } else {
-        if (!(sEngineBLayers & layerMask)) {
+        if (rocketGraphicsState.visiblePlanes & layerMask) {
             return;
         }
     }
 
-    sEngineBLayers ^= layerMask;
-    GXS_SetVisiblePlane(sEngineBLayers);
+    GXS_SetVisiblePlane(rocketGraphicsState.visiblePlanes ^ layerMask);
 }

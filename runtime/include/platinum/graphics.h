@@ -13,8 +13,6 @@
 enum PaletteLoadLocation {
     PAL_LOAD_SUB_BG = 0,
     PAL_LOAD_SUB_OBJ,
-    PAL_LOAD_SUB_BGEXT,
-    PAL_LOAD_SUB_OBJEXT,
 };
 
 enum ImageMappingLayout {

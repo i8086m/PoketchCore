@@ -5,6 +5,7 @@
 #include <stdio.h>
 
 #include "core/runtime.h"
+#include "core/rocket/rocket.h"
 
 static bool running = true;
 
@@ -43,12 +44,12 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 static void present_frame(HWND hwnd) {
     HDC dc = GetDC(hwnd);
 
-    const uint32_t *framebuffer = getFramebuffer();
+    const uint32_t *framebuffer = rocketFramebuffer;
     const BITMAPINFO bitmap_info = {
-        .bmiHeader = {.biSize = sizeof(BITMAPINFOHEADER), .biWidth = FB_WIDTH, .biHeight = -FB_HEIGHT, .biPlanes = 1, .biBitCount = 32, .biCompression = BI_RGB}
+        .bmiHeader = {.biSize = sizeof(BITMAPINFOHEADER), .biWidth = ROCKET_DISPLAY_WIDTH, .biHeight = -ROCKET_DISPLAY_HEIGHT, .biPlanes = 1, .biBitCount = 32, .biCompression = BI_RGB}
     };
 
-    SetDIBitsToDevice(dc, 0, 0, FB_WIDTH, FB_HEIGHT, 0, 0, 0, FB_HEIGHT, framebuffer, &bitmap_info, DIB_RGB_COLORS);
+    SetDIBitsToDevice(dc, 0, 0, ROCKET_DISPLAY_WIDTH, ROCKET_DISPLAY_HEIGHT, 0, 0, 0, ROCKET_DISPLAY_HEIGHT, framebuffer, &bitmap_info, DIB_RGB_COLORS);
 
     ReleaseDC(hwnd, dc);
 }
@@ -67,7 +68,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
 
     RegisterClassW(&wc);
 
-    RECT rect = {0, 0, FB_WIDTH, FB_HEIGHT};
+    RECT rect = {0, 0, ROCKET_DISPLAY_WIDTH, ROCKET_DISPLAY_HEIGHT};
 
     AdjustWindowRect(&rect, WS_OVERLAPPEDWINDOW, FALSE);
 
@@ -86,7 +87,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
     LARGE_INTEGER start;
     QueryPerformanceCounter(&start);
 
-    const int64_t frame_time = frequency.QuadPart / FPS;
+    const int64_t frame_time = frequency.QuadPart / ROCKET_FPS;
 
     MSG msg = {0};
 

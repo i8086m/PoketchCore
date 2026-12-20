@@ -12,8 +12,8 @@
 #include "system.h"
 #include "vars_flags.h"
 #include "applications/poketch/unavailable/graphics.h"
+#include "core/rocket/rocket.h"
 
-static uint32_t framebuffer[FB_WIDTH * FB_HEIGHT];
 
 static TPData tpData = {.x = 0, .y = 0, .touch = 0,};
 
@@ -32,9 +32,7 @@ void setTouchpadTouch(const u16 isTouching) {
     tpData.touch = isTouching;
 }
 
-uint32_t *getFramebuffer() {
-    return framebuffer;
-}
+
 
 // Please future me find a way to remove this shit
 static NNSG2dOamManagerInstance *createOam(enum HeapID heapID) {
@@ -61,15 +59,18 @@ void createPoketch(FieldSystem *fieldSystem) {
 
 static void RuntimeRender() {
     // Clear the frame
-    for (int i = 0; i < FB_WIDTH * FB_HEIGHT; ++i) {
-        framebuffer[i] = 0x00101010;
+    for (int i = 0; i < ROCKET_DISPLAY_WIDTH * ROCKET_DISPLAY_HEIGHT; ++i) {
+        rocketFramebuffer[i] = 0x00101010;
     }
 
-    if (tpData.x < FB_WIDTH && tpData.y < FB_HEIGHT) {
+    rocketRenderFrame();
+
+    // Mouse pointer for debug
+    if (tpData.x < ROCKET_DISPLAY_WIDTH && tpData.y < ROCKET_DISPLAY_HEIGHT) {
         if (tpData.touch) {
-            framebuffer[tpData.y * FB_WIDTH + tpData.x] = 0x0000FF00;
+            rocketFramebuffer[tpData.y * ROCKET_DISPLAY_WIDTH + tpData.x] = 0x0000FF00;
         } else {
-            framebuffer[tpData.y * FB_WIDTH + tpData.x] = 0x00FF0000;
+            rocketFramebuffer[tpData.y * ROCKET_DISPLAY_WIDTH + tpData.x] = 0x00FF0000;
         }
     }
 }

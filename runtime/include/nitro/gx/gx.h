@@ -19,6 +19,15 @@
 
 
 typedef enum {
+    GX_VRAM_SUB_BG_32_H = 0x0001,
+} GXVRamSubBG;
+
+typedef enum {
+    GX_VRAM_SUB_OBJ_16_I = 0x0002
+} GXVRamSubOBJ;
+
+
+typedef enum {
     GX_BLEND_PLANEMASK_NONE = 0x0000,
     GX_BLEND_PLANEMASK_BG0 = 0x0001,
     GX_BLEND_PLANEMASK_BG1 = 0x0002,
@@ -242,6 +251,10 @@ void G2S_BG3Mosaic(BOOL enable);
 void GXS_SetVisiblePlane(int plane);
 
 GXSDispCnt GXS_GetDispCnt();
+
+void GX_SetBankForSubBG(GXVRamSubBG sub_bg);
+
+void GX_SetBankForSubOBJ(GXVRamSubOBJ sub_obj);
 
 void GXS_SetGraphicsMode(GXBGMode bgMode);
 

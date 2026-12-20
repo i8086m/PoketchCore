@@ -98,6 +98,8 @@ set(PLATINUM_SOURCES
 
 set(CORE_SOURCES
         runtime/src/core/runtime.c
+        runtime/src/core/rocket/rocket_state.c
+        runtime/src/core/rocket/rocket.c
 )
 
 add_executable(poketchcore
