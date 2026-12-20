@@ -2,8 +2,7 @@
 
 
 enum DSScreen {
-    DS_SCREEN_MAIN = 0,
-    DS_SCREEN_SUB,
+    DS_SCREEN_SUB = 1,
     DS_SCREEN_MAX,
 };
 

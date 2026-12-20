@@ -2,14 +2,6 @@
 
 #include "pokemon.h"
 
-enum PokemonIconAnim {
-    POKEICON_ANIM_FAINTED = 0,
-    POKEICON_ANIM_HP_MAX,
-    POKEICON_ANIM_HP_GREEN,
-    POKEICON_ANIM_HP_YELLOW,
-    POKEICON_ANIM_HP_RED,
-    POKEICON_ANIM_STATUSED,
-};
 
 /**
  * @brief Get the index of the sprite-tiles file used for a given BoxPokemon.
@@ -82,47 +74,3 @@ u8 Pokemon_IconPaletteIndex(Pokemon *mon);
  * @return File-index of the shared palettes file
  */
 u32 PokeIconPalettesFileIndex();
-
-/**
- * @brief Get the file-index of the shared cells file in pl_poke_icon.narc.
- *
- * @return File-index of the shared cells file
- */
-u32 PokeIconCellsFileIndex();
-
-/**
- * @brief Get the file-index of the shared 32K cells file in pl_poke_icon.narc.
- *
- * @return File-index of the shared cells file
- */
-u32 PokeIcon32KCellsFileIndex();
-
-/**
- * @brief Get the file-index of the shared 64K cells file in pl_poke_icon.narc.
- *
- * @return File-index of the shared cells file
- */
-u32 PokeIcon64KCellsFileIndex();
-
-/**
- * @brief Get the file-index of the shared animation file in pl_poke_icon.narc.
- *
- * @return File-index of the shared animation file
- */
-u32 PokeIconAnimationFileIndex();
-
-/**
- * @brief Get the file-index of the shared 32K animation file in
- * pl_poke_icon.narc.
- *
- * @return File-index of the shared 32K animation file
- */
-u32 PokeIcon32KAnimationFileIndex();
-
-/**
- * @brief Get the file-index of the shared 64K animation file in
- * pl_poke_icon.narc.
- *
- * @return File-index of the shared 64K animation file
- */
-u32 PokeIcon64KAnimationFileIndex();

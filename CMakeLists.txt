@@ -63,8 +63,6 @@ set(PLATINUM_SOURCES
         runtime/src/platinum/math_util.c
         runtime/src/platinum/message.c
         runtime/src/platinum/narc.c
-        runtime/src/platinum/palette.c
-        runtime/src/platinum/hardware_palette.c
         runtime/src/platinum/party.c
         runtime/src/platinum/pokedex.c
         runtime/src/platinum/pokemon_icon.c

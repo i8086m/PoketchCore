@@ -3,6 +3,7 @@
 
 #include "constants/species.h"
 #include "constants/pokemon.h"
+#include "constants/narc.h"
 
 #include "struct_defs/pokemon.h"
 

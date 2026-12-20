@@ -9,7 +9,6 @@
 #include <nitro/fx/fx_vec.h>
 #include "nitro/fx/fx_mtx22.h"
 
-#include "nitro/gx/g2.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 

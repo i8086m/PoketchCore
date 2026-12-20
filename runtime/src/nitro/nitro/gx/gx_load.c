@@ -1,30 +1,12 @@
 #include <nitro/nitro/gx/gx_load.h>
 
-void GX_LoadBGPltt(const void *pSrc, u32 offset, u32 szByte) {
+
+void GX_SetBankForSubBG(GXVRamSubBG sub_bg) {
+    // Main engine, no impl required
 }
 
-void GX_LoadOBJPltt(const void *pSrc, u32 offset, u32 szByte) {
-}
-
-void GX_LoadOBJ(const void *pSrc, u32 offset, u32 szByte) {
-}
-
-void GX_BeginLoadBGExtPltt() {
-}
-
-void GX_LoadBGExtPltt(const void *pSrc, u32 destSlotAddr, u32 szByte) {
-}
-
-void GX_EndLoadBGExtPltt() {
-}
-
-void GX_BeginLoadOBJExtPltt() {
-}
-
-void GX_LoadOBJExtPltt(const void *pSrc, u32 destSlotAddr, u32 szByte) {
-}
-
-void GX_EndLoadOBJExtPltt() {
+void GX_SetBankForSubOBJ(GXVRamSubOBJ sub_obj) {
+    // Main engine, no impl required
 }
 
 void GXS_LoadBGPltt(const void *pSrc, u32 offset, u32 szByte) {

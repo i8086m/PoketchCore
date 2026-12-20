@@ -201,9 +201,10 @@ static void LoadTilemapToBgLayer(void *nscrBuffer, BgConfig *bgConfig, u32 bgLay
     }
 }
 
-static void (*const sDisplayObjectLoadFunc[])(const void *, u32, u32) = {GX_LoadOBJ, GXS_LoadOBJ};
 
 static u32 LoadObjectTiles(void *ncgrBuffer, enum DSScreen display, u32 offset, u32 size) {
+    RUNTIME_ASSERTMSG(display == DS_SCREEN_SUB, "LoadObjectTiles called for main display. Why?");
+
     if (ncgrBuffer != NULL) {
         NNSG2dCharacterData *v1;
 
@@ -213,7 +214,7 @@ static u32 LoadObjectTiles(void *ncgrBuffer, enum DSScreen display, u32 offset, 
             }
 
             DC_FlushRange(v1->pRawData, size);
-            sDisplayObjectLoadFunc[display](v1->pRawData, offset, size);
+            GXS_LoadOBJ(v1->pRawData, offset, size);
         }
 
         Heap_Free(ncgrBuffer);
@@ -223,7 +224,7 @@ static u32 LoadObjectTiles(void *ncgrBuffer, enum DSScreen display, u32 offset, 
 }
 
 static void (*const sPaletteLoadFuncs[])(const void *, u32, u32) = {
-    GX_LoadBGPltt, GX_LoadOBJPltt, GX_LoadBGExtPltt, GX_LoadOBJExtPltt, GXS_LoadBGPltt, GXS_LoadOBJPltt, GXS_LoadBGExtPltt, GXS_LoadOBJExtPltt
+    GXS_LoadBGPltt, GXS_LoadOBJPltt, GXS_LoadBGExtPltt, GXS_LoadOBJExtPltt
 };
 
 static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, u32 srcOffset, u32 offset, u32 size) {
@@ -240,22 +241,11 @@ static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation 
             DC_FlushRange(palette->pRawData, size);
 
             switch (loadLocation) {
-                case PAL_LOAD_MAIN_BGEXT:
-                    GX_BeginLoadBGExtPltt();
-                    sPaletteLoadFuncs[loadLocation](palette->pRawData, offset, size);
-                    GX_EndLoadBGExtPltt();
-                    break;
 
                 case PAL_LOAD_SUB_BGEXT:
                     GXS_BeginLoadBGExtPltt();
                     sPaletteLoadFuncs[loadLocation](palette->pRawData, offset, size);
                     GXS_EndLoadBGExtPltt();
-                    break;
-
-                case PAL_LOAD_MAIN_OBJEXT:
-                    GX_BeginLoadOBJExtPltt();
-                    sPaletteLoadFuncs[loadLocation](palette->pRawData, offset, size);
-                    GX_EndLoadOBJExtPltt();
                     break;
 
                 case PAL_LOAD_SUB_OBJEXT:

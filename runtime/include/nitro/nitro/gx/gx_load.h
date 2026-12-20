@@ -32,24 +32,6 @@ void GX_SetBankForSubBG(GXVRamSubBG sub_bg);
 
 void GX_SetBankForSubOBJ(GXVRamSubOBJ sub_obj);
 
-void GX_LoadBGPltt(const void *pSrc, u32 offset, u32 szByte);
-
-void GX_LoadOBJPltt(const void *pSrc, u32 offset, u32 szByte);
-
-void GX_LoadOBJ(const void *pSrc, u32 offset, u32 szByte);
-
-void GX_BeginLoadBGExtPltt();
-
-void GX_LoadBGExtPltt(const void *pSrc, u32 destSlotAddr, u32 szByte);
-
-void GX_EndLoadBGExtPltt();
-
-void GX_BeginLoadOBJExtPltt();
-
-void GX_LoadOBJExtPltt(const void *pSrc, u32 destSlotAddr, u32 szByte);
-
-void GX_EndLoadOBJExtPltt();
-
 void GXS_LoadBGPltt(const void *pSrc, u32 offset, u32 szByte);
 
 void GXS_LoadOBJPltt(const void *pSrc, u32 offset, u32 szByte);
