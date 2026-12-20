@@ -30,12 +30,6 @@ typedef enum {
 
 typedef enum {
     GX_BGMODE_0 = 0,
-    GX_BGMODE_1 = 1,
-    GX_BGMODE_2 = 2,
-    GX_BGMODE_3 = 3,
-    GX_BGMODE_4 = 4,
-    GX_BGMODE_5 = 5,
-    GX_BGMODE_6 = 6
 } GXBGMode;
 
 typedef enum {
@@ -57,12 +51,6 @@ typedef enum {
     GX_BG_COLORMODE_256 = 1
 } GXBGColorMode;
 
-typedef enum {
-    GX_BG_SCRSIZE_AFFINE_128x128 = 0,
-    GX_BG_SCRSIZE_AFFINE_256x256 = 1,
-    GX_BG_SCRSIZE_AFFINE_512x512 = 2,
-    GX_BG_SCRSIZE_AFFINE_1024x1024 = 3
-} GXBGScrSizeAffine;
 
 typedef enum {
     GX_BG_SCRBASE_0x0000 = 0,
@@ -236,15 +224,7 @@ void G2S_SetBG1Control(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBG
 
 void G2S_SetBG2ControlText(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase);
 
-void G2S_SetBG2ControlAffine(GXBGScrSizeAffine screenSize, GXBGAreaOver areaOver, GXBGScrBase screenBase, GXBGCharBase charBase);
-
-void G2S_SetBG2Control256x16Affine(GXBGScrSize256x16Pltt screenSize, GXBGAreaOver areaOver, GXBGScrBase screenBase, GXBGCharBase charBase);
-
 void G2S_SetBG3ControlText(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase);
-
-void G2S_SetBG3ControlAffine(GXBGScrSizeAffine screenSize, GXBGAreaOver areaOver, GXBGScrBase screenBase, GXBGCharBase charBase);
-
-void G2S_SetBG3Control256x16Affine(GXBGScrSize256x16Pltt screenSize, GXBGAreaOver areaOver, GXBGScrBase screenBase, GXBGCharBase charBase);
 
 void G2S_SetBG0Priority(int priority);
 

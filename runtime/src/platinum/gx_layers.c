@@ -9,6 +9,7 @@ static int sEngineBLayers;
 
 void GXLayers_DisableEngineBLayers() {
     sEngineBLayers = 0;
+    GXS_SetVisiblePlane(sEngineBLayers);
 }
 
 void GXLayers_EngineBToggleLayers(u8 layerMask, u8 enable) {

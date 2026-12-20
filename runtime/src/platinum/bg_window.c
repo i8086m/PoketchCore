@@ -19,8 +19,6 @@ static void GetBgScreenTileDimensions(u8 bgScreenSize, u8 *outXTiles, u8 *outYTi
 
 static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int val);
 
-static void ResetBgAffineTransforms(BgConfig *bgConfig, u8 bgLayer);
-
 static void CopyOrDecompressData(const void *src, void *dest, u32 size);
 
 static void LoadBgVRAMScr(u8 bgLayer, void *src, u32 offset, u32 size);
@@ -32,12 +30,7 @@ static u16 CalcTilemapIndexFromCoords(u8 x, u8 y, u8 bgScreenSize);
 static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u16 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
                                     u8 mode);
 
-static void CopyToBgTilemapRectAffine(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u8 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
-                                      u8 mode);
-
 static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette);
-
-static void FillBgTilemapRectAffine(Background *bg, u8 fillVal, u8 x, u8 y, u8 width, u8 height);
 
 static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette);
 
@@ -45,11 +38,7 @@ static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette, u32 heapID);
 
 static void CopyWindowToVramText(Window *window);
 
-static void CopyWindowToVramAffine(Window *window);
-
 static void PutWindowToTilemapText(Window *window);
-
-static void PutWindowToTilemapAffine(Window *window);
 
 BgConfig *BgConfig_New(enum HeapID heapID) {
     BgConfig *bgConfig = Heap_Alloc(heapID, sizeof(BgConfig));
@@ -84,36 +73,14 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
 
         case BG_LAYER_SUB_2:
             GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, 1);
-
-            switch (bgType) {
-                default: case BG_TYPE_STATIC:
-                    G2S_SetBG2ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-                case BG_TYPE_AFFINE:
-                    G2S_SetBG2ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-                case BG_TYPE_STATIC_WITH_AFFINE: G2S_SetBG2Control256x16Affine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-            }
-
+            G2S_SetBG2ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
             G2S_SetBG2Priority(bgTemplate->priority);
             G2S_BG2Mosaic(bgTemplate->mosaic);
             break;
 
         case BG_LAYER_SUB_3:
             GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG3, 1);
-
-            switch (bgType) {
-                default: case BG_TYPE_STATIC:
-                    G2S_SetBG3ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-                case BG_TYPE_AFFINE:
-                    G2S_SetBG3ControlAffine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-                case BG_TYPE_STATIC_WITH_AFFINE: G2S_SetBG3Control256x16Affine(screenSize, bgTemplate->areaOver, bgTemplate->screenBase, bgTemplate->charBase);
-                    break;
-            }
-
+            G2S_SetBG3ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
             G2S_SetBG3Priority(bgTemplate->priority);
             G2S_BG3Mosaic(bgTemplate->mosaic);
             break;
@@ -139,10 +106,9 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
     }
 
     bgConfig->bgs[bgLayer].screenSize = bgTemplate->screenSize;
-    bgConfig->bgs[bgLayer].type = bgType;
     bgConfig->bgs[bgLayer].colorMode = bgTemplate->colorMode;
 
-    if (bgType == BG_TYPE_STATIC && bgTemplate->colorMode == GX_BG_COLORMODE_16) {
+    if (bgTemplate->colorMode == GX_BG_COLORMODE_16) {
         bgConfig->bgs[bgLayer].tileSize = TILE_SIZE_4BPP;
     } else {
         bgConfig->bgs[bgLayer].tileSize = TILE_SIZE_8BPP;
@@ -153,60 +119,20 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
 }
 
 static u8 ConvertToGxBgScreenSize(u8 bgScreenSize, u8 bgType) {
-    switch (bgType) {
-        case BG_TYPE_STATIC:
-            if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
-                return GX_BG_SCRSIZE_TEXT_256x256;
-            }
+    if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
+        return GX_BG_SCRSIZE_TEXT_256x256;
+    }
 
-            if (bgScreenSize == BG_SCREEN_SIZE_256x512) {
-                return GX_BG_SCRSIZE_TEXT_256x512;
-            }
+    if (bgScreenSize == BG_SCREEN_SIZE_256x512) {
+        return GX_BG_SCRSIZE_TEXT_256x512;
+    }
 
-            if (bgScreenSize == BG_SCREEN_SIZE_512x256) {
-                return GX_BG_SCRSIZE_TEXT_512x256;
-            }
+    if (bgScreenSize == BG_SCREEN_SIZE_512x256) {
+        return GX_BG_SCRSIZE_TEXT_512x256;
+    }
 
-            if (bgScreenSize == BG_SCREEN_SIZE_512x512) {
-                return GX_BG_SCRSIZE_TEXT_512x512;
-            }
-            break;
-
-        case BG_TYPE_AFFINE:
-            if (bgScreenSize == BG_SCREEN_SIZE_128x128) {
-                return GX_BG_SCRSIZE_AFFINE_128x128;
-            }
-
-            if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
-                return GX_BG_SCRSIZE_AFFINE_256x256;
-            }
-
-            if (bgScreenSize == BG_SCREEN_SIZE_512x512) {
-                return GX_BG_SCRSIZE_AFFINE_512x512;
-            }
-
-            if (bgScreenSize == BG_SCREEN_SIZE_1024x1024) {
-                return GX_BG_SCRSIZE_AFFINE_1024x1024;
-            }
-            break;
-
-        case BG_TYPE_STATIC_WITH_AFFINE:
-            if (bgScreenSize == BG_SCREEN_SIZE_128x128) {
-                return GX_BG_SCRSIZE_256x16PLTT_128x128;
-            }
-
-            if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
-                return GX_BG_SCRSIZE_256x16PLTT_256x256;
-            }
-
-            if (bgScreenSize == BG_SCREEN_SIZE_512x512) {
-                return GX_BG_SCRSIZE_256x16PLTT_512x512;
-            }
-
-            if (bgScreenSize == BG_SCREEN_SIZE_1024x1024) {
-                return GX_BG_SCRSIZE_256x16PLTT_1024x1024;
-            }
-            break;
+    if (bgScreenSize == BG_SCREEN_SIZE_512x512) {
+        return GX_BG_SCRSIZE_TEXT_512x512;
     }
 
     return BG_SCREEN_SIZE_128x128;
@@ -271,19 +197,11 @@ void Bg_SetOffset(BgConfig *bgConfig, u8 bgLayer, u8 bgOffsetUpdateOp, int val) 
             return;
 
         case BG_LAYER_SUB_2:
-            if (bgConfig->bgs[BG_LAYER_SUB_2].type == BG_TYPE_STATIC) {
-                G2S_SetBG2Offset(hOffset, vOffset);
-            } else {
-                ResetBgAffineTransforms(bgConfig, BG_LAYER_SUB_2);
-            }
+            G2S_SetBG2Offset(hOffset, vOffset);
             return;
 
         case BG_LAYER_SUB_3:
-            if (bgConfig->bgs[BG_LAYER_SUB_3].type == BG_TYPE_STATIC) {
-                G2S_SetBG3Offset(hOffset, vOffset);
-            } else {
-                ResetBgAffineTransforms(bgConfig, BG_LAYER_SUB_3);
-            }
+            G2S_SetBG3Offset(hOffset, vOffset);
             return;
     }
 }
@@ -314,24 +232,6 @@ static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int 
             bg->yOffset -= val;
             break;
     }
-}
-
-void Bg_SetAffineParams(BgConfig *bgConfig, u8 bgLayer, const MtxFx22 *mtx, int centerX, int centerY) {
-    switch (bgLayer) {
-        case BG_LAYER_SUB_2:
-            G2S_SetBG2Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
-            return;
-
-        case BG_LAYER_SUB_3:
-            G2S_SetBG3Affine(mtx, centerX, centerY, bgConfig->bgs[bgLayer].xOffset, bgConfig->bgs[bgLayer].yOffset);
-            return;
-    }
-}
-
-static void ResetBgAffineTransforms(BgConfig *bgConfig, u8 bgLayer) {
-    MtxFx22 mtx;
-    CreateAffineTransformationMatrix(&mtx, 0, FX32_ONE, FX32_ONE, AFFINE_MODE_NORMAL);
-    Bg_SetAffineParams(bgConfig, bgLayer, &mtx, 0, 0);
 }
 
 static void CopyOrDecompressData(const void *src, void *dest, u32 size) {
@@ -546,13 +446,8 @@ void Bg_LoadToTilemapRect(BgConfig *bgConfig, u8 bgLayer, const void *src, u8 de
 
 void Bg_CopyToTilemapRect(BgConfig *bgConfig, u8 bgLayer, u8 destX, u8 destY, u8 destWidth, u8 destHeight, const void *src, u8 srcX, u8 srcY, u8 srcWidth,
                           u8 srcHeight) {
-    if (bgConfig->bgs[bgLayer].type != BG_TYPE_AFFINE) {
-        CopyToBgTilemapRectText(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u16 *) src, srcX, srcY, srcWidth, srcHeight,
+    CopyToBgTilemapRectText(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u16 *) src, srcX, srcY, srcWidth, srcHeight,
                                 TILEMAP_COPY_SRC_FLAT);
-    } else {
-        CopyToBgTilemapRectAffine(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u8 *) src, srcX, srcY, srcWidth, srcHeight,
-                                  TILEMAP_COPY_SRC_FLAT);
-    }
 }
 
 static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u16 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
@@ -598,55 +493,8 @@ static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destW
     }
 }
 
-static void CopyToBgTilemapRectAffine(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u8 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
-                                      u8 mode) {
-    u8 *dest = bg->tilemapBuffer;
-    if (dest == NULL) {
-        return;
-    }
-
-    u8 widthTiles, heightTiles;
-    GetBgScreenTileDimensions(bg->screenSize, &widthTiles, &heightTiles);
-
-    u8 i, j;
-    if (mode == TILEMAP_COPY_SRC_FLAT) {
-        for (i = 0; i < destHeight; i++) {
-            if (destY + i >= heightTiles || srcY + i >= srcHeight) {
-                break;
-            }
-
-            for (j = 0; j < destWidth; j++) {
-                if (destX + j >= widthTiles || srcX + j >= srcWidth) {
-                    break;
-                }
-
-                dest[CalcTilemapIndexFromCoords(destX + j, destY + i, bg->screenSize)] = src[(srcY + i) * srcWidth + srcX + j];
-            }
-        }
-    } else {
-        for (i = 0; i < destHeight; i++) {
-            if (destY + i >= heightTiles || srcY + i >= srcHeight) {
-                break;
-            }
-
-            for (j = 0; j < destWidth; j++) {
-                if (destX + j >= widthTiles || srcX + j >= srcWidth) {
-                    break;
-                }
-
-                dest[CalcTilemapIndexFromCoords(destX + j, destY + i, bg->screenSize)] = src[CalcTilemapIndexFromCoordsWidthHeight(
-                    srcX + j, srcY + i, srcWidth, srcHeight)];
-            }
-        }
-    }
-}
-
 void Bg_FillTilemapRect(BgConfig *bgConfig, u8 bgLayer, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette) {
-    if (bgConfig->bgs[bgLayer].type != BG_TYPE_AFFINE) {
-        FillBgTilemapRectText(&bgConfig->bgs[bgLayer], fillVal, x, y, width, height, palette);
-    } else {
-        FillBgTilemapRectAffine(&bgConfig->bgs[bgLayer], fillVal, x, y, width, height);
-    }
+    FillBgTilemapRectText(&bgConfig->bgs[bgLayer], fillVal, x, y, width, height, palette);
 }
 
 static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette) {
@@ -676,30 +524,6 @@ static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 wi
             } else {
                 dest[idx] = (palette << 12) + fillVal;
             }
-        }
-    }
-}
-
-static void FillBgTilemapRectAffine(Background *bg, u8 fillVal, u8 x, u8 y, u8 width, u8 height) {
-    u8 *dest = bg->tilemapBuffer;
-    if (dest == NULL) {
-        return;
-    }
-
-    u8 widthTiles, heightTiles;
-    GetBgScreenTileDimensions(bg->screenSize, &widthTiles, &heightTiles);
-
-    for (u8 i = y; i < y + height; i++) {
-        if (i >= heightTiles) {
-            break;
-        }
-
-        for (u8 j = x; j < x + width; j++) {
-            if (j >= widthTiles) {
-                break;
-            }
-
-            dest[CalcTilemapIndexFromCoords(j, i, bg->screenSize)] = fillVal;
         }
     }
 }
@@ -861,14 +685,6 @@ void Window_Remove(Window *window) {
 
 typedef void (*WindowFunc)(Window *);
 
-static const WindowFunc sCopyWindowToVramFuncs[] = {
-    [BG_TYPE_STATIC] = CopyWindowToVramText, [BG_TYPE_AFFINE] = CopyWindowToVramAffine, [BG_TYPE_STATIC_WITH_AFFINE] = CopyWindowToVramText,
-};
-
-static const WindowFunc sPutWindowToTilemapFuncs[] = {
-    [BG_TYPE_STATIC] = PutWindowToTilemapText, [BG_TYPE_AFFINE] = PutWindowToTilemapAffine, [BG_TYPE_STATIC_WITH_AFFINE] = PutWindowToTilemapText,
-};
-
 
 static const u8 sScreenSizeToTilemapWidth[] = {
     [BG_SCREEN_SIZE_128x128] = 0x10, [BG_SCREEN_SIZE_256x256] = 0x20, [BG_SCREEN_SIZE_256x512] = 0x20, [BG_SCREEN_SIZE_512x256] = 0x20,
@@ -879,13 +695,11 @@ void Window_CopyToVRAM(Window *window) {
     GF_ASSERT(window != NULL);
     GF_ASSERT(window->bgConfig != NULL);
     GF_ASSERT(window->bgLayer < BG_LAYER_MAX);
-    GF_ASSERT(window->bgConfig->bgs[window->bgLayer].type < NELEMS(sCopyWindowToVramFuncs));
-
-    sCopyWindowToVramFuncs[window->bgConfig->bgs[window->bgLayer].type](window);
+    CopyWindowToVramText(window);
 }
 
 void Window_PutToTilemap(Window *window) {
-    sPutWindowToTilemapFuncs[window->bgConfig->bgs[window->bgLayer].type](window);
+    PutWindowToTilemapText(window);
 }
 
 static void PutWindowToTilemapText(Window *window) {
@@ -909,37 +723,11 @@ static void PutWindowToTilemapText(Window *window) {
     }
 }
 
-static void PutWindowToTilemapAffine(Window *window) {
-    if (window->bgConfig->bgs[window->bgLayer].tilemapBuffer == NULL) {
-        return;
-    }
-
-    int tilemapWidth = sScreenSizeToTilemapWidth[window->bgConfig->bgs[window->bgLayer].screenSize];
-    u8 *tilemap = (u8 *) (window->bgConfig->bgs[window->bgLayer].tilemapBuffer) + window->tilemapTop * tilemapWidth + window->tilemapLeft;
-    int tile = window->baseTile;
-
-    for (int y = 0; y < window->height; y++) {
-        for (int x = 0; x < window->width; x++) {
-            tilemap[x] = tile++;
-        }
-
-        tilemap += tilemapWidth;
-    }
-}
-
 static void CopyWindowToVramText(Window *window) {
     PutWindowToTilemapText(window);
     Window_LoadTiles(window);
     Bg_CopyTilemapBufferRangeToVRAM(window->bgConfig, window->bgLayer, window->bgConfig->bgs[window->bgLayer].tilemapBuffer,
                                     window->bgConfig->bgs[window->bgLayer].bufferSize, window->bgConfig->bgs[window->bgLayer].baseTile);
-}
-
-static void CopyWindowToVramAffine(Window *window) {
-    PutWindowToTilemapAffine(window);
-
-    Bg_CopyTilemapBufferRangeToVRAM(window->bgConfig, window->bgLayer, window->bgConfig->bgs[window->bgLayer].tilemapBuffer,
-                                    window->bgConfig->bgs[window->bgLayer].bufferSize, window->bgConfig->bgs[window->bgLayer].baseTile);
-    Bg_LoadTiles(window->bgConfig, window->bgLayer, window->pixels, window->width * window->height * 0x40, window->baseTile);
 }
 
 void Window_LoadTiles(Window *window) {

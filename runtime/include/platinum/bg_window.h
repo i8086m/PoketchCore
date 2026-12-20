@@ -27,8 +27,6 @@ enum BgLayer {
 
 enum BgType {
     BG_TYPE_STATIC = 0,
-    BG_TYPE_AFFINE,
-    BG_TYPE_STATIC_WITH_AFFINE,
 };
 
 enum BgControlParam {
@@ -47,23 +45,6 @@ enum BgOffsetUpdateOp {
     BG_OFFSET_UPDATE_SUB_Y,
 };
 
-enum BgAffineUpdateOp {
-    BG_AFFINE_UPDATE_SET_ROTATION = 0,
-    BG_AFFINE_UPDATE_ADD_ROTATION,
-    BG_AFFINE_UPDATE_SUB_ROTATION,
-    BG_AFFINE_UPDATE_SET_X_SCALE,
-    BG_AFFINE_UPDATE_ADD_X_SCALE,
-    BG_AFFINE_UPDATE_SUB_X_SCALE,
-    BG_AFFINE_UPDATE_SET_Y_SCALE,
-    BG_AFFINE_UPDATE_ADD_Y_SCALE,
-    BG_AFFINE_UPDATE_SUB_Y_SCALE,
-    BG_AFFINE_UPDATE_SET_X_CENTER,
-    BG_AFFINE_UPDATE_ADD_X_CENTER,
-    BG_AFFINE_UPDATE_SUB_X_CENTER,
-    BG_AFFINE_UPDATE_SET_Y_CENTER,
-    BG_AFFINE_UPDATE_ADD_Y_CENTER,
-    BG_AFFINE_UPDATE_SUB_Y_CENTER,
-};
 
 enum BgScreenSize {
     BG_SCREEN_SIZE_128x128 = 0,
@@ -115,7 +96,6 @@ typedef struct Background {
     int xOffset;
     int yOffset;
 
-    u8 type;
     u8 screenSize;
     u8 colorMode;
     u8 tileSize;
@@ -168,8 +148,6 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
 void Bg_FreeTilemapBuffer(BgConfig *bgConfig, u8 bgLayer);
 
 void Bg_SetOffset(BgConfig *bgConfig, u8 bgLayer, u8 bgOffsetUpdateOp, int val);
-
-void Bg_SetAffineParams(BgConfig *bgConfig, u8 bgLayer, const MtxFx22 *mtx, int centerX, int centerY);
 
 void Bg_CopyTilemapBufferToVRAM(BgConfig *bgConfig, u8 bgLayer);
 
