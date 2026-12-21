@@ -1,8 +1,10 @@
 
 #pragma once
 
-#define ROCKET_VRAM_BANK_ADDR(baseInd, offset) ((size_t)(baseInd) * 0x800 + (size_t)(offset))
-
+// SCR Block is 2KB
+#define ROCKET_VRAM_SCR_ADDR(baseInd, offset)  ((size_t)(baseInd) * 0x800  + (size_t)(offset))
+// CHR Block is 16KB
+#define ROCKET_VRAM_CHAR_ADDR(baseInd, offset) ((size_t)(baseInd) * 0x4000 + (size_t)(offset))
 
 typedef struct RocketBgState {
     int priority;

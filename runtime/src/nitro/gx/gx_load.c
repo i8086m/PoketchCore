@@ -18,33 +18,33 @@ void GXS_LoadOBJ(const void *pSrc, u32 offset, u32 szByte) {
 }
 
 void GXS_LoadBG0Scr(const void *pSrc, u32 offset, u32 szByte) {
-    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_BANK_ADDR(rocketGraphicsState.bg[0].screenBase, offset)], pSrc, szByte);
+    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_SCR_ADDR(rocketGraphicsState.bg[0].screenBase, offset)], pSrc, szByte);
 }
 
 void GXS_LoadBG1Scr(const void *pSrc, u32 offset, u32 szByte) {
-    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_BANK_ADDR(rocketGraphicsState.bg[1].screenBase, offset)], pSrc, szByte);
+    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_SCR_ADDR(rocketGraphicsState.bg[1].screenBase, offset)], pSrc, szByte);
 }
 
 void GXS_LoadBG2Scr(const void *pSrc, u32 offset, u32 szByte) {
-    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_BANK_ADDR(rocketGraphicsState.bg[2].screenBase, offset)], pSrc, szByte);
+    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_SCR_ADDR(rocketGraphicsState.bg[2].screenBase, offset)], pSrc, szByte);
 }
 
 void GXS_LoadBG3Scr(const void *pSrc, u32 offset, u32 szByte) {
-    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_BANK_ADDR(rocketGraphicsState.bg[3].screenBase, offset)], pSrc, szByte);
+    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_SCR_ADDR(rocketGraphicsState.bg[3].screenBase, offset)], pSrc, szByte);
 }
 
 void GXS_LoadBG0Char(const void *pSrc, u32 offset, u32 szByte) {
-    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_BANK_ADDR(rocketGraphicsState.bg[0].charBase, offset)], pSrc, szByte);
+    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_CHAR_ADDR(rocketGraphicsState.bg[0].charBase, offset)], pSrc, szByte);
 }
 
 void GXS_LoadBG1Char(const void *pSrc, u32 offset, u32 szByte) {
-    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_BANK_ADDR(rocketGraphicsState.bg[1].charBase, offset)], pSrc, szByte);
+    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_CHAR_ADDR(rocketGraphicsState.bg[1].charBase, offset)], pSrc, szByte);
 }
 
 void GXS_LoadBG2Char(const void *pSrc, u32 offset, u32 szByte) {
-    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_BANK_ADDR(rocketGraphicsState.bg[2].charBase, offset)], pSrc, szByte);
+    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_CHAR_ADDR(rocketGraphicsState.bg[2].charBase, offset)], pSrc, szByte);
 }
 
 void GXS_LoadBG3Char(const void *pSrc, u32 offset, u32 szByte) {
-    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_BANK_ADDR(rocketGraphicsState.bg[3].charBase, offset)], pSrc, szByte);
+    memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_CHAR_ADDR(rocketGraphicsState.bg[3].charBase, offset)], pSrc, szByte);
 }

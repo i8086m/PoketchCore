@@ -75,17 +75,13 @@ void rocketRenderFrame() {
         rocketFramebuffer[i] = rgbToPixel(0, 0, 0);
     }
 
-    // Because who cares about bg.priority right??
-    if (rocketGraphicsState.visiblePlanes & GX_PLANEMASK_BG0) {
-        rocketRenderBg(0);
-    }
-    if (rocketGraphicsState.visiblePlanes & GX_PLANEMASK_BG1) {
-        rocketRenderBg(1);
-    }
-    if (rocketGraphicsState.visiblePlanes & GX_PLANEMASK_BG2) {
-        rocketRenderBg(2);
-    }
-    if (rocketGraphicsState.visiblePlanes & GX_PLANEMASK_BG3) {
-        rocketRenderBg(3);
+    for (int priority = 3; priority >= 0; priority--) {
+        for (int bgInd = 3; bgInd >= 0; bgInd--) {
+            if (rocketGraphicsState.bg[bgInd].priority == priority) {
+                if (rocketGraphicsState.visiblePlanes & (1 << bgInd)) {
+                    rocketRenderBg(bgInd);
+                }
+            }
+        }
     }
 }
