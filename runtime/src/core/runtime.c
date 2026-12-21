@@ -1,12 +1,10 @@
 #include "core/runtime.h"
 
-#include <stdlib.h>
 #include <stdio.h>
 
 #include "field_system.h"
 #include "font.h"
 #include "nitro/types.h"
-#include "game_overlay.h"
 #include "heap.h"
 #include "field/field_system.h"
 #include "pokeradar.h"
@@ -35,11 +33,11 @@ void setTouchpadTouch(const u16 isTouching) {
 
 
 
-// Please future me find a way to remove this shit
-static NNSG2dOamManagerInstance *createOam(enum HeapID heapID) {
-    NNSG2dOamManagerInstance *oam = Heap_Alloc(heapID, sizeof(NNSG2dOamManagerInstance));
-    oam->dummy = 0xDEADBEEF;
-    return oam;
+static NNSG2dOamManagerInstance sPoketchScreenOam;
+
+static void PoketchScreenOam_Init(int subOamStart, int subOamCount, int subAffineOamStart, int subAffineOamCount) {
+    NNS_G2dInitOamManagerModule();
+    NNS_G2dGetNewOamManagerInstance(&sPoketchScreenOam, subOamStart, subOamCount, subAffineOamStart, subAffineOamCount, NNS_G2D_OAMTYPE_SUB);
 }
 
 
@@ -49,7 +47,7 @@ void createPoketch(FieldSystem *fieldSystem) {
 
     if (Poketch_IsEnabled(poketch)) {
         //Overlay_LoadByID(FS_OVERLAY_ID(poketch), 2);
-        PoketchSystem_Create(fieldSystem, &fieldSystem->poketchSystem, fieldSystem->saveData, fieldSystem->bgConfig, createOam(1));
+        PoketchSystem_Create(fieldSystem, &fieldSystem->poketchSystem, fieldSystem->saveData, fieldSystem->bgConfig, &sPoketchScreenOam);
     } else {
         // The Pokétch is difficult to obtain!?
         //Overlay_LoadByID(FS_OVERLAY_ID(poketch_unavailable), 2);
@@ -74,12 +72,12 @@ static void RuntimeRender() {
 
 void RuntimeInit() {
     InitSystem();
-    //InitVRAM();
 
     InitKeypadAndTouchpad();
 
     //InitRTC();
-    //InitApplication();
+
+    PoketchScreenOam_Init(0, 128, 0, 32);
 
     Fonts_Init();
     Font_InitManager(FONT_SYSTEM, HEAP_ID_APPLICATION);
@@ -87,10 +85,8 @@ void RuntimeInit() {
     Font_InitManager(FONT_SUBSCREEN, HEAP_ID_APPLICATION);
     Font_InitManager(FONT_UNOWN, HEAP_ID_APPLICATION);
 
-
     //Timer_Start();
 
-    // ApplicationManagerTemplate.init
     FieldSystem *fs = InitFieldSystem();
     printf("FieldSystem initialized\n");
 
@@ -115,6 +111,8 @@ void RuntimeUpdate() {
 
     // On IRq:
     SysTaskManager_ExecuteTasks(gSystem.vBlankTaskMgr);
+
+    NNS_G2dApplyAndResetOamManagerBuffer(&sPoketchScreenOam);
 
     RuntimeRender();
 

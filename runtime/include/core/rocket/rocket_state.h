@@ -23,6 +23,7 @@ typedef struct RocketGraphicsState {
     u8 objVram[16 * 1024];
     u8 bgPalette[512];
     u8 objPalette[512];
+    u8 oam[1024];
     int visiblePlanes;
     int bgMosaicH;
     int bgMosaicV;
