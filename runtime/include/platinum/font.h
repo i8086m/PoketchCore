@@ -44,6 +44,10 @@ typedef struct FontAttributes {
     u8 shadowColor;
 } FontAttributes;
 
+void Fonts_Init();
+
+void Font_InitManager(enum Font font, enum HeapID heapID);
+
 const TextGlyph *Font_TryLoadGlyph(enum Font font, charcode_t c);
 
 enum RenderResult Font_RenderText(enum Font font, TextPrinter *printer);

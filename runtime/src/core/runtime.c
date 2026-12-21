@@ -4,6 +4,7 @@
 #include <stdio.h>
 
 #include "field_system.h"
+#include "font.h"
 #include "nitro/types.h"
 #include "game_overlay.h"
 #include "heap.h"
@@ -80,10 +81,12 @@ void RuntimeInit() {
     //InitRTC();
     //InitApplication();
 
-    //Fonts_Init();
-    //Font_InitManager(FONT_SYSTEM, HEAP_ID_APPLICATION);
-    //Font_InitManager(FONT_MESSAGE, HEAP_ID_APPLICATION);
-    //Font_InitManager(FONT_UNOWN, HEAP_ID_APPLICATION);
+    Fonts_Init();
+    Font_InitManager(FONT_SYSTEM, HEAP_ID_APPLICATION);
+    Font_InitManager(FONT_MESSAGE, HEAP_ID_APPLICATION);
+    Font_InitManager(FONT_SUBSCREEN, HEAP_ID_APPLICATION);
+    Font_InitManager(FONT_UNOWN, HEAP_ID_APPLICATION);
+
 
     //Timer_Start();
 
