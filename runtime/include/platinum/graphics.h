@@ -5,7 +5,6 @@
 
 #include "bg_window.h"
 #include "narc.h"
-#include "nitro/g2d/g2d_Image.h"
 
 #include "nitro/g2d/fmt/g2d_Data.h"
 

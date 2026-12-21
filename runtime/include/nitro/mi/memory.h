@@ -19,4 +19,6 @@ void MI_CpuFill8(void *dest, u8 data, u32 size);
 
 void MI_CpuFill16(void *dest, u16 data, u32 size);
 
+void MI_CpuFill32(void *dest, u32 data, u32 size);
+
 void MI_CpuFillFast(void *dest, u32 data, u32 size);

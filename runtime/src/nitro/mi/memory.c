@@ -44,7 +44,7 @@ void MI_CpuClear32(void *dest, const u32 size) {
     MI_CpuFillFast(dest, 0, size);
 }
 
-// CPU Fill (16, FAST32)
+// CPU Fill (16, 32, FAST32)
 
 void MI_CpuFill16(void *dest, const u16 data, const u32 size) {
     if (dest == nullptr || size == 0u) return;
@@ -55,11 +55,15 @@ void MI_CpuFill16(void *dest, const u16 data, const u32 size) {
     }
 }
 
-void MI_CpuFillFast(void *dest, const u32 data, const u32 size) {
+void MI_CpuFill32(void *dest, u32 data, u32 size) {
     if (dest == nullptr || size == 0u) return;
     const size_t count = (size / sizeof(u32));
     u32 *dst = dest;
     for (size_t i = 0; i < count; ++i) {
         dst[i] = data;
     }
+}
+
+void MI_CpuFillFast(void *dest, const u32 data, const u32 size) {
+    MI_CpuFill32(dest, data, size);
 }
