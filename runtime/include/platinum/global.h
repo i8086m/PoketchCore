@@ -7,6 +7,6 @@
 #include "nitro/fx/fx.h"
 
 
-#define GF_ASSERT(...) ((void)0)
+#define GF_ASSERT RUNTIME_ASSERT
 
 #define NELEMS(a) (sizeof(a) / sizeof(*(a)))
