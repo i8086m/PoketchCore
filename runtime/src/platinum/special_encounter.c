@@ -10,15 +10,18 @@
 #include "roaming_pokemon.h"
 #include "savedata.h"
 
+
 RadarChainRecords *SpecialEncounter_GetRadarChainRecords(SpecialEncounter *speEnc) {
     return &(speEnc->chainRecords);
 }
 
 SpecialEncounter *SaveData_GetSpecialEncounters(SaveData *saveData) {
-    SpecialEncounter *enc = nullptr;
-    return enc;
+    static SpecialEncounter enc = {
+        .chainRecords = {},
+        .roamers = {{.currentMapId = MAP_345, .species = SPECIES_MESPRIT, .currentHP = 155, .level = 50, .status = 0, .active = 1,}, {}, {}, {}, {}, {},},
+    };
+    return &enc;
 }
-
 
 Roamer *SpecialEncounter_GetRoamer(SpecialEncounter *speEnc, const u8 slot) {
     GF_ASSERT(slot < ROAMING_SLOT_MAX);

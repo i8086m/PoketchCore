@@ -14,10 +14,11 @@ BoxPokemon *DaycareMon_GetBoxMon(DaycareMon *daycareMon) {
 }
 
 BOOL Daycare_HasEgg(const Daycare *daycare) {
+    //return FALSE;
     return daycare->offspringPersonality != 0;
 }
 
 Daycare *SaveData_GetDaycare(SaveData *saveData) {
-    Daycare *daycare = nullptr;
-    return daycare;
+    static Daycare sDaycare = {};
+    return &sDaycare;
 }
