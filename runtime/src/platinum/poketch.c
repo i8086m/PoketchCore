@@ -50,10 +50,30 @@ void Poketch_Init(Poketch *poketch) {
 
     poketch->dotArtModifiedByPlayer = 0;
     Poketch_RegisterApp(poketch, POKETCH_APPID_DIGITALWATCH);
-    Poketch_RegisterApp(poketch, POKETCH_APPID_STOPWATCH);
     Poketch_RegisterApp(poketch, POKETCH_APPID_CALCULATOR);
     Poketch_RegisterApp(poketch, POKETCH_APPID_MEMOPAD);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_PEDOMETER);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_PARTYSTATUS);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_FRIENDSHIPCHECKER);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_DOWSINGMACHINE);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_BERRYSEARCHER);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_DAYCARECHECKER);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_POKEMONHISTORY);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_COUNTER);
     Poketch_RegisterApp(poketch, POKETCH_APPID_ANALOGWATCH);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_MARKINGMAP);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_LINKSEARCHER);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_COINTOSS);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_MOVETESTER);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_CALENDAR);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_DOTART);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_ROULETTE);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_TRAINERCOUNTER);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_KITCHENTIMER);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_COLORCHANGER);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_MATCHUPCHECKER);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_STOPWATCH);
+    Poketch_RegisterApp(poketch, POKETCH_APPID_ALARMCLOCK);
 }
 
 void Poketch_Enable(Poketch *poketch) {
