@@ -58,15 +58,6 @@ void createPoketch(FieldSystem *fieldSystem) {
 
 static void RuntimeRender() {
     rocketRenderFrame();
-
-    // Mouse pointer for debug
-    if (tpData.x < ROCKET_DISPLAY_WIDTH && tpData.y < ROCKET_DISPLAY_HEIGHT) {
-        if (tpData.touch) {
-            rocketFramebuffer[tpData.y * ROCKET_DISPLAY_WIDTH + tpData.x] = 0x0000FF00;
-        } else {
-            rocketFramebuffer[tpData.y * ROCKET_DISPLAY_WIDTH + tpData.x] = 0x00FF0000;
-        }
-    }
 }
 
 
