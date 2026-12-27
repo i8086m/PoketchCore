@@ -4,8 +4,10 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include "win_audio.h"
 #include "core/runtime.h"
 #include "core/rocket/rocket.h"
+
 
 static bool running = true;
 
@@ -37,7 +39,6 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
         default:
             return DefWindowProcW(hwnd, msg, wparam, lparam);
     }
-
 }
 
 
@@ -46,7 +47,10 @@ static void present_frame(HWND hwnd) {
 
     const uint32_t *framebuffer = rocketFramebuffer;
     const BITMAPINFO bitmap_info = {
-        .bmiHeader = {.biSize = sizeof(BITMAPINFOHEADER), .biWidth = ROCKET_DISPLAY_WIDTH, .biHeight = -ROCKET_DISPLAY_HEIGHT, .biPlanes = 1, .biBitCount = 32, .biCompression = BI_RGB}
+        .bmiHeader = {
+            .biSize = sizeof(BITMAPINFOHEADER), .biWidth = ROCKET_DISPLAY_WIDTH, .biHeight = -ROCKET_DISPLAY_HEIGHT, .biPlanes = 1, .biBitCount = 32,
+            .biCompression = BI_RGB
+        }
     };
 
     SetDIBitsToDevice(dc, 0, 0, ROCKET_DISPLAY_WIDTH, ROCKET_DISPLAY_HEIGHT, 0, 0, 0, ROCKET_DISPLAY_HEIGHT, framebuffer, &bitmap_info, DIB_RGB_COLORS);
@@ -56,7 +60,7 @@ static void present_frame(HWND hwnd) {
 
 
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, int show_command) {
-
+    WinAudio_Init();
     RuntimeInit();
 
     (void) previous;
@@ -76,7 +80,10 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
                                 NULL, NULL, instance, NULL);
 
 
-    if (!hwnd) return 1;
+    if (!hwnd) {
+        WinAudio_Shutdown();
+        return 1;
+    }
 
     ShowWindow(hwnd, show_command);
 
@@ -106,6 +113,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
 
 
         RuntimeUpdate();
+        WinAudio_Update();
         present_frame(hwnd);
 
         start.QuadPart += frame_time;
@@ -119,5 +127,6 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
         }
     }
 
+    WinAudio_Shutdown();
     return 0;
 }

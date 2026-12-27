@@ -113,6 +113,7 @@ add_executable(poketchcore
         ${PLATINUM_SOURCES}
         ${CORE_SOURCES}
         tests/main.c
+        tests/win_audio.c
 )
 
 
@@ -133,3 +134,5 @@ target_compile_options(poketchcore PRIVATE
 )
 
 target_link_options(poketchcore PRIVATE -m32)
+
+target_link_libraries(poketchcore PRIVATE winmm m)
