@@ -100,6 +100,10 @@ set(CORE_SOURCES
         runtime/src/core/runtime.c
         runtime/src/core/rocket/rocket_state.c
         runtime/src/core/rocket/rocket.c
+        runtime/src/core/nitroblaster/sdat/sdat_seqs.c
+        runtime/src/core/nitroblaster/sdat/sdat_waves.c
+        runtime/src/core/nitroblaster/sdat/sdat_instruments.c
+        runtime/src/core/nitroblaster/nitroblaster.c
 )
 
 add_executable(poketchcore

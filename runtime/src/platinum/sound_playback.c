@@ -3,6 +3,7 @@
 #include <stdio.h>
 
 #include "constants/species.h"
+#include "core/nitroblaster/nitroblaster.h"
 #include "res/sound/pl_sound_data.naix"
 
 
@@ -19,15 +20,11 @@ static BOOL Sound_Impl_IsShayminSkyForm(u16 species, u8 form) {
 }
 
 
-BOOL Sound_PlayEffect(u16 seqID) {
-    // TODO Implement
-    //BOOL result = Sound_PlaySequence(seqID);
-    printf("Sound_PlayEffect called: not implemented. Requested sequence id: %d\n", seqID);
-    BOOL result = TRUE;
-    return result;
+void Sound_PlayEffect(u16 seqID) {
+    Nitroblaster_PlaySequence(seqID);
 }
 
-BOOL Sound_PlayPokemonCry(u16 species, u8 form) {
+void Sound_PlayPokemonCry(u16 species, u8 form) {
     u16 waveID = species;
     if (Sound_Impl_IsShayminSkyForm(species, form) == TRUE) {
         waveID = shaymin_forms_sky_cry_swar;
@@ -40,22 +37,15 @@ BOOL Sound_PlayPokemonCry(u16 species, u8 form) {
     }
 
     Sound_StopPokemonCries();
-
-    // TODO Implement
     printf("Sound_PlayPokemonCry called: not implemented\n");
-    //success = Sound_PlayWave(waveID);
-    BOOL success = TRUE;
-
-    return success;
+    // TODO Implement
 }
 
 void Sound_StopPokemonCries() {
     // TODO Implement
-    printf("Sound_StopPokemonCries called: not implemented\n");
 }
 
 BOOL Sound_IsPokemonCryPlaying() {
     // TODO Implement
-    printf("Sound_IsPokemonCryPlaying called: not implemented\n");
-    return TRUE;
+    return FALSE;
 }
