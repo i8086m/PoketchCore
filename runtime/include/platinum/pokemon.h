@@ -52,21 +52,13 @@ typedef struct TrainerClassGraphicIndex {
 } TrainerClassGraphicIndex;
 
 
-void Pokemon_Init(Pokemon *mon);
-
-void BoxPokemon_Init(BoxPokemon *boxMon);
-
-
 u32 Pokemon_GetValue(Pokemon *mon, enum PokemonDataParam param, void *dest);
 
-
 u32 BoxPokemon_GetValue(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest);
-
 
 BoxPokemon *Pokemon_GetBoxPokemon(Pokemon *mon);
 
 u16 Pokemon_NationalDexNumber(u16 sinnohDexNumber);
-
 
 BOOL BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon);
 

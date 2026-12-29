@@ -16,11 +16,11 @@ static u32 IconTilesIndex(u32 icon) {
 }
 
 u32 BoxPokemon_IconSpriteIndex(const BoxPokemon *boxMon) {
-    return 0;
+    return PokeIconSpriteIndex(boxMon->species, boxMon->isEgg, boxMon->isEgg);
 }
 
 u32 Pokemon_IconSpriteIndex(Pokemon *mon) {
-    return 0;
+    return BoxPokemon_IconSpriteIndex(Pokemon_GetBoxPokemon(mon));
 }
 
 u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form) {

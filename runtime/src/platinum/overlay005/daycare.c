@@ -1,11 +1,16 @@
 #include "overlay005/daycare.h"
 
 #include "daycare_save.h"
+#include "genders.h"
+#include "item.h"
 #include "pokemon.h"
 #include "struct_defs/pokemon.h"
 
+
+
 u32 BoxMon_GetPairDaycareCompatibilityLevel(BoxPokemon **boxMonPair) {
-    return 0;
+    // Hardcoded, sorry! Too much dependencies needed for a complete implementation
+    return PARENTS_MED_COMPATIBILITY;
 }
 
 u8 Daycare_CountMons(Daycare *daycare) {
@@ -23,6 +28,7 @@ u8 Daycare_CountMons(Daycare *daycare) {
     return count;
 }
 
+
 int DaycareMon_GiveExperience(DaycareMon *daycareMon) {
-    return 1;
+    return daycareMon->boxMon.level;
 }

@@ -302,6 +302,10 @@ BOOL NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCh
     RUNTIME_NULL_ASSERT(pNcgrFile);
     RUNTIME_NULL_ASSERT(ppCharData);
 
+    if (!NNSi_G2dIsBinFileSignatureValid(pNcgrFile, NNS_G2D_BINFILE_SIG_CHARACTERDATA)) {
+        __builtin_trap();
+    }
+
     RUNTIME_ASSERTMSG(NNSi_G2dIsBinFileSignatureValid(pNcgrFile, NNS_G2D_BINFILE_SIG_CHARACTERDATA), "Input file signature is invalid for this method.");
 
     RUNTIME_ASSERTMSG(NNSi_G2dIsBinFileVersionValid(pNcgrFile, NNS_G2dMakeVersionData(1, 0)), "Input file is obsolete. Please use the new g2dcvtr.exe.");
