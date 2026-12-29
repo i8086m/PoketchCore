@@ -1,6 +1,11 @@
 #pragma once
 
-void Timer_Start();
+
+void Timer_SetClockSource(u64 (*clock_source)());
+
+void Timer_SetSystemTicksPerSecond(u64 ticks);
+
+void Timer_Init();
 
 u64 Timer_GetCurrentTimestamp();
 

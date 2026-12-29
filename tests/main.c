@@ -7,6 +7,7 @@
 #include "rtc.h"
 #include "win_audio.h"
 #include "core/runtime.h"
+#include "platinum/timer.h"
 #include "core/rocket/rocket.h"
 
 
@@ -78,8 +79,18 @@ static void present_frame(HWND hwnd) {
 }
 
 
+static u64 read_clock() {
+    LARGE_INTEGER counter;
+    QueryPerformanceCounter(&counter);
+    return (u64)counter.QuadPart;
+}
+
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, int show_command) {
     WinAudio_Init();
+    LARGE_INTEGER clock_frequency;
+    QueryPerformanceFrequency(&clock_frequency);
+    Timer_SetSystemTicksPerSecond(clock_frequency.QuadPart);
+    Timer_SetClockSource(read_clock);
     RuntimeInit();
 
     (void) previous;

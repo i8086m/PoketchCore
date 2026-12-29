@@ -1,53 +1,31 @@
 #include "timer.h"
 
-#include <nitro.h>
-#include <string.h>
+static u64 ticks_per_second;
+static u64 (*read_clock)();
+static u64 timer_base;
 
-#define OS_SYSTEM_CLOCK                   33514000
-#define OS_TicksToMilliSeconds(tick)      (((u64)(tick) * 64) / (OS_SYSTEM_CLOCK / 1000))
-#define OS_TicksToMilliSeconds32(tick)    (((u32)(tick) * 64) / (OS_SYSTEM_CLOCK / 1000))
-#define OS_TicksToSeconds(tick)           (((u64)(tick) * 64) / OS_SYSTEM_CLOCK)
-
-static void UpdateTimer();
-
-static u64 CalculateCurrentTimestamp();
-
-static vu64 sTimerValue = 0;
-static BOOL sShouldResetTimer = FALSE;
-
-void Timer_Start() {
-    sTimerValue = 0;
-    sShouldResetTimer = FALSE;
-    //OS_SetIrqFunction(OS_IE_TIMER3, UpdateTimer);
-    //OS_EnableIrqMask(OS_IE_TIMER3);
+void Timer_SetClockSource(u64 (*clock_source)()) {
+    read_clock = clock_source;
 }
 
-static void UpdateTimer() {
-    sTimerValue++;
-    if (sShouldResetTimer) {
-        // Reset timer here
-        sShouldResetTimer = FALSE;
-    }
-    //OS_SetIrqCheckFlag(OS_IE_TIMER3);
-    //OS_SetIrqFunction(OS_IE_TIMER3, UpdateTimer);
+void Timer_SetSystemTicksPerSecond(u64 ticks) {
+    ticks_per_second = ticks;
 }
 
-static u64 CalculateCurrentTimestamp() {
-    //OSIntrMode irqState = OS_DisableInterrupts();
-    vu16 timerLow = 0;
-    vu64 timerHigh = 0;
-    //OS_RestoreInterrupts(irqState);
-    return (timerHigh << 16) | timerLow;
+void Timer_Init() {
+    timer_base = read_clock ? read_clock() : 0;
 }
 
 u64 Timer_GetCurrentTimestamp() {
-    return CalculateCurrentTimestamp();
+    return read_clock ? read_clock() - timer_base : 0;
 }
 
 u64 Timer_TicksToMilliSeconds(u64 ticks) {
-    return OS_TicksToMilliSeconds(ticks);
+    if (!ticks_per_second) return 0;
+    return ticks / ticks_per_second * 1000 + ticks % ticks_per_second * 1000 / ticks_per_second;
 }
 
 u64 Timer_TicksToSeconds(u64 ticks) {
-    return OS_TicksToSeconds(ticks);
+    if (!ticks_per_second) return 0;
+    return ticks / ticks_per_second;
 }

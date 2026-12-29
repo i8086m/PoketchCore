@@ -1,4 +1,5 @@
 #include "core/runtime.h"
+#include "timer.h"
 
 #include <stdio.h>
 
@@ -76,7 +77,7 @@ void RuntimeInit() {
     Font_InitManager(FONT_SUBSCREEN, HEAP_ID_APPLICATION);
     Font_InitManager(FONT_UNOWN, HEAP_ID_APPLICATION);
 
-    //Timer_Start();
+    Timer_Init();
 
     FieldSystem *fs = InitFieldSystem();
 
