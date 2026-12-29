@@ -17,13 +17,7 @@ void Pokemon_Init(Pokemon *mon) {
 }
 
 u16 Pokemon_NationalDexNumber(u16 sinnohDexNumber) {
-    u16 result = 0;
-
-    if (sinnohDexNumber <= REGIONAL_DEX_COUNT) {
-        NARC_ReadFromMemberByIndexPair(&result, NARC_INDEX_POKETOOL__SHINZUKAN, 0, sinnohDexNumber * 2, 2);
-    }
-
-    return result;
+    return 0;
 }
 
 u32 BoxPokemon_GetValue(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest) {

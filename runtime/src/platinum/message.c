@@ -1,241 +1,208 @@
 #include "message.h"
 
 #include <nitro.h>
-#include <string.h>
 
 #include "heap.h"
 #include "narc.h"
+#include "pokemon_types.h"
 #include "string_gf.h"
-#include "nitro/mi/memory.h"
-
-#define KEY_START 596947
-#define KEY_INC   18749
-
-static void MemCopyEntry(charcode_t *dst, const charcode_t *src, const MessageBankEntry *entry);
-
-static int EntryOffset(u32 bankIndex) {
-    return sizeof(MessageBank) + sizeof(MessageBankEntry) * bankIndex;
-}
-
-static void DecodeEntry(MessageBankEntry *entry, u32 entryID, u32 seed) {
-    seed = (seed * 765 * (entryID + 1)) & 0xFFFF;
-    seed |= seed << 16;
-
-    entry->offset ^= seed;
-    entry->length ^= seed;
-}
-
-static void DecodeString(charcode_t *str, u32 len, u32 entryID, u16 seed) {
-    seed = (entryID + 1) * KEY_START;
-
-    while (len--) {
-        *str ^= seed;
-        str++;
-        seed += KEY_INC;
-    }
-}
-
-static u8 *EntryOffsetAddress(const MessageBank *bank, u32 bankIndex) {
-    return (u8 *) bank + bankIndex;
-}
-
-MessageBank *MessageBank_Load(enum NarcID narcID, u32 bankID, u32 heapID) {
-    return NARC_AllocAndReadWholeMemberByIndexPair(narcID, bankID, heapID);
-}
-
-void MessageBank_Free(MessageBank *bank) {
-    Heap_Free(bank);
-}
-
-void MessageBank_Get(const MessageBank *bank, u32 entryID, charcode_t *dst) {
-    if (entryID < bank->count) {
-        MessageBankEntry entry = bank->entries[entryID];
-        DecodeEntry(&entry, entryID, bank->seed);
-
-        const charcode_t *str = (charcode_t *) EntryOffsetAddress(bank, entry.offset);
-        MemCopyEntry(dst, str, &entry);
-        DecodeString(dst, entry.length, entryID, bank->seed);
-
-        return;
-    }
-
-    GF_ASSERT(FALSE);
-}
-
-void MessageBank_GetFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 heapID, charcode_t *dst) {
-    NARC *narc = NARC_ctor(narcID, heapID);
-
-    if (narc) {
-        MessageBank bank;
-        NARC_ReadFromMember(narc, bankID, 0, sizeof(MessageBank), &bank);
-
-        MessageBankEntry entry;
-        NARC_ReadFromMember(narc, bankID, EntryOffset(entryID), sizeof(MessageBankEntry), &entry);
-
-        DecodeEntry(&entry, entryID, bank.seed);
-
-        u32 size = entry.length * sizeof(charcode_t);
-        NARC_ReadFromMember(narc, bankID, entry.offset, size, dst);
-
-        DecodeString(dst, entry.length, entryID, bank.seed);
-        NARC_dtor(narc);
-    }
-}
-
-static void MemCopyEntry(charcode_t *dst, const charcode_t *src, const MessageBankEntry *entry) {
-    MI_CpuCopy16(src, dst, entry->length * sizeof(charcode_t));
-}
-
-void MessageBank_GetString(const MessageBank *bank, u32 entryID, String *string) {
-    if (entryID < bank->count) {
-        MessageBankEntry entry = bank->entries[entryID];
-        DecodeEntry(&entry, entryID, bank->seed);
-
-        u32 size = entry.length * sizeof(charcode_t);
-        charcode_t *cstr = Heap_AllocAtEnd(HEAP_ID_SYSTEM, size);
-        if (cstr) {
-            MI_CpuCopy16(EntryOffsetAddress(bank, entry.offset), cstr, size);
-            DecodeString(cstr, entry.length, entryID, bank->seed);
-
-            String_CopyNumChars(string, cstr, entry.length);
-
-            Heap_Free(cstr);
-        }
-
-        return;
-    }
-
-    GF_ASSERT(FALSE);
-    String_Clear(string);
-}
-
-String *MessageBank_GetNewString(const MessageBank *bank, u32 entryID, u32 heapID) {
-    if (entryID < bank->count) {
-        MessageBankEntry entry = bank->entries[entryID];
-        DecodeEntry(&entry, entryID, bank->seed);
-
-        u32 size = entry.length * sizeof(u16);
-        charcode_t *cstr = Heap_AllocAtEnd(heapID, size);
-        if (cstr) {
-            MI_CpuCopy16(EntryOffsetAddress(bank, entry.offset), cstr, size);
-            DecodeString(cstr, entry.length, entryID, bank->seed);
-
-            String *string = String_Init(entry.length, heapID);
-            if (string) {
-                String_CopyNumChars(string, cstr, entry.length);
-            }
-
-            Heap_Free(cstr);
-            return string;
-        }
-
-        return NULL;
-    }
-
-    GF_ASSERT(FALSE);
-    return String_Init(4, heapID);
-}
+#include "constants/charcode.h"
+#include "res/text/bank/poketch_link_searcher.h"
+#include "res/text/bank/poketch_move_tester.h"
 
 
-void MessageBank_GetStringFromHandle(NARC *narc, u32 bankID, u32 entryID, u32 heapID, String *string) {
-    MessageBank bank;
-    NARC_ReadFromMember(narc, bankID, 0, sizeof(MessageBank), &bank);
+static const charcode_t sLinkSearcherText_Title[] = {
+    CHAR_L, CHAR_I, CHAR_N, CHAR_K, CHAR_SPACE,
+    CHAR_S, CHAR_E, CHAR_A, CHAR_R, CHAR_C, CHAR_H, CHAR_E, CHAR_R,
+    CHAR_EOS
+};
 
-    if (entryID < bank.count) {
-        MessageBankEntry entry;
-        NARC_ReadFromMember(narc, bankID, EntryOffset(entryID), sizeof(MessageBankEntry), &entry);
-        DecodeEntry(&entry, entryID, bank.seed);
+static const charcode_t sLinkSearcherText_TouchToBegin[] = {
+    CHAR_T, CHAR_o, CHAR_u, CHAR_c, CHAR_h, CHAR_SPACE,
+    CHAR_t, CHAR_o, CHAR_SPACE,
+    CHAR_b, CHAR_e, CHAR_g, CHAR_i, CHAR_n, CHAR_SPACE,
+    CHAR_c, CHAR_o, CHAR_m, CHAR_m, CHAR_u, CHAR_n, CHAR_i, CHAR_c, CHAR_a, CHAR_t, CHAR_i, CHAR_o, CHAR_n,
+    CHAR_EXCLAMATION, CHAR_EOS
+};
 
-        u32 size = entry.length * sizeof(charcode_t);
-        charcode_t *cstr = Heap_AllocAtEnd(heapID, size);
-        if (cstr) {
-            NARC_ReadFromMember(narc, bankID, entry.offset, size, cstr);
-            DecodeString(cstr, entry.length, entryID, bank.seed);
+static const charcode_t sLinkSearcherText_Searching[] = {
+    CHAR_S, CHAR_e, CHAR_a, CHAR_r, CHAR_c, CHAR_h, CHAR_i, CHAR_n, CHAR_g, CHAR_SPACE,
+    CHAR_f, CHAR_o, CHAR_r, CHAR_SPACE,
+    CHAR_w, CHAR_i, CHAR_r, CHAR_e, CHAR_l, CHAR_e, CHAR_s, CHAR_s, CHAR_CR,
+    CHAR_c, CHAR_o, CHAR_m, CHAR_m, CHAR_u, CHAR_n, CHAR_i, CHAR_c, CHAR_a, CHAR_t, CHAR_i, CHAR_o, CHAR_n, CHAR_s, CHAR_SPACE,
+    CHAR_a, CHAR_c, CHAR_t, CHAR_i, CHAR_v, CHAR_i, CHAR_t, CHAR_y, CHAR_CR,
+    CHAR_P, CHAR_l, CHAR_e, CHAR_a, CHAR_s, CHAR_e, CHAR_SPACE,
+    CHAR_w, CHAR_a, CHAR_i, CHAR_t, CHAR_PERIOD, CHAR_EOS
+};
 
-            String_CopyNumChars(string, cstr, entry.length);
+static const charcode_t sLinkSearcherText_Error[] = {
+    CHAR_E, CHAR_r, CHAR_r, CHAR_o, CHAR_r, CHAR_EXCLAMATION, CHAR_EOS
+};
 
-            Heap_Free(cstr);
-        }
+static const charcode_t sLinkSearcherText_Unusable[] = {
+    CHAR_S, CHAR_e, CHAR_a, CHAR_r, CHAR_c, CHAR_h, CHAR_SPACE,
+    CHAR_i, CHAR_s, CHAR_SPACE,
+    CHAR_u, CHAR_n, CHAR_u, CHAR_s, CHAR_a, CHAR_b, CHAR_l, CHAR_e, CHAR_SPACE,
+    CHAR_h, CHAR_e, CHAR_r, CHAR_e, CHAR_PERIOD, CHAR_EOS
+};
 
-        return;
-    }
+static const charcode_t sLinkSearcherText_DontMove[] = {
+    CHAR_P, CHAR_l, CHAR_e, CHAR_a, CHAR_s, CHAR_e, CHAR_SPACE,
+    CHAR_d, CHAR_o, CHAR_n, CHAR_SINGLE_QUOTE_CLOSE, CHAR_t, CHAR_SPACE,
+    CHAR_m, CHAR_o, CHAR_v, CHAR_e, CHAR_CR,
+    CHAR_w, CHAR_h, CHAR_i, CHAR_l, CHAR_e, CHAR_SPACE,
+    CHAR_s, CHAR_e, CHAR_a, CHAR_r, CHAR_c, CHAR_h, CHAR_i, CHAR_n, CHAR_g, CHAR_PERIOD, CHAR_EOS
+};
 
-    GF_ASSERT(FALSE);
-    String_Clear(string);
-}
+static const charcode_t sLinkSearcherText_Status[] = {
+    CHAR_L, CHAR_I, CHAR_N, CHAR_K, CHAR_SPACE,
+    CHAR_S, CHAR_T, CHAR_A, CHAR_T, CHAR_U, CHAR_S, CHAR_EOS
+};
+
+static const charcode_t sLinkSearcherText_UnionRoom[] = {
+    CHAR_U, CHAR_n, CHAR_i, CHAR_o, CHAR_n, CHAR_SPACE,
+    CHAR_R, CHAR_o, CHAR_o, CHAR_m, CHAR_EOS
+};
+
+static const charcode_t sLinkSearcherText_Underground[] = {
+    CHAR_U, CHAR_n, CHAR_d, CHAR_e, CHAR_r, CHAR_g, CHAR_r, CHAR_o, CHAR_u, CHAR_n, CHAR_d, CHAR_EOS
+};
+
+static const charcode_t sLinkSearcherText_Colosseum[] = {
+    CHAR_C, CHAR_o, CHAR_l, CHAR_o, CHAR_s, CHAR_s, CHAR_e, CHAR_u, CHAR_m, CHAR_EOS
+};
+
+static const charcode_t sLinkSearcherText_OtherLinks[] = {
+    CHAR_O, CHAR_t, CHAR_h, CHAR_e, CHAR_r, CHAR_SPACE,
+    CHAR_L, CHAR_i, CHAR_n, CHAR_k, CHAR_s, CHAR_EOS
+};
+
+static const charcode_t *const sLinkSearcherTexts[] = {
+    [LinkSearcher_Text_Title] = sLinkSearcherText_Title,
+    [LinkSearcher_Text_TouchToBegin] = sLinkSearcherText_TouchToBegin,
+    [LinkSearcher_Text_Searching] = sLinkSearcherText_Searching,
+    [LinkSearcher_Text_Error] = sLinkSearcherText_Error,
+    [LinkSearcher_Text_Unusable] = sLinkSearcherText_Unusable,
+    [LinkSearcher_Text_DontMove] = sLinkSearcherText_DontMove,
+    [LinkSearcher_Text_Status] = sLinkSearcherText_Status,
+    [LinkSearcher_Text_UnionRoom] = sLinkSearcherText_UnionRoom,
+    [LinkSearcher_Text_Underground] = sLinkSearcherText_Underground,
+    [LinkSearcher_Text_Colosseum] = sLinkSearcherText_Colosseum,
+    [LinkSearcher_Text_OtherLinks] = sLinkSearcherText_OtherLinks,
+};
+
+
+static const charcode_t sPokemonType_Normal[] = {CHAR_N, CHAR_O, CHAR_R, CHAR_M, CHAR_A, CHAR_L, CHAR_EOS};
+static const charcode_t sPokemonType_Fighting[] = {CHAR_F, CHAR_I, CHAR_G, CHAR_H, CHAR_T, CHAR_I, CHAR_N, CHAR_G, CHAR_EOS};
+static const charcode_t sPokemonType_Flying[] = {CHAR_F, CHAR_L, CHAR_Y, CHAR_I, CHAR_N, CHAR_G, CHAR_EOS};
+static const charcode_t sPokemonType_Poison[] = {CHAR_P, CHAR_O, CHAR_I, CHAR_S, CHAR_O, CHAR_N, CHAR_EOS};
+static const charcode_t sPokemonType_Ground[] = {CHAR_G, CHAR_R, CHAR_O, CHAR_U, CHAR_N, CHAR_D, CHAR_EOS};
+static const charcode_t sPokemonType_Rock[] = {CHAR_R, CHAR_O, CHAR_C, CHAR_K, CHAR_EOS};
+static const charcode_t sPokemonType_Bug[] = {CHAR_B, CHAR_U, CHAR_G, CHAR_EOS};
+static const charcode_t sPokemonType_Ghost[] = {CHAR_G, CHAR_H, CHAR_O, CHAR_S, CHAR_T, CHAR_EOS};
+static const charcode_t sPokemonType_Steel[] = {CHAR_S, CHAR_T, CHAR_E, CHAR_E, CHAR_L, CHAR_EOS};
+static const charcode_t sPokemonType_Unknown[] = {CHAR_QUESTION, CHAR_QUESTION, CHAR_QUESTION, CHAR_EOS};
+static const charcode_t sPokemonType_Fire[] = {CHAR_F, CHAR_I, CHAR_R, CHAR_E, CHAR_EOS};
+static const charcode_t sPokemonType_Water[] = {CHAR_W, CHAR_A, CHAR_T, CHAR_E, CHAR_R, CHAR_EOS};
+static const charcode_t sPokemonType_Grass[] = {CHAR_G, CHAR_R, CHAR_A, CHAR_S, CHAR_S, CHAR_EOS};
+static const charcode_t sPokemonType_Electric[] = {CHAR_E, CHAR_L, CHAR_E, CHAR_C, CHAR_T, CHAR_R, CHAR_I, CHAR_C, CHAR_EOS};
+static const charcode_t sPokemonType_Psychic[] = {CHAR_P, CHAR_S, CHAR_Y, CHAR_C, CHAR_H, CHAR_I, CHAR_C, CHAR_EOS};
+static const charcode_t sPokemonType_Ice[] = {CHAR_I, CHAR_C, CHAR_E, CHAR_EOS};
+static const charcode_t sPokemonType_Dragon[] = {CHAR_D, CHAR_R, CHAR_A, CHAR_G, CHAR_O, CHAR_N, CHAR_EOS};
+static const charcode_t sPokemonType_Dark[] = {CHAR_D, CHAR_A, CHAR_R, CHAR_K, CHAR_EOS};
+
+static const charcode_t *const sPokemonTypeNames[NUM_POKEMON_TYPES] = {
+    [TYPE_NORMAL] = sPokemonType_Normal,
+    [TYPE_FIGHTING] = sPokemonType_Fighting,
+    [TYPE_FLYING] = sPokemonType_Flying,
+    [TYPE_POISON] = sPokemonType_Poison,
+    [TYPE_GROUND] = sPokemonType_Ground,
+    [TYPE_ROCK] = sPokemonType_Rock,
+    [TYPE_BUG] = sPokemonType_Bug,
+    [TYPE_GHOST] = sPokemonType_Ghost,
+    [TYPE_STEEL] = sPokemonType_Steel,
+    [TYPE_MYSTERY] = sPokemonType_Unknown,
+    [TYPE_FIRE] = sPokemonType_Fire,
+    [TYPE_WATER] = sPokemonType_Water,
+    [TYPE_GRASS] = sPokemonType_Grass,
+    [TYPE_ELECTRIC] = sPokemonType_Electric,
+    [TYPE_PSYCHIC] = sPokemonType_Psychic,
+    [TYPE_ICE] = sPokemonType_Ice,
+    [TYPE_DRAGON] = sPokemonType_Dragon,
+    [TYPE_DARK] = sPokemonType_Dark,
+};
+
+
+static const charcode_t sMoveTesterText_NotEffective[] = {
+    CHAR_N, CHAR_o, CHAR_t, CHAR_SPACE,
+    CHAR_e, CHAR_f, CHAR_f, CHAR_e, CHAR_c, CHAR_t, CHAR_i, CHAR_v, CHAR_e,
+    CHAR_EOS
+};
+
+static const charcode_t sMoveTesterText_NotVeryEffective[] = {
+    CHAR_N, CHAR_o, CHAR_t, CHAR_SPACE,
+    CHAR_v, CHAR_e, CHAR_r, CHAR_y, CHAR_SPACE,
+    CHAR_e, CHAR_f, CHAR_f, CHAR_e, CHAR_c, CHAR_t, CHAR_i, CHAR_v, CHAR_e,
+    CHAR_EOS
+};
+
+static const charcode_t sMoveTesterText_RegularlyEffective[] = {
+    CHAR_R, CHAR_e, CHAR_g, CHAR_u, CHAR_l, CHAR_a, CHAR_r, CHAR_l, CHAR_y, CHAR_SPACE,
+    CHAR_e, CHAR_f, CHAR_f, CHAR_e, CHAR_c, CHAR_t, CHAR_i, CHAR_v, CHAR_e,
+    CHAR_EOS
+};
+
+static const charcode_t sMoveTesterText_SuperEffective[] = {
+    CHAR_S, CHAR_u, CHAR_p, CHAR_e, CHAR_r, CHAR_SPACE,
+    CHAR_e, CHAR_f, CHAR_f, CHAR_e, CHAR_c, CHAR_t, CHAR_i, CHAR_v, CHAR_e,
+    CHAR_EOS
+};
+
+static const charcode_t sMoveTesterText_None[] = {
+    CHAR_N, CHAR_o, CHAR_n, CHAR_e,
+    CHAR_EOS
+};
+
+static const charcode_t *const sMoveTesterTexts[TEXT_BANK_POKETCH_MOVE_TESTER_ENTRY_COUNT] = {
+    [MoveTester_Text_NotEffective] = sMoveTesterText_NotEffective,
+    [MoveTester_Text_NotVeryEffective] = sMoveTesterText_NotVeryEffective,
+    [MoveTester_Text_NotVeryEffective2] = sMoveTesterText_NotVeryEffective,
+    [MoveTester_Text_RegularlyEffective] = sMoveTesterText_RegularlyEffective,
+    [MoveTester_Text_SuperEffective] = sMoveTesterText_SuperEffective,
+    [MoveTester_Text_SuperEffective2] = sMoveTesterText_SuperEffective,
+    [MoveTester_Text_None] = sMoveTesterText_None,
+};
+
+
+const charcode_t sObtainedPokemonText[] = {
+    CHAR_O, CHAR_B, CHAR_T, CHAR_A, CHAR_I, CHAR_N, CHAR_E, CHAR_D, CHAR_SPACE, CHAR_P, CHAR_O, CHAR_K, CHAR_e_ACUTE, CHAR_M, CHAR_O, CHAR_N, CHAR_EOS
+};
+
+const charcode_t sBerriesText[] = {CHAR_B, CHAR_E, CHAR_R, CHAR_R, CHAR_I, CHAR_E, CHAR_S, CHAR_EOS};
+
 
 String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 heapID) {
-    NARC *narc = NARC_ctor(narcID, heapID);
-
     String *string;
-    if (narc) {
-        string = MessageBank_GetNewStringFromHandle(narc, bankID, entryID, heapID);
-        NARC_dtor(narc);
+
+    if (narcID == NARC_INDEX_MSGDATA__PL_MSG && bankID == TEXT_BANK_POKETCH_BERRY_SEARCHER && entryID == 0) {
+        const u32 length = sizeof(sBerriesText) / sizeof(charcode_t);
+        string = String_Init(length, heapID);
+        String_CopyNumChars(string, sBerriesText, length);
+    } else if (narcID == NARC_INDEX_MSGDATA__PL_MSG && bankID == TEXT_BANK_POKETCH_POKEMON_HISTORY && entryID == 0) {
+        const u32 length = sizeof(sObtainedPokemonText) / sizeof(charcode_t);
+        string = String_Init(length, heapID);
+        String_CopyNumChars(string, sObtainedPokemonText, length);
     } else {
-        string = String_Init(4, heapID);
+        GF_ASSERT(FALSE);
+        string = nullptr;
     }
-
     return string;
-}
-
-String *MessageBank_GetNewStringFromHandle(NARC *narc, u32 bankID, u32 entryID, u32 heapID) {
-    MessageBank bank;
-    NARC_ReadFromMember(narc, bankID, 0, sizeof(MessageBank), &bank);
-
-    if (entryID < bank.count) {
-        MessageBankEntry entry;
-        NARC_ReadFromMember(narc, bankID, EntryOffset(entryID), sizeof(MessageBankEntry), &entry);
-        DecodeEntry(&entry, entryID, bank.seed);
-
-        String *string = String_Init(entry.length, heapID);
-        if (string) {
-            u32 size = entry.length * sizeof(charcode_t);
-            charcode_t *cstr = Heap_AllocAtEnd(heapID, size);
-
-            if (cstr) {
-                NARC_ReadFromMember(narc, bankID, entry.offset, size, cstr);
-                DecodeString(cstr, entry.length, entryID, bank.seed);
-
-                String_CopyNumChars(string, cstr, entry.length);
-
-                Heap_Free(cstr);
-            }
-        }
-
-        return string;
-    }
-
-    GF_ASSERT(FALSE);
-    return String_Init(4, heapID);
-}
-
-u32 MessageBank_EntryCount(const MessageBank *bank) {
-    return bank->count;
-}
-
-u32 MessageBank_NARCEntryCount(enum NarcID narcID, u32 bankID) {
-    MessageBank bank;
-    NARC_ReadFromMemberByIndexPair(&bank, narcID, bankID, 0, sizeof(MessageBank));
-
-    return bank.count;
 }
 
 MessageLoader *MessageLoader_Init(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID, u32 heapID) {
     MessageLoader *loader = Heap_AllocAtEnd(heapID, sizeof(MessageLoader));
 
     if (loader) {
-        if (mode == MSG_LOADER_PRELOAD_ENTIRE_BANK) {
-            loader->bank = MessageBank_Load(narcID, bankID, heapID);
-
-            if (loader->bank == NULL) {
-                Heap_Free(loader);
-                return NULL;
-            }
-        } else {
-            loader->narc = NARC_ctor(narcID, heapID);
-        }
-
-        loader->mode = mode;
         loader->narcID = narcID;
         loader->bankID = bankID;
         loader->heapID = heapID;
@@ -246,66 +213,27 @@ MessageLoader *MessageLoader_Init(enum MessageLoaderMode mode, enum NarcID narcI
 
 void MessageLoader_Free(MessageLoader *loader) {
     if (loader) {
-        switch (loader->mode) {
-            case MSG_LOADER_PRELOAD_ENTIRE_BANK:
-                MessageBank_Free(loader->bank);
-                break;
-            case MSG_LOADER_LOAD_ON_DEMAND:
-                NARC_dtor(loader->narc);
-                break;
-        }
-
         Heap_Free(loader);
     }
 }
 
+static void MessageLoader_CopyString(String *dst, const charcode_t *src) {
+    u32 length = 0;
+    while (src[length] != CHAR_EOS) {
+        length++;
+    }
+    String_CopyNumChars(dst, src, length + 1);
+}
+
 void MessageLoader_GetString(const MessageLoader *loader, u32 entryID, String *string) {
-    switch (loader->mode) {
-        case MSG_LOADER_PRELOAD_ENTIRE_BANK:
-            MessageBank_GetString(loader->bank, entryID, string);
-            break;
-        case MSG_LOADER_LOAD_ON_DEMAND:
-            MessageBank_GetStringFromHandle(loader->narc, loader->bankID, entryID, loader->heapID, string);
-            break;
+    if (loader->narcID == NARC_INDEX_MSGDATA__PL_MSG && loader->bankID == TEXT_BANK_POKEMON_TYPE_NAMES) {
+        MessageLoader_CopyString(string, sPokemonTypeNames[entryID]);
+    } else if (loader->narcID == NARC_INDEX_MSGDATA__PL_MSG && loader->bankID == TEXT_BANK_POKETCH_MOVE_TESTER) {
+        MessageLoader_CopyString(string, sMoveTesterTexts[entryID]);
+    } else if (loader->narcID == NARC_INDEX_MSGDATA__PL_MSG && loader->bankID == TEXT_BANK_POKETCH_LINK_SEARCHER) {
+        MessageLoader_CopyString(string, sLinkSearcherTexts[entryID]);
+    } else {
+        GF_ASSERT(FALSE);
+        String_Clear(string);
     }
-}
-
-String *MessageLoader_GetNewString(const MessageLoader *loader, u32 entryID) {
-    switch (loader->mode) {
-        case MSG_LOADER_PRELOAD_ENTIRE_BANK:
-            return MessageBank_GetNewString(loader->bank, entryID, loader->heapID);
-        case MSG_LOADER_LOAD_ON_DEMAND:
-            return MessageBank_GetNewStringFromHandle(loader->narc, loader->bankID, entryID, loader->heapID);
-    }
-
-    return NULL;
-}
-
-u32 MessageLoader_MessageCount(const MessageLoader *loader) {
-    switch (loader->mode) {
-        case MSG_LOADER_PRELOAD_ENTIRE_BANK:
-            return MessageBank_EntryCount(loader->bank);
-        case MSG_LOADER_LOAD_ON_DEMAND:
-            return MessageBank_NARCEntryCount(loader->narcID, loader->bankID);
-    }
-
-    return 0;
-}
-
-void MessageLoader_Get(const MessageLoader *loader, u32 entryID, charcode_t *dst) {
-    switch (loader->mode) {
-        case MSG_LOADER_PRELOAD_ENTIRE_BANK:
-            MessageBank_Get(loader->bank, entryID, dst);
-            break;
-        case MSG_LOADER_LOAD_ON_DEMAND:
-            MessageBank_GetFromNARC(loader->narcID, loader->bankID, entryID, loader->heapID, dst);
-            break;
-    }
-}
-
-void MessageLoader_GetSpeciesName(u32 species, enum HeapID heapID, charcode_t *dst) {
-    MessageLoader *loader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_SPECIES_NAME, heapID);
-
-    MessageLoader_Get(loader, species, dst);
-    MessageLoader_Free(loader);
 }

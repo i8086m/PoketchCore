@@ -27,47 +27,6 @@ typedef struct NARC {
 void NARC_ReadWholeMemberByIndexPair(void *dest, enum NarcID narcID, int memberIndex);
 
 /*
- * Creates a new buffer large enough to hold the content of the archive member, then reads its data.
- * The AllocAtEnd variant is preferred for very short-lived buffers.
- *
- * @param narcID:      Index of NARC to read
- * @param memberIndex:    Index of FAT member within the NARC
- * @param heapID:         ID of the heap to alloc from
- *
- * @returns: Pointer to the allocated buffer which contains the data that was read.
- */
-void *NARC_AllocAndReadWholeMemberByIndexPair(enum NarcID narcID, int memberIndex, enum HeapID heapID);
-
-void *NARC_AllocAtEndAndReadWholeMemberByIndexPair(enum NarcID narcID, int memberIndex, enum HeapID heapID);
-
-/*
- * Reads a portion of an archive member into an existing buffer
- *
- * @param dest:           Pointer to destination buffer, should be large enough to hold the data
- * @param narcID:      Index of NARC to read
- * @param memberIndex:    Index of FAT member within the NARC
- * @param offset:         Byte offset to start reading, relative to start of member, up to the end of member
- * @param bytesToRead:    Number of bytes to read, up to the total bytesToRead of member minus offset
- */
-void NARC_ReadFromMemberByIndexPair(void *dest, enum NarcID narcID, int memberIndex, int offset, int bytesToRead);
-
-/*
- * Creates a new buffer large enough to hold the size of the data to read, then reads the specified data slice.
- * The AllocAtEnd variant is preferred for very short-lived buffers.
- *
- * @param narcID:      Index of NARC to read
- * @param memberIndex:    Index of FAT member within the NARC
- * @param heapID:         ID of the heap to alloc from
- * @param offset:         Byte offset to start reading, relative to start of member, up to the end of member
- * @param bytesToRead:    Number of bytes to read, up to the total bytesToRead of member minus offset
- *
- * @returns: Pointer to the allocated buffer which contains the data that was read.
- */
-void *NARC_AllocAndReadFromMemberByIndexPair(enum NarcID narcID, int memberIndex, enum HeapID heapID, int offset, int bytesToRead);
-
-void *NARC_AllocAtEndAndReadFromMemberByIndexPair(enum NarcID narcID, int memberIndex, enum HeapID heapID, int offset, int bytesToRead);
-
-/*
  * Gets the size of a NARC member. Useful when managing the read buffer yourself and the NARC has variable
  * sized members.
  *
