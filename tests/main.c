@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include "rtc.h"
 #include "win_audio.h"
 #include "core/runtime.h"
 #include "core/rocket/rocket.h"
@@ -11,6 +12,24 @@
 
 static bool running = true;
 
+
+static void set_rtc() {
+    SYSTEMTIME st;
+    GetLocalTime(&st);
+
+    RTC_SetCurrentTime(
+        st.wHour,
+        st.wMinute,
+        st.wSecond
+    );
+
+    RTC_SetCurrentData(
+        st.wYear,
+        st.wMonth,
+        st.wDay,
+        (RTCWeek)st.wDayOfWeek
+    );
+}
 
 static LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
     switch (msg) {
@@ -111,7 +130,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
 
         if (!running) break;
 
-
+        set_rtc();
         RuntimeUpdate();
         WinAudio_Update();
         present_frame(hwnd);
