@@ -79,7 +79,6 @@ void RuntimeInit() {
     //Timer_Start();
 
     FieldSystem *fs = InitFieldSystem();
-    printf("FieldSystem initialized\n");
 
     printf("Starting the pocket monster watch.... No need to worry!\n");
     createPoketch(fs);

@@ -78,11 +78,10 @@ static char *Overlay_GetNameById(FSOverlayID overlay_id) {
 
 
 void Overlay_LoadByID(const FSOverlayID overlayID, u32 unused) {
-    printf("Initalizing overlay (id=%d, name=%s)\n", overlayID, Overlay_GetNameById(overlayID));
+    printf("Loading %s (id=%d)\n", Overlay_GetNameById(overlayID), overlayID);
     overlayInitalizers[overlayID]();
 }
 
 
 void Overlay_UnloadByID(const FSOverlayID overlayID) {
-    printf("Tearing down overlay (id=%d, name=%s)\n", overlayID, Overlay_GetNameById(overlayID));
 }
