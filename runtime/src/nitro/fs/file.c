@@ -5,7 +5,7 @@
 
 
 // TODO dirty
-#define BASE_ASSET_PATH "C:\\Users\\Admin\\WORKSPACE\\PoketchCore\\runtime_assets\\"
+#define BASE_ASSET_PATH "runtime_assets/"
 
 
 // Helper to extract/store FILE* safely inside the existing FSFile struct memory
