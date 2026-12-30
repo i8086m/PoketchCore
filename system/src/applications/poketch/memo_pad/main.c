@@ -88,7 +88,7 @@ static BOOL Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *b
         appData->taskFuncState = 0;
         appData->shouldExit = FALSE;
         appData->currentlyDrawing = FALSE;
-        appData->buttonManager = PoketchButtonManager_New(sHitTableMemoPad, NELEMS(sHitTableMemoPad), ButtonCallback, appData, HEAP_ID_POKETCH_APP);
+        appData->buttonManager = PoketchButtonManager_New(sHitTableMemoPad, NELEMS(sHitTableMemoPad), ButtonCallback, appData);
         appData->poketchSys = poketchSys;
 
         return TRUE;

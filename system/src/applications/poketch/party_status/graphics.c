@@ -73,8 +73,8 @@ BOOL PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *part
             graphics->itemSprites[i] = NULL;
         }
 
-        PoketchAnimation_LoadSpriteFromNARC(&graphics->monAnimData, NARC_INDEX_GRAPHIC__POKETCH, poke_icon_cell_NCER_lz, poke_icon_anim_NANR_lz, HEAP_ID_POKETCH_APP);
-        PoketchAnimation_LoadSpriteFromNARC(&graphics->itemSpriteData, NARC_INDEX_GRAPHIC__POKETCH, party_status_cell_NCER_lz, party_status_anim_NANR_lz, HEAP_ID_POKETCH_APP);
+        PoketchAnimation_LoadSpriteFromNARC(&graphics->monAnimData, NARC_INDEX_GRAPHIC__POKETCH, poke_icon_cell_NCER_lz, poke_icon_anim_NANR_lz);
+        PoketchAnimation_LoadSpriteFromNARC(&graphics->itemSpriteData, NARC_INDEX_GRAPHIC__POKETCH, party_status_cell_NCER_lz, party_status_anim_NANR_lz);
         *dest = graphics;
         return TRUE;
     }
@@ -106,7 +106,7 @@ static const PoketchTask sPartyStatusTasks[] = {
 
 void PartyStatusGraphics_StartTask(PartyStatusGraphics *appData, enum PartyStatusTask taskID)
 {
-    PoketchTask_Start(sPartyStatusTasks, taskID, appData, appData->partyData, appData->activeTaskIds, 2, HEAP_ID_POKETCH_APP);
+    PoketchTask_Start(sPartyStatusTasks, taskID, appData, appData->partyData, appData->activeTaskIds, 2);
 }
 
 BOOL PartyStatusGraphics_TaskIsNotActive(PartyStatusGraphics *appData, enum PartyStatusTask taskID)
@@ -148,7 +148,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan)
     graphics = PoketchTask_GetTaskData(taskMan);
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
 
-    bgTileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, party_status_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE, HEAP_ID_POKETCH_APP);
+    bgTileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, party_status_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
     bgTileCount /= TILE_SIZE_4BPP;
 
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, 5, 0, 0, POKETCH_WIDTH_TILES, POKETCH_HEIGHT_TILES, 0);
@@ -247,7 +247,7 @@ static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *p
 {
     PoketchAnimation_AnimationData animData;
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, party_status_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE, HEAP_ID_POKETCH_APP);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, party_status_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
 
     animData.flip = NNS_G2D_RENDERERFLIP_NONE;
     animData.oamPriority = 2;
@@ -267,7 +267,7 @@ static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *p
 
 static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData)
 {
-    NARC *narc = NARC_ctor(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON, HEAP_ID_POKETCH_APP);
+    NARC *narc = NARC_ctor(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
 
     if (narc) {
         PoketchAnimation_AnimationData animData;

@@ -1,8 +1,0 @@
-#pragma once
-
-enum HeapID {
-    HEAP_ID_SYSTEM = 0,
-    HEAP_ID_APPLICATION,
-    HEAP_ID_POKETCH_APP,
-    HEAP_ID_POKETCH_MAIN,
-};

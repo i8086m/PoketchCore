@@ -16,14 +16,13 @@ static u32 Button_OnCheckDoubleTap(PoketchButton *button, BOOL touched, BOOL tap
 static u32 Button_OnDoubleTap(PoketchButton *button, BOOL touched, BOOL tapped);
 static u32 Button_OnReset(PoketchButton *button, BOOL touched, BOOL tapped);
 
-PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTable, u32 numButtons, PoketchButtonCallback callback, void *callbackData, u32 heapID)
+PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTable, u32 numButtons, PoketchButtonCallback callback, void *callbackData)
 {
     GF_ASSERT(numButtons > 0);
 
     PoketchButtonManager *buttonManager = Heap_Alloc(sizeof(PoketchButtonManager));
 
     if (buttonManager) {
-        buttonManager->heapID = heapID;
         buttonManager->callback = callback;
         buttonManager->hitTable = hitTable;
         buttonManager->numButtons = numButtons;

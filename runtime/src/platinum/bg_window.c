@@ -34,18 +34,17 @@ static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 wi
 
 static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette);
 
-static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette, u32 heapID);
+static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette);
 
 static void CopyWindowToVramText(Window *window);
 
 static void PutWindowToTilemapText(Window *window);
 
-BgConfig *BgConfig_New(enum HeapID heapID) {
+BgConfig *BgConfig_New() {
     BgConfig *bgConfig = Heap_Alloc(sizeof(BgConfig));
 
     memset(bgConfig, 0, sizeof(BgConfig));
 
-    bgConfig->heapID = heapID;
     bgConfig->scrollScheduled = 0;
     bgConfig->bufferTransferScheduled = 0;
 
@@ -553,7 +552,7 @@ static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette) {
     }
 }
 
-static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette, u32 heapID) {
+static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette) {
     void *dest = Heap_Alloc(size * 2);
     Copy4bppTo8bpp(src, size, dest, palette);
 
@@ -617,7 +616,7 @@ void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 heig
     }
 }
 
-Window *Window_New(enum HeapID heapID, u8 numWindows) {
+Window *Window_New(u8 numWindows) {
     Window *windows = Heap_Alloc(sizeof(Window) * numWindows);
 
     for (u16 i = 0; i < numWindows; i++) {
@@ -903,7 +902,7 @@ void Window_CopyGlyph(Window *window, const u8 *glyphPixels, u16 srcWidth, u16 s
                 return;
         }
     } else {
-        u8 *convertedSrc = Convert4bppTo8bpp(glyphPixels, srcWidth * 4 * srcHeight * 8, window->palette, window->bgConfig->heapID);
+        u8 *convertedSrc = Convert4bppTo8bpp(glyphPixels, srcWidth * 4 * srcHeight * 8, window->palette);
         switch (glyphSizeParam) {
             case 0: // 1x1
                 CopyGlyph8bpp(convertedSrc, 0, 0, srcRight, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);

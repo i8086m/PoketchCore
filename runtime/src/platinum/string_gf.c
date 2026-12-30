@@ -15,7 +15,7 @@ static void String_Check(const String *string) {
     GF_ASSERT(string->integrity == STRING_MAGIC_NUMBER);
 }
 
-String *String_Init(u32 size, u32 heapID) {
+String *String_Init(u32 size) {
     String *string = Heap_Alloc(SIZEOF_STRING_HEADER + (size * sizeof(charcode_t)));
 
     if (string) {

@@ -1,6 +1,5 @@
 #pragma once
 
-#include "constants/heap.h"
 #include "constants/narc.h"
 #include "nitro/fs/file.h"
 
@@ -42,11 +41,10 @@ u32 NARC_GetMemberSizeByIndexPair(enum NarcID narcID, int memberIndex);
  * Useful to reduce overhead when reading from the same NARC multiple times.
  *
  * @param narcID:    Index of NARC to open
- * @param heapID:       ID of the heap to alloc from
  *
  * @returns: Pointer to the newly-allocated NARC
  */
-NARC *NARC_ctor(enum NarcID narcID, enum HeapID heapID);
+NARC *NARC_ctor(enum NarcID narcID);
 
 /*
  * Closes the wrapped FSFile and returns the NARC allocation to the heap from whence it came.
@@ -60,11 +58,10 @@ void NARC_dtor(NARC *narc);
  *
  * @param narc:           Pointer to the NARC
  * @param memberIndex:    Index of FAT member within the NARC
- * @param heapID:         ID of the heap to alloc from
  *
  * @returns: Pointer to the allocated buffer which contains the data that was read.
  */
-void *NARC_AllocAndReadWholeMember(NARC *narc, u32 memberIndex, enum HeapID heapID);
+void *NARC_AllocAndReadWholeMember(NARC *narc, u32 memberIndex);
 
 /*
  * Reads NARC member to preallocated buffer dest, which should be large enough to hold the data.

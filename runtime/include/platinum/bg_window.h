@@ -4,7 +4,6 @@
 #include "nitro/gx/gx.h"
 
 #include "constants/graphics.h"
-#include "constants/heap.h"
 
 
 #define TILEMAP_COPY_SRC_FLAT 0 // source dimensions are equal to dest dimensions
@@ -109,7 +108,6 @@ typedef struct Background {
 } Background;
 
 typedef struct BgConfig {
-    enum HeapID heapID;
     u16 scrollScheduled;
     u16 bufferTransferScheduled;
     Background bgs[8];
@@ -139,9 +137,7 @@ typedef struct Window {
 } Window;
 
 
-BgConfig *BgConfig_New(enum HeapID heapID);
-
-enum HeapID BgConfig_GetHeapID(BgConfig *bgConfig);
+BgConfig *BgConfig_New();
 
 void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTemplate, u8 bgType);
 
@@ -176,7 +172,7 @@ void Bitmap_FillRect4bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 heig
 
 void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 height, u8 fillVal);
 
-Window *Window_New(enum HeapID heapID, u8 numWindows);
+Window *Window_New(u8 numWindows);
 
 void Window_Init(Window *window);
 

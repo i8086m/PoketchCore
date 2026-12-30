@@ -1,6 +1,5 @@
 #pragma once
 
-#include "constants/heap.h"
 
 
 #define MAX_BERRY_PATCHES 128
@@ -52,9 +51,9 @@ typedef struct BerryGrowthData {
 
 void BerryPatches_Clear(BerryPatch *patches);
 
-void BerryPatches_Init(BerryPatch *patches, enum HeapID heapID, const u16 *initPatches, int initSize);
+void BerryPatches_Init(BerryPatch *patches, const u16 *initPatches, int initSize);
 
-BerryGrowthData *BerryGrowthData_Init(enum HeapID heapID);
+BerryGrowthData *BerryGrowthData_Init();
 
 enum BerryGrowthStage BerryPatches_GetPatchGrowthStage(const BerryPatch *patches, int patchID);
 

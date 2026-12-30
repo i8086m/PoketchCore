@@ -208,7 +208,7 @@ static BOOL Init(PoketchKitchenTimer *appData, PoketchSystem *poketchSys, BgConf
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
         appData->shouldExit = FALSE;
-        appData->buttonManager = PoketchButtonManager_New(sButtonHitboxes, NELEMS(sButtonHitboxes), ButtonCallback, appData, HEAP_ID_POKETCH_APP);
+        appData->buttonManager = PoketchButtonManager_New(sButtonHitboxes, NELEMS(sButtonHitboxes), ButtonCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
 
         PoketchButtonManager_SetRepeatTime(appData->buttonManager, BUTTON_MINUTES_TENS_UP, 4);

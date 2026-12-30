@@ -42,7 +42,6 @@ struct PoketchAnimation_AnimationManager {
     u16 numSlots;
     u16 nextUnusedSlotIdx;
     GXOamAttr *oam;
-    enum HeapID heapID;
 };
 
 static void PoketchAnimation_PopulateAnimatedSpritePtrArray(PoketchAnimation_AnimatedSpriteData **animatedSpritePtrArray, PoketchAnimation_AnimatedSpriteData *animatedSpritePool, u32 numSlots);
@@ -52,7 +51,7 @@ static void PoketchAnimation_MarkAnimatedSpriteUnused(PoketchAnimation_Animation
 static void PoketchAnimation_SortAnimIntoList(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite);
 static void PoketchAnimation_RemoveAnimatedSpriteFromList(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite);
 
-PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2dOamManagerInstance *oamMan, u32 heapID)
+PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2dOamManagerInstance *oamMan)
 {
     PoketchAnimation_AnimationManager *animMan;
     BOOL success = FALSE;
@@ -68,7 +67,6 @@ PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2d
         animMan->animatedSpritePool = NULL;
         animMan->animatedSpritePtrArray = NULL;
         animMan->oamMan = oamMan;
-        animMan->heapID = heapID;
         animMan->numSlots = NNS_G2dGetOamManagerOamCapacity(oamMan);
         animMan->oam = Heap_Alloc(sizeof(GXOamAttr) * animMan->numSlots);
 
@@ -299,11 +297,10 @@ void PoketchAnimation_SetSpriteRotation(PoketchAnimation_AnimatedSpriteData *ani
     animatedSprite->rotZ = rotation;
 }
 
-BOOL PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, u32 spriteID, u32 animID, enum HeapID heapID)
+BOOL PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, u32 spriteID, u32 animID)
 {
-    spriteData->heapID = heapID;
-    spriteData->compressedSprite = LoadCompressedMemberFromNARC(narcID, spriteID, heapID);
-    spriteData->compressedAnim = LoadCompressedMemberFromNARC(narcID, animID, heapID);
+    spriteData->compressedSprite = LoadCompressedMemberFromNARC(narcID, spriteID);
+    spriteData->compressedAnim = LoadCompressedMemberFromNARC(narcID, animID);
 
     if ((spriteData->compressedSprite != NULL) && (spriteData->compressedAnim != NULL)) {
         if (!NNS_G2dGetUnpackedCellBank(spriteData->compressedSprite, &(spriteData->cell))) {

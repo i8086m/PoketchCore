@@ -46,7 +46,7 @@ typedef struct FontAttributes {
 
 void Fonts_Init();
 
-void Font_InitManager(enum Font font, enum HeapID heapID);
+void Font_InitManager(enum Font font);
 
 const TextGlyph *Font_TryLoadGlyph(enum Font font, charcode_t c);
 

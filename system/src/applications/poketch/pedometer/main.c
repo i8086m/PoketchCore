@@ -84,7 +84,7 @@ static BOOL Init(PoketchPedometer *appData, PoketchSystem *poketchSys, BgConfig 
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
         appData->shouldExit = FALSE;
-        appData->buttonManager = PoketchButtonManager_New(buttonHitBox, NELEMS(buttonHitBox), ButtonCallback, appData, HEAP_ID_POKETCH_APP);
+        appData->buttonManager = PoketchButtonManager_New(buttonHitBox, NELEMS(buttonHitBox), ButtonCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
 
         return TRUE;

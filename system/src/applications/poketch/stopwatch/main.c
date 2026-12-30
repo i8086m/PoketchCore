@@ -384,7 +384,7 @@ static BOOL RegisterButtonCallback(PoketchStopwatch *appData)
         { .circle = { .code = TOUCHSCREEN_USE_CIRCLE, .x = 112, .y = 112, .r = 39 } },
     };
 
-    appData->buttonManager = PoketchButtonManager_New(buttonHitBox, NELEMS(buttonHitBox), ButtonChanged, appData, HEAP_ID_POKETCH_APP);
+    appData->buttonManager = PoketchButtonManager_New(buttonHitBox, NELEMS(buttonHitBox), ButtonChanged, appData);
 
     if (appData->buttonManager != NULL) {
         PoketchButtonManager_SetButtonTimer(appData->buttonManager, 0, 0, 15);

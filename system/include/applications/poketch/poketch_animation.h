@@ -3,7 +3,6 @@
 
 #include <nnsys.h>
 
-#include "constants/heap.h"
 #include "constants/narc.h"
 
 typedef struct PoketchAnimation_AnimationManager PoketchAnimation_AnimationManager;
@@ -23,10 +22,9 @@ typedef struct PoketchAnimation_SpriteData {
     void *compressedAnim;
     NNSG2dCellDataBank *cell;
     NNSG2dAnimBankData *anim;
-    enum HeapID heapID;
 } PoketchAnimation_SpriteData;
 
-PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2dOamManagerInstance *oamMan, u32 heapID);
+PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2dOamManagerInstance *oamMan);
 void PoketchAnimation_FreeAnimationManager(PoketchAnimation_AnimationManager *animMan);
 void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMan);
 PoketchAnimation_AnimatedSpriteData *PoketchAnimation_SetupNewAnimatedSprite(PoketchAnimation_AnimationManager *animMan, const PoketchAnimation_AnimationData *animData, const PoketchAnimation_SpriteData *spriteData);
@@ -42,7 +40,7 @@ void PoketchAnimation_SetCParam(PoketchAnimation_AnimatedSpriteData *animatedSpr
 void PoketchAnimation_SetSpriteCharNo(PoketchAnimation_AnimatedSpriteData *animatedSprite, u32 value);
 void PoketchAnimation_SetMosaic(PoketchAnimation_AnimatedSpriteData *animatedSprite, BOOL isMosaic);
 void PoketchAnimation_SetSpriteRotation(PoketchAnimation_AnimatedSpriteData *animatedSprite, u16 rotation);
-BOOL PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, u32 spriteID, u32 animID, enum HeapID heapID);
+BOOL PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, u32 spriteID, u32 animID);
 void PoketchAnimation_FreeSpriteData(PoketchAnimation_SpriteData *spriteData);
 
 #endif // POKEPLATINUM_POKETCH_ANIMATION_H

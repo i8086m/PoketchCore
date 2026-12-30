@@ -79,7 +79,7 @@ static BOOL Init(PoketchUnusedApp2 *appData, PoketchSystem *poketchSys, BgConfig
         appData->subState = 0;
         appData->shouldExit = FALSE;
         appData->poketchSys = poketchSys;
-        appData->buttonManager = PoketchButtonManager_New(sHitboxes, NELEMS(sHitboxes), ButtonCallback, appData, HEAP_ID_POKETCH_APP);
+        appData->buttonManager = PoketchButtonManager_New(sHitboxes, NELEMS(sHitboxes), ButtonCallback, appData);
         appData->buttonState = 0;
 
         for (int i = 0; i < NUM_BUTTONS; i++) {

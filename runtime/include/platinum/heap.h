@@ -1,6 +1,5 @@
 #pragma once
 
-#include "constants/heap.h"
 
 void *Heap_Alloc(u32 size);
 

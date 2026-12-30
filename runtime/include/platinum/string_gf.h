@@ -49,10 +49,9 @@ enum CharsetMode {
  * with an integrity-check value, and exposes its address.
  *
  * @param size The size of the new String to allocate from the heap.
- * @param heapID ID of the heap to own the new String.
  * @return Address to the new String.
  */
-String *String_Init(u32 size, u32 heapID);
+String *String_Init(u32 size);
 
 /**
  * @brief Free routine. Destroys an existing String and returns its memory

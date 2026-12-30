@@ -1,7 +1,6 @@
 #include <nitro.h>
 #include <nitro/sinit.h>
 
-#include "constants/heap.h"
 #include "generated/pokemon_types.h"
 
 #include "applications/poketch/move_tester/graphics.h"
@@ -158,7 +157,7 @@ static BOOL Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
         appData->shouldExit = FALSE;
-        appData->buttonManager = PoketchButtonManager_New(sHitTableMoveTester, NELEMS(sHitTableMoveTester), ButtonChanged, appData, HEAP_ID_POKETCH_APP);
+        appData->buttonManager = PoketchButtonManager_New(sHitTableMoveTester, NELEMS(sHitTableMoveTester), ButtonChanged, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
         appData->poketchSys = poketchSys;
 

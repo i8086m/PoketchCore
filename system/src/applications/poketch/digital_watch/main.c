@@ -100,7 +100,7 @@ static BOOL Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConf
 
         appData->minute = appData->watchData.time.minute;
         appData->hour = appData->watchData.time.hour;
-        appData->buttonManager = PoketchButtonManager_New(sButtonHitTable, NELEMS(sButtonHitTable), ToggleBacklight, appData, HEAP_ID_POKETCH_APP);
+        appData->buttonManager = PoketchButtonManager_New(sButtonHitTable, NELEMS(sButtonHitTable), ToggleBacklight, appData);
 
         if (appData->buttonManager == NULL) {
             return FALSE;

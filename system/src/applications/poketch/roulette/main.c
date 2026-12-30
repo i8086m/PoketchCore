@@ -101,7 +101,7 @@ static BOOL Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *
 
         ClearPixelArray(&appData->rouletteData);
 
-        appData->buttonManager = PoketchButtonManager_New(sButtonHitboxes, NELEMS(sButtonHitboxes), ButtonCallback, appData, HEAP_ID_POKETCH_APP);
+        appData->buttonManager = PoketchButtonManager_New(sButtonHitboxes, NELEMS(sButtonHitboxes), ButtonCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
         appData->poketchSys = poketchSys;
 

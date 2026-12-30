@@ -3,7 +3,6 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "constants/heap.h"
 #include "constants/narc.h"
 
 #include "charcode.h"
@@ -52,9 +51,9 @@ void Fonts_Init() {
     Text_SetFontAttributesPtr(sFontAttributes);
 }
 
-void Font_InitManager(enum Font font, enum HeapID heapID) {
+void Font_InitManager(enum Font font) {
     sFontWork->fontManagers[font] = FontManager_New(NARC_INDEX_GRAPHIC__PL_FONT, sFontArchiveData[font].arcFileIdx, GLYPH_ACCESS_MODE_LAZY,
-                                                    sFontArchiveData[font].isMonospace, heapID);
+                                                    sFontArchiveData[font].isMonospace);
 }
 
 void Font_Free(enum Font font) {

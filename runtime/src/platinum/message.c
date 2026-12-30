@@ -181,16 +181,16 @@ const charcode_t sObtainedPokemonText[] = {
 const charcode_t sBerriesText[] = {CHAR_B, CHAR_E, CHAR_R, CHAR_R, CHAR_I, CHAR_E, CHAR_S, CHAR_EOS};
 
 
-String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID, u32 heapID) {
+String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID) {
     String *string;
 
     if (narcID == NARC_INDEX_MSGDATA__PL_MSG && bankID == TEXT_BANK_POKETCH_BERRY_SEARCHER && entryID == 0) {
         const u32 length = sizeof(sBerriesText) / sizeof(charcode_t);
-        string = String_Init(length, heapID);
+        string = String_Init(length);
         String_CopyNumChars(string, sBerriesText, length);
     } else if (narcID == NARC_INDEX_MSGDATA__PL_MSG && bankID == TEXT_BANK_POKETCH_POKEMON_HISTORY && entryID == 0) {
         const u32 length = sizeof(sObtainedPokemonText) / sizeof(charcode_t);
-        string = String_Init(length, heapID);
+        string = String_Init(length);
         String_CopyNumChars(string, sObtainedPokemonText, length);
     } else {
         GF_ASSERT(FALSE);
@@ -199,13 +199,12 @@ String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 ent
     return string;
 }
 
-MessageLoader *MessageLoader_Init(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID, u32 heapID) {
+MessageLoader *MessageLoader_Init(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID) {
     MessageLoader *loader = Heap_Alloc(sizeof(MessageLoader));
 
     if (loader) {
         loader->narcID = narcID;
         loader->bankID = bankID;
-        loader->heapID = heapID;
     }
 
     return loader;

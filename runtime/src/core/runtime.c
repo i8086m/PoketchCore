@@ -72,10 +72,10 @@ void RuntimeInit() {
     PoketchScreenOam_Init(0, 128, 0, 32);
 
     Fonts_Init();
-    Font_InitManager(FONT_SYSTEM, HEAP_ID_APPLICATION);
-    Font_InitManager(FONT_MESSAGE, HEAP_ID_APPLICATION);
-    Font_InitManager(FONT_SUBSCREEN, HEAP_ID_APPLICATION);
-    Font_InitManager(FONT_UNOWN, HEAP_ID_APPLICATION);
+    Font_InitManager(FONT_SYSTEM);
+    Font_InitManager(FONT_MESSAGE);
+    Font_InitManager(FONT_SUBSCREEN);
+    Font_InitManager(FONT_UNOWN);
 
     Timer_Init();
 

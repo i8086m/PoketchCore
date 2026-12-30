@@ -11,15 +11,15 @@
 #include "render_text.h"
 #include "text.h"
 
-static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, u32 arcFileIdx, BOOL isMonospace, enum HeapID heapID);
+static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, u32 arcFileIdx, BOOL isMonospace);
 
 static void FontManager_FreeWidthsAndNARC(FontManager *fontManager);
 
-static void FontManager_LoadGlyphs(FontManager *fontManager, enum GlyphAccessMode glyphAccessMode, enum HeapID heapID);
+static void FontManager_LoadGlyphs(FontManager *fontManager, enum GlyphAccessMode glyphAccessMode);
 
-static void FontManager_LoadGlyphImmediate(FontManager *fontManager, u32 heapID);
+static void FontManager_LoadGlyphImmediate(FontManager *fontManager);
 
-static void FontManager_LoadGlyphLazy(FontManager *fontManager, u32 heapID);
+static void FontManager_LoadGlyphLazy(FontManager *fontManager);
 
 static void FontManager_FreeGlyphs(FontManager *fontManager);
 
@@ -37,7 +37,7 @@ static u8 GlyphWidthFunc_FixedWidth(const FontManager *fontManager, u32 glyphIdx
 
 static const u8 sGlyphShapes[][2] = {{GLYPH_SHAPE_8x8, GLYPH_SHAPE_8x16,}, {GLYPH_SHAPE_16x8, GLYPH_SHAPE_16x16,},};
 
-static void (*const sLoadGlyphFuncs[])(FontManager *fontManager, u32 heapID) = {
+static void (*const sLoadGlyphFuncs[])(FontManager *fontManager) = {
     [GLYPH_ACCESS_MODE_IMMEDIATE] = FontManager_LoadGlyphImmediate, [GLYPH_ACCESS_MODE_LAZY] = FontManager_LoadGlyphLazy,
 };
 
@@ -45,12 +45,12 @@ static void (*const sFreeGlyphFuncs[])(FontManager *fontManager) = {
     [GLYPH_ACCESS_MODE_IMMEDIATE] = FontManager_FreeGlyphImmediate, [GLYPH_ACCESS_MODE_LAZY] = FontManager_FreeGlyphLazy
 };
 
-FontManager *FontManager_New(enum NarcID narcID, u32 arcFileIdx, enum GlyphAccessMode glyphAccessMode, BOOL isMonospace, enum HeapID heapID) {
+FontManager *FontManager_New(enum NarcID narcID, u32 arcFileIdx, enum GlyphAccessMode glyphAccessMode, BOOL isMonospace) {
     FontManager *fontManager = Heap_Alloc(sizeof(FontManager));
 
     if (fontManager) {
-        FontManager_Init(fontManager, narcID, arcFileIdx, isMonospace, heapID);
-        FontManager_LoadGlyphs(fontManager, glyphAccessMode, heapID);
+        FontManager_Init(fontManager, narcID, arcFileIdx, isMonospace);
+        FontManager_LoadGlyphs(fontManager, glyphAccessMode);
     }
 
     return fontManager;
@@ -62,15 +62,15 @@ void FontManager_Delete(FontManager *fontManager) {
     Heap_Free(fontManager);
 }
 
-void FontManager_SwitchGlyphAccessMode(FontManager *fontManager, enum GlyphAccessMode glyphAccessMode, enum HeapID heapID) {
+void FontManager_SwitchGlyphAccessMode(FontManager *fontManager, enum GlyphAccessMode glyphAccessMode) {
     if (fontManager->glyphAccessMode != glyphAccessMode) {
         FontManager_FreeGlyphs(fontManager);
-        FontManager_LoadGlyphs(fontManager, glyphAccessMode, heapID);
+        FontManager_LoadGlyphs(fontManager, glyphAccessMode);
     }
 }
 
-static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, u32 arcFileIdx, BOOL isMonospace, enum HeapID heapID) {
-    fontManager->narc = NARC_ctor(narcID, heapID);
+static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, u32 arcFileIdx, BOOL isMonospace) {
+    fontManager->narc = NARC_ctor(narcID);
 
     if (!fontManager->narc) {
         return;
@@ -110,12 +110,12 @@ static void FontManager_FreeWidthsAndNARC(FontManager *fontManager) {
     }
 }
 
-static void FontManager_LoadGlyphs(FontManager *fontManager, enum GlyphAccessMode glyphAccessMode, enum HeapID heapID) {
+static void FontManager_LoadGlyphs(FontManager *fontManager, enum GlyphAccessMode glyphAccessMode) {
     fontManager->glyphAccessMode = glyphAccessMode;
-    sLoadGlyphFuncs[glyphAccessMode](fontManager, heapID);
+    sLoadGlyphFuncs[glyphAccessMode](fontManager);
 }
 
-static void FontManager_LoadGlyphImmediate(FontManager *fontManager, u32 heapID) {
+static void FontManager_LoadGlyphImmediate(FontManager *fontManager) {
     u32 size = fontManager->glyphSize * fontManager->header.numGlyphs;
 
     fontManager->narcBuf = Heap_Alloc(size);
@@ -124,7 +124,7 @@ static void FontManager_LoadGlyphImmediate(FontManager *fontManager, u32 heapID)
     NARC_ReadFromMember(fontManager->narc, fontManager->arcFileIdx, fontManager->header.size, size, fontManager->narcBuf);
 }
 
-static void FontManager_LoadGlyphLazy(FontManager *fontManager, u32 heapID) {
+static void FontManager_LoadGlyphLazy(FontManager *fontManager) {
     fontManager->glyphBitmapFunc = DecompressGlyph_FromNARC;
 }
 

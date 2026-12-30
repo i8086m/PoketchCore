@@ -12,7 +12,7 @@ static FieldSystem *sFieldSystem;
 
 
 FieldSystem *InitFieldSystem() {
-    BgConfig *bgConfig = BgConfig_New(HEAP_ID_APPLICATION);
+    BgConfig *bgConfig = BgConfig_New();
 
     Location *location = Heap_Alloc(sizeof(Location));
     location->mapHeaderID = 0;

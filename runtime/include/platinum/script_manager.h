@@ -2,7 +2,6 @@
 
 
 #include "field/field_system_decl.h"
-#include "constants/heap.h"
 
 typedef struct HiddenItemTilePosition {
     u16 screenTileX;
@@ -11,4 +10,4 @@ typedef struct HiddenItemTilePosition {
 } HiddenItemTilePosition;
 
 
-HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems(FieldSystem *fieldSystem, enum HeapID heapID);
+HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems(FieldSystem *fieldSystem);

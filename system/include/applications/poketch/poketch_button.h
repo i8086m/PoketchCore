@@ -1,7 +1,6 @@
 #ifndef POKEPLATINUM_POKETCH_BUTTON_H
 #define POKEPLATINUM_POKETCH_BUTTON_H
 
-#include "constants/heap.h"
 
 #include "touch_screen.h"
 
@@ -51,13 +50,12 @@ typedef struct PoketchButton {
 typedef struct PoketchButtonManager {
     const TouchScreenHitTable *hitTable;
     PoketchButtonCallback callback;
-    enum HeapID heapID;
     u32 numButtons;
     void *buttonCallbackData;
     PoketchButton *buttons;
 } PoketchButtonManager;
 
-PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTable, u32 numButtons, PoketchButtonCallback callback, void *callbackData, u32 heapID);
+PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTable, u32 numButtons, PoketchButtonCallback callback, void *callbackData);
 void PoketchButtonManager_Free(PoketchButtonManager *buttonManager);
 void PoketchButtonManager_Update(PoketchButtonManager *buttonManager);
 void PoketchButtonManager_SetButtonTimer(PoketchButtonManager *buttonManager, u32 buttonIndex, u32 timerIndex, u16 time);
