@@ -199,7 +199,7 @@ String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 ent
     return string;
 }
 
-MessageLoader *MessageLoader_Init(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID) {
+MessageLoader *MessageLoader_Init(enum NarcID narcID, u32 bankID) {
     MessageLoader *loader = Heap_Alloc(sizeof(MessageLoader));
 
     if (loader) {

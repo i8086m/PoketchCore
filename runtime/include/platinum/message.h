@@ -11,9 +11,7 @@ typedef struct MessageLoader {
     u16 bankID;
 } MessageLoader;
 
-enum MessageLoaderMode {
-    MSG_LOADER_LOAD_ON_DEMAND,
-};
+
 
 /**
  * @brief Load a message bank from an archive, then load an entry from that bank
@@ -30,12 +28,11 @@ String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 ent
  * @brief Initialize a new MessageLoader struct targeting a given archive and
  * message bank.
  *
- * @param mode      The load-mode; controls whether to load the entire bank at init or retrieve each message as needed.
  * @param narcID    Archive from which to load any banks.
  * @param bankID    Index of the bank we are targeting.
  * @return Initialized MessageLoader struct.
  */
-MessageLoader *MessageLoader_Init(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID);
+MessageLoader *MessageLoader_Init(enum NarcID narcID, u32 bankID);
 
 /**
  * @brief Free a MessageLoader struct back to its owning heap.
