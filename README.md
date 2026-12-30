@@ -10,7 +10,7 @@
 - `./system` - source code of Pokétch System, taken from [pret/pokeplatinum](https://github.com/pret/pokeplatinum/tree/main) decompilation project
 - `./runtime/platinum` - provides core and game features required to run the System
 - `./runtime/nitro` - provides DS-specific hardware features required to run the System
-- `./runtime/core` - main runtime, featuring a lightweight renderer and a sound effect engine
+- `./runtime/core` - main runtime, featuring a lightweight software renderer and a sound engine
 - `./tests` - test application targeting windows
 
 ## What's working?
@@ -28,6 +28,7 @@
 - Possibly has some memory leaks
 - Some features are still partially stubbed
 - Public API for providing mock game data is TBD
+- Asset loading still relies on legacy nitro code and packaging
 - Asset loading is only working on 32-bit builds
 - BG renderer is missing mosaic support (though it's barely used anyway)
 - Not yet tested on platforms other than Windows
@@ -40,7 +41,7 @@ At this moment only 32-bit MinGW Windows builds are supported.
 
 ## Q/A
 
-- **Q: Is the Pokétch System vanilla?** A: Mostly! Commit `74bcfff` runs an almost completely unmodified copy of `./system` from `pret/pokeplatinum`, with one exception: `d4b3b5b`, that fixes a Use-After-Free error present in all apps. After this commit I will start editing the `./system`, mostly for code cleanup and refactoring, but nothing too serious.
+- **Q: Is the Pokétch System vanilla?** A: Mostly yes! As a proof-of-concept, I've kept the `./system` completely untouched (aside from a small UAF fix in `d4b3b5b`) until commit `74bcfff`, which produces a mostly feature-complete windows build. After that commit I started editing the `./system` too, mostly for code cleanup and refactoring, but there were no serious feature-breaking changes.
 
 
 ## Thanks to
