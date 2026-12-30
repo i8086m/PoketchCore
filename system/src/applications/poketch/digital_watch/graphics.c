@@ -168,10 +168,9 @@ static void Task_FreeGraphics(SysTask *sysTask, void *taskMan)
 
 static void DrawClockDigits(PoketchDigitalWatchGraphics *graphics)
 {
-    CP_SetDiv32_32(graphics->watchData->time.hour, POKETCH_NUM_CLOCK_DIGITS);
 
-    u32 tensDigitOffset = CP_GetDivResult32();
-    u32 onesDigitOffset = CP_GetDivRemainder32();
+    u32 tensDigitOffset = (graphics->watchData->time.hour / POKETCH_NUM_CLOCK_DIGITS);
+    u32 onesDigitOffset = (graphics->watchData->time.hour % POKETCH_NUM_CLOCK_DIGITS);
 
     Bg_CopyToTilemapRect(graphics->bgConfig,
         BG_LAYER_SUB_2,
@@ -196,10 +195,9 @@ static void DrawClockDigits(PoketchDigitalWatchGraphics *graphics)
         POKETCH_CLOCK_DIGIT_WIDTH * POKETCH_NUM_CLOCK_DIGITS,
         POKETCH_CLOCK_DIGIT_HEIGHT);
 
-    CP_SetDiv32_32(graphics->watchData->time.minute, POKETCH_NUM_CLOCK_DIGITS);
 
-    tensDigitOffset = CP_GetDivResult32();
-    onesDigitOffset = CP_GetDivRemainder32();
+    tensDigitOffset = (graphics->watchData->time.minute / POKETCH_NUM_CLOCK_DIGITS);
+    onesDigitOffset = (graphics->watchData->time.minute % POKETCH_NUM_CLOCK_DIGITS);
 
     Bg_CopyToTilemapRect(graphics->bgConfig,
         BG_LAYER_SUB_2,

@@ -164,7 +164,6 @@ static void UpdateClockHandSprites(AnalogWatchGraphics *graphics)
 {
     u32 animIdx;
 
-    CP_SetDiv32_32(graphics->watchData->time.hour, 10);
 
     // Hour hand - index changes every 2 minutes, 360 possible positions
     animIdx = 60 + ((graphics->watchData->time.hour % 12) * 30) + (graphics->watchData->time.minute / 2);

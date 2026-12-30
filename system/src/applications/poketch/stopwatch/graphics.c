@@ -117,34 +117,30 @@ static void UpdateTimerDigits(PoketchStopwatchGraphics *graphics)
 {
     u32 tens_digit, ones_digit;
 
-    CP_SetDiv32_32(graphics->timerState->hours, 10);
 
-    tens_digit = CP_GetDivResult32();
-    ones_digit = CP_GetDivRemainder32();
+    tens_digit = (graphics->timerState->hours / 10);
+    ones_digit = (graphics->timerState->hours % 10);
 
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[HOURS_TENS_DIGIT], tens_digit);
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[HOURS_ONES_DIGIT], ones_digit);
 
-    CP_SetDiv32_32(graphics->timerState->minutes, 10);
 
-    tens_digit = CP_GetDivResult32();
-    ones_digit = CP_GetDivRemainder32();
+    tens_digit = (graphics->timerState->minutes / 10);
+    ones_digit = (graphics->timerState->minutes % 10);
 
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[MINUTES_TENS_DIGIT], tens_digit);
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[MINUTES_ONES_DIGIT], ones_digit);
 
-    CP_SetDiv32_32(graphics->timerState->seconds, 10);
 
-    tens_digit = CP_GetDivResult32();
-    ones_digit = CP_GetDivRemainder32();
+    tens_digit = (graphics->timerState->seconds / 10);
+    ones_digit = (graphics->timerState->seconds % 10);
 
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[SECONDS_TENS_DIGIT], tens_digit);
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[SECONDS_ONES_DIGIT], ones_digit);
 
-    CP_SetDiv32_32(graphics->timerState->subseconds, 10);
 
-    tens_digit = CP_GetDivResult32();
-    ones_digit = CP_GetDivRemainder32();
+    tens_digit = (graphics->timerState->subseconds / 10);
+    ones_digit = (graphics->timerState->subseconds % 10);
 
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[SUBSECONDS_TENS_DIGIT], tens_digit);
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[SUBSECONDS_ONES_DIGIT], ones_digit);

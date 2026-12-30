@@ -632,10 +632,9 @@ static void PoketchGraphics_SetAppCounterDigits(PoketchGraphics_AppCounterAnimat
     if (appCounterAnim->animationLoaded) {
         u32 tensDigit, onesDigit;
 
-        CP_SetDiv32_32(constTaskData->lastAppID + 1, 10);
 
-        tensDigit = CP_GetDivResult32();
-        onesDigit = CP_GetDivRemainder32();
+        tensDigit = (constTaskData->lastAppID + 1) / 10;
+        onesDigit = (constTaskData->lastAppID + 1) % 10;
 
         PoketchAnimation_UpdateAnimationIdx(appCounterAnim->animatedDigits[TENS_DIGIT_IDX], tensDigit);
         PoketchAnimation_UpdateAnimationIdx(appCounterAnim->animatedDigits[ONES_DIGIT_IDX], onesDigit);

@@ -205,10 +205,11 @@ static void UpdateDigitSprites(PedometerGraphics *graphics, const PedometerData 
     u32 divisor = 10000;
 
     for (i = 0; i < NUM_DIGITS; i++) {
-        CP_SetDiv32_32(pedometerValue, divisor);
-        pedometerValue = CP_GetDivResult32();
+        const u32 numer1 = pedometerValue;
+        const u32 denom1 = divisor;
+        pedometerValue = (numer1 / denom1);
         PoketchAnimation_UpdateAnimationIdx(graphics->digitsAnimation[i], pedometerValue);
-        pedometerValue = CP_GetDivRemainder32();
+        pedometerValue = (numer1 % denom1);
         divisor /= 10;
     }
 }

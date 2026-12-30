@@ -679,18 +679,15 @@ static void ResetTimer(PoketchKitchenTimer *appData)
 
 static void UpdateDisplayDigits(PoketchKitchenTimer *appData, u64 totalSeconds)
 {
-    CP_SetDiv64_32(totalSeconds, 60);
 
-    u32 minutes = CP_GetDivResult64();
-    u32 remainingSeconds = CP_GetDivRemainder64();
+    u32 minutes = (totalSeconds / 60);
+    u32 remainingSeconds = (totalSeconds % 60);
 
-    CP_SetDiv32_32(minutes, 10);
 
-    appData->timer.display.minutesTensDigit = CP_GetDivResult32();
-    appData->timer.display.minutesOnesDigit = CP_GetDivRemainder32();
+    appData->timer.display.minutesTensDigit = (minutes / 10);
+    appData->timer.display.minutesOnesDigit = (minutes % 10);
 
-    CP_SetDiv32_32(remainingSeconds, 10);
 
-    appData->timer.display.secondsTensDigit = CP_GetDivResult32();
-    appData->timer.display.secondsOnesDigit = CP_GetDivRemainder32();
+    appData->timer.display.secondsTensDigit = (remainingSeconds / 10);
+    appData->timer.display.secondsOnesDigit = (remainingSeconds % 10);
 }

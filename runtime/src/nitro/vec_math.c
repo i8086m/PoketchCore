@@ -90,56 +90,6 @@ void VEC_Normalize(const Vec3f *pSrc, Vec3f *pDst) {
 }
 
 
-// Quasi DS coprocessor divider state
-static s64 g_cp_div_quot = 0;
-static s64 g_cp_div_rem = 0;
-
-void CP_SetDiv32_32(const u32 numer, const u32 denom) {
-    if (denom == 0) {
-        g_cp_div_quot = 0;
-        g_cp_div_rem = 0;
-        return;
-    }
-    g_cp_div_quot = (s64) ((s32) numer / (s32) denom);
-    g_cp_div_rem = (s64) ((s32) numer % (s32) denom);
-}
-
-void CP_SetDiv64_32(const u64 numer, const u32 denom) {
-    if (denom == 0) {
-        g_cp_div_quot = 0;
-        g_cp_div_rem = 0;
-        return;
-    }
-    g_cp_div_quot = (s64) numer / (s64) denom;
-    g_cp_div_rem = (s64) numer % (s64) denom;
-}
-
-void CP_SetDiv64_64(const u64 numer, const u64 denom) {
-    if (denom == 0) {
-        g_cp_div_quot = 0;
-        g_cp_div_rem = 0;
-        return;
-    }
-    g_cp_div_quot = (s64) (numer / denom);
-    g_cp_div_rem = (s64) (numer % denom);
-}
-
-s64 CP_GetDivResult64() {
-    return g_cp_div_quot;
-}
-
-s32 CP_GetDivResult32() {
-    return (s32) g_cp_div_quot;
-}
-
-s64 CP_GetDivRemainder64() {
-    return g_cp_div_rem;
-}
-
-s32 CP_GetDivRemainder32() {
-    return (s32) g_cp_div_rem;
-}
-
 void MTX_Identity22(Mtx22 *pDst) {
     if (pDst == nullptr) return;
 

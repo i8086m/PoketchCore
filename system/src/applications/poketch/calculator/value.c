@@ -145,14 +145,15 @@ void CalculatorValue_Divide(const CalculatorValue *value1, const CalculatorValue
     value1 = &dividend;
     value2 = &divisor;
 
-    CP_SetDiv64_64(dividend.significand, divisor.significand);
+    const u64 numer1 = dividend.significand;
+    const u64 denom1 = divisor.significand;
 
-    result->significand = CP_GetDivResult64();
+    result->significand = (numer1 / denom1);
     result->decimalPlaces = 0;
 
     resultLength = GetLengthLeftOfDecimal(result);
 
-    remainder = CP_GetDivRemainder64();
+    remainder = (numer1 % denom1);
     while (remainder) {
         if (resultLength + 1 + result->decimalPlaces >= result->maxDigits) {
             break;
@@ -160,13 +161,14 @@ void CalculatorValue_Divide(const CalculatorValue *value1, const CalculatorValue
 
         remainder *= 10;
 
-        CP_SetDiv64_64(remainder, divisor.significand);
+        const u64 numer2 = remainder;
+        const u64 denom2 = divisor.significand;
 
         result->significand *= 10;
-        result->significand += CP_GetDivResult64();
+        result->significand += (numer2 / denom2);
         result->decimalPlaces++;
 
-        remainder = CP_GetDivRemainder64();
+        remainder = (numer2 % denom2);
     }
 
     result->isNegative = value1->isNegative ^ value2->isNegative;
@@ -302,9 +304,10 @@ BOOL CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, u16 *displa
         s32 integerDigits = numLeadingZeros * -1;
 
         for (numLeadingZeros = 0; numLeadingZeros < integerDigits; numLeadingZeros++) {
-            CP_SetDiv64_64(significand, powersOfTen[numDigits - 1 - numLeadingZeros]);
-            *displayIdx++ = 0 + CP_GetDivResult32();
-            significand = CP_GetDivRemainder64();
+            const u64 numer3 = significand;
+            const u64 denom3 = powersOfTen[numDigits - 1 - numLeadingZeros];
+            *displayIdx++ = 0 + (numer3 / denom3);
+            significand = (numer3 % denom3);
         }
 
         if (value->decimalPlaces) {
@@ -316,9 +319,10 @@ BOOL CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, u16 *displa
         s32 fractionalDigits = totalSymbols - (displayIdx - displaySymbols);
 
         for (numLeadingZeros = 0; numLeadingZeros < fractionalDigits; numLeadingZeros++) {
-            CP_SetDiv64_64(significand, powersOfTen[fractionalDigits - 1 - numLeadingZeros]);
-            *displayIdx++ = 0 + CP_GetDivResult32();
-            significand = CP_GetDivRemainder64();
+            const u64 numer4 = significand;
+            const u64 denom4 = powersOfTen[fractionalDigits - 1 - numLeadingZeros];
+            *displayIdx++ = 0 + (numer4 / denom4);
+            significand = (numer4 % denom4);
         }
     }
 
@@ -381,12 +385,8 @@ static void Simplify(CalculatorValue *value)
 
     // Remove trailing zeroes after decimal point
     if (value->decimalPlaces) {
-        CP_SetDiv64_32(value->significand, 10);
-
-        while (CP_GetDivRemainder64() == 0) {
-            value->significand = CP_GetDivResult64();
-            CP_SetDiv64_32(value->significand, 10);
-
+        while (value->significand % 10 == 0) {
+            value->significand /= 10;
             if (--value->decimalPlaces == 0) {
                 break;
             }
@@ -403,8 +403,7 @@ static void Simplify(CalculatorValue *value)
             u32 extraLength = length - value->maxDigits;
 
             if (extraLength <= value->decimalPlaces) {
-                CP_SetDiv64_32(value->significand, powersOfTen[extraLength]);
-                value->significand = CP_GetDivResult64();
+                value->significand = (value->significand / powersOfTen[extraLength]);
                 value->decimalPlaces -= extraLength;
             }
         }

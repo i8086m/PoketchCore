@@ -222,15 +222,13 @@ static void UnloadSprites(AlarmClockGraphics *graphics)
 
 static void UpdateDigits(AlarmClockGraphics *graphics, u32 hour, u32 minute)
 {
-    CP_SetDiv32_32(hour, 10);
 
-    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HOUR_TENS_DIGIT], CP_GetDivResult32());
-    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HOUR_ONES_DIGIT], CP_GetDivRemainder32());
+    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HOUR_TENS_DIGIT], (hour / 10));
+    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HOUR_ONES_DIGIT], (hour % 10));
 
-    CP_SetDiv32_32(minute, 10);
 
-    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_MINUTE_TENS_DIGIT], CP_GetDivResult32());
-    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_MINUTE_ONES_DIGIT], CP_GetDivRemainder32());
+    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_MINUTE_TENS_DIGIT], (minute / 10));
+    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_MINUTE_ONES_DIGIT], (minute % 10));
 }
 
 static const PoketchTask sAlarmClockTasks[] = {

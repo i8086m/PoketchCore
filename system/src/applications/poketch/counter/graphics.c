@@ -206,10 +206,11 @@ static void UpdateDigitSprites(CounterGraphics *graphics, const CounterData *cou
     u32 divisor = 1000;
 
     for (i = 0; i < NUM_DIGITS; i++) {
-        CP_SetDiv32_32(counterValue, divisor);
-        counterValue = CP_GetDivResult32();
+        const u32 numer1 = counterValue;
+        const u32 denom1 = divisor;
+        counterValue = (numer1 / denom1);
         PoketchAnimation_UpdateAnimationIdx(graphics->digitsAnimation[i], counterValue);
-        counterValue = CP_GetDivRemainder32();
+        counterValue = (numer1 % denom1);
         divisor /= 10;
     }
 }

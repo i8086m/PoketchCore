@@ -49,17 +49,3 @@ float VEC_DotProduct(const Vec3f *a, const Vec3f *b);
 float VEC_Mag(const Vec3f *v);
 
 void VEC_Normalize(const Vec3f *pSrc, Vec3f *pDst);
-
-void CP_SetDiv32_32(u32 numer, u32 denom);
-
-void CP_SetDiv64_32(u64 numer, u32 denom);
-
-void CP_SetDiv64_64(u64 numer, u64 denom);
-
-s64 CP_GetDivResult64();
-
-s32 CP_GetDivResult32();
-
-s64 CP_GetDivRemainder64();
-
-s32 CP_GetDivRemainder32();

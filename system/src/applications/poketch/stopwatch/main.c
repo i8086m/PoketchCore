@@ -443,27 +443,28 @@ static void CalcTimerValues(PoketchStopwatch *appData, TimerState *timerState)
 
         elapsedTime = Timer_GetCurrentTimestamp() - appData->startTimestamp;
 
-        CP_SetDiv64_32(Timer_TicksToMilliSeconds(elapsedTime), 1000);
+        const u64 numer1 = Timer_TicksToMilliSeconds(elapsedTime);
+        const u64 denom1 = 1000;
 
-        remainingTime = CP_GetDivResult64();
-        milliseconds = CP_GetDivRemainder64();
+        remainingTime = (numer1 / denom1);
+        milliseconds = (numer1 % denom1);
 
-        CP_SetDiv64_32(milliseconds, 10);
-        timerState->subseconds = CP_GetDivResult32();
+        timerState->subseconds = (milliseconds / 10);
 
-        CP_SetDiv64_32(remainingTime, 60);
+        const u64 numer3 = remainingTime;
+        const u64 denom3 = 60;
 
-        remainingTime = CP_GetDivResult64();
-        timerState->seconds = CP_GetDivRemainder32();
+        remainingTime = (numer3 / denom3);
+        timerState->seconds = (numer3 % denom3);
 
-        CP_SetDiv64_32(remainingTime, 60);
+        const u64 numer4 = remainingTime;
+        const u64 denom4 = 60;
 
-        remainingTime = CP_GetDivResult64();
-        timerState->minutes = CP_GetDivRemainder32();
+        remainingTime = (numer4 / denom4);
+        timerState->minutes = (numer4 % denom4);
 
         if (remainingTime >= 24) {
-            CP_SetDiv64_32(remainingTime, 24);
-            remainingTime = CP_GetDivRemainder32();
+            remainingTime = (remainingTime % 24);
         }
 
         timerState->hours = remainingTime;

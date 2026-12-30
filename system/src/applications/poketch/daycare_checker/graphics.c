@@ -407,12 +407,14 @@ static void SetLevelSprites(PoketchAnimation_AnimatedSpriteData **digitSprites, 
         level = MAX_POKEMON_LEVEL;
     }
 
-    CP_SetDiv32_32(level, 100);
-    digits[0] = CP_GetDivResult32();
+    const u32 numer1 = level;
+    const u32 denom1 = 100;
+    digits[0] = (numer1 / denom1);
 
-    CP_SetDiv32_32(CP_GetDivRemainder32(), 10);
-    digits[1] = CP_GetDivResult32();
-    digits[2] = CP_GetDivRemainder32();
+    const u32 numer2 = (numer1 % denom1);
+    const u32 denom2 = 10;
+    digits[1] = (numer2 / denom2);
+    digits[2] = (numer2 % denom2);
 
     for (int index = 0; index < 3; index++) {
         PoketchAnimation_UpdateAnimationIdx(digitSprites[index], digits[index]);
