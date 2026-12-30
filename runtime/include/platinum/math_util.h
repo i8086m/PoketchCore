@@ -1,6 +1,6 @@
 #pragma once
 
-#include <nitro/fx.h>
+#include <nitro/vec_math.h>
 
 
 enum AffineTransformationMatrixMode {
@@ -10,8 +10,8 @@ enum AffineTransformationMatrixMode {
 };
 
 typedef struct Vec2F32 {
-    f32 x;
-    f32 y;
+    float x;
+    float y;
 } Vec2F32;
 
 typedef struct Point2D {
@@ -34,12 +34,8 @@ float CalcCosineDegrees_Wraparound(u16 degrees);
 
 u16 CalcAngleRotationIdx(u16 degrees);
 
-float CalcSineDegrees_FX32(float degrees);
-
-float CalcCosineDegrees_FX32(float degrees);
-
 void MTRNG_SetSeed(u32 seed);
 
 u32 MTRNG_Next();
 
-void CreateAffineTransformationMatrix(MtxFx22 *matrix, u16 degrees, float xScale, float yScale, u8 mode);
+void CreateAffineTransformationMatrix(Mtx22 *matrix, u16 degrees, float xScale, float yScale, u8 mode);

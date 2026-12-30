@@ -2,7 +2,7 @@
 #define POKEPLATINUM_POKETCH_ANIMATION_H
 
 
-#include "fx.h"
+#include "vec_math.h"
 #include "narc.h"
 #include "g2d/g2d_Data.h"
 #include "g2d/g2d_OAM.h"
@@ -11,7 +11,7 @@ typedef struct PoketchAnimation_AnimationManager PoketchAnimation_AnimationManag
 typedef struct PoketchAnimation_AnimatedSpriteData PoketchAnimation_AnimatedSpriteData;
 
 typedef struct PoketchAnimation_AnimationData {
-    NNSG2dFVec2 translation;
+    Vec2f translation;
     u16 animIdx;
     u8 flip;
     u8 oamPriority;

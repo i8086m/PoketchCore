@@ -47,9 +47,9 @@ typedef struct FriendshipCheckerData {
 typedef struct PokemonGraphic {
     PoketchAnimation_AnimatedSpriteData *iconSprite;
     PoketchAnimation_AnimatedSpriteData *actionSprite;
-    VecFx32 velocity;
-    VecFx32 position;
-    VecFx32 iconOffset;
+    Vec3f velocity;
+    Vec3f position;
+    Vec3f iconOffset;
     u8 action;
     u8 unused[2];
     u8 collisionCooldown;
@@ -73,8 +73,8 @@ typedef struct FriendshipCheckerGraphics {
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_SpriteData monAnimData;
     PoketchAnimation_SpriteData heartAnimData;
-    VecFx32 plannedPosition[MAX_PARTY_SIZE];
-    VecFx32 offsetPosition;
+    Vec3f plannedPosition[MAX_PARTY_SIZE];
+    Vec3f offsetPosition;
     SysTask *updateTask;
     u32 unused[12];
     enum TapState tapState;

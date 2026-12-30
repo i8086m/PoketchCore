@@ -2,7 +2,7 @@
 
 
 #include "heap.h"
-#include "fx.h"
+#include "vec_math.h"
 
 static const u64 powersOfTen[] = {
     1,

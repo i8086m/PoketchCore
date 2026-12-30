@@ -177,7 +177,7 @@ static GXOamAffine *GetAffineBufferPtr_(NNSG2dOamType type, u16 index) {
     return pAff + index;
 }
 
-void SetAffineParams_(NNSG2dOamType type, const MtxFx22 *mtx, u16 idx) {
+void SetAffineParams_(NNSG2dOamType type, const Mtx22 *mtx, u16 idx) {
     GXOamAffine *pAff = GetAffineBufferPtr_(type, idx);
     G2_SetOBJAffine(pAff, mtx);
 }
@@ -187,7 +187,7 @@ u16 NNS_G2dGetOamManagerOamCapacity(NNSG2dOamManagerInstance *pMan) {
     return GetCapacity_(&pMan->managedAttrArea);
 }
 
-u16 NNS_G2dEntryOamManagerAffine(NNSG2dOamManagerInstance *pMan, const MtxFx22 *mtx) {
+u16 NNS_G2dEntryOamManagerAffine(NNSG2dOamManagerInstance *pMan, const Mtx22 *mtx) {
     if (HasEnoughCapacity_(&pMan->managedAffineArea, 1)) {
         const u16 currentAffineIdx = pMan->managedAffineArea.currentIdx;
 

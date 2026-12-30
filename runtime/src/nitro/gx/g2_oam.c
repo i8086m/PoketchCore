@@ -5,7 +5,7 @@
 #include <limits.h>
 
 #include "core/rocket/rocket_state.h"
-#include "fx.h"
+#include "vec_math.h"
 
 void G2_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam) {
     if (GX_OAM_EFFECT_AFFINE != effect && GX_OAM_EFFECT_AFFINE_DOUBLE != effect) {
@@ -29,7 +29,7 @@ static s16 affine_coefficient(float value) {
     return (s16)roundf(scaled);
 }
 
-void G2_SetOBJAffine(GXOamAffine *oam, const MtxFx22 *mtx) {
+void G2_SetOBJAffine(GXOamAffine *oam, const Mtx22 *mtx) {
     oam->PA = affine_coefficient(mtx->_00);
     oam->PB = affine_coefficient(mtx->_01);
     oam->PC = affine_coefficient(mtx->_10);

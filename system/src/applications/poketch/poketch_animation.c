@@ -14,9 +14,9 @@ struct PoketchAnimation_AnimatedSpriteData {
     struct PoketchAnimation_AnimatedSpriteData *previousAnimatedSprite;
     struct PoketchAnimation_AnimatedSpriteData *nextAnimatedSprite;
 
-    NNSG2dFVec2 position;
-    MtxFx22 *affineTransformationPtr;
-    MtxFx22 affineTransformation;
+    Vec2f position;
+    Mtx22 *affineTransformationPtr;
+    Mtx22 affineTransformation;
     union {
         struct {
             u16 priority;
@@ -149,7 +149,7 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
 
             if (animatedSprite->isHidden == FALSE) {
                 const NNSG2dSRTControl *srtCtrl = &(animatedSprite->spriteAnimation.srtCtrl);
-                NNSG2dFVec2 position;
+                Vec2f position;
 
                 position.x = animatedSprite->position.x + (float)(srtCtrl->srtData.trans.x);
                 position.y = animatedSprite->position.y + (float)(srtCtrl->srtData.trans.y);
@@ -164,14 +164,14 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
                     // Apply rotation
                     if (srtCtrl->srtData.SRT_EnableFlag & NNS_G2D_AFFINEENABLE_ROTATE) {
                         u16 rotZ = srtCtrl->srtData.rotZ + animatedSprite->rotZ;
-                        MTX_Rot22(animatedSprite->affineTransformationPtr, FX_SinIdx(rotZ), FX_CosIdx(rotZ));
+                        MTX_Rot22(animatedSprite->affineTransformationPtr, SinIdx(rotZ), CosIdx(rotZ));
                     } else if (animatedSprite->rotZ) {
-                        MTX_Rot22(animatedSprite->affineTransformationPtr, FX_SinIdx(animatedSprite->rotZ), FX_CosIdx(animatedSprite->rotZ));
+                        MTX_Rot22(animatedSprite->affineTransformationPtr, SinIdx(animatedSprite->rotZ), CosIdx(animatedSprite->rotZ));
                     }
 
                     // Apply scale
                     if (srtCtrl->srtData.SRT_EnableFlag & NNS_G2D_AFFINEENABLE_SCALE) {
-                        MTX_ScaleApply22(animatedSprite->affineTransformationPtr, animatedSprite->affineTransformationPtr, FX_Inv(srtCtrl->srtData.scale.x), FX_Inv(srtCtrl->srtData.scale.y));
+                        MTX_ScaleApply22(animatedSprite->affineTransformationPtr, animatedSprite->affineTransformationPtr, 1.0f / srtCtrl->srtData.scale.x, 1.0f / srtCtrl->srtData.scale.y);
                     }
 
                     affineIdx = NNS_G2dEntryOamManagerAffine(animMan->oamMan, animatedSprite->affineTransformationPtr);

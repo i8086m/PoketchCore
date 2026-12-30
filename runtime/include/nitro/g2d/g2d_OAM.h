@@ -29,7 +29,7 @@ typedef struct NNSG2dOamManagerInstance {
 
 u16 NNS_G2dGetOamManagerOamCapacity(NNSG2dOamManagerInstance *pMan);
 
-u16 NNS_G2dEntryOamManagerAffine(NNSG2dOamManagerInstance *pMan, const MtxFx22 *mtx);
+u16 NNS_G2dEntryOamManagerAffine(NNSG2dOamManagerInstance *pMan, const Mtx22 *mtx);
 
 BOOL NNS_G2dEntryOamManagerOam(NNSG2dOamManagerInstance *pMan, const GXOamAttr *pOam, u16 num);
 

@@ -17,7 +17,7 @@
 #define GX_OAM_ATTR01_Y_SIZE                              8
 #define GX_OAM_ATTR01_Y_MASK                              0x000000ff
 
-#include "fx.h"
+#include "vec_math.h"
 
 
 typedef enum {
@@ -109,6 +109,6 @@ void G2_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam);
 
 void G2_SetOBJPosition(GXOamAttr *oam, int x, int y);
 
-void G2_SetOBJAffine(GXOamAffine *oam, const MtxFx22 *mtx);
+void G2_SetOBJAffine(GXOamAffine *oam, const Mtx22 *mtx);
 
 GXOamEffect G2_GetOBJEffect(const GXOamAttr *oam);

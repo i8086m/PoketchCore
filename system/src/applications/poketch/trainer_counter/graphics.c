@@ -153,7 +153,7 @@ static void Task_PlayCry(SysTask *task, void *taskMan) {
         default: {
             float offset;
 
-            int jumpProgress = (s32) (180 / 16 * cryState + 0.5f);
+            int jumpProgress = (s32) (180.0f / 16.0f * cryState + 0.5f);
             offset = CalcSineDegrees(jumpProgress) * 24;
             PoketchAnimation_SetSpritePosition(graphics->cryingIcon, graphics->cryingIconX, graphics->cryingIconY - offset);
         }

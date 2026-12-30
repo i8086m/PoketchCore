@@ -6,7 +6,7 @@ float CalcSineDegrees(u16 degrees) {
         return 0;
     }
 
-    return FX_SinIdx(CalcAngleRotationIdx(degrees));
+    return SinIdx(CalcAngleRotationIdx(degrees));
 }
 
 float CalcCosineDegrees(u16 degrees) {
@@ -14,7 +14,7 @@ float CalcCosineDegrees(u16 degrees) {
         return 0;
     }
 
-    return FX_CosIdx(CalcAngleRotationIdx(degrees));
+    return CosIdx(CalcAngleRotationIdx(degrees));
 }
 
 float CalcSineDegrees_Wraparound(u16 degrees) {
@@ -33,16 +33,6 @@ u16 CalcAngleRotationIdx(u16 degrees) {
     }
 
     return (u16) ((degrees * 65536 + 180) / 360);
-}
-
-float CalcSineDegrees_FX32(float degrees) {
-    u16 degreesUnshifted = (u16)degrees;
-    return CalcSineDegrees_Wraparound(degreesUnshifted);
-}
-
-float CalcCosineDegrees_FX32(float degrees) {
-    u16 degreesUnshifted = (u16)degrees;
-    return CalcCosineDegrees_Wraparound(degreesUnshifted);
 }
 
 static u32 sLCRNGState;
@@ -107,13 +97,13 @@ u32 MTRNG_Next() {
     return result;
 }
 
-void CreateAffineTransformationMatrix(MtxFx22 *matrix, u16 degrees, float xScale, float yScale, u8 mode) {
+void CreateAffineTransformationMatrix(Mtx22 *matrix, u16 degrees, float xScale, float yScale, u8 mode) {
     if (mode == AFFINE_MODE_MAX_256) {
         degrees = (u32) (0xFFFF * degrees) >> 8;
     } else if (mode == AFFINE_MODE_MAX_360) {
         degrees = (u32) (0xFFFF * degrees) / 360;
     }
 
-    MTX_Rot22(matrix, FX_SinIdx(degrees), FX_CosIdx(degrees));
+    MTX_Rot22(matrix, SinIdx(degrees), CosIdx(degrees));
     MTX_ScaleApply22(matrix, matrix, xScale, yScale);
 }

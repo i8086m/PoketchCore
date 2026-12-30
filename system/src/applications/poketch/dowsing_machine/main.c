@@ -1,4 +1,5 @@
 #include <nitro.h>
+#include <tgmath.h>
 
 #include "applications/poketch/dowsing_machine/graphics.h"
 #include "applications/poketch/poketch_system.h"
@@ -238,11 +239,10 @@ static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y)
 
     if (hiddenItems) {
         int itemX, itemY;
-        float itemDistance;
 
         for (int i = 0; hiddenItems[i].range != 0xff; i++) {
             GetItemScreenPosition(hiddenItems[i].screenTileX, hiddenItems[i].screenTileZ, &itemX, &itemY);
-            itemDistance = FX_Sqrt((float)((itemX - x) * (itemX - x) + (itemY - y) * (itemY - y)));
+            float itemDistance = sqrtf((float) ((itemX - x) * (itemX - x) + (itemY - y) * (itemY - y)));
 
             if (itemDistance <= sRangeDistances[hiddenItems[i].range]) {
                 if (dowsingData->itemCount < MAX_DOWSING_ITEMS) {

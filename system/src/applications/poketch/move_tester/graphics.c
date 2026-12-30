@@ -1,6 +1,6 @@
 #include "applications/poketch/move_tester/graphics.h"
 
-#include "nitro/fx.h"
+#include "nitro/vec_math.h"
 #include <nitro.h>
 
 #include "narc.h"

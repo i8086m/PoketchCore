@@ -278,7 +278,7 @@ static void ErasePixelsAroundPoint(PoketchMemoPad *appData, u32 x, u32 y)
 
 static void UpdatePixelsOnPath(PoketchMemoPad *appData, u32 x, u32 y, u32 endX, u32 endY)
 {
-    float majorAxisStep;
+    int majorAxisStep;
     u32 minorAxisRounded;
     float minorAxis, minorAxisStep;
 
@@ -286,14 +286,14 @@ static void UpdatePixelsOnPath(PoketchMemoPad *appData, u32 x, u32 y, u32 endX, 
         return;
     }
 
-    float deltaX = (endX > x) ? (endX - x) : (x - endX);
-    float deltaY = (endY > y) ? (endY - y) : (y - endY);
+    float deltaX = (endX > x) ? (float)(endX - x) : (float)(x - endX);
+    float deltaY = (endY > y) ? (float)(endY - y) : (float)(y - endY);
 
     if (deltaX > deltaY) {
         majorAxisStep = (endX > x) ? 1 : -1;
 
         if (deltaX) {
-            minorAxisStep = (endY - y) * 1.0f;
+            minorAxisStep = (float)endY - (float)y;
             minorAxisStep /= deltaX;
         } else {
             minorAxisStep = 0;
@@ -326,7 +326,7 @@ static void UpdatePixelsOnPath(PoketchMemoPad *appData, u32 x, u32 y, u32 endX, 
         majorAxisStep = (endY > y) ? 1 : -1;
 
         if (deltaY) {
-            minorAxisStep = (endX - x) * 1.0f;
+            minorAxisStep = (float)endX - (float)x;
             minorAxisStep /= deltaY;
         } else {
             minorAxisStep = 0;

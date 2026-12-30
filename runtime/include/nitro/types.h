@@ -19,7 +19,6 @@ typedef volatile u16 vu16;
 typedef volatile u32 vu32;
 typedef volatile u64 vu64;
 
-typedef float f32;
 
 typedef int32_t BOOL;
 

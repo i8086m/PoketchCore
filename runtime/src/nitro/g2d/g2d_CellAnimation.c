@@ -1,4 +1,5 @@
 #include <math.h>
+#include <stdio.h>
 #include <nitro/g2d/g2d_CellAnimation.h>
 
 #include "memory.h"
@@ -251,12 +252,12 @@ static BOOL NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames) {
         return FALSE;
     }
 
-    pAnimCtrl->currentTime += fabsf(FX_MulFunc(pAnimCtrl->speed, frames));
+    pAnimCtrl->currentTime += fabsf(pAnimCtrl->speed * frames);
 
     while (ShouldAnmCtrlMoveNext_(pAnimCtrl)) {
         bChangeFrame = TRUE;
 
-        pAnimCtrl->currentTime -= 1.0f * (float)pAnimCtrl->pCurrent->frames;
+        pAnimCtrl->currentTime -= 1.0f * (float) pAnimCtrl->pCurrent->frames;
         MoveNext_(pAnimCtrl);
 
         if (IsReachEdge_(pAnimCtrl, pAnimCtrl->pCurrent)) {
@@ -466,14 +467,14 @@ static void NNS_G2dCopyCellAsOamAttr(const NNSG2dCellData *pCell, u16 idx, GXOam
 
 static s16 NNS_G2dRepeatXinCellSpace(s16 srcX) {
     if (srcX > NNS_G2D_CELL_MAX_X) {
-        srcX |= 0xFF00;
+        srcX |= (s16) 0xFF00;
     }
     return srcX;
 }
 
 static s16 NNS_G2dRepeatYinCellSpace(s16 srcY) {
     if (srcY > NNS_G2D_CELL_MAX_Y) {
-        srcY |= 0xFF00;
+        srcY |= (s16) 0xFF00;
     }
     return srcY;
 }
@@ -489,9 +490,9 @@ static s16 NNSi_G2dGetOamY(const GXOamAttr *oamAttr) {
 }
 
 
-static void NNS_G2dGetOamTransFx32(const GXOamAttr *pOam, NNSG2dFVec2 *pRet) {
-    pRet->x = NNS_G2dRepeatXinCellSpace(NNSi_G2dGetOamX(pOam)) * 1.0f;
-    pRet->y = NNS_G2dRepeatYinCellSpace(NNSi_G2dGetOamY(pOam)) * 1.0f;
+static void NNS_G2dGetOamTransFx32(const GXOamAttr *pOam, Vec2f *pRet) {
+    pRet->x = NNS_G2dRepeatXinCellSpace(NNSi_G2dGetOamX(pOam));
+    pRet->y = NNS_G2dRepeatYinCellSpace(NNSi_G2dGetOamY(pOam));
 }
 
 
@@ -511,7 +512,7 @@ static float NNS_G2dGetOamSizeY(const GXOamShape *oamShape) {
 }
 
 
-static void NNSi_G2dAdjustDifferenceOfRotateOrientation(const GXOamAttr *pOam, const MtxFx22 *pM, NNSG2dFVec2 *pV, BOOL adjustDoubleAffine) {
+static void NNSi_G2dAdjustDifferenceOfRotateOrientation(const GXOamAttr *pOam, const Mtx22 *pM, Vec2f *pV, BOOL adjustDoubleAffine) {
     const GXOamShape oamShape = NNS_G2dGetOAMSize(pOam);
     const float halfW = NNS_G2dGetOamSizeX(&oamShape) * 0.5f;
     const float halfH = NNS_G2dGetOamSizeY(&oamShape) * 0.5f;
@@ -526,11 +527,11 @@ static void NNSi_G2dAdjustDifferenceOfRotateOrientation(const GXOamAttr *pOam, c
 }
 
 static void MulMtx22(
-    const MtxFx22 *m,
-    const NNSG2dFVec2 *pSrc,
-    NNSG2dFVec2 *pDst) {
-    NNSG2dFVec2 temp;
-    NNSG2dFVec2 *pV = pDst;
+    const Mtx22 *m,
+    const Vec2f *pSrc,
+    Vec2f *pDst) {
+    Vec2f temp;
+    Vec2f *pV = pDst;
 
     if (pDst == pSrc) {
         pV = &temp;
@@ -544,7 +545,7 @@ static void MulMtx22(
     }
 }
 
-static void NNSi_G2dRemovePositionAdjustmentFromDoubleAffineOBJ(const GXOamAttr *pOam, NNSG2dFVec2 *pV) {
+static void NNSi_G2dRemovePositionAdjustmentFromDoubleAffineOBJ(const GXOamAttr *pOam, Vec2f *pV) {
     if (G2_GetOBJEffect(pOam) == GX_OAM_EFFECT_AFFINE_DOUBLE) {
         const GXOamShape oamShape = NNS_G2dGetOAMSize(pOam);
         const float halfW = NNS_G2dGetOamSizeX(&oamShape) * 0.5f;
@@ -556,10 +557,10 @@ static void NNSi_G2dRemovePositionAdjustmentFromDoubleAffineOBJ(const GXOamAttr 
 }
 
 
-u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellData *pCell, const MtxFx22 *pMtxSR, const NNSG2dFVec2 *pBaseTrans,
+u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellData *pCell, const Mtx22 *pMtxSR, const Vec2f *pBaseTrans,
                           u16 affineIndex, BOOL bDoubleAffine) {
     u16 i = 0;
-    NNSG2dFVec2 objTrans;
+    Vec2f objTrans;
     GXOamAttr *pDstOam = NULL;
     const u16 numOBJ = (numDstOam < pCell->numOAMAttrs) ? numDstOam : pCell->numOAMAttrs;
 
@@ -587,7 +588,7 @@ u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDa
                 objTrans.y += pBaseTrans->y;
             }
 
-            G2_SetOBJPosition(pDstOam, (int)objTrans.x, (int)objTrans.y);
+            G2_SetOBJPosition(pDstOam, (int) objTrans.x, (int) objTrans.y);
         }
     }
     return numOBJ;

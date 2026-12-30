@@ -1,7 +1,7 @@
 #pragma once
 
 #include <nitro/types.h>
-#include <nitro/fx.h>
+#include <nitro/vec_math.h>
 
 typedef enum {
     NNS_G2D_SRTCONTROLTYPE_INVALID,
@@ -11,15 +11,11 @@ typedef enum {
     NNS_G2D_SRTCONTROLTYPE_MAX
 } NNSG2dSRTControlType;
 
-typedef union {
-    struct {
-        NNSG2dFVec2 scale;
-        NNSG2dSVec2 trans;
-        u16 rotZ;
-        u16 SRT_EnableFlag;
-    };
-
-    MtxFx32 mtx;
+typedef struct {
+    Vec2f scale;
+    Vec2 trans;
+    u16 rotZ;
+    u16 SRT_EnableFlag;
 } NNSG2dSRTData;
 
 typedef struct {
