@@ -26,20 +26,33 @@
 static void SaveReleasedButtonTiles(CalculatorGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_PressButton(SysTask *task, void *taskMan);
+
 static void Task_ReleaseButton(SysTask *task, void *taskMan);
+
 static void Task_DisplayOperand1(SysTask *task, void *taskMan);
+
 static void Task_ClearOutput(SysTask *task, void *taskMan);
+
 static void Task_DisplayOperand2(SysTask *task, void *taskMan);
+
 static void Task_DisplayResult(SysTask *task, void *taskMan);
+
 static void Task_DisplayOperatorAndResult(SysTask *task, void *taskMan);
+
 static void Task_DisplayInvalidValue(SysTask *task, void *taskMan);
+
 static void Task_UpdateOperator(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 
 static void UpdateOperatorGraphic(BgConfig *bgConfig, const CalculatorData *calcState);
+
 static void ClearOperatorGraphic(BgConfig *bgConfig);
+
 static void UpdateValueGraphic(BgConfig *bgConfig, const uint16_t *displayValues);
 
 
@@ -47,56 +60,56 @@ static void UpdateValueGraphic(BgConfig *bgConfig, const uint16_t *displayValues
 // button in a pressed state
 static const uint16_t sPressed0Tiles[BUTTON_SIZE_TILES_LARGE] = {
     251, 252, 252, 252, 252, 252, 252, 253,
-    291,  85,  86, 292, 292, 292, 292, 293,
+    291, 85, 86, 292, 292, 292, 292, 293,
     291, 125, 126, 292, 292, 292, 292, 293,
     337, 338, 338, 338, 338, 338, 338, 339,
 };
 
 static const uint16_t sPressed1Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
-    291,  87,  88, 293,
+    291, 87, 88, 293,
     291, 127, 128, 293,
     331, 332, 332, 333,
 };
 
 static const uint16_t sPressed2Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
-    291,  89,  90, 293,
+    291, 89, 90, 293,
     291, 129, 130, 293,
     331, 332, 332, 333,
 };
 
 static const uint16_t sPressed3Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
-    291,  91,  92, 293,
+    291, 91, 92, 293,
     291, 131, 132, 293,
     331, 332, 332, 333,
 };
 
 static const uint16_t sPressed4Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
-    291,  93,  94, 293,
+    291, 93, 94, 293,
     291, 133, 134, 293,
     331, 332, 332, 333,
 };
 
 static const uint16_t sPressed5Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
-    291,  95,  96, 293,
+    291, 95, 96, 293,
     291, 135, 136, 293,
     331, 332, 332, 333,
 };
 
 static const uint16_t sPressed6Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
-    291,  97,  98, 293,
+    291, 97, 98, 293,
     291, 137, 138, 293,
     331, 332, 332, 333,
 };
 
 static const uint16_t sPressed7Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
-    291,  99, 100, 293,
+    291, 99, 100, 293,
     291, 139, 140, 293,
     331, 332, 332, 333,
 };
@@ -190,29 +203,28 @@ static const struct {
     uint8_t width;
     uint8_t height;
 } sButtonPositions[] = {
-    {  4, 18, 8, 4 }, // 0
-    {  4, 14, 4, 4 }, // 1
-    {  8, 14, 4, 4 }, // 2
-    { 12, 14, 4, 4 }, // 3
-    {  4, 10, 4, 4 }, // 4
-    {  8, 10, 4, 4 }, // 5
-    { 12, 10, 4, 4 }, // 6
-    {  4,  6, 4, 4 }, // 7
-    {  8,  6, 4, 4 }, // 8
-    { 12,  6, 4, 4 }, // 9
-    { 12, 18, 4, 4 }, // decimal point
-    { 20, 10, 4, 4 }, // minus
-    { 16, 10, 4, 4 }, // plus
-    { 16, 14, 4, 4 }, // times
-    { 20, 14, 4, 4 }, // divide
-    { 16, 18, 8, 4 }, // equals
-    { 16,  6, 8, 4 }, // clear
+    {4, 18, 8, 4}, // 0
+    {4, 14, 4, 4}, // 1
+    {8, 14, 4, 4}, // 2
+    {12, 14, 4, 4}, // 3
+    {4, 10, 4, 4}, // 4
+    {8, 10, 4, 4}, // 5
+    {12, 10, 4, 4}, // 6
+    {4, 6, 4, 4}, // 7
+    {8, 6, 4, 4}, // 8
+    {12, 6, 4, 4}, // 9
+    {12, 18, 4, 4}, // decimal point
+    {20, 10, 4, 4}, // minus
+    {16, 10, 4, 4}, // plus
+    {16, 14, 4, 4}, // times
+    {20, 14, 4, 4}, // divide
+    {16, 18, 8, 4}, // equals
+    {16, 6, 8, 4}, // clear
 };
 
 
-bool PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorData *calcState, BgConfig *bgConfig)
-{
-    CalculatorGraphics *graphics = (CalculatorGraphics *)Heap_Alloc(sizeof(CalculatorGraphics));
+bool PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorData *calcState, BgConfig *bgConfig) {
+    CalculatorGraphics *graphics = (CalculatorGraphics *) Heap_Alloc(sizeof(CalculatorGraphics));
 
     if (graphics != NULL) {
         graphics->calcData = calcState;
@@ -226,51 +238,45 @@ bool PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorDa
     return FALSE;
 }
 
-void PoketchCalculatorGraphics_Free(CalculatorGraphics *graphics)
-{
+void PoketchCalculatorGraphics_Free(CalculatorGraphics *graphics) {
     if (graphics) {
         Heap_Free(graphics);
     }
 }
 
 static const PoketchTask sCalculatorTasks[] = {
-    { CALCULATOR_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { CALCULATOR_GRAPHICS_PRESS_BUTTON, Task_PressButton, 0 },
-    { CALCULATOR_GRAPHICS_RELEASE_BUTTON, Task_ReleaseButton, 0 },
-    { CALCULATOR_GRAPHICS_OPERAND_1, Task_DisplayOperand1, 0 },
-    { CALCULATOR_GRAPHICS_CLEAR_OUTPUT, Task_ClearOutput, 0 },
-    { CALCULATOR_GRAPHICS_OPERAND_2, Task_DisplayOperand2, 0 },
-    { CALCULATOR_GRAPHICS_RESULT, Task_DisplayResult, 0 },
-    { CALCULATOR_GRAPHICS_RESULT_AND_OP, Task_DisplayOperatorAndResult, 0 },
-    { CALCULATOR_GRAPHICS_INVALID_VALUE, Task_DisplayInvalidValue, 0 },
-    { CALCULATOR_GRAPHICS_UDPATE_OP, Task_UpdateOperator, 0 },
-    { CALCULATOR_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { 0 }
+    {CALCULATOR_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {CALCULATOR_GRAPHICS_PRESS_BUTTON, Task_PressButton, 0},
+    {CALCULATOR_GRAPHICS_RELEASE_BUTTON, Task_ReleaseButton, 0},
+    {CALCULATOR_GRAPHICS_OPERAND_1, Task_DisplayOperand1, 0},
+    {CALCULATOR_GRAPHICS_CLEAR_OUTPUT, Task_ClearOutput, 0},
+    {CALCULATOR_GRAPHICS_OPERAND_2, Task_DisplayOperand2, 0},
+    {CALCULATOR_GRAPHICS_RESULT, Task_DisplayResult, 0},
+    {CALCULATOR_GRAPHICS_RESULT_AND_OP, Task_DisplayOperatorAndResult, 0},
+    {CALCULATOR_GRAPHICS_INVALID_VALUE, Task_DisplayInvalidValue, 0},
+    {CALCULATOR_GRAPHICS_UDPATE_OP, Task_UpdateOperator, 0},
+    {CALCULATOR_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {0}
 };
 
-void PoketchCalculatorGraphics_StartTask(CalculatorGraphics *graphics, enum CalculatorGraphicsTask taskID)
-{
+void PoketchCalculatorGraphics_StartTask(CalculatorGraphics *graphics, enum CalculatorGraphicsTask taskID) {
     PoketchTask_Start(sCalculatorTasks, taskID, graphics, graphics->calcData, graphics->activeTasks, 2);
 }
 
-bool PoketchCalculatorGraphics_TaskIsNotActive(CalculatorGraphics *graphics, enum CalculatorGraphicsTask taskID)
-{
+bool PoketchCalculatorGraphics_TaskIsNotActive(CalculatorGraphics *graphics, enum CalculatorGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchCalculatorGraphics_NoActiveTasks(CalculatorGraphics *graphics)
-{
+bool PoketchCalculatorGraphics_NoActiveTasks(CalculatorGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -304,8 +310,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void SaveReleasedButtonTiles(CalculatorGraphics *graphics)
-{
+static void SaveReleasedButtonTiles(CalculatorGraphics *graphics) {
     uint16_t *tilemapBuffer = Bg_GetTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
 
     for (uint32_t button = 0; button < NUM_BUTTONS; button++) {
@@ -319,35 +324,34 @@ static void SaveReleasedButtonTiles(CalculatorGraphics *graphics)
     }
 }
 
-static void Task_PressButton(SysTask *task, void *taskMan)
-{
+static void Task_PressButton(SysTask *task, void *taskMan) {
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     uint32_t button = calcState->pressedButton;
 
     PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
 
-    Bg_LoadToTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, sPressedButtonTiles[button], sButtonPositions[button].x, sButtonPositions[button].y, sButtonPositions[button].width, sButtonPositions[button].height);
+    Bg_LoadToTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, sPressedButtonTiles[button], sButtonPositions[button].x, sButtonPositions[button].y,
+                         sButtonPositions[button].width, sButtonPositions[button].height);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
     EndTask(taskMan);
 }
 
-static void Task_ReleaseButton(SysTask *task, void *taskMan)
-{
+static void Task_ReleaseButton(SysTask *task, void *taskMan) {
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
     uint32_t button = calcState->pressedButton;
 
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
-    Bg_LoadToTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, graphics->releasedButtonTiles[button], sButtonPositions[button].x, sButtonPositions[button].y, sButtonPositions[button].width, sButtonPositions[button].height);
+    Bg_LoadToTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, graphics->releasedButtonTiles[button], sButtonPositions[button].x, sButtonPositions[button].y,
+                         sButtonPositions[button].width, sButtonPositions[button].height);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
     EndTask(taskMan);
 }
 
-static void Task_DisplayOperand1(SysTask *task, void *taskMan)
-{
+static void Task_DisplayOperand1(SysTask *task, void *taskMan) {
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
@@ -357,8 +361,7 @@ static void Task_DisplayOperand1(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_ClearOutput(SysTask *task, void *taskMan)
-{
+static void Task_ClearOutput(SysTask *task, void *taskMan) {
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
@@ -369,8 +372,7 @@ static void Task_ClearOutput(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_DisplayOperand2(SysTask *task, void *taskMan)
-{
+static void Task_DisplayOperand2(SysTask *task, void *taskMan) {
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
@@ -380,8 +382,7 @@ static void Task_DisplayOperand2(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_DisplayResult(SysTask *task, void *taskMan)
-{
+static void Task_DisplayResult(SysTask *task, void *taskMan) {
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
@@ -392,8 +393,7 @@ static void Task_DisplayResult(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_DisplayOperatorAndResult(SysTask *task, void *taskMan)
-{
+static void Task_DisplayOperatorAndResult(SysTask *task, void *taskMan) {
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
@@ -404,8 +404,7 @@ static void Task_DisplayOperatorAndResult(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_DisplayInvalidValue(SysTask *task, void *taskMan)
-{
+static void Task_DisplayInvalidValue(SysTask *task, void *taskMan) {
     uint32_t i;
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
@@ -420,8 +419,7 @@ static void Task_DisplayInvalidValue(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_UpdateOperator(SysTask *task, void *taskMan)
-{
+static void Task_UpdateOperator(SysTask *task, void *taskMan) {
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
 
@@ -430,8 +428,7 @@ static void Task_UpdateOperator(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void UpdateOperatorGraphic(BgConfig *bgConfig, const CalculatorData *calcState)
-{
+static void UpdateOperatorGraphic(BgConfig *bgConfig, const CalculatorData *calcState) {
     uint16_t *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
 
     if (calcState->pendingOperation == CALC_BUTTON_NULL) {
@@ -442,26 +439,23 @@ static void UpdateOperatorGraphic(BgConfig *bgConfig, const CalculatorData *calc
     }
 }
 
-static void ClearOperatorGraphic(BgConfig *bgConfig)
-{
+static void ClearOperatorGraphic(BgConfig *bgConfig) {
     uint16_t *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
     PoketchTask_UpdateTilemap2x2(tilemapBuffer, 3, 3, POKETCH_WIDTH_TILES, INDEX_BLANK_OPERATOR, CALCULATOR_NCGR_WIDTH_TILES, 0);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }
 
-static void UpdateValueGraphic(BgConfig *bgConfig, const uint16_t *displayValues)
-{
+static void UpdateValueGraphic(BgConfig *bgConfig, const uint16_t *displayValues) {
     uint32_t valueLength, displayIdx, valuesIdx;
     uint16_t *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
 
     for (valueLength = 0; displayValues[valueLength] != DISPLAY_SYMBOL_TERMINATE; valueLength++) {
-        (void)0;
+        (void) 0;
     }
 
     for (displayIdx = 0; displayIdx < (CALCULATOR_MAX_DIGITS - valueLength); displayIdx++) {
@@ -469,6 +463,7 @@ static void UpdateValueGraphic(BgConfig *bgConfig, const uint16_t *displayValues
     }
 
     for (valuesIdx = 0; displayIdx < CALCULATOR_MAX_DIGITS; displayIdx++, valuesIdx++) {
-        PoketchTask_UpdateTilemap2x2(tilemapBuffer, 5 + displayIdx * 2, 3, POKETCH_WIDTH_TILES, INDEX_DIGITS + displayValues[valuesIdx] * 2, CALCULATOR_NCGR_WIDTH_TILES, 0);
+        PoketchTask_UpdateTilemap2x2(tilemapBuffer, 5 + displayIdx * 2, 3, POKETCH_WIDTH_TILES, INDEX_DIGITS + displayValues[valuesIdx] * 2,
+                                     CALCULATOR_NCGR_WIDTH_TILES, 0);
     }
 }

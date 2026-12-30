@@ -27,26 +27,38 @@
 #define SPRITE_CONNECTED    3
 
 static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *results);
+
 static void UnloadSprites(LinkSearcherGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_ShowIntroScreen(SysTask *task, void *taskMan);
+
 static void Task_Searching(SysTask *task, void *taskMan);
+
 static void Task_ShowUnusableError(SysTask *task, void *taskMan);
+
 static void Task_ShowDontMoveError(SysTask *task, void *taskMan);
+
 static void Task_ShowResults(SysTask *task, void *taskMan);
+
 static void Task_Unused(SysTask *task, void *taskMan);
 
 static void PrintIntroMessage(LinkSearcherGraphics *graphics);
+
 static void PrintSearchingMessage(LinkSearcherGraphics *graphics);
+
 static void PrintUnusableError(LinkSearcherGraphics *graphics);
+
 static void PrintDontMoveError(LinkSearcherGraphics *graphics);
+
 static void PrintSearchResults(LinkSearcherGraphics *graphics, const LinkResults *results);
 
-bool PoketchLinkSearcherGraphics_New(LinkSearcherGraphics **dest, const LinkResults *results, BgConfig *bgConfig)
-{
+bool PoketchLinkSearcherGraphics_New(LinkSearcherGraphics **dest, const LinkResults *results, BgConfig *bgConfig) {
     LinkSearcherGraphics *graphics = Heap_Alloc(sizeof(LinkSearcherGraphics));
 
     if (graphics != NULL) {
@@ -65,8 +77,7 @@ bool PoketchLinkSearcherGraphics_New(LinkSearcherGraphics **dest, const LinkResu
     return FALSE;
 }
 
-void PoketchLinkSearchGraphics_Free(LinkSearcherGraphics *graphics)
-{
+void PoketchLinkSearchGraphics_Free(LinkSearcherGraphics *graphics) {
     if (graphics != NULL) {
         String_Free(graphics->string);
         MessageLoader_Free(graphics->msgLoader);
@@ -75,11 +86,10 @@ void PoketchLinkSearchGraphics_Free(LinkSearcherGraphics *graphics)
     }
 }
 
-static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *results)
-{
+static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *results) {
     static const PoketchAnimation_AnimationData animData[] = {
         [SPRITE_DS] = {
-            .translation = { 112, 150 },
+            .translation = {112, 150},
             .animIdx = 3,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -87,7 +97,7 @@ static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *resu
             .hasAffineTransform = FALSE,
         },
         [SPRITE_WIFI_BARS] = {
-            .translation = { 112, 102 },
+            .translation = {112, 102},
             .animIdx = 1,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -95,7 +105,7 @@ static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *resu
             .hasAffineTransform = FALSE,
         },
         [SPRITE_ERROR_BUBBLE] = {
-            .translation = { 112, 102 },
+            .translation = {112, 102},
             .animIdx = 2,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -103,7 +113,7 @@ static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *resu
             .hasAffineTransform = FALSE,
         },
         [SPRITE_CONNECTED] = {
-            .translation = { 112, 150 },
+            .translation = {112, 150},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -123,8 +133,7 @@ static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *resu
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_CONNECTED], TRUE);
 }
 
-static void UnloadSprites(LinkSearcherGraphics *graphics)
-{
+static void UnloadSprites(LinkSearcherGraphics *graphics) {
     for (int i = 0; i < NUM_SPRITES; i++) {
         if (graphics->sprites[i]) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->sprites[i]);
@@ -135,40 +144,35 @@ static void UnloadSprites(LinkSearcherGraphics *graphics)
 }
 
 static const PoketchTask sLinkSearcherTasks[] = {
-    { LINK_SEARCHER_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { LINK_SEARCHER_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { LINK_SEARCHER_GRAPHICS_INTRO, Task_ShowIntroScreen, 0 },
-    { LINK_SEARCHER_GRAPHICS_SEARCHING, Task_Searching, 0 },
-    { LINK_SEARCHER_GRAPHICS_UNUSABLE, Task_ShowUnusableError, 0 },
-    { LINK_SEARCHER_GRAPHICS_DONT_MOVE, Task_ShowDontMoveError, 0 },
-    { LINK_SEARCHER_GRAPHICS_RESULTS, Task_ShowResults, 0 },
-    { LINK_SEARCHER_GRAPHICS_UNUSED, Task_Unused, 0 },
-    { 0 }
+    {LINK_SEARCHER_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {LINK_SEARCHER_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {LINK_SEARCHER_GRAPHICS_INTRO, Task_ShowIntroScreen, 0},
+    {LINK_SEARCHER_GRAPHICS_SEARCHING, Task_Searching, 0},
+    {LINK_SEARCHER_GRAPHICS_UNUSABLE, Task_ShowUnusableError, 0},
+    {LINK_SEARCHER_GRAPHICS_DONT_MOVE, Task_ShowDontMoveError, 0},
+    {LINK_SEARCHER_GRAPHICS_RESULTS, Task_ShowResults, 0},
+    {LINK_SEARCHER_GRAPHICS_UNUSED, Task_Unused, 0},
+    {0}
 };
 
-void PoketchLinkSearcherGraphics_StartTask(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID)
-{
+void PoketchLinkSearcherGraphics_StartTask(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID) {
     PoketchTask_Start(sLinkSearcherTasks, taskID, graphics, graphics->linkResults, graphics->activeTasks, 2);
 }
 
-bool PoketchLinkSearcherGraphics_TaskIsNotActive(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID)
-{
+bool PoketchLinkSearcherGraphics_TaskIsNotActive(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchLinkSearcherGraphics_NoActiveTasks(LinkSearcherGraphics *graphics)
-{
+bool PoketchLinkSearcherGraphics_NoActiveTasks(LinkSearcherGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     LinkSearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -187,7 +191,8 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
 
-    uint32_t tileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, link_searcher_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    uint32_t tileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, link_searcher_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0,
+                                                     TRUE);
     tileCount /= TILE_SIZE_4BPP;
 
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, link_searcher_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
@@ -205,8 +210,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     LinkSearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Window_Remove(&graphics->window);
@@ -215,8 +219,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_ShowIntroScreen(SysTask *task, void *taskMan)
-{
+static void Task_ShowIntroScreen(SysTask *task, void *taskMan) {
     LinkSearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_DS], FALSE);
@@ -229,8 +232,7 @@ static void Task_ShowIntroScreen(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_Searching(SysTask *task, void *taskMan)
-{
+static void Task_Searching(SysTask *task, void *taskMan) {
     LinkSearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_DS], FALSE);
@@ -244,8 +246,7 @@ static void Task_Searching(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_ShowUnusableError(SysTask *task, void *taskMan)
-{
+static void Task_ShowUnusableError(SysTask *task, void *taskMan) {
     LinkSearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_DS], FALSE);
@@ -258,8 +259,7 @@ static void Task_ShowUnusableError(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_ShowDontMoveError(SysTask *task, void *taskMan)
-{
+static void Task_ShowDontMoveError(SysTask *task, void *taskMan) {
     LinkSearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_DS], FALSE);
@@ -272,8 +272,7 @@ static void Task_ShowDontMoveError(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_ShowResults(SysTask *task, void *taskMan)
-{
+static void Task_ShowResults(SysTask *task, void *taskMan) {
     LinkSearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const LinkResults *results = PoketchTask_GetConstTaskData(taskMan);
 
@@ -288,8 +287,7 @@ static void Task_ShowResults(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_Unused(SysTask *task, void *taskMan)
-{
+static void Task_Unused(SysTask *task, void *taskMan) {
     LinkSearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const LinkResults *results = PoketchTask_GetConstTaskData(taskMan);
 
@@ -297,8 +295,7 @@ static void Task_Unused(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void PrintIntroMessage(LinkSearcherGraphics *graphics)
-{
+static void PrintIntroMessage(LinkSearcherGraphics *graphics) {
     Window_FillTilemap(&graphics->window, 4);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Title, graphics->string);
@@ -315,8 +312,7 @@ static void PrintIntroMessage(LinkSearcherGraphics *graphics)
     Window_LoadTiles(&graphics->window);
 }
 
-static void PrintSearchingMessage(LinkSearcherGraphics *graphics)
-{
+static void PrintSearchingMessage(LinkSearcherGraphics *graphics) {
     Window_FillTilemap(&graphics->window, 4);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Searching, graphics->string);
@@ -326,8 +322,7 @@ static void PrintSearchingMessage(LinkSearcherGraphics *graphics)
     Window_LoadTiles(&graphics->window);
 }
 
-static void PrintUnusableError(LinkSearcherGraphics *graphics)
-{
+static void PrintUnusableError(LinkSearcherGraphics *graphics) {
     Window_FillTilemap(&graphics->window, 4);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Error, graphics->string);
@@ -340,8 +335,7 @@ static void PrintUnusableError(LinkSearcherGraphics *graphics)
     Window_LoadTiles(&graphics->window);
 }
 
-static void PrintDontMoveError(LinkSearcherGraphics *graphics)
-{
+static void PrintDontMoveError(LinkSearcherGraphics *graphics) {
     Window_FillTilemap(&graphics->window, 4);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Error, graphics->string);
@@ -355,8 +349,7 @@ static void PrintDontMoveError(LinkSearcherGraphics *graphics)
     Window_LoadTiles(&graphics->window);
 }
 
-static void PrintSearchResults(LinkSearcherGraphics *graphics, const LinkResults *results)
-{
+static void PrintSearchResults(LinkSearcherGraphics *graphics, const LinkResults *results) {
     static const uint8_t entryIDs[] = {
         LinkSearcher_Text_UnionRoom,
         LinkSearcher_Text_Underground,
@@ -374,7 +367,8 @@ static void PrintSearchResults(LinkSearcherGraphics *graphics, const LinkResults
         MessageLoader_GetString(graphics->msgLoader, entryIDs[i], graphics->string);
         Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 8, 32 + 16 * i, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
         String_FormatInt(graphics->string, results->results[i], 2, PADDING_MODE_ZEROES);
-        Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 160, 32 + 16 * i, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
+        Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 160, 32 + 16 * i, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4),
+                                          NULL);
     }
 
     Window_LoadTiles(&graphics->window);

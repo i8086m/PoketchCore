@@ -74,7 +74,9 @@ enum PoketchEventID {
 typedef struct PoketchSystem PoketchSystem;
 
 typedef bool (*PoketchAppInitFunction)(void **app, PoketchSystem *poketchSys, BgConfig *bgl, uint32_t appID);
+
 typedef void (*PoketchAppShutdownFunction)(void *app);
+
 typedef void (*PoketchAppSaveFunction)(void *app);
 
 struct PoketchSystem {
@@ -114,26 +116,47 @@ struct PoketchSystem {
 };
 
 void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager);
+
 void PoketchSystem_StartShutdown(PoketchSystem *poketchSys);
+
 bool PoketchSystem_IsSystemShutdown(PoketchSystem *poketchSys);
+
 void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID eventID, uint32_t);
+
 bool PoketchSystem_IsTapped(PoketchSystem *poketchSys);
+
 enum PoketchAppID PoketchSystem_CurrentAppID(PoketchSystem *poketchSys);
+
 void PoketchSystem_SetAppFunctions(PoketchAppInitFunction initFunction, PoketchAppShutdownFunction shutdownFunction);
+
 void PoketchSystem_NotifyAppLoaded(PoketchSystem *poketchSys);
+
 void PoketchSystem_NotifyAppUnloaded(PoketchSystem *poketchSys);
+
 void PoketchSystem_SetSaveFunction(PoketchAppSaveFunction saveFunction, void *saveData);
+
 PoketchGraphics_TaskData *PoketchSystem_GetTaskData(void);
+
 void PoketchSystem_PlaySoundEffect(uint32_t soundID);
+
 void PoketchSystem_PlayCry(uint32_t species, uint32_t form);
+
 bool PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y);
+
 bool PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y);
+
 bool PoketechSystem_IsRunningTask(const PoketchSystem *poketchSys);
+
 void PoketechSystem_UpdateButtonManager(const PoketchSystem *poketchSys, PoketchButtonManager *buttonManager);
+
 bool PoketchSystem_IsPlayerMoving(const PoketchSystem *poketchSys);
+
 bool PoketchSystem_PedometerUpdated(const PoketchSystem *poketchSys);
+
 FieldSystem *PoketchSystem_GetFieldSystem(const PoketchSystem *poketchSys);
+
 Poketch *PoketchSystem_GetPoketchData(const PoketchSystem *poketchSys);
+
 int PoketchSystem_GetBorderColor(const PoketchSystem *poketchSys);
 
 #endif // POKEPLATINUM_POKETCH_SYSTEM_H

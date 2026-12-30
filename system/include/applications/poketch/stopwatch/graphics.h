@@ -38,9 +38,13 @@ enum StopwatchGraphicsTask {
 };
 
 bool PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerState *timerState, BgConfig *bgConfig);
+
 void PoketchStopwatchGraphics_Free(PoketchStopwatchGraphics *graphics);
+
 void PoketchStopwatchGraphics_StartTask(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID);
+
 bool PoketchStopwatchGraphics_TaskIsNotActive(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID);
+
 bool PoketchStopwatchGraphics_NoActiveTasks(PoketchStopwatchGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_STOPWATCH_GRAPHICS_H

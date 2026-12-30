@@ -30,6 +30,7 @@ enum FriendshipCheckerGraphicsTask {
 
 typedef struct FriendshipCheckerData {
     int monCount;
+
     struct {
         uint32_t spriteIdx;
         uint16_t species;
@@ -38,6 +39,7 @@ typedef struct FriendshipCheckerData {
         uint8_t friendship;
         uint8_t intensity;
     } party[MAX_PARTY_SIZE];
+
     uint16_t screenHeld;
     uint16_t screenTapped;
     uint32_t touchX;
@@ -56,8 +58,10 @@ typedef struct PokemonGraphic {
     uint8_t flipSprite;
     uint8_t unused2;
     uint8_t bumpedFromRest;
+
     union {
         uint32_t jumpState;
+
         struct {
             uint8_t jumpStarted;
             uint8_t jumpProgress;
@@ -92,9 +96,13 @@ typedef struct FriendshipCheckerGraphics {
 } FriendshipCheckerGraphics;
 
 bool PoketchFriendshipCheckerGraphics_New(FriendshipCheckerGraphics **dest, const FriendshipCheckerData *appState, BgConfig *bgConfig);
+
 void PoketchFriendshipCheckerGraphics_Free(FriendshipCheckerGraphics *graphics);
+
 void PoketchFriendshipCheckerGraphics_StartTask(FriendshipCheckerGraphics *graphics, enum FriendshipCheckerGraphicsTask taskID);
+
 bool PoketchFriendshipCheckerGraphics_TaskIsNotActive(FriendshipCheckerGraphics *graphics, enum FriendshipCheckerGraphicsTask taskID);
+
 bool PoketchFriendshipCheckerGraphics_NoActiveTasks(FriendshipCheckerGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_FRIENDSHIP_CHECKER_GRAPHICS_H

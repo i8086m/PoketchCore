@@ -32,24 +32,30 @@ enum FriendshipCheckerState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchFriendshipChecker *appData);
+
 static void Exit(void *appData);
+
 static uint32_t GetFriendshipLevel(uint32_t friendship);
 
 static void ChangeState(PoketchFriendshipChecker *appData, enum FriendshipCheckerState newState);
+
 static void Task_Main(SysTask *task, void *appData);
+
 static bool State_LoadApp(PoketchFriendshipChecker *appData);
+
 static bool State_UpdateApp(PoketchFriendshipChecker *appData);
+
 static bool State_UnloadApp(PoketchFriendshipChecker *appData);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchFriendshipChecker *friendshipChecker = Heap_Alloc(sizeof(PoketchFriendshipChecker));
 
     if (friendshipChecker != NULL) {
@@ -66,8 +72,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     if (PoketchFriendshipCheckerGraphics_New(&appData->graphics, &appData->friendshipCheckerData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
@@ -88,27 +93,27 @@ static bool Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, B
             if (Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL) == 0) {
                 appData->friendshipCheckerData.party[slot].species = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
                 appData->friendshipCheckerData.party[slot].form = Pokemon_GetValue(mon, MON_DATA_FORM, NULL);
-                appData->friendshipCheckerData.party[slot].spriteIdx = BoxPokemon_IconSpriteIndex((const BoxPokemon *)mon);
+                appData->friendshipCheckerData.party[slot].spriteIdx = BoxPokemon_IconSpriteIndex((const BoxPokemon *) mon);
                 friendshipLevel = GetFriendshipLevel(Pokemon_GetValue(mon, MON_DATA_FRIENDSHIP, NULL));
 
                 switch (friendshipLevel) {
-                case 0:
-                case 1:
-                case 2:
-                    appData->friendshipCheckerData.party[slot].friendship = FRIENDSHIP_HATE;
-                    appData->friendshipCheckerData.party[slot].intensity = 3 - friendshipLevel;
-                    break;
-                case 3:
-                default:
-                    appData->friendshipCheckerData.party[slot].friendship = FRIENDSHIP_NEUTRAL;
-                    appData->friendshipCheckerData.party[slot].intensity = 0;
-                    break;
-                case 4:
-                case 5:
-                case 6:
-                    appData->friendshipCheckerData.party[slot].friendship = FRIENDSHIP_LIKE;
-                    appData->friendshipCheckerData.party[slot].intensity = -(3 - friendshipLevel);
-                    break;
+                    case 0:
+                    case 1:
+                    case 2:
+                        appData->friendshipCheckerData.party[slot].friendship = FRIENDSHIP_HATE;
+                        appData->friendshipCheckerData.party[slot].intensity = 3 - friendshipLevel;
+                        break;
+                    case 3:
+                    default:
+                        appData->friendshipCheckerData.party[slot].friendship = FRIENDSHIP_NEUTRAL;
+                        appData->friendshipCheckerData.party[slot].intensity = 0;
+                        break;
+                    case 4:
+                    case 5:
+                    case 6:
+                        appData->friendshipCheckerData.party[slot].friendship = FRIENDSHIP_LIKE;
+                        appData->friendshipCheckerData.party[slot].intensity = -(3 - friendshipLevel);
+                        break;
                 }
 
                 slot++;
@@ -127,8 +132,7 @@ static bool Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, B
     return FALSE;
 }
 
-static uint32_t GetFriendshipLevel(uint32_t friendship)
-{
+static uint32_t GetFriendshipLevel(uint32_t friendship) {
     static const uint8_t friendshipTiers[] = {
         1,
         35,
@@ -147,14 +151,12 @@ static uint32_t GetFriendshipLevel(uint32_t friendship)
     return NELEMS(friendshipTiers);
 }
 
-static void Free(PoketchFriendshipChecker *appData)
-{
+static void Free(PoketchFriendshipChecker *appData) {
     PoketchFriendshipCheckerGraphics_Free(appData->graphics);
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -173,13 +175,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchFriendshipChecker *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchFriendshipChecker *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchFriendshipChecker *appData, enum FriendshipCheckerState newState)
-{
+static void ChangeState(PoketchFriendshipChecker *appData, enum FriendshipCheckerState newState) {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;
     } else {
@@ -189,32 +189,31 @@ static void ChangeState(PoketchFriendshipChecker *appData, enum FriendshipChecke
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchFriendshipChecker *appData)
-{
+static bool State_LoadApp(PoketchFriendshipChecker *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchFriendshipCheckerGraphics_StartTask(appData->graphics, FRIENDSHIP_CHECKER_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchFriendshipCheckerGraphics_TaskIsNotActive(appData->graphics, FRIENDSHIP_CHECKER_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchFriendshipCheckerGraphics_StartTask(appData->graphics, FRIENDSHIP_CHECKER_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchFriendshipCheckerGraphics_TaskIsNotActive(appData->graphics, FRIENDSHIP_CHECKER_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchFriendshipChecker *appData)
-{
+static bool State_UpdateApp(PoketchFriendshipChecker *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
         return FALSE;
     }
 
-    appData->friendshipCheckerData.screenHeld = PoketchSystem_GetDisplayHeldCoords(&appData->friendshipCheckerData.touchX, &appData->friendshipCheckerData.touchY);
+    appData->friendshipCheckerData.screenHeld = PoketchSystem_GetDisplayHeldCoords(&appData->friendshipCheckerData.touchX,
+                                                                                   &appData->friendshipCheckerData.touchY);
 
     if (appData->friendshipCheckerData.screenHeld) {
         if (INSIDE_POKETCH_SCREEN(appData->friendshipCheckerData.touchX, appData->friendshipCheckerData.touchY)) {
@@ -232,19 +231,18 @@ static bool State_UpdateApp(PoketchFriendshipChecker *appData)
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchFriendshipChecker *appData)
-{
+static bool State_UnloadApp(PoketchFriendshipChecker *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchFriendshipCheckerGraphics_StartTask(appData->graphics, FRIENDSHIP_CHECKER_GRAPHICS_FREE);
-        appData->subState++;
-        break;
+        case 0:
+            PoketchFriendshipCheckerGraphics_StartTask(appData->graphics, FRIENDSHIP_CHECKER_GRAPHICS_FREE);
+            appData->subState++;
+            break;
 
-    case 1:
-        if (PoketchFriendshipCheckerGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 1:
+            if (PoketchFriendshipCheckerGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;

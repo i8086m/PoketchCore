@@ -34,24 +34,30 @@ enum CounterState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchCounter *appData);
+
 static void Exit(void *appData);
+
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchCounter *appData, enum CounterState newState);
+
 static bool State_LoadApp(PoketchCounter *appData);
+
 static bool State_UpdateApp(PoketchCounter *appData);
+
 static bool State_UnloadApp(PoketchCounter *appData);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchCounter *counterApp = Heap_Alloc(sizeof(PoketchCounter));
 
     if (counterApp != NULL) {
@@ -66,10 +72,9 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     static const TouchScreenRect sButtonHitBox[] = {
-        { .rect = { .top = 100, .bottom = 156, .left = 82, .right = 146 } },
+        {.rect = {.top = 100, .bottom = 156, .left = 82, .right = 146}},
     };
 
     appData->counterData.buttonPosition = COUNTER_BUTTON_UNPRESSED;
@@ -93,8 +98,7 @@ static bool Init(PoketchCounter *appData, PoketchSystem *poketchSys, BgConfig *b
     return FALSE;
 }
 
-static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
-{
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
     PoketchCounter *counter = appData;
 
     if (buttonID == 0) {
@@ -102,16 +106,14 @@ static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t tou
     }
 }
 
-static void Free(PoketchCounter *appData)
-{
+static void Free(PoketchCounter *appData) {
     PoketchMemory_Write32(appData->appID, &appData->counterData.value, sizeof(uint32_t));
     PoketchButtonManager_Free(appData->buttonManager);
     PoketchCounterGraphics_Free(appData->graphics);
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -132,13 +134,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchCounter *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchCounter *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchCounter *appData, enum CounterState newState)
-{
+static void ChangeState(PoketchCounter *appData, enum CounterState newState) {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;
     } else {
@@ -148,26 +148,24 @@ static void ChangeState(PoketchCounter *appData, enum CounterState newState)
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchCounter *appData)
-{
+static bool State_LoadApp(PoketchCounter *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchCounterGraphics_TaskIsNotActive(appData->graphics, COUNTER_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchCounterGraphics_TaskIsNotActive(appData->graphics, COUNTER_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchCounter *appData)
-{
+static bool State_UpdateApp(PoketchCounter *appData) {
     CounterData *counterState = &appData->counterData;
 
     if (appData->shouldExit) {
@@ -176,54 +174,53 @@ static bool State_UpdateApp(PoketchCounter *appData)
     }
 
     switch (appData->subState) {
-    case 0:
-        if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
-            counterState->buttonPosition = COUNTER_BUTTON_PRESSED;
-            PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_UPDATE_BUTTON);
-            appData->buttonState = BUTTON_MANAGER_STATE_NULL;
-            appData->subState++;
-        }
-        break;
-    case 1:
-        if (appData->buttonState == BUTTON_MANAGER_STATE_DRAGGING) {
-            counterState->buttonPosition = COUNTER_BUTTON_UNPRESSED;
-            PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_UPDATE_BUTTON);
-            appData->buttonState = BUTTON_MANAGER_STATE_NULL;
-            appData->subState = 0;
+        case 0:
+            if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
+                counterState->buttonPosition = COUNTER_BUTTON_PRESSED;
+                PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_UPDATE_BUTTON);
+                appData->buttonState = BUTTON_MANAGER_STATE_NULL;
+                appData->subState++;
+            }
             break;
-        }
-
-        if (appData->buttonState == BUTTON_MANAGER_STATE_TAP) {
-            counterState->buttonPosition = COUNTER_BUTTON_UNPRESSED;
-
-            if (++counterState->value > 9999) {
-                counterState->value = 0;
+        case 1:
+            if (appData->buttonState == BUTTON_MANAGER_STATE_DRAGGING) {
+                counterState->buttonPosition = COUNTER_BUTTON_UNPRESSED;
+                PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_UPDATE_BUTTON);
+                appData->buttonState = BUTTON_MANAGER_STATE_NULL;
+                appData->subState = 0;
+                break;
             }
 
-            PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_UPDATE_BUTTON);
-            PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_UPDATE_VALUE);
-            appData->buttonState = BUTTON_MANAGER_STATE_NULL;
-            appData->subState = 0;
+            if (appData->buttonState == BUTTON_MANAGER_STATE_TAP) {
+                counterState->buttonPosition = COUNTER_BUTTON_UNPRESSED;
+
+                if (++counterState->value > 9999) {
+                    counterState->value = 0;
+                }
+
+                PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_UPDATE_BUTTON);
+                PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_UPDATE_VALUE);
+                appData->buttonState = BUTTON_MANAGER_STATE_NULL;
+                appData->subState = 0;
+                break;
+            }
             break;
-        }
-        break;
     }
 
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchCounter *appData)
-{
+static bool State_UnloadApp(PoketchCounter *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchCounterGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PoketchCounterGraphics_StartTask(appData->graphics, COUNTER_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchCounterGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;

@@ -65,10 +65,15 @@ enum KitchenTimerGraphicsTask {
 };
 
 bool PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenTimerDisplay *timerData, BgConfig *bgConfig);
+
 void PoketchKitchenTimerGraphics_Free(KitchenTimerGraphics *graphics);
+
 void PoketchKitchenTimerGraphics_StartTask(KitchenTimerGraphics *graphics, enum KitchenTimerGraphicsTask taskID);
+
 bool PoketchKitchenTimerGraphics_TaskIsNotActive(KitchenTimerGraphics *graphics, enum KitchenTimerGraphicsTask taskID);
+
 bool PoketchKitchenTimerGraphics_NoActiveTasks(KitchenTimerGraphics *graphics);
+
 uint32_t PoketchKitchenTimerGraphics_GetBeatingHandsPosition(KitchenTimerGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_KITCHEN_TIMER_GRAPHICS_H

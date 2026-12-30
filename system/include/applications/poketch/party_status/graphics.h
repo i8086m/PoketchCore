@@ -13,6 +13,7 @@
 
 typedef struct PartyStatus {
     int partyCount;
+
     struct {
         uint32_t iconSpriteIndex;
         uint16_t species;
@@ -23,6 +24,7 @@ typedef struct PartyStatus {
         uint8_t isEgg;
         uint8_t form;
     } mons[MAX_PARTY_SIZE];
+
     uint16_t screenTouched;
     uint16_t screenTapped;
     uint32_t touchX;
@@ -69,10 +71,15 @@ enum PartyStatusTask {
 #include "bg_window.h"
 
 bool PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *playerParty, BgConfig *bgConfig);
+
 void PartyStatusGraphics_Free(PartyStatusGraphics *graphics);
+
 void PartyStatusGraphics_StartTask(PartyStatusGraphics *graphics, enum PartyStatusTask taskId);
+
 bool PartyStatusGraphics_TaskIsNotActive(PartyStatusGraphics *graphics, enum PartyStatusTask taskId);
+
 bool PartyStatusGraphics_NoActiveTasks(PartyStatusGraphics *graphics);
+
 uint32_t PoketchPartyStatusGraphics_CheckTouchingMon(uint32_t touchX, uint32_t touchY, uint32_t partyCount);
 
 #endif // POKEPLATINUM_POKETCH_PARTY_STATUS_GRAPHICS_H

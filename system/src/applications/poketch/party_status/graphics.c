@@ -25,34 +25,44 @@
 #define HEALTHBAR_SEGMENTS    ((HEALTHBAR_WIDTH_TILES * TILE_WIDTH_PIXELS) / 2)
 
 static void DrawHealthbars(PartyStatusGraphics *graphics, const PartyStatus *partyData, uint32_t offset);
+
 static void DrawHealthbarBorders(Window *window, PartyStatusGraphics *graphics);
+
 static void FillHealthbars(Window *hpBar, uint32_t hpBarFill);
+
 static uint32_t GetHealthbarFillAmount(uint32_t currentHp, uint32_t maxHp);
+
 static void UnloadSprites(PartyStatusGraphics *graphics);
+
 static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData);
+
 static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData);
+
 static void StartMonIconBounceTask(PartyStatusGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawAppScreen(SysTask *task, void *taskMan);
+
 static void Task_HandleMonIconBounce(SysTask *task, void *bounceAnimData);
+
 static void Task_RedrawAppScreen(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 
 static const struct {
     uint16_t x;
     uint16_t y;
 } sMonPosition[] = {
-    { 64, 36 },
-    { 160, 36 },
-    { 64, 84 },
-    { 160, 84 },
-    { 64, 132 },
-    { 160, 132 }
+    {64, 36},
+    {160, 36},
+    {64, 84},
+    {160, 84},
+    {64, 132},
+    {160, 132}
 };
 
-bool PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *partyData, BgConfig *bgConfig)
-{
+bool PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *partyData, BgConfig *bgConfig) {
     PartyStatusGraphics *graphics = Heap_Alloc(sizeof(PartyStatusGraphics));
 
     if (graphics != NULL) {
@@ -79,8 +89,7 @@ bool PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *part
     return FALSE;
 }
 
-void PartyStatusGraphics_Free(PartyStatusGraphics *graphics)
-{
+void PartyStatusGraphics_Free(PartyStatusGraphics *graphics) {
     if (graphics != NULL) {
         UnloadSprites(graphics);
         PoketchAnimation_FreeSpriteData(&graphics->monAnimData);
@@ -95,35 +104,30 @@ void PartyStatusGraphics_Free(PartyStatusGraphics *graphics)
 }
 
 static const PoketchTask sPartyStatusTasks[] = {
-    { PARTY_STATUS_GRAPHICS_INIT, Task_DrawAppScreen, 0 },
-    { PARTY_STATUS_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { PARTY_STATUS_GRAPHICS_REFRESH, Task_RedrawAppScreen, 0 },
-    { 0 }
+    {PARTY_STATUS_GRAPHICS_INIT, Task_DrawAppScreen, 0},
+    {PARTY_STATUS_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {PARTY_STATUS_GRAPHICS_REFRESH, Task_RedrawAppScreen, 0},
+    {0}
 };
 
-void PartyStatusGraphics_StartTask(PartyStatusGraphics *appData, enum PartyStatusTask taskID)
-{
+void PartyStatusGraphics_StartTask(PartyStatusGraphics *appData, enum PartyStatusTask taskID) {
     PoketchTask_Start(sPartyStatusTasks, taskID, appData, appData->partyData, appData->activeTaskIds, 2);
 }
 
-bool PartyStatusGraphics_TaskIsNotActive(PartyStatusGraphics *appData, enum PartyStatusTask taskID)
-{
+bool PartyStatusGraphics_TaskIsNotActive(PartyStatusGraphics *appData, enum PartyStatusTask taskID) {
     return PoketchTask_TaskIsNotActive(appData->activeTaskIds, taskID);
 }
 
-bool PartyStatusGraphics_NoActiveTasks(PartyStatusGraphics *graphicsData)
-{
+bool PartyStatusGraphics_NoActiveTasks(PartyStatusGraphics *graphicsData) {
     return PoketchTask_NoActiveTasks(graphicsData->activeTaskIds);
 }
 
-static void EndTask(PoketchTaskManager *poketchTaskMan)
-{
+static void EndTask(PoketchTaskManager *poketchTaskMan) {
     PartyStatusGraphics *taskData = PoketchTask_GetTaskData(poketchTaskMan);
     PoketchTask_EndTask(taskData->activeTaskIds, poketchTaskMan);
 }
 
-static void Task_DrawAppScreen(SysTask *task, void *taskMan)
-{
+static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -166,23 +170,23 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void DrawHealthbars(PartyStatusGraphics *graphics, const PartyStatus *partyData, uint32_t offset)
-{
+static void DrawHealthbars(PartyStatusGraphics *graphics, const PartyStatus *partyData, uint32_t offset) {
     static const struct {
         uint16_t x;
         uint16_t y;
     } hpBarCorners[] = {
-        { 4, 8 },
-        { 16, 8 },
-        { 4, 14 },
-        { 16, 14 },
-        { 4, 20 },
-        { 16, 20 }
+        {4, 8},
+        {16, 8},
+        {4, 14},
+        {16, 14},
+        {4, 20},
+        {16, 20}
     };
 
     for (int slot = 0; slot < partyData->partyCount; slot++) {
         Window_Init(&graphics->hpBarWindows[slot]);
-        Window_Add(graphics->bgConfig, &graphics->hpBarWindows[slot], BG_LAYER_SUB_2, hpBarCorners[slot].x, hpBarCorners[slot].y, HEALTHBAR_WIDTH_TILES, 1, 0, offset + slot * HEALTHBAR_WIDTH_TILES);
+        Window_Add(graphics->bgConfig, &graphics->hpBarWindows[slot], BG_LAYER_SUB_2, hpBarCorners[slot].x, hpBarCorners[slot].y, HEALTHBAR_WIDTH_TILES, 1, 0,
+                   offset + slot * HEALTHBAR_WIDTH_TILES);
         Window_PutToTilemap(&graphics->hpBarWindows[slot]);
 
         DrawHealthbarBorders(&graphics->hpBarWindows[slot], graphics);
@@ -192,8 +196,7 @@ static void DrawHealthbars(PartyStatusGraphics *graphics, const PartyStatus *par
     graphics->partyCount = partyData->partyCount;
 }
 
-static void DrawHealthbarBorders(Window *window, PartyStatusGraphics *graphics)
-{
+static void DrawHealthbarBorders(Window *window, PartyStatusGraphics *graphics) {
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, 1, window->tilemapLeft - 1, window->tilemapTop - 1, 1, 1, 0);
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, 2, window->tilemapLeft, window->tilemapTop - 1, window->width, 1, 0);
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, BG_TILE_FLIP_H | 1, window->tilemapLeft + window->width, window->tilemapTop - 1, 1, 1, 0);
@@ -203,11 +206,11 @@ static void DrawHealthbarBorders(Window *window, PartyStatusGraphics *graphics)
 
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, BG_TILE_FLIP_V | 1, window->tilemapLeft - 1, window->tilemapTop + window->height, 1, 1, 0);
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, BG_TILE_FLIP_V | 2, window->tilemapLeft, window->tilemapTop + window->height, window->width, 1, 0);
-    Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, BG_TILE_FLIP_V | BG_TILE_FLIP_H | 1, window->tilemapLeft + window->width, window->tilemapTop + window->height, 1, 1, 0);
+    Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, BG_TILE_FLIP_V | BG_TILE_FLIP_H | 1, window->tilemapLeft + window->width,
+                       window->tilemapTop + window->height, 1, 1, 0);
 }
 
-static void FillHealthbars(Window *hpBar, uint32_t hpBarFill)
-{
+static void FillHealthbars(Window *hpBar, uint32_t hpBarFill) {
     Window_FillRectWithColor(hpBar, 4, 0, 0, HEALTHBAR_WIDTH_TILES * TILE_WIDTH_PIXELS, TILE_HEIGHT_PIXELS);
 
     if (hpBarFill) {
@@ -217,8 +220,7 @@ static void FillHealthbars(Window *hpBar, uint32_t hpBarFill)
     Window_LoadTiles(hpBar);
 }
 
-static uint32_t GetHealthbarFillAmount(uint32_t currentHp, uint32_t maxHp)
-{
+static uint32_t GetHealthbarFillAmount(uint32_t currentHp, uint32_t maxHp) {
     if (currentHp == 0) {
         return 0;
     }
@@ -229,17 +231,18 @@ static uint32_t GetHealthbarFillAmount(uint32_t currentHp, uint32_t maxHp)
 
     uint32_t width = currentHp / maxHp * HEALTHBAR_SEGMENTS;
 
-    if (width == 0) { // if HP isn't 0, add a pixel to the bar even if calculated width is 0
+    if (width == 0) {
+        // if HP isn't 0, add a pixel to the bar even if calculated width is 0
         width = 1;
-    } else if (width == HEALTHBAR_SEGMENTS) { // if HP isn't full, remove a pixel from the bar even if calculated with is max
+    } else if (width == HEALTHBAR_SEGMENTS) {
+        // if HP isn't full, remove a pixel from the bar even if calculated with is max
         width = HEALTHBAR_SEGMENTS - 1;
     }
 
     return width * 2;
 }
 
-static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData)
-{
+static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData) {
     PoketchAnimation_AnimationData animData;
 
     Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, party_status_NCGR_lz, 0, 0, TRUE);
@@ -252,16 +255,15 @@ static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *p
     for (int i = 0; i < partyData->partyCount; i++) {
         if (partyData->mons[i].hasItem != FALSE) {
             animData.animIdx = 0; // Can be 1 if the item is mail
-            animData.translation.x = (float)(sMonPosition[i].x + 28);
-            animData.translation.y = (float)(sMonPosition[i].y + 21);
+            animData.translation.x = (float) (sMonPosition[i].x + 28);
+            animData.translation.y = (float) (sMonPosition[i].y + 21);
 
             graphics->itemSprites[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->itemSpriteData);
         }
     }
 }
 
-static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData)
-{
+static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData) {
     NARC *narc = NARC_ctor(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
 
     if (narc) {
@@ -289,7 +291,8 @@ static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus
             PoketchAnimation_SetSpriteCharNo(graphics->monSprites[slot], 8 + POKE_ICON_TILE_COUNT * slot);
             PoketchAnimation_UpdateAnimationIdx(graphics->monSprites[slot], 4);
 
-            if ((partyData->mons[slot].currentHp == 0) || partyData->mons[slot].hasStatus) { // darken sprite if mon is incapacitated
+            if ((partyData->mons[slot].currentHp == 0) || partyData->mons[slot].hasStatus) {
+                // darken sprite if mon is incapacitated
                 PoketchAnimation_SetCParam(graphics->monSprites[slot], 1);
             } else {
                 uint16_t plttIdx = PokeIconPaletteIndex(partyData->mons[slot].species, partyData->mons[slot].form, partyData->mons[slot].isEgg);
@@ -301,78 +304,77 @@ static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus
     }
 }
 
-static void StartMonIconBounceTask(PartyStatusGraphics *graphics)
-{
+static void StartMonIconBounceTask(PartyStatusGraphics *graphics) {
     graphics->bounceData.taskState = 0;
     graphics->bounceData.graphics = graphics;
     graphics->bounceData.partyData = graphics->partyData;
     graphics->bounceTask = SysTask_Start(Task_HandleMonIconBounce, &graphics->bounceData, 1);
 }
 
-static void Task_HandleMonIconBounce(SysTask *task, void *taskData)
-{
+static void Task_HandleMonIconBounce(SysTask *task, void *taskData) {
     MonIconBounceAnim *bounces = taskData;
     const PartyStatus *partyData = bounces->partyData;
     PartyStatusGraphics *graphics = bounces->graphics;
 
     switch (bounces->taskState) {
-    case 0:
-        if (partyData->screenTapped) {
-            uint32_t slot = PoketchPartyStatusGraphics_CheckTouchingMon(partyData->touchX, partyData->touchY, partyData->partyCount);
+        case 0:
+            if (partyData->screenTapped) {
+                uint32_t slot = PoketchPartyStatusGraphics_CheckTouchingMon(partyData->touchX, partyData->touchY, partyData->partyCount);
 
-            if (slot < partyData->partyCount) {
-                if (partyData->mons[slot].currentHp && (partyData->mons[slot].isEgg == FALSE)) {
-                    bounces->timer = 0;
-                    bounces->numCompleted = 0;
-                    bounces->monSlot = slot;
-                    bounces->spriteOffset = 2;
+                if (slot < partyData->partyCount) {
+                    if (partyData->mons[slot].currentHp && (partyData->mons[slot].isEgg == FALSE)) {
+                        bounces->timer = 0;
+                        bounces->numCompleted = 0;
+                        bounces->monSlot = slot;
+                        bounces->spriteOffset = 2;
 
-                    if (partyData->mons[slot].hasStatus == FALSE) {
-                        bounces->bounceWait = 1;
-                        bounces->minBounces = 8;
-                    } else {
-                        bounces->bounceWait = 2;
-                        bounces->minBounces = 4;
+                        if (partyData->mons[slot].hasStatus == FALSE) {
+                            bounces->bounceWait = 1;
+                            bounces->minBounces = 8;
+                        } else {
+                            bounces->bounceWait = 2;
+                            bounces->minBounces = 4;
+                        }
+
+                        bounces->taskState = 1;
+                        PoketchSystem_PlayCry(partyData->mons[slot].species, partyData->mons[slot].form);
                     }
-
-                    bounces->taskState = 1;
-                    PoketchSystem_PlayCry(partyData->mons[slot].species, partyData->mons[slot].form);
                 }
             }
-        }
-        break;
-    case 1:
-        if (bounces->numCompleted == bounces->minBounces) {
-            if (!(partyData->screenTouched && (bounces->monSlot == PoketchPartyStatusGraphics_CheckTouchingMon(partyData->touchX, partyData->touchY, partyData->partyCount)))) {
-                PoketchAnimation_SetSpritePosition(graphics->monSprites[bounces->monSlot], sMonPosition[bounces->monSlot].x, sMonPosition[bounces->monSlot].y);
-                bounces->taskState = 0;
-                break;
-            }
-        }
-
-        if (bounces->timer == 0) {
-            float targetX, targetY;
-
-            targetX = sMonPosition[bounces->monSlot].x;
-            targetY = (float)(sMonPosition[bounces->monSlot].y + bounces->spriteOffset);
-
-            PoketchAnimation_SetSpritePosition(graphics->monSprites[bounces->monSlot], targetX, targetY);
-
-            if (bounces->numCompleted < bounces->minBounces) {
-                bounces->numCompleted++;
+            break;
+        case 1:
+            if (bounces->numCompleted == bounces->minBounces) {
+                if (!(partyData->screenTouched && (bounces->monSlot == PoketchPartyStatusGraphics_CheckTouchingMon(
+                                                       partyData->touchX, partyData->touchY, partyData->partyCount)))) {
+                    PoketchAnimation_SetSpritePosition(graphics->monSprites[bounces->monSlot], sMonPosition[bounces->monSlot].x,
+                                                       sMonPosition[bounces->monSlot].y);
+                    bounces->taskState = 0;
+                    break;
+                }
             }
 
-            bounces->spriteOffset *= -1;
-            bounces->timer = bounces->bounceWait;
-        } else {
-            bounces->timer--;
-        }
-        break;
+            if (bounces->timer == 0) {
+                float targetX, targetY;
+
+                targetX = sMonPosition[bounces->monSlot].x;
+                targetY = (float) (sMonPosition[bounces->monSlot].y + bounces->spriteOffset);
+
+                PoketchAnimation_SetSpritePosition(graphics->monSprites[bounces->monSlot], targetX, targetY);
+
+                if (bounces->numCompleted < bounces->minBounces) {
+                    bounces->numCompleted++;
+                }
+
+                bounces->spriteOffset *= -1;
+                bounces->timer = bounces->bounceWait;
+            } else {
+                bounces->timer--;
+            }
+            break;
     }
 }
 
-uint32_t PoketchPartyStatusGraphics_CheckTouchingMon(uint32_t x, uint32_t y, uint32_t partyCount)
-{
+uint32_t PoketchPartyStatusGraphics_CheckTouchingMon(uint32_t x, uint32_t y, uint32_t partyCount) {
     uint32_t top, bottom, left, right;
 
     for (uint32_t slot = 0; slot < partyCount; slot++) {
@@ -389,8 +391,7 @@ uint32_t PoketchPartyStatusGraphics_CheckTouchingMon(uint32_t x, uint32_t y, uin
     return partyCount;
 }
 
-static void UnloadSprites(PartyStatusGraphics *graphics)
-{
+static void UnloadSprites(PartyStatusGraphics *graphics) {
     for (int i = 0; i < MAX_PARTY_SIZE; i++) {
         if (graphics->monSprites[i] != NULL) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->monSprites[i]);
@@ -410,16 +411,14 @@ static void UnloadSprites(PartyStatusGraphics *graphics)
     graphics->partyCount = 0;
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     PartyStatusGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }
 
-static void Task_RedrawAppScreen(SysTask *task, void *taskMan)
-{
+static void Task_RedrawAppScreen(SysTask *task, void *taskMan) {
     PartyStatusGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const PartyStatus *partyData = PoketchTask_GetConstTaskData(taskMan);
 

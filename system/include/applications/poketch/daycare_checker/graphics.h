@@ -48,9 +48,13 @@ enum DaycareGraphicsTask {
 };
 
 bool PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const DaycareStatus *daycareStatus, BgConfig *bgConfig);
+
 void PoketchDaycareCheckerGraphics_Free(DaycareCheckerGraphics *graphics);
+
 void PoketchDaycareCheckerGraphics_StartTask(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID);
+
 bool PoketchDaycareCheckerGraphics_TaskIsNotActive(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID);
+
 bool PoketchDaycareCheckerGraphics_NoActiveTasks(DaycareCheckerGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_DAYCARE_CHECKER_GRAPHICS_H

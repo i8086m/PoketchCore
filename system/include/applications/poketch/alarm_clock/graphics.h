@@ -41,10 +41,15 @@ enum AlarmClockGraphicsTask {
 };
 
 bool PoketchAlarmClockGraphics_New(AlarmClockGraphics **dest, const AlarmClockData *clockData, BgConfig *bgConfig);
+
 void PoketchAlarmClockGraphics_Free(AlarmClockGraphics *graphics);
+
 void PoketchAlarmClockGraphics_StartTask(AlarmClockGraphics *graphics, enum AlarmClockGraphicsTask taskID);
+
 bool PoketchAlarmClockGraphics_TaskIsNotActive(AlarmClockGraphics *graphics, enum AlarmClockGraphicsTask taskID);
+
 bool PoketchAlarmClockGraphics_NoActiveTasks(AlarmClockGraphics *graphics);
+
 void StopSoundingAlarm(AlarmClockGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_ALARM_CLOCK_GRAPHICS_H

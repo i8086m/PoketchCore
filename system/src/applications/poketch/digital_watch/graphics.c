@@ -16,15 +16,18 @@
 static void CopyDigitTilemap(const uint16_t *rawScreenData, uint16_t *dst);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawAppScreen(SysTask *sysTask, void *taskMan);
+
 static void Task_UpdateClockDigits(SysTask *sysTask, void *taskMan);
+
 static void Task_ToggleBacklightPalette(SysTask *sysTask, void *taskMan);
+
 static void Task_FreeGraphics(SysTask *sysTask, void *taskMan);
 
 static void DrawClockDigits(PoketchDigitalWatchGraphics *graphics);
 
-bool PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const DigitalWatchData *watchData, BgConfig *bgConfig)
-{
+bool PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const DigitalWatchData *watchData, BgConfig *bgConfig) {
     PoketchDigitalWatchGraphics *graphics = Heap_Alloc(sizeof(PoketchDigitalWatchGraphics));
 
     if (graphics != NULL) {
@@ -42,7 +45,7 @@ bool PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const D
             return FALSE;
         }
 
-        CopyDigitTilemap((const uint16_t *)screenData->rawData, graphics->digitsTilemap);
+        CopyDigitTilemap((const uint16_t *) screenData->rawData, graphics->digitsTilemap);
         Heap_Free(nscrBuffer);
 
         *dest = graphics;
@@ -52,8 +55,7 @@ bool PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const D
     return FALSE;
 }
 
-static void CopyDigitTilemap(const uint16_t *rawScreenData, uint16_t *dst)
-{
+static void CopyDigitTilemap(const uint16_t *rawScreenData, uint16_t *dst) {
     int offset = 9 * 32;
     int row;
 
@@ -67,44 +69,38 @@ static void CopyDigitTilemap(const uint16_t *rawScreenData, uint16_t *dst)
     }
 }
 
-void PoketchDigitalWatchGraphics_Free(PoketchDigitalWatchGraphics *graphics)
-{
+void PoketchDigitalWatchGraphics_Free(PoketchDigitalWatchGraphics *graphics) {
     if (graphics != NULL) {
         Heap_Free(graphics);
     }
 }
 
 static const PoketchTask sDisplayTasks[] = {
-    { DIGITAL_WATCH_GRAPHICS_INIT, Task_DrawAppScreen, 0 },
-    { DIGITAL_WATCH_GRAPHICS_UPDATE_DIGITS, Task_UpdateClockDigits, 0 },
-    { DIGITAL_WATCH_GRAPHICS_TOGGLE_BACKLIGHT, Task_ToggleBacklightPalette, 0 },
-    { DIGITAL_WATCH_GRAPHICS_FREE, Task_FreeGraphics, 0 },
-    { 0 }
+    {DIGITAL_WATCH_GRAPHICS_INIT, Task_DrawAppScreen, 0},
+    {DIGITAL_WATCH_GRAPHICS_UPDATE_DIGITS, Task_UpdateClockDigits, 0},
+    {DIGITAL_WATCH_GRAPHICS_TOGGLE_BACKLIGHT, Task_ToggleBacklightPalette, 0},
+    {DIGITAL_WATCH_GRAPHICS_FREE, Task_FreeGraphics, 0},
+    {0}
 };
 
-void PoketchDigitalWatchGraphics_StartTask(PoketchDigitalWatchGraphics *graphics, enum DigitalWatchGraphicsTask taskID)
-{
+void PoketchDigitalWatchGraphics_StartTask(PoketchDigitalWatchGraphics *graphics, enum DigitalWatchGraphicsTask taskID) {
     PoketchTask_Start(sDisplayTasks, taskID, graphics, graphics->watchData, graphics->activeTasks, 2);
 }
 
-bool PoketchDigitalWatchGraphics_TaskIsNotActive(PoketchDigitalWatchGraphics *graphics, enum DigitalWatchGraphicsTask taskID)
-{
+bool PoketchDigitalWatchGraphics_TaskIsNotActive(PoketchDigitalWatchGraphics *graphics, enum DigitalWatchGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchDigitalWatchGraphics_NoActiveTasks(PoketchDigitalWatchGraphics *graphics)
-{
+bool PoketchDigitalWatchGraphics_NoActiveTasks(PoketchDigitalWatchGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     PoketchDigitalWatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawAppScreen(SysTask *sysTask, void *taskMan)
-{
+static void Task_DrawAppScreen(SysTask *sysTask, void *taskMan) {
     static const BgTemplate template = {
         .x = 0,
         .y = 0,
@@ -136,8 +132,7 @@ static void Task_DrawAppScreen(SysTask *sysTask, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_UpdateClockDigits(SysTask *sysTask, void *taskMan)
-{
+static void Task_UpdateClockDigits(SysTask *sysTask, void *taskMan) {
     PoketchDigitalWatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     DrawClockDigits(graphics);
@@ -145,8 +140,7 @@ static void Task_UpdateClockDigits(SysTask *sysTask, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_ToggleBacklightPalette(SysTask *sysTask, void *taskMan)
-{
+static void Task_ToggleBacklightPalette(SysTask *sysTask, void *taskMan) {
     PoketchDigitalWatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     if (graphics->watchData->backlightActive) {
@@ -158,67 +152,64 @@ static void Task_ToggleBacklightPalette(SysTask *sysTask, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeGraphics(SysTask *sysTask, void *taskMan)
-{
+static void Task_FreeGraphics(SysTask *sysTask, void *taskMan) {
     PoketchDigitalWatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }
 
-static void DrawClockDigits(PoketchDigitalWatchGraphics *graphics)
-{
-
+static void DrawClockDigits(PoketchDigitalWatchGraphics *graphics) {
     uint32_t tensDigitOffset = (graphics->watchData->time.hour / POKETCH_NUM_CLOCK_DIGITS);
     uint32_t onesDigitOffset = (graphics->watchData->time.hour % POKETCH_NUM_CLOCK_DIGITS);
 
     Bg_CopyToTilemapRect(graphics->bgConfig,
-        BG_LAYER_SUB_2,
-        POKETCH_CLOCK_HOURS_DIGIT_X,
-        POKETCH_CLOCK_HOURS_DIGIT_Y,
-        POKETCH_CLOCK_DIGIT_WIDTH,
-        POKETCH_CLOCK_DIGIT_HEIGHT,
-        graphics->digitsTilemap,
-        POKETCH_CLOCK_DIGIT_WIDTH * tensDigitOffset,
-        0,
-        POKETCH_CLOCK_DIGIT_WIDTH * POKETCH_NUM_CLOCK_DIGITS,
-        POKETCH_CLOCK_DIGIT_HEIGHT);
+                         BG_LAYER_SUB_2,
+                         POKETCH_CLOCK_HOURS_DIGIT_X,
+                         POKETCH_CLOCK_HOURS_DIGIT_Y,
+                         POKETCH_CLOCK_DIGIT_WIDTH,
+                         POKETCH_CLOCK_DIGIT_HEIGHT,
+                         graphics->digitsTilemap,
+                         POKETCH_CLOCK_DIGIT_WIDTH * tensDigitOffset,
+                         0,
+                         POKETCH_CLOCK_DIGIT_WIDTH * POKETCH_NUM_CLOCK_DIGITS,
+                         POKETCH_CLOCK_DIGIT_HEIGHT);
     Bg_CopyToTilemapRect(graphics->bgConfig,
-        BG_LAYER_SUB_2,
-        POKETCH_CLOCK_HOURS_DIGIT_X + POKETCH_CLOCK_DIGIT_WIDTH + POKETCH_CLOCK_DIGIT_GAP,
-        POKETCH_CLOCK_HOURS_DIGIT_Y,
-        POKETCH_CLOCK_DIGIT_WIDTH,
-        POKETCH_CLOCK_DIGIT_HEIGHT,
-        graphics->digitsTilemap,
-        POKETCH_CLOCK_DIGIT_WIDTH * onesDigitOffset,
-        0,
-        POKETCH_CLOCK_DIGIT_WIDTH * POKETCH_NUM_CLOCK_DIGITS,
-        POKETCH_CLOCK_DIGIT_HEIGHT);
+                         BG_LAYER_SUB_2,
+                         POKETCH_CLOCK_HOURS_DIGIT_X + POKETCH_CLOCK_DIGIT_WIDTH + POKETCH_CLOCK_DIGIT_GAP,
+                         POKETCH_CLOCK_HOURS_DIGIT_Y,
+                         POKETCH_CLOCK_DIGIT_WIDTH,
+                         POKETCH_CLOCK_DIGIT_HEIGHT,
+                         graphics->digitsTilemap,
+                         POKETCH_CLOCK_DIGIT_WIDTH * onesDigitOffset,
+                         0,
+                         POKETCH_CLOCK_DIGIT_WIDTH * POKETCH_NUM_CLOCK_DIGITS,
+                         POKETCH_CLOCK_DIGIT_HEIGHT);
 
 
     tensDigitOffset = (graphics->watchData->time.minute / POKETCH_NUM_CLOCK_DIGITS);
     onesDigitOffset = (graphics->watchData->time.minute % POKETCH_NUM_CLOCK_DIGITS);
 
     Bg_CopyToTilemapRect(graphics->bgConfig,
-        BG_LAYER_SUB_2,
-        POKETCH_CLOCK_MINUTES_DIGIT_X,
-        POKETCH_CLOCK_MINUTES_DIGIT_Y,
-        POKETCH_CLOCK_DIGIT_WIDTH,
-        POKETCH_CLOCK_DIGIT_HEIGHT,
-        graphics->digitsTilemap,
-        POKETCH_CLOCK_DIGIT_WIDTH * tensDigitOffset,
-        0,
-        POKETCH_CLOCK_DIGIT_WIDTH * POKETCH_NUM_CLOCK_DIGITS,
-        POKETCH_CLOCK_DIGIT_HEIGHT);
+                         BG_LAYER_SUB_2,
+                         POKETCH_CLOCK_MINUTES_DIGIT_X,
+                         POKETCH_CLOCK_MINUTES_DIGIT_Y,
+                         POKETCH_CLOCK_DIGIT_WIDTH,
+                         POKETCH_CLOCK_DIGIT_HEIGHT,
+                         graphics->digitsTilemap,
+                         POKETCH_CLOCK_DIGIT_WIDTH * tensDigitOffset,
+                         0,
+                         POKETCH_CLOCK_DIGIT_WIDTH * POKETCH_NUM_CLOCK_DIGITS,
+                         POKETCH_CLOCK_DIGIT_HEIGHT);
     Bg_CopyToTilemapRect(graphics->bgConfig,
-        BG_LAYER_SUB_2,
-        POKETCH_CLOCK_MINUTES_DIGIT_X + POKETCH_CLOCK_DIGIT_WIDTH + POKETCH_CLOCK_DIGIT_GAP,
-        POKETCH_CLOCK_MINUTES_DIGIT_Y,
-        POKETCH_CLOCK_DIGIT_WIDTH,
-        POKETCH_CLOCK_DIGIT_HEIGHT,
-        graphics->digitsTilemap,
-        POKETCH_CLOCK_DIGIT_WIDTH * onesDigitOffset,
-        0,
-        POKETCH_CLOCK_DIGIT_WIDTH * POKETCH_NUM_CLOCK_DIGITS,
-        POKETCH_CLOCK_DIGIT_HEIGHT);
+                         BG_LAYER_SUB_2,
+                         POKETCH_CLOCK_MINUTES_DIGIT_X + POKETCH_CLOCK_DIGIT_WIDTH + POKETCH_CLOCK_DIGIT_GAP,
+                         POKETCH_CLOCK_MINUTES_DIGIT_Y,
+                         POKETCH_CLOCK_DIGIT_WIDTH,
+                         POKETCH_CLOCK_DIGIT_HEIGHT,
+                         graphics->digitsTilemap,
+                         POKETCH_CLOCK_DIGIT_WIDTH * onesDigitOffset,
+                         0,
+                         POKETCH_CLOCK_DIGIT_WIDTH * POKETCH_NUM_CLOCK_DIGITS,
+                         POKETCH_CLOCK_DIGIT_HEIGHT);
 }

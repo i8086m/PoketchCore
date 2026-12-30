@@ -74,35 +74,61 @@ typedef struct PoketchGraphics_ExtraTaskData {
 } PoketchGraphics_ExtraTaskData;
 
 static void PoketchGraphics_TaskCallback(SysTask *task, void *data);
+
 static void PoketchGraphics_InitPaletteData(PoketchGraphics_TaskData *taskData);
+
 static void PoketchGraphics_GeneratePoketchButtonSprite(uint16_t *dst, uint32_t param1, int param2, int param3);
+
 static void PoketchGraphics_EndTask(PoketchTaskManager *taskMan);
+
 static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_screenRevealAnimationTask(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_screenConcealAnimationTask(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_UnusedTask_1(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_UnusedTask_2(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_LoadBtnTilemap(void *taskMan, uint16_t *src, enum ButtonDir btnLocation);
+
 static void PoketchGraphics_UpBtnHalfPressed_Task(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_DownBtnHalfPressed_Task(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_UpBtnPressed_Task(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_DownBtnPressed_Task(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_UpBtnReleased_Task(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_DownBtnReleased_Task(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_LoadAppCounterTask(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_UpdateAppCounterDigitsTask(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_UnloadAppCounterAnimTask(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_SetupAppCounterData(PoketchGraphics_AppCounterAnimationData *appCounterAnim, PoketchAnimation_AnimationManager *animMan);
+
 static void PoketchGraphics_LoadAppCounter(PoketchGraphics_TaskData *taskData, PoketchGraphics_AppCounterAnimationData *appCounterAnim);
+
 static void PoketchGraphics_LoadAppCounterPalette(PoketchGraphics_TaskData *taskData, uint32_t offset);
+
 static void PoketchGraphics_SetAppCounterDigits(PoketchGraphics_AppCounterAnimationData *appCounterAnim, const PoketchGraphics_ConstTaskData *constTaskData);
+
 static void PoketchGraphics_UnloadAppCounterAnim(PoketchGraphics_AppCounterAnimationData *appCounterAnim);
+
 static void PoketchGraphics_UnusedTask_3(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_UnusedTask_4(SysTask *task, void *taskMan);
+
 static void PoketchGraphics_FreeTilemapBufferTask(SysTask *task, void *taskMan);
 
-bool PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchGraphics_ConstTaskData *constTaskData, NNSG2dOamManagerInstance *oamMan, PoketchSystem *poketchSys)
-{
+bool PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchGraphics_ConstTaskData *constTaskData, NNSG2dOamManagerInstance *oamMan,
+                          PoketchSystem *poketchSys) {
     *taskDataPtr = Heap_Alloc(sizeof(PoketchGraphics_TaskData));
 
     if (*taskDataPtr != NULL) {
@@ -142,26 +168,22 @@ bool PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchG
     return FALSE;
 }
 
-static void PoketchGraphics_TaskCallback(SysTask *task, void *data)
-{
+static void PoketchGraphics_TaskCallback(SysTask *task, void *data) {
     PoketchGraphics_TaskData *taskData = data;
     PoketchAnimation_UpdateAnimations(taskData->animMan);
 }
 
-PoketchAnimation_AnimationManager *PoketchGraphics_GetAnimationManager(void)
-{
+PoketchAnimation_AnimationManager *PoketchGraphics_GetAnimationManager(void) {
     PoketchGraphics_TaskData *taskData = PoketchSystem_GetTaskData();
     return taskData->animMan;
 }
 
-BgConfig *PoketchGraphics_GetBgConfig(void)
-{
+BgConfig *PoketchGraphics_GetBgConfig(void) {
     PoketchGraphics_TaskData *taskData = PoketchSystem_GetTaskData();
     return taskData->bgConfig;
 }
 
-static void PoketchGraphics_InitPaletteData(PoketchGraphics_TaskData *taskData)
-{
+static void PoketchGraphics_InitPaletteData(PoketchGraphics_TaskData *taskData) {
     NNSG2dPaletteData *paletteData;
 
     void *poketchPalettes = Graphics_GetPlttData(NARC_INDEX_GRAPHIC__POKETCH, generic_bg_tiles_NCLR, &paletteData);
@@ -173,8 +195,7 @@ static void PoketchGraphics_InitPaletteData(PoketchGraphics_TaskData *taskData)
     }
 }
 
-void PoketchGraphics_LoadActivePalette(uint32_t bgOffset, uint32_t objOffset)
-{
+void PoketchGraphics_LoadActivePalette(uint32_t bgOffset, uint32_t objOffset) {
     PoketchGraphics_TaskData *taskData = PoketchSystem_GetTaskData();
     Poketch *poketch = PoketchSystem_GetPoketchData(taskData->poketchSys);
     uint32_t screenColour = Poketch_CurrentScreenColor(poketch);
@@ -183,8 +204,7 @@ void PoketchGraphics_LoadActivePalette(uint32_t bgOffset, uint32_t objOffset)
     GXS_LoadOBJPltt(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME], objOffset, PALETTE_SIZE_BYTES);
 }
 
-void PoketchGraphics_LoadActiveBacklightPalette(uint32_t, uint32_t)
-{
+void PoketchGraphics_LoadActiveBacklightPalette(uint32_t, uint32_t) {
     PoketchGraphics_TaskData *taskData = PoketchSystem_GetTaskData();
     Poketch *poketch = PoketchSystem_GetPoketchData(taskData->poketchSys);
     uint32_t screenColour = Poketch_CurrentScreenColor(poketch);
@@ -193,8 +213,7 @@ void PoketchGraphics_LoadActiveBacklightPalette(uint32_t, uint32_t)
     GXS_LoadOBJPltt(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME + BACKLIGHT_PALETTE_SLOT_OFFSET], 0, PALETTE_SIZE_BYTES);
 }
 
-void PoketchGraphics_CopyActivePalette(uint16_t *dest)
-{
+void PoketchGraphics_CopyActivePalette(uint16_t *dest) {
     PoketchGraphics_TaskData *taskData = PoketchSystem_GetTaskData();
     Poketch *poketch = PoketchSystem_GetPoketchData(taskData->poketchSys);
     uint32_t screenColour = Poketch_CurrentScreenColor(poketch);
@@ -202,8 +221,7 @@ void PoketchGraphics_CopyActivePalette(uint16_t *dest)
     MI_CpuCopy16(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME], dest, PALETTE_SIZE_BYTES);
 }
 
-void PoketchGraphics_Close(PoketchGraphics_TaskData *taskData)
-{
+void PoketchGraphics_Close(PoketchGraphics_TaskData *taskData) {
     if (taskData) {
         PoketchGraphics_UnloadAppCounterAnim(&(taskData->appCounterAnim));
 
@@ -223,8 +241,7 @@ void PoketchGraphics_Close(PoketchGraphics_TaskData *taskData)
     }
 }
 
-static void PoketchGraphics_GeneratePoketchButtonSprite(uint16_t *dst, uint32_t param1, int param2, int param3)
-{
+static void PoketchGraphics_GeneratePoketchButtonSprite(uint16_t *dst, uint32_t param1, int param2, int param3) {
     int x, y, pixleIdx;
     int v3;
 
@@ -238,7 +255,7 @@ static void PoketchGraphics_GeneratePoketchButtonSprite(uint16_t *dst, uint32_t 
         }
 
         if ((y >= param2) && (y < param3)) {
-            (void)0;
+            (void) 0;
         } else {
             v3 += 32;
         }
@@ -247,51 +264,46 @@ static void PoketchGraphics_GeneratePoketchButtonSprite(uint16_t *dst, uint32_t 
 
 
 static const PoketchTask poketchTasks[] = {
-    { TASK_SETUP_BACKGROUND,   PoketchGraphics_SetupBackgroundTask,        NULL },
-    { TASK_REVEAL_SCREEN_1,    PoketchGraphics_screenRevealAnimationTask,  sizeof(PoketchGraphics_ExtraTaskData) },
-    { TASK_REVEAL_SCREEN_2,    PoketchGraphics_screenRevealAnimationTask,  sizeof(PoketchGraphics_ExtraTaskData) },
-    { TASK_UNUSED_1,           PoketchGraphics_UnusedTask_1,               sizeof(PoketchGraphics_ExtraTaskData) },
-    { TASK_CONCEAL_SCREEN,     PoketchGraphics_screenConcealAnimationTask, sizeof(PoketchGraphics_ExtraTaskData) },
-    { TASK_UNUSED_2,           PoketchGraphics_UnusedTask_2,               sizeof(PoketchGraphics_ExtraTaskData) },
-    { TASK_UP_HALF_PRESSED,    PoketchGraphics_UpBtnHalfPressed_Task,      NULL },
-    { TASK_UP_PRESSED,         PoketchGraphics_UpBtnPressed_Task,          NULL },
-    { TASK_UP_RELEASED,        PoketchGraphics_UpBtnReleased_Task,         NULL },
-    { TASK_DOWN_HALF_PRESSED,  PoketchGraphics_DownBtnHalfPressed_Task,    NULL },
-    { TASK_DOWN_PRESSED,       PoketchGraphics_DownBtnPressed_Task,        NULL },
-    { TASK_DOWN_RELEASED,      PoketchGraphics_DownBtnReleased_Task,       NULL },
-    { TASK_LOAD_APP_COUNTER,   PoketchGraphics_LoadAppCounterTask,         NULL },
-    { TASK_UPDATE_APP_COUNTER, PoketchGraphics_UpdateAppCounterDigitsTask, NULL },
-    { TASK_UNLOAD_APP_COUNTER, PoketchGraphics_UnloadAppCounterAnimTask,   NULL },
-    { TASK_UNUSED_3,           PoketchGraphics_UnusedTask_3,               NULL },
-    { TASK_UNUSED_4,           PoketchGraphics_UnusedTask_4,               NULL },
-    { TASK_FREE_TILEMAP,       PoketchGraphics_FreeTilemapBufferTask,      NULL },
-    { POKETCH_EMPTY_TASK,      NULL,                                       NULL }
+    {TASK_SETUP_BACKGROUND, PoketchGraphics_SetupBackgroundTask, NULL},
+    {TASK_REVEAL_SCREEN_1, PoketchGraphics_screenRevealAnimationTask, sizeof(PoketchGraphics_ExtraTaskData)},
+    {TASK_REVEAL_SCREEN_2, PoketchGraphics_screenRevealAnimationTask, sizeof(PoketchGraphics_ExtraTaskData)},
+    {TASK_UNUSED_1, PoketchGraphics_UnusedTask_1, sizeof(PoketchGraphics_ExtraTaskData)},
+    {TASK_CONCEAL_SCREEN, PoketchGraphics_screenConcealAnimationTask, sizeof(PoketchGraphics_ExtraTaskData)},
+    {TASK_UNUSED_2, PoketchGraphics_UnusedTask_2, sizeof(PoketchGraphics_ExtraTaskData)},
+    {TASK_UP_HALF_PRESSED, PoketchGraphics_UpBtnHalfPressed_Task, NULL},
+    {TASK_UP_PRESSED, PoketchGraphics_UpBtnPressed_Task, NULL},
+    {TASK_UP_RELEASED, PoketchGraphics_UpBtnReleased_Task, NULL},
+    {TASK_DOWN_HALF_PRESSED, PoketchGraphics_DownBtnHalfPressed_Task, NULL},
+    {TASK_DOWN_PRESSED, PoketchGraphics_DownBtnPressed_Task, NULL},
+    {TASK_DOWN_RELEASED, PoketchGraphics_DownBtnReleased_Task, NULL},
+    {TASK_LOAD_APP_COUNTER, PoketchGraphics_LoadAppCounterTask, NULL},
+    {TASK_UPDATE_APP_COUNTER, PoketchGraphics_UpdateAppCounterDigitsTask, NULL},
+    {TASK_UNLOAD_APP_COUNTER, PoketchGraphics_UnloadAppCounterAnimTask, NULL},
+    {TASK_UNUSED_3, PoketchGraphics_UnusedTask_3, NULL},
+    {TASK_UNUSED_4, PoketchGraphics_UnusedTask_4, NULL},
+    {TASK_FREE_TILEMAP, PoketchGraphics_FreeTilemapBufferTask, NULL},
+    {POKETCH_EMPTY_TASK, NULL, NULL}
 };
 
 
-void PoketchGraphics_StartTask(PoketchGraphics_TaskData *taskData, uint32_t taskId)
-{
+void PoketchGraphics_StartTask(PoketchGraphics_TaskData *taskData, uint32_t taskId) {
     PoketchTask_Start(poketchTasks, taskId, taskData, taskData->constTaskData, taskData->activeTasks, 2);
 }
 
-bool PoketchGraphics_TaskIsNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId)
-{
+bool PoketchGraphics_TaskIsNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId) {
     return PoketchTask_TaskIsNotActive(taskData->activeTasks, taskId);
 }
 
-bool PoketchGraphics_NoActiveTasks(PoketchGraphics_TaskData *taskData)
-{
+bool PoketchGraphics_NoActiveTasks(PoketchGraphics_TaskData *taskData) {
     return PoketchTask_NoActiveTasks(taskData->activeTasks);
 }
 
-static void PoketchGraphics_EndTask(PoketchTaskManager *taskMan)
-{
+static void PoketchGraphics_EndTask(PoketchTaskManager *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(taskData->activeTasks, taskMan);
 }
 
-static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplateLayer4 = {
         .x = 0,
         .y = 0,
@@ -336,7 +348,8 @@ static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan)
 
     Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, poketch_border_NCGR_lz, taskData->bgConfig, BG_LAYER_SUB_0, 64, 0, TRUE);
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, poketch_border_NSCR_lz, taskData->bgConfig, BG_LAYER_SUB_0, 0, 0, TRUE);
-    Graphics_LoadPaletteWithSrcOffset(NARC_INDEX_GRAPHIC__POKETCH, poketch_border_NCLR, PAL_LOAD_SUB_BG, PLTT_OFFSET(PoketchSystem_GetBorderColor(taskData->poketchSys)), PLTT_OFFSET(15), PALETTE_SIZE_BYTES);
+    Graphics_LoadPaletteWithSrcOffset(NARC_INDEX_GRAPHIC__POKETCH, poketch_border_NCLR, PAL_LOAD_SUB_BG,
+                                      PLTT_OFFSET(PoketchSystem_GetBorderColor(taskData->poketchSys)), PLTT_OFFSET(15), PALETTE_SIZE_BYTES);
 
     Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 164, 0, 0, 32, 24, 15);
     Bg_CopyTilemapBufferToVRAM(taskData->bgConfig, BG_LAYER_SUB_1);
@@ -347,101 +360,98 @@ static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan)
     PoketchGraphics_EndTask(taskMan);
 }
 
-static void PoketchGraphics_screenRevealAnimationTask(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_screenRevealAnimationTask(SysTask *task, void *taskMan) {
     PoketchGraphics_ExtraTaskData *extraTaskData = PoketchTask_GetExtraData(taskMan);
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
     uint32_t state = PoketchTask_GetState(taskMan);
 
     switch (state) {
-    case 0:
-        extraTaskData->iterationTracker = 0;
-        extraTaskData->heightCounter = 0;
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        if (++(extraTaskData->iterationTracker) > 0) {
-            uint32_t height, heightRemainder, y;
-
+        case 0:
             extraTaskData->iterationTracker = 0;
-            extraTaskData->heightCounter += 12;
+            extraTaskData->heightCounter = 0;
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            if (++(extraTaskData->iterationTracker) > 0) {
+                uint32_t height, heightRemainder, y;
 
-            if (extraTaskData->heightCounter > 40) {
-                extraTaskData->heightCounter = 40;
+                extraTaskData->iterationTracker = 0;
+                extraTaskData->heightCounter += 12;
+
+                if (extraTaskData->heightCounter > 40) {
+                    extraTaskData->heightCounter = 40;
+                }
+
+                height = extraTaskData->heightCounter / 4;
+                heightRemainder = extraTaskData->heightCounter % 4;
+                y = 12 - height;
+
+                Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64, 2, y, 24, height * 2, 15);
+
+                if (heightRemainder) {
+                    Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 164 + heightRemainder, 2, y - 1, 24, 1, 15);
+                    Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 164 - heightRemainder, 2, y + height * 2, 24, 1, 15);
+                }
+
+                Bg_CopyTilemapBufferToVRAM(taskData->bgConfig, BG_LAYER_SUB_1);
+
+                if (extraTaskData->heightCounter == 40) {
+                    PoketchTask_IncrementState(taskMan);
+                }
             }
-
-            height = extraTaskData->heightCounter / 4;
-            heightRemainder = extraTaskData->heightCounter % 4;
-            y = 12 - height;
-
-            Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64, 2, y, 24, height * 2, 15);
-
-            if (heightRemainder) {
-                Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 164 + heightRemainder, 2, y - 1, 24, 1, 15);
-                Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 164 - heightRemainder, 2, y + height * 2, 24, 1, 15);
-            }
-
-            Bg_CopyTilemapBufferToVRAM(taskData->bgConfig, BG_LAYER_SUB_1);
-
-            if (extraTaskData->heightCounter == 40) {
-                PoketchTask_IncrementState(taskMan);
-            }
-        }
-        break;
-    case 2:
-        PoketchGraphics_EndTask(taskMan);
+            break;
+        case 2:
+            PoketchGraphics_EndTask(taskMan);
     }
 }
 
-static void PoketchGraphics_screenConcealAnimationTask(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_screenConcealAnimationTask(SysTask *task, void *taskMan) {
     PoketchGraphics_ExtraTaskData *extraTaskData = PoketchTask_GetExtraData(taskMan);
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
     uint32_t state = PoketchTask_GetState(taskMan);
 
     switch (state) {
-    case 0:
-        extraTaskData->iterationTracker = 0;
-        extraTaskData->heightCounter = 0;
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        if (++(extraTaskData->iterationTracker) > 0) {
-            uint32_t height, heightRemainder, y;
-
+        case 0:
             extraTaskData->iterationTracker = 0;
-            extraTaskData->heightCounter += 8;
+            extraTaskData->heightCounter = 0;
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            if (++(extraTaskData->iterationTracker) > 0) {
+                uint32_t height, heightRemainder, y;
 
-            if (extraTaskData->heightCounter > 40) {
-                extraTaskData->heightCounter = 40;
+                extraTaskData->iterationTracker = 0;
+                extraTaskData->heightCounter += 8;
+
+                if (extraTaskData->heightCounter > 40) {
+                    extraTaskData->heightCounter = 40;
+                }
+
+                height = extraTaskData->heightCounter / 4;
+                heightRemainder = extraTaskData->heightCounter % 4;
+                y = 22 - height;
+
+                Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 164, 2, 2, 24, height, 15);
+                Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 164, 2, y, 24, height, 15);
+
+                if (heightRemainder) {
+                    heightRemainder--;
+
+                    Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 167 - heightRemainder, 2, 0, 24, 1, 15);
+                    Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 161 + heightRemainder, 2, y - 1, 24, 1, 15);
+                }
+
+                Bg_CopyTilemapBufferToVRAM(taskData->bgConfig, BG_LAYER_SUB_1);
+
+                if (extraTaskData->heightCounter == 40) {
+                    PoketchTask_IncrementState(taskMan);
+                }
             }
-
-            height = extraTaskData->heightCounter / 4;
-            heightRemainder = extraTaskData->heightCounter % 4;
-            y = 22 - height;
-
-            Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 164, 2, 2, 24, height, 15);
-            Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 164, 2, y, 24, height, 15);
-
-            if (heightRemainder) {
-                heightRemainder--;
-
-                Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 167 - heightRemainder, 2, 0, 24, 1, 15);
-                Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 161 + heightRemainder, 2, y - 1, 24, 1, 15);
-            }
-
-            Bg_CopyTilemapBufferToVRAM(taskData->bgConfig, BG_LAYER_SUB_1);
-
-            if (extraTaskData->heightCounter == 40) {
-                PoketchTask_IncrementState(taskMan);
-            }
-        }
-        break;
-    case 2:
-        PoketchGraphics_EndTask(taskMan);
+            break;
+        case 2:
+            PoketchGraphics_EndTask(taskMan);
     }
 }
 
-static void PoketchGraphics_UnusedTask_1(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_UnusedTask_1(SysTask *task, void *taskMan) {
     PoketchGraphics_ExtraTaskData *extraTaskData = PoketchTask_GetExtraData(taskMan);
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
     uint32_t state = PoketchTask_GetState(taskMan);
@@ -455,8 +465,7 @@ static void PoketchGraphics_UnusedTask_1(SysTask *task, void *taskMan)
     }
 }
 
-static void PoketchGraphics_UnusedTask_2(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_UnusedTask_2(SysTask *task, void *taskMan) {
     PoketchGraphics_ExtraTaskData *extraTaskData = PoketchTask_GetExtraData(taskMan);
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
     uint32_t state = PoketchTask_GetState(taskMan);
@@ -470,8 +479,7 @@ static void PoketchGraphics_UnusedTask_2(SysTask *task, void *taskMan)
     }
 }
 
-static void PoketchGraphics_LoadBtnTilemap(void *taskMan, uint16_t *src, enum ButtonDir btnLocation)
-{
+static void PoketchGraphics_LoadBtnTilemap(void *taskMan, uint16_t *src, enum ButtonDir btnLocation) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
     int x, y;
 
@@ -489,54 +497,47 @@ static void PoketchGraphics_LoadBtnTilemap(void *taskMan, uint16_t *src, enum Bu
     PoketchGraphics_EndTask(taskMan);
 }
 
-static void PoketchGraphics_UpBtnHalfPressed_Task(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_UpBtnHalfPressed_Task(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     PoketchGraphics_LoadBtnTilemap(taskMan, taskData->tilemapUpBtnHalfPressed, BUTTON_UP);
     Sound_PlayEffect(SEQ_SE_DP_DENSI04_sseq);
 }
 
-static void PoketchGraphics_DownBtnHalfPressed_Task(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_DownBtnHalfPressed_Task(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     PoketchGraphics_LoadBtnTilemap(taskMan, taskData->tilemapDownBtnHalfPressed, BUTTON_DOWN);
     Sound_PlayEffect(SEQ_SE_DP_DENSI04_sseq);
 }
 
-static void PoketchGraphics_UpBtnPressed_Task(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_UpBtnPressed_Task(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     PoketchGraphics_LoadBtnTilemap(taskMan, taskData->tilemapUpBtnPressed, BUTTON_UP);
 }
 
-static void PoketchGraphics_DownBtnPressed_Task(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_DownBtnPressed_Task(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     PoketchGraphics_LoadBtnTilemap(taskMan, taskData->tilemapDownBtnPressed, BUTTON_DOWN);
 }
 
-static void PoketchGraphics_UpBtnReleased_Task(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_UpBtnReleased_Task(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     PoketchGraphics_LoadBtnTilemap(taskMan, taskData->tilemapUpBtn, BUTTON_UP);
     Sound_PlayEffect(SEQ_SE_DP_DENSI01_sseq);
 }
 
-static void PoketchGraphics_DownBtnReleased_Task(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_DownBtnReleased_Task(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     PoketchGraphics_LoadBtnTilemap(taskMan, taskData->tilemapDownBtn, BUTTON_DOWN);
     Sound_PlayEffect(SEQ_SE_DP_DENSI01_sseq);
 }
 
-static void PoketchGraphics_LoadAppCounterTask(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_LoadAppCounterTask(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     PoketchGraphics_LoadAppCounter(taskData, &taskData->appCounterAnim);
@@ -544,33 +545,29 @@ static void PoketchGraphics_LoadAppCounterTask(SysTask *task, void *taskMan)
     PoketchGraphics_EndTask(taskMan);
 }
 
-static void PoketchGraphics_UpdateAppCounterDigitsTask(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_UpdateAppCounterDigitsTask(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     PoketchGraphics_SetAppCounterDigits(&taskData->appCounterAnim, taskData->constTaskData);
     PoketchGraphics_EndTask(taskMan);
 }
 
-static void PoketchGraphics_UnloadAppCounterAnimTask(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_UnloadAppCounterAnimTask(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     PoketchGraphics_UnloadAppCounterAnim(&taskData->appCounterAnim);
     PoketchGraphics_EndTask(taskMan);
 }
 
-static void PoketchGraphics_SetupAppCounterData(PoketchGraphics_AppCounterAnimationData *appCounterAnim, PoketchAnimation_AnimationManager *animMan)
-{
+static void PoketchGraphics_SetupAppCounterData(PoketchGraphics_AppCounterAnimationData *appCounterAnim, PoketchAnimation_AnimationManager *animMan) {
     appCounterAnim->animationLoaded = FALSE;
     appCounterAnim->animMan = animMan;
 }
 
-static void PoketchGraphics_LoadAppCounter(PoketchGraphics_TaskData *taskData, PoketchGraphics_AppCounterAnimationData *appCounterAnim)
-{
+static void PoketchGraphics_LoadAppCounter(PoketchGraphics_TaskData *taskData, PoketchGraphics_AppCounterAnimationData *appCounterAnim) {
     if (PoketchAnimation_LoadSpriteFromNARC(&appCounterAnim->spriteData, NARC_INDEX_GRAPHIC__POKETCH, digits_cell_NCER_lz, digits_anim_NANR_lz)) {
         static const PoketchAnimation_AnimationData animData = {
-            .translation = { (176), (40) },
+            .translation = {(176), (40)},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 0,
@@ -583,13 +580,15 @@ static void PoketchGraphics_LoadAppCounter(PoketchGraphics_TaskData *taskData, P
 
         PoketchGraphics_LoadAppCounterPalette(taskData, 15);
 
-        appCounterAnim->animatedDigits[TENS_DIGIT_IDX] = PoketchAnimation_SetupNewAnimatedSprite(appCounterAnim->animMan, &animData, &appCounterAnim->spriteData);
+        appCounterAnim->animatedDigits[TENS_DIGIT_IDX] = PoketchAnimation_SetupNewAnimatedSprite(
+            appCounterAnim->animMan, &animData, &appCounterAnim->spriteData);
 
         if (appCounterAnim->animatedDigits[TENS_DIGIT_IDX] == NULL) {
             return;
         }
 
-        appCounterAnim->animatedDigits[ONES_DIGIT_IDX] = PoketchAnimation_SetupNewAnimatedSprite(appCounterAnim->animMan, &animData, &appCounterAnim->spriteData);
+        appCounterAnim->animatedDigits[ONES_DIGIT_IDX] = PoketchAnimation_SetupNewAnimatedSprite(
+            appCounterAnim->animMan, &animData, &appCounterAnim->spriteData);
 
         if (appCounterAnim->animatedDigits[ONES_DIGIT_IDX] == NULL) {
             PoketchAnimation_RemoveAnimatedSprite(appCounterAnim->animMan, appCounterAnim->animatedDigits[TENS_DIGIT_IDX]);
@@ -604,8 +603,7 @@ static void PoketchGraphics_LoadAppCounter(PoketchGraphics_TaskData *taskData, P
     }
 }
 
-static void PoketchGraphics_LoadAppCounterPalette(PoketchGraphics_TaskData *taskData, uint32_t offset)
-{
+static void PoketchGraphics_LoadAppCounterPalette(PoketchGraphics_TaskData *taskData, uint32_t offset) {
     Poketch *poketch = PoketchSystem_GetPoketchData(taskData->poketchSys);
     uint32_t screenColour = Poketch_CurrentScreenColor(poketch);
 
@@ -627,8 +625,7 @@ static void PoketchGraphics_LoadAppCounterPalette(PoketchGraphics_TaskData *task
     GXS_LoadOBJPltt(taskData->palette, PLTT_OFFSET(offset), sizeof(taskData->palette));
 }
 
-static void PoketchGraphics_SetAppCounterDigits(PoketchGraphics_AppCounterAnimationData *appCounterAnim, const PoketchGraphics_ConstTaskData *constTaskData)
-{
+static void PoketchGraphics_SetAppCounterDigits(PoketchGraphics_AppCounterAnimationData *appCounterAnim, const PoketchGraphics_ConstTaskData *constTaskData) {
     if (appCounterAnim->animationLoaded) {
         uint32_t tensDigit, onesDigit;
 
@@ -641,8 +638,7 @@ static void PoketchGraphics_SetAppCounterDigits(PoketchGraphics_AppCounterAnimat
     }
 }
 
-static void PoketchGraphics_UnloadAppCounterAnim(PoketchGraphics_AppCounterAnimationData *appCounterAnim)
-{
+static void PoketchGraphics_UnloadAppCounterAnim(PoketchGraphics_AppCounterAnimationData *appCounterAnim) {
     if (appCounterAnim->animationLoaded) {
         PoketchAnimation_RemoveAnimatedSprite(appCounterAnim->animMan, appCounterAnim->animatedDigits[TENS_DIGIT_IDX]);
         PoketchAnimation_RemoveAnimatedSprite(appCounterAnim->animMan, appCounterAnim->animatedDigits[ONES_DIGIT_IDX]);
@@ -652,34 +648,32 @@ static void PoketchGraphics_UnloadAppCounterAnim(PoketchGraphics_AppCounterAnima
     }
 }
 
-static void PoketchGraphics_UnusedTask_3(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_UnusedTask_3(SysTask *task, void *taskMan) {
     uint32_t state;
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
     PoketchGraphics_ExtraTaskData *extraTaskData = PoketchTask_GetExtraData(taskMan);
     state = PoketchTask_GetState(taskMan);
 
     switch (state) {
-    case 0:
-        G2S_SetBlendAlpha(GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ, 0x1a, 0x6);
-        Bg_CopyTilemapBufferToVRAM(taskData->bgConfig, BG_LAYER_SUB_0);
-    case 1:
-    case 2:
-    case 3:
-        Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 167 - state, 2, 2, 24, 20, 15);
-        Bg_CopyTilemapBufferToVRAM(taskData->bgConfig, BG_LAYER_SUB_1);
+        case 0:
+            G2S_SetBlendAlpha(GX_BLEND_PLANEMASK_BG1, GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_BG3 | GX_BLEND_PLANEMASK_OBJ, 0x1a, 0x6);
+            Bg_CopyTilemapBufferToVRAM(taskData->bgConfig, BG_LAYER_SUB_0);
+        case 1:
+        case 2:
+        case 3:
+            Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 167 - state, 2, 2, 24, 20, 15);
+            Bg_CopyTilemapBufferToVRAM(taskData->bgConfig, BG_LAYER_SUB_1);
 
-        if (state == 3) {
-            PoketchGraphics_EndTask(taskMan);
-        } else {
-            PoketchTask_IncrementState(taskMan);
-        }
-        break;
+            if (state == 3) {
+                PoketchGraphics_EndTask(taskMan);
+            } else {
+                PoketchTask_IncrementState(taskMan);
+            }
+            break;
     }
 }
 
-static void PoketchGraphics_UnusedTask_4(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_UnusedTask_4(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64, 2, 2, 24, 20, 15);
@@ -690,8 +684,7 @@ static void PoketchGraphics_UnusedTask_4(SysTask *task, void *taskMan)
     PoketchGraphics_EndTask(taskMan);
 }
 
-static void PoketchGraphics_FreeTilemapBufferTask(SysTask *task, void *taskMan)
-{
+static void PoketchGraphics_FreeTilemapBufferTask(SysTask *task, void *taskMan) {
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
     Bg_FreeTilemapBuffer(taskData->bgConfig, BG_LAYER_SUB_0);

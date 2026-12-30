@@ -44,10 +44,15 @@ enum DowsingMachineGraphicsTask {
 };
 
 bool PoketchDowsingMachineGraphics_New(DowsingMachineGraphics **graphics, const DowsingMachineData *dowsingData, BgConfig *bgConfig);
+
 void PoketchDowsingMachineGraphics_Free(DowsingMachineGraphics *graphics);
+
 void PoketchDowsingMachineGraphics_StartTask(DowsingMachineGraphics *graphics, enum DowsingMachineGraphicsTask taskID);
+
 bool PoketchDowsingMachineGraphics_TaskIsNotActive(DowsingMachineGraphics *graphics, enum DowsingMachineGraphicsTask taskID);
+
 bool PoketchDowsingMachineGraphics_NoActiveTasks(DowsingMachineGraphics *graphics);
+
 void PoketchDowsingMachineGraphics_StopAllAnimations(DowsingMachineGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_DOWSING_MACHINE_GRAPHICS_H

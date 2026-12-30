@@ -37,31 +37,42 @@ enum DotArtistState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchDotArtist *appData);
+
 static void Exit(void *appData);
 
 static void SetupDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt);
+
 static inline uint8_t LoadDot(const uint8_t *packedData, int index);
+
 static inline void SaveDot(uint8_t *packedData, int index, int value);
+
 static void LoadDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *poketch);
+
 static void SaveDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *poketch);
+
 static void InitDotArtGrid(DotArt *dotArt);
+
 static void SaveCallback(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchDotArtist *appData, enum DotArtistState newState);
+
 static bool State_LoadApp(PoketchDotArtist *appData);
+
 static bool State_UpdateApp(PoketchDotArtist *appData);
+
 static bool State_UnloadApp(PoketchDotArtist *appData);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchDotArtist *dotArtist = Heap_Alloc(sizeof(PoketchDotArtist));
 
     if (dotArtist != NULL) {
@@ -79,8 +90,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     appData->poketchSys = poketchSys;
     SetupDotArtGrid(appData, &appData->dotArt);
 
@@ -97,8 +107,7 @@ static bool Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig 
     return FALSE;
 }
 
-static void SetupDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt)
-{
+static void SetupDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt) {
     Poketch *poketch = PoketchSystem_GetPoketchData(appData->poketchSys);
 
     if (Poketch_DotArtModified(poketch)) {
@@ -108,18 +117,15 @@ static void SetupDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt)
     }
 }
 
-static inline uint8_t LoadDot(const uint8_t *packedData, int index)
-{
+static inline uint8_t LoadDot(const uint8_t *packedData, int index) {
     return (packedData[(index / 4)] >> ((index & 0x3) * 2)) & 0x3;
 }
 
-static inline void SaveDot(uint8_t *packedData, int index, int value)
-{
+static inline void SaveDot(uint8_t *packedData, int index, int value) {
     packedData[(index / 4)] |= ((value & 0x3) << ((index & 0x3) * 2));
 }
 
-static void LoadDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *poketch)
-{
+static void LoadDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *poketch) {
     int x, y, index;
 
     Poketch_CopyDotArtData(poketch, appData->packedData);
@@ -133,8 +139,7 @@ static void LoadDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *p
     }
 }
 
-static void SaveDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *poketch)
-{
+static void SaveDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *poketch) {
     int x, y, index;
 
     memset(appData->packedData, 0, PACKED_SIZE);
@@ -150,29 +155,28 @@ static void SaveDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *p
     Poketch_ModifyDotArtData(poketch, appData->packedData);
 }
 
-static void InitDotArtGrid(DotArt *dotArt)
-{
+static void InitDotArtGrid(DotArt *dotArt) {
     static const uint8_t defaultArt[CANVAS_HEIGHT][CANVAS_WIDTH] = {
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 4, 4, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1 },
-        { 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1 },
-        { 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 4, 1 },
-        { 1, 1, 1, 4, 1, 1, 4, 4, 4, 1, 4, 1, 4, 1, 4, 4, 4, 1, 4, 4, 4, 1, 4, 1 },
-        { 1, 1, 1, 4, 1, 1, 4, 1, 4, 1, 4, 1, 4, 1, 4, 1, 1, 1, 4, 1, 4, 1, 1, 1 },
-        { 1, 1, 1, 4, 1, 1, 4, 4, 4, 1, 4, 4, 4, 1, 4, 4, 4, 1, 4, 1, 4, 1, 4, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 4, 4, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1},
+        {1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1},
+        {1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 4, 1},
+        {1, 1, 1, 4, 1, 1, 4, 4, 4, 1, 4, 1, 4, 1, 4, 4, 4, 1, 4, 4, 4, 1, 4, 1},
+        {1, 1, 1, 4, 1, 1, 4, 1, 4, 1, 4, 1, 4, 1, 4, 1, 1, 1, 4, 1, 4, 1, 1, 1},
+        {1, 1, 1, 4, 1, 1, 4, 4, 4, 1, 4, 4, 4, 1, 4, 4, 4, 1, 4, 1, 4, 1, 4, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
     };
     int x, y;
 
@@ -183,22 +187,19 @@ static void InitDotArtGrid(DotArt *dotArt)
     }
 }
 
-static void Free(PoketchDotArtist *appData)
-{
+static void Free(PoketchDotArtist *appData) {
     SaveDotArtGrid(appData, &appData->dotArt, PoketchSystem_GetPoketchData(appData->poketchSys));
     PoketchDotArtistGraphics_Free(appData->graphics);
 
     Heap_Free(appData);
 }
 
-static void SaveCallback(void *appData)
-{
+static void SaveCallback(void *appData) {
     PoketchDotArtist *dotArtist = appData;
     SaveDotArtGrid(dotArtist, &dotArtist->dotArt, PoketchSystem_GetPoketchData(dotArtist->poketchSys));
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -217,13 +218,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchDotArtist *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchDotArtist *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchDotArtist *appData, enum DotArtistState newState)
-{
+static void ChangeState(PoketchDotArtist *appData, enum DotArtistState newState) {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;
     } else {
@@ -233,26 +232,24 @@ static void ChangeState(PoketchDotArtist *appData, enum DotArtistState newState)
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchDotArtist *appData)
-{
+static bool State_LoadApp(PoketchDotArtist *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchDotArtistGraphics_StartTask(appData->graphics, DOT_ARTIST_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchDotArtistGraphics_TaskIsNotActive(appData->graphics, DOT_ARTIST_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchDotArtistGraphics_StartTask(appData->graphics, DOT_ARTIST_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchDotArtistGraphics_TaskIsNotActive(appData->graphics, DOT_ARTIST_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchDotArtist *appData)
-{
+static bool State_UpdateApp(PoketchDotArtist *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
         return FALSE;
@@ -268,7 +265,6 @@ static bool State_UpdateApp(PoketchDotArtist *appData)
 
                 if ((x < CANVAS_WIDTH) && (y < CANVAS_HEIGHT)) {
                     if (((appData->x != x) || (appData->y != y)) || (TouchScreen_Tapped() == TRUE)) {
-
                         appData->dotArt.dots[y][x]++;
                         if (appData->dotArt.dots[y][x] > 4) {
                             appData->dotArt.dots[y][x] = 1;
@@ -287,18 +283,17 @@ static bool State_UpdateApp(PoketchDotArtist *appData)
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchDotArtist *appData)
-{
+static bool State_UnloadApp(PoketchDotArtist *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchDotArtistGraphics_StartTask(appData->graphics, DOT_ARTIST_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchDotArtistGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PoketchDotArtistGraphics_StartTask(appData->graphics, DOT_ARTIST_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchDotArtistGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;

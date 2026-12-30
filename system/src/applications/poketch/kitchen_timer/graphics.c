@@ -28,24 +28,34 @@
 #define ANIM_RESET_BUTTON_DOWN 10
 
 static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData);
+
 static void UnloadSprites(KitchenTimerGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_ResetTimer(SysTask *task, void *taskMan);
+
 static void Task_StartTimer(SysTask *task, void *taskMan);
+
 static void Task_UpdateButtons(SysTask *task, void *taskMan);
+
 static void Task_UpdateDigits(SysTask *task, void *taskMan);
+
 static void Task_BeatSnorlaxHands(SysTask *task, void *taskMan);
+
 static void Task_StopBeatingHands(SysTask *task, void *taskMan);
 
 static void UpdateStateButtonSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData);
+
 static void UpdateDigitSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData);
+
 static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, bool isHidden);
 
-bool PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenTimerDisplay *timerData, BgConfig *bgConfig)
-{
+bool PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenTimerDisplay *timerData, BgConfig *bgConfig) {
     KitchenTimerGraphics *graphics = Heap_Alloc(sizeof(KitchenTimerGraphics));
 
     if (graphics != NULL) {
@@ -66,19 +76,17 @@ bool PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenT
     return FALSE;
 }
 
-void PoketchKitchenTimerGraphics_Free(KitchenTimerGraphics *graphics)
-{
+void PoketchKitchenTimerGraphics_Free(KitchenTimerGraphics *graphics) {
     if (graphics != NULL) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }
 }
 
-static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData)
-{
+static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData) {
     static const PoketchAnimation_AnimationData animData[] = {
         [SPRITE_HAND_LEFT] = {
-            .translation = { 48, 56 },
+            .translation = {48, 56},
             .animIdx = ANIM_HAND_LEFT_UP,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -86,7 +94,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_HAND_RIGHT] = {
-            .translation = { 176, 56 },
+            .translation = {176, 56},
             .animIdx = ANIM_HAND_RIGHT_UP,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -94,7 +102,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_START_BUTTON] = {
-            .translation = { 48, 160 },
+            .translation = {48, 160},
             .animIdx = ANIM_START_BUTTON_UP,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -102,7 +110,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_STOP_BUTTON] = {
-            .translation = { 112, 160 },
+            .translation = {112, 160},
             .animIdx = ANIM_STOP_BUTTON_UP,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -110,7 +118,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_RESET_BUTTON] = {
-            .translation = { 176, 160 },
+            .translation = {176, 160},
             .animIdx = ANIM_RESET_BUTTON_UP,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -118,7 +126,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_TENS_UP] = {
-            .translation = { 80, 88 },
+            .translation = {80, 88},
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -126,7 +134,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_ONES_UP] = {
-            .translation = { 96, 88 },
+            .translation = {96, 88},
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -134,7 +142,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_TENS_UP] = {
-            .translation = { 128, 88 },
+            .translation = {128, 88},
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -142,7 +150,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_ONES_UP] = {
-            .translation = { 144, 88 },
+            .translation = {144, 88},
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -150,7 +158,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_TENS_DOWN] = {
-            .translation = { 80, 136 },
+            .translation = {80, 136},
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
@@ -158,7 +166,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_ONES_DOWN] = {
-            .translation = { 96, 136 },
+            .translation = {96, 136},
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
@@ -166,7 +174,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_TENS_DOWN] = {
-            .translation = { 128, 136 },
+            .translation = {128, 136},
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
@@ -174,7 +182,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_ONES_DOWN] = {
-            .translation = { 144, 136 },
+            .translation = {144, 136},
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
@@ -182,7 +190,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_TENS_DIGIT] = {
-            .translation = { 80, 112 },
+            .translation = {80, 112},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -190,7 +198,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_ONES_DIGIT] = {
-            .translation = { 96, 112 },
+            .translation = {96, 112},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -198,7 +206,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_TENS_DIGIT] = {
-            .translation = { 128, 112 },
+            .translation = {128, 112},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -206,7 +214,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_ONES_DIGIT] = {
-            .translation = { 144, 112 },
+            .translation = {144, 112},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -237,8 +245,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
     graphics->beatingHandPositions = 0;
 }
 
-static void UnloadSprites(KitchenTimerGraphics *graphics)
-{
+static void UnloadSprites(KitchenTimerGraphics *graphics) {
     for (int i = 0; i < NUM_SPRITES; i++) {
         if (graphics->sprites[i]) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->sprites[i]);
@@ -250,40 +257,35 @@ static void UnloadSprites(KitchenTimerGraphics *graphics)
 }
 
 static const PoketchTask sKitchenTimerTasks[] = {
-    { KITCHEN_TIMER_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { KITCHEN_TIMER_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { KITCHEN_TIMER_GRAPHICS_RESET_TIMER, Task_ResetTimer, 0 },
-    { KITCHEN_TIMER_GRAPHICS_START_TIMER, Task_StartTimer, 0 },
-    { KITCHEN_TIMER_GRAPHICS_UPDATE_BUTTONS, Task_UpdateButtons, 0 },
-    { KITCHEN_TIMER_GRAPHICS_UPDATE_DIGITS, Task_UpdateDigits, 0 },
-    { KITCHEN_TIMER_GRAPHICS_BEAT_HANDS, Task_BeatSnorlaxHands, 0 },
-    { KITCHEN_TIMER_GRAPHICS_STOP_HANDS, Task_StopBeatingHands, 0 },
-    { 0 }
+    {KITCHEN_TIMER_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {KITCHEN_TIMER_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {KITCHEN_TIMER_GRAPHICS_RESET_TIMER, Task_ResetTimer, 0},
+    {KITCHEN_TIMER_GRAPHICS_START_TIMER, Task_StartTimer, 0},
+    {KITCHEN_TIMER_GRAPHICS_UPDATE_BUTTONS, Task_UpdateButtons, 0},
+    {KITCHEN_TIMER_GRAPHICS_UPDATE_DIGITS, Task_UpdateDigits, 0},
+    {KITCHEN_TIMER_GRAPHICS_BEAT_HANDS, Task_BeatSnorlaxHands, 0},
+    {KITCHEN_TIMER_GRAPHICS_STOP_HANDS, Task_StopBeatingHands, 0},
+    {0}
 };
 
-void PoketchKitchenTimerGraphics_StartTask(KitchenTimerGraphics *graphics, enum KitchenTimerGraphicsTask taskID)
-{
+void PoketchKitchenTimerGraphics_StartTask(KitchenTimerGraphics *graphics, enum KitchenTimerGraphicsTask taskID) {
     PoketchTask_Start(sKitchenTimerTasks, taskID, graphics, graphics->timerData, graphics->activeTasks, 2);
 }
 
-bool PoketchKitchenTimerGraphics_TaskIsNotActive(KitchenTimerGraphics *graphics, enum KitchenTimerGraphicsTask taskID)
-{
+bool PoketchKitchenTimerGraphics_TaskIsNotActive(KitchenTimerGraphics *graphics, enum KitchenTimerGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchKitchenTimerGraphics_NoActiveTasks(KitchenTimerGraphics *graphics)
-{
+bool PoketchKitchenTimerGraphics_NoActiveTasks(KitchenTimerGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -311,47 +313,45 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2);
 
     switch (graphics->timerData->handPositions) {
-    case 2:
-        PoketchKitchenTimerGraphics_StartTask(graphics, KITCHEN_TIMER_GRAPHICS_BEAT_HANDS);
-        break;
-    case 1:
-        PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_DOWN);
-        PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_DOWN);
-        break;
-    case 3:
-        if (graphics->timerData->beatingHandPosition) {
-            PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_UP);
-            PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_DOWN);
-        } else {
+        case 2:
+            PoketchKitchenTimerGraphics_StartTask(graphics, KITCHEN_TIMER_GRAPHICS_BEAT_HANDS);
+            break;
+        case 1:
             PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_DOWN);
-            PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_UP);
-        }
+            PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_DOWN);
+            break;
+        case 3:
+            if (graphics->timerData->beatingHandPosition) {
+                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_UP);
+                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_DOWN);
+            } else {
+                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_DOWN);
+                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_UP);
+            }
 
-        break;
+            break;
     }
 
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const KitchenTimerDisplay *timerData = PoketchTask_GetConstTaskData(taskMan);
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        graphics->stopBeatingHands = TRUE;
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        if (PoketchKitchenTimerGraphics_TaskIsNotActive(graphics, KITCHEN_TIMER_GRAPHICS_BEAT_HANDS)) {
-            Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
-            EndTask(taskMan);
-        }
+        case 0:
+            graphics->stopBeatingHands = TRUE;
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            if (PoketchKitchenTimerGraphics_TaskIsNotActive(graphics, KITCHEN_TIMER_GRAPHICS_BEAT_HANDS)) {
+                Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
+                EndTask(taskMan);
+            }
     }
 }
 
-static void Task_ResetTimer(SysTask *task, void *taskMan)
-{
+static void Task_ResetTimer(SysTask *task, void *taskMan) {
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const KitchenTimerDisplay *timerData = PoketchTask_GetConstTaskData(taskMan);
 
@@ -361,8 +361,7 @@ static void Task_ResetTimer(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_StartTimer(SysTask *task, void *taskMan)
-{
+static void Task_StartTimer(SysTask *task, void *taskMan) {
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const KitchenTimerDisplay *timerData = PoketchTask_GetConstTaskData(taskMan);
 
@@ -372,8 +371,7 @@ static void Task_StartTimer(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_UpdateButtons(SysTask *task, void *taskMan)
-{
+static void Task_UpdateButtons(SysTask *task, void *taskMan) {
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const KitchenTimerDisplay *timerData = PoketchTask_GetConstTaskData(taskMan);
 
@@ -381,8 +379,7 @@ static void Task_UpdateButtons(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_UpdateDigits(SysTask *task, void *taskMan)
-{
+static void Task_UpdateDigits(SysTask *task, void *taskMan) {
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const KitchenTimerDisplay *timerData = PoketchTask_GetConstTaskData(taskMan);
 
@@ -390,77 +387,72 @@ static void Task_UpdateDigits(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_BeatSnorlaxHands(SysTask *task, void *taskMan)
-{
+static void Task_BeatSnorlaxHands(SysTask *task, void *taskMan) {
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const KitchenTimerDisplay *timerData = PoketchTask_GetConstTaskData(taskMan);
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_UP);
-        PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_UP);
-        graphics->beatingHandTimer = 0;
-        graphics->stopBeatingHands = FALSE;
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        if (graphics->stopBeatingHands) {
-            EndTask(taskMan);
-            return;
-        }
-
-        if (++graphics->beatingHandTimer >= 8) {
-            graphics->beatingHandPositions ^= 1;
-
-            if (graphics->beatingHandPositions) {
-                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_UP);
-                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_DOWN);
-            } else {
-                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_DOWN);
-                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_UP);
+        case 0:
+            PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_UP);
+            PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_UP);
+            graphics->beatingHandTimer = 0;
+            graphics->stopBeatingHands = FALSE;
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            if (graphics->stopBeatingHands) {
+                EndTask(taskMan);
+                return;
             }
 
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI11_sseq);
-            graphics->beatingHandTimer = 0;
-        }
-        break;
+            if (++graphics->beatingHandTimer >= 8) {
+                graphics->beatingHandPositions ^= 1;
+
+                if (graphics->beatingHandPositions) {
+                    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_UP);
+                    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_DOWN);
+                } else {
+                    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_DOWN);
+                    PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_UP);
+                }
+
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI11_sseq);
+                graphics->beatingHandTimer = 0;
+            }
+            break;
     }
 }
 
-static void Task_StopBeatingHands(SysTask *task, void *taskMan)
-{
+static void Task_StopBeatingHands(SysTask *task, void *taskMan) {
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const KitchenTimerDisplay *timerData = PoketchTask_GetConstTaskData(taskMan);
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        graphics->stopBeatingHands = TRUE;
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        if (PoketchKitchenTimerGraphics_TaskIsNotActive(graphics, KITCHEN_TIMER_GRAPHICS_BEAT_HANDS)) {
-            EndTask(taskMan);
-        }
+        case 0:
+            graphics->stopBeatingHands = TRUE;
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            if (PoketchKitchenTimerGraphics_TaskIsNotActive(graphics, KITCHEN_TIMER_GRAPHICS_BEAT_HANDS)) {
+                EndTask(taskMan);
+            }
 
-        break;
+            break;
     }
 }
 
-static void UpdateStateButtonSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData)
-{
+static void UpdateStateButtonSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData) {
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_START_BUTTON], timerData->buttonPressed[0] ? ANIM_START_BUTTON_DOWN : ANIM_START_BUTTON_UP);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_STOP_BUTTON], timerData->buttonPressed[1] ? ANIM_STOP_BUTTON_DOWN : ANIM_STOP_BUTTON_UP);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_RESET_BUTTON], timerData->buttonPressed[2] ? ANIM_RESET_BUTTON_DOWN : ANIM_RESET_BUTTON_UP);
 }
 
-static void UpdateDigitSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData)
-{
+static void UpdateDigitSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData) {
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_MINUTES_TENS_DIGIT], timerData->minutesTensDigit);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_MINUTES_ONES_DIGIT], timerData->minutesOnesDigit);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_SECONDS_TENS_DIGIT], timerData->secondsTensDigit);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_SECONDS_ONES_DIGIT], timerData->secondsOnesDigit);
 }
 
-static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, bool isHidden)
-{
+static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, bool isHidden) {
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTES_TENS_UP], isHidden);
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTES_ONES_UP], isHidden);
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_SECONDS_TENS_UP], isHidden);
@@ -471,7 +463,6 @@ static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, bool isHid
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_SECONDS_ONES_DOWN], isHidden);
 }
 
-uint32_t PoketchKitchenTimerGraphics_GetBeatingHandsPosition(KitchenTimerGraphics *graphics)
-{
+uint32_t PoketchKitchenTimerGraphics_GetBeatingHandsPosition(KitchenTimerGraphics *graphics) {
     return graphics->beatingHandPositions;
 }

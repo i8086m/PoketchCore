@@ -35,9 +35,13 @@ enum AnalogWatchGraphicsTask {
 };
 
 bool PoketchAnalogWatch_New(AnalogWatchGraphics **graphics, const AnalogWatchData *watchData, BgConfig *bgConfig);
+
 void PoketchAnalogWatchGraphics_Free(AnalogWatchGraphics *graphics);
+
 void PoketchAnalogWatchGraphics_StartTask(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID);
+
 bool PoketchAnalogWatchGraphics_TaskIsNotActive(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID);
+
 bool PoketchAnalogWatchGraphics_NoActiveTasks(AnalogWatchGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_ANALOG_WATCH_GRAPHICS_H

@@ -16,18 +16,22 @@
 #include "res/sound/pl_sound_data.naix"
 
 static void SetupSprites(CounterGraphics *graphics, const CounterData *counterData);
+
 static void UnloadSprites(CounterGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_UpdateButtonSprite(SysTask *task, void *taskMan);
+
 static void Task_UpdateValue(SysTask *task, void *taskMan);
 
 static void UpdateDigitSprites(CounterGraphics *graphics, const CounterData *counterData);
 
-bool PoketchCounterGraphics_New(CounterGraphics **dest, const CounterData *counterData, BgConfig *bgConfig)
-{
+bool PoketchCounterGraphics_New(CounterGraphics **dest, const CounterData *counterData, BgConfig *bgConfig) {
     CounterGraphics *graphics = Heap_Alloc(sizeof(CounterGraphics));
 
     if (graphics != NULL) {
@@ -46,18 +50,16 @@ bool PoketchCounterGraphics_New(CounterGraphics **dest, const CounterData *count
     return FALSE;
 }
 
-void PoketchCounterGraphics_Free(CounterGraphics *graphics)
-{
+void PoketchCounterGraphics_Free(CounterGraphics *graphics) {
     if (graphics != NULL) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }
 }
 
-static void SetupSprites(CounterGraphics *graphics, const CounterData *counterData)
-{
+static void SetupSprites(CounterGraphics *graphics, const CounterData *counterData) {
     static const PoketchAnimation_AnimationData sButtonAnimData = {
-        .translation = { 114, 128 },
+        .translation = {114, 128},
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -65,7 +67,7 @@ static void SetupSprites(CounterGraphics *graphics, const CounterData *counterDa
         .hasAffineTransform = FALSE,
     };
     static const PoketchAnimation_AnimationData sDigitsAnimData = {
-        .translation = { 0 },
+        .translation = {0},
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -91,8 +93,7 @@ static void SetupSprites(CounterGraphics *graphics, const CounterData *counterDa
     UpdateDigitSprites(graphics, counterData);
 }
 
-static void UnloadSprites(CounterGraphics *graphics)
-{
+static void UnloadSprites(CounterGraphics *graphics) {
     PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->buttonAnimation);
 
     for (int i = 0; i < NUM_DIGITS; i++) {
@@ -104,36 +105,31 @@ static void UnloadSprites(CounterGraphics *graphics)
 }
 
 static const PoketchTask sCounterGraphicsTasks[] = {
-    { COUNTER_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { COUNTER_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { COUNTER_GRAPHICS_UPDATE_BUTTON, Task_UpdateButtonSprite, 0 },
-    { COUNTER_GRAPHICS_UPDATE_VALUE, Task_UpdateValue, 0 },
-    { 0 }
+    {COUNTER_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {COUNTER_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {COUNTER_GRAPHICS_UPDATE_BUTTON, Task_UpdateButtonSprite, 0},
+    {COUNTER_GRAPHICS_UPDATE_VALUE, Task_UpdateValue, 0},
+    {0}
 };
 
-void PoketchCounterGraphics_StartTask(CounterGraphics *graphics, enum CounterGraphicsTask taskID)
-{
+void PoketchCounterGraphics_StartTask(CounterGraphics *graphics, enum CounterGraphicsTask taskID) {
     PoketchTask_Start(sCounterGraphicsTasks, taskID, graphics, graphics->counterData, graphics->activeTasks, 2);
 }
 
-bool PoketchCounterGraphics_TaskIsNotActive(CounterGraphics *graphics, enum CounterGraphicsTask taskID)
-{
+bool PoketchCounterGraphics_TaskIsNotActive(CounterGraphics *graphics, enum CounterGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchCounterGraphics_NoActiveTasks(CounterGraphics *graphics)
-{
+bool PoketchCounterGraphics_NoActiveTasks(CounterGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     CounterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -166,32 +162,29 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     CounterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }
 
-static void Task_UpdateButtonSprite(SysTask *task, void *taskMan)
-{
+static void Task_UpdateButtonSprite(SysTask *task, void *taskMan) {
     CounterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     switch (graphics->counterData->buttonPosition) {
-    case COUNTER_BUTTON_PRESSED:
-        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
-        PoketchAnimation_UpdateAnimationIdx(graphics->buttonAnimation, 1);
-        break;
-    case COUNTER_BUTTON_UNPRESSED:
-        PoketchAnimation_UpdateAnimationIdx(graphics->buttonAnimation, 0);
-        break;
+        case COUNTER_BUTTON_PRESSED:
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
+            PoketchAnimation_UpdateAnimationIdx(graphics->buttonAnimation, 1);
+            break;
+        case COUNTER_BUTTON_UNPRESSED:
+            PoketchAnimation_UpdateAnimationIdx(graphics->buttonAnimation, 0);
+            break;
     }
 
     EndTask(taskMan);
 }
 
-static void Task_UpdateValue(SysTask *task, void *taskMan)
-{
+static void Task_UpdateValue(SysTask *task, void *taskMan) {
     CounterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const CounterData *counterData = PoketchTask_GetConstTaskData(taskMan);
 
@@ -199,8 +192,7 @@ static void Task_UpdateValue(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void UpdateDigitSprites(CounterGraphics *graphics, const CounterData *counterData)
-{
+static void UpdateDigitSprites(CounterGraphics *graphics, const CounterData *counterData) {
     int i;
     uint32_t counterValue = counterData->value;
     uint32_t divisor = 1000;

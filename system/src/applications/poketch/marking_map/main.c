@@ -35,27 +35,34 @@ enum MarkingMapState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfi, uint32_t appID);
+
 static bool Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchMarkingMap *appData);
+
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchMarkingMap *appData, enum MarkingMapState newState);
+
 static bool State_LoadApp(PoketchMarkingMap *appData);
+
 static bool State_Idle(PoketchMarkingMap *appData);
+
 static bool State_MovingMarker(PoketchMarkingMap *appData);
+
 static bool State_UnloadApp(PoketchMarkingMap *appData);
 
 static void UpdateMarkerPriorities(PoketchMarkingMap *appData, int activeMarker);
+
 static bool CheckPositionsUpdated(PoketchMarkingMap *appData);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchMarkingMap *markingMap = Heap_Alloc(sizeof(PoketchMarkingMap));
 
     if (markingMap != NULL) {
@@ -72,8 +79,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     int i;
 
     appData->poketch = PoketchSystem_GetPoketchData(poketchSys);
@@ -119,8 +125,7 @@ static bool Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig
     return FALSE;
 }
 
-static void Free(PoketchMarkingMap *appData)
-{
+static void Free(PoketchMarkingMap *appData) {
     for (int i = 0; i < NUM_MARKING_MAP_ICONS; i++) {
         Poketch_SetMapMarker(appData->poketch, i, appData->mapData.markers[i].x - POKETCH_SCREEN_MIN_X, appData->mapData.markers[i].y - POKETCH_SCREEN_MIN_Y);
     }
@@ -129,8 +134,7 @@ static void Free(PoketchMarkingMap *appData)
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_Idle,
@@ -150,13 +154,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchMarkingMap *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchMarkingMap *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchMarkingMap *markingMap, enum MarkingMapState newState)
-{
+static void ChangeState(PoketchMarkingMap *markingMap, enum MarkingMapState newState) {
     if (markingMap->shouldExit == FALSE) {
         markingMap->state = newState;
     } else {
@@ -166,27 +168,24 @@ static void ChangeState(PoketchMarkingMap *markingMap, enum MarkingMapState newS
     markingMap->subState = 0;
 }
 
-static bool State_LoadApp(PoketchMarkingMap *appData)
-{
+static bool State_LoadApp(PoketchMarkingMap *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchMarkingMapGraphics_StartTask(appData->graphics, MARKING_MAP_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchMarkingMapGraphics_TaskIsNotActive(appData->graphics, MARKING_MAP_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_IDLE);
-        }
-        break;
+        case 0:
+            PoketchMarkingMapGraphics_StartTask(appData->graphics, MARKING_MAP_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchMarkingMapGraphics_TaskIsNotActive(appData->graphics, MARKING_MAP_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_IDLE);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_Idle(PoketchMarkingMap *appData)
-{
-
+static bool State_Idle(PoketchMarkingMap *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
         return FALSE;
@@ -197,7 +196,6 @@ static bool State_Idle(PoketchMarkingMap *appData)
 
     uint32_t x, y;
     if (PoketchSystem_GetDisplayTappedCoords(&x, &y)) {
-
         for (int i = 0; i < NUM_MARKING_MAP_ICONS; i++) {
             int marker = appData->markerOrder[i];
             int distX = appData->mapData.markers[marker].x - x;
@@ -222,9 +220,7 @@ static bool State_Idle(PoketchMarkingMap *appData)
     return FALSE;
 }
 
-static bool State_MovingMarker(PoketchMarkingMap *appData)
-{
-
+static bool State_MovingMarker(PoketchMarkingMap *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
         return FALSE;
@@ -244,25 +240,23 @@ static bool State_MovingMarker(PoketchMarkingMap *appData)
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchMarkingMap *appData)
-{
+static bool State_UnloadApp(PoketchMarkingMap *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchMarkingMapGraphics_StartTask(appData->graphics, MARKING_MAP_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchMarkingMapGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PoketchMarkingMapGraphics_StartTask(appData->graphics, MARKING_MAP_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchMarkingMapGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static void UpdateMarkerPriorities(PoketchMarkingMap *appData, int activeMarker)
-{
+static void UpdateMarkerPriorities(PoketchMarkingMap *appData, int activeMarker) {
     if (appData->markerOrder[0] != activeMarker) {
         int i;
 
@@ -286,8 +280,7 @@ static void UpdateMarkerPriorities(PoketchMarkingMap *appData, int activeMarker)
     }
 }
 
-static bool CheckPositionsUpdated(PoketchMarkingMap *appData)
-{
+static bool CheckPositionsUpdated(PoketchMarkingMap *appData) {
     bool updated = FALSE;
 
     if (PoketchSystem_IsPlayerMoving(appData->poketchSys)) {

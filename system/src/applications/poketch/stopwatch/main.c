@@ -53,34 +53,48 @@ enum StopwatchTask {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchStopwatch *appData);
+
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchStopwatch *appData, enum StopwatchTask newState);
+
 static bool State_LoadApp(PoketchStopwatch *appData);
+
 static bool State_InactiveTimer(PoketchStopwatch *appData);
+
 static bool State_ActiveTimer(PoketchStopwatch *appData);
+
 static bool State_HoldingButton(PoketchStopwatch *appData);
+
 static bool State_ResetSequence(PoketchStopwatch *appData);
+
 static bool State_UnloadApp(PoketchStopwatch *appData);
 
 static bool RegisterButtonCallback(PoketchStopwatch *appData);
+
 static void FreeButtonManager(PoketchStopwatch *appData);
+
 static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
+
 static void ResetTimer(PoketchStopwatch *appData);
+
 static void StartTimer(PoketchStopwatch *appData);
+
 static void PauseTimer(PoketchStopwatch *appData);
+
 static void CalcTimerValues(PoketchStopwatch *appData, TimerState *timerState);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchStopwatch *stopwatch = Heap_Alloc(sizeof(PoketchStopwatch));
 
     if (stopwatch != NULL) {
@@ -100,8 +114,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID) {
     appData->appID = appID;
 
     if (PoketchMemory_Read32(appID, &(appData->savedTimerValue), sizeof(appData->savedTimerValue))) {
@@ -137,8 +150,7 @@ static bool Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID)
     return FALSE;
 }
 
-static void Free(PoketchStopwatch *appData)
-{
+static void Free(PoketchStopwatch *appData) {
     appData->savedTimerValue.startTimestamp = appData->startTimestamp;
     appData->savedTimerValue.pauseTimestamp = appData->pauseTimestamp;
     appData->savedTimerValue.hours = appData->timerState.hours;
@@ -155,8 +167,7 @@ static void Free(PoketchStopwatch *appData)
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_InactiveTimer,
@@ -186,13 +197,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchStopwatch *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchStopwatch *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchStopwatch *appData, enum StopwatchTask taskID)
-{
+static void ChangeState(PoketchStopwatch *appData, enum StopwatchTask taskID) {
     appData->previousTask = appData->state;
 
     if (appData->shouldExit == FALSE) {
@@ -205,182 +214,175 @@ static void ChangeState(PoketchStopwatch *appData, enum StopwatchTask taskID)
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchStopwatch *appData)
-{
+static bool State_LoadApp(PoketchStopwatch *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchStopwatchGraphics_TaskIsNotActive(appData->graphics, STOPWATCH_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+        case 0:
+            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchStopwatchGraphics_TaskIsNotActive(appData->graphics, STOPWATCH_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
 
-            if (appData->timerState.isActive) {
+                if (appData->timerState.isActive) {
+                    ChangeState(appData, STATE_ACTIVE_TIMER);
+                } else {
+                    ChangeState(appData, STATE_INACTIVE_TIMER);
+                }
+            }
+            break;
+    }
+
+    return FALSE;
+}
+
+static bool State_InactiveTimer(PoketchStopwatch *appData) {
+    switch (appData->subState) {
+        case 0:
+            if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
+                appData->timerState.buttonSequence = 1;
+                PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+                appData->subState++;
+            }
+            break;
+        case 1:
+            switch (appData->buttonState) {
+                case BUTTON_MANAGER_STATE_DRAGGING:
+                    appData->timerState.buttonSequence = 0;
+                    PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+                    appData->subState--;
+                    break;
+                case BUTTON_MANAGER_STATE_TAP:
+                    appData->timerState.buttonSequence = 2;
+                    PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+                    StartTimer(appData);
+                    ChangeState(appData, STATE_ACTIVE_TIMER);
+                    break;
+                case BUTTON_MANAGER_STATE_TIMER0:
+                    appData->timerState.buttonSequence = 3;
+                    PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+                    ChangeState(appData, STATE_BUTTON_HELD);
+                    break;
+            }
+            break;
+    }
+
+    return FALSE;
+}
+
+static bool State_ActiveTimer(PoketchStopwatch *appData) {
+    switch (appData->subState) {
+        case 0:
+            if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
+                appData->timerState.buttonSequence = 1;
+                PauseTimer(appData);
+                PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+                appData->subState++;
+            }
+            break;
+        case 1:
+            switch (appData->buttonState) {
+                case BUTTON_MANAGER_STATE_DRAGGING:
+                    appData->timerState.buttonSequence = 0;
+                    PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+                    ChangeState(appData, STATE_INACTIVE_TIMER);
+                    break;
+                case BUTTON_MANAGER_STATE_TAP:
+                    appData->timerState.buttonSequence = 0;
+                    PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+                    ChangeState(appData, STATE_INACTIVE_TIMER);
+                    break;
+                case BUTTON_MANAGER_STATE_TIMER0:
+                    appData->timerState.buttonSequence = 3;
+                    PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+                    ChangeState(appData, STATE_BUTTON_HELD);
+                    break;
+            }
+            break;
+    }
+
+    return FALSE;
+}
+
+static bool State_HoldingButton(PoketchStopwatch *appData) {
+    switch (appData->buttonState) {
+        case BUTTON_MANAGER_STATE_TAP:
+            if (appData->previousTask == STATE_INACTIVE_TIMER) {
+                StartTimer(appData);
+                appData->timerState.buttonSequence = 2;
+                PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
                 ChangeState(appData, STATE_ACTIVE_TIMER);
-            } else {
+                break;
+            }
+        case BUTTON_MANAGER_STATE_DRAGGING:
+            appData->timerState.buttonSequence = 0;
+            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+            ChangeState(appData, STATE_INACTIVE_TIMER);
+            break;
+        case BUTTON_MANAGER_STATE_TIMER1:
+            appData->timerState.buttonSequence = 4;
+            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+            ChangeState(appData, STATE_RESET_TIMER);
+            break;
+    }
+
+    return FALSE;
+}
+
+static bool State_ResetSequence(PoketchStopwatch *appData) {
+    switch (appData->subState) {
+        case 0:
+            appData->resetSequenceTimer = 0;
+            appData->subState++;
+        case 1:
+            if (++appData->resetSequenceTimer >= 90) {
+                appData->timerState.buttonSequence = 5;
+                PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+                appData->resetSequenceTimer = 0;
+                appData->subState++;
+            }
+            break;
+        case 2:
+            if (++appData->resetSequenceTimer >= 60) {
+                appData->timerState.buttonSequence = 6;
+                PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+                ResetTimer(appData);
+                appData->resetSequenceTimer = 0;
+                appData->subState++;
+            }
+            break;
+        case 3:
+            if (PoketchStopwatchGraphics_TaskIsNotActive(appData->graphics, STOPWATCH_GRAPHICS_UPDATE)) {
+                appData->timerState.buttonSequence = 0;
+                PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
                 ChangeState(appData, STATE_INACTIVE_TIMER);
             }
-        }
-        break;
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_InactiveTimer(PoketchStopwatch *appData)
-{
+static bool State_UnloadApp(PoketchStopwatch *appData) {
     switch (appData->subState) {
-    case 0:
-        if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
-            appData->timerState.buttonSequence = 1;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
+        case 0:
+            appData->timerState.buttonSequence = 7;
+            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_FREE);
             appData->subState++;
-        }
-        break;
-    case 1:
-        switch (appData->buttonState) {
-        case BUTTON_MANAGER_STATE_DRAGGING:
-            appData->timerState.buttonSequence = 0;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            appData->subState--;
             break;
-        case BUTTON_MANAGER_STATE_TAP:
-            appData->timerState.buttonSequence = 2;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            StartTimer(appData);
-            ChangeState(appData, STATE_ACTIVE_TIMER);
+        case 1:
+            if (PoketchStopwatchGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
             break;
-        case BUTTON_MANAGER_STATE_TIMER0:
-            appData->timerState.buttonSequence = 3;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            ChangeState(appData, STATE_BUTTON_HELD);
-            break;
-        }
-        break;
     }
 
     return FALSE;
 }
 
-static bool State_ActiveTimer(PoketchStopwatch *appData)
-{
-    switch (appData->subState) {
-    case 0:
-        if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
-            appData->timerState.buttonSequence = 1;
-            PauseTimer(appData);
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            appData->subState++;
-        }
-        break;
-    case 1:
-        switch (appData->buttonState) {
-        case BUTTON_MANAGER_STATE_DRAGGING:
-            appData->timerState.buttonSequence = 0;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            ChangeState(appData, STATE_INACTIVE_TIMER);
-            break;
-        case BUTTON_MANAGER_STATE_TAP:
-            appData->timerState.buttonSequence = 0;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            ChangeState(appData, STATE_INACTIVE_TIMER);
-            break;
-        case BUTTON_MANAGER_STATE_TIMER0:
-            appData->timerState.buttonSequence = 3;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            ChangeState(appData, STATE_BUTTON_HELD);
-            break;
-        }
-        break;
-    }
-
-    return FALSE;
-}
-
-static bool State_HoldingButton(PoketchStopwatch *appData)
-{
-    switch (appData->buttonState) {
-    case BUTTON_MANAGER_STATE_TAP:
-        if (appData->previousTask == STATE_INACTIVE_TIMER) {
-            StartTimer(appData);
-            appData->timerState.buttonSequence = 2;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            ChangeState(appData, STATE_ACTIVE_TIMER);
-            break;
-        }
-    case BUTTON_MANAGER_STATE_DRAGGING:
-        appData->timerState.buttonSequence = 0;
-        PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-        ChangeState(appData, STATE_INACTIVE_TIMER);
-        break;
-    case BUTTON_MANAGER_STATE_TIMER1:
-        appData->timerState.buttonSequence = 4;
-        PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-        ChangeState(appData, STATE_RESET_TIMER);
-        break;
-    }
-
-    return FALSE;
-}
-
-static bool State_ResetSequence(PoketchStopwatch *appData)
-{
-    switch (appData->subState) {
-    case 0:
-        appData->resetSequenceTimer = 0;
-        appData->subState++;
-    case 1:
-        if (++appData->resetSequenceTimer >= 90) {
-            appData->timerState.buttonSequence = 5;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            appData->resetSequenceTimer = 0;
-            appData->subState++;
-        }
-        break;
-    case 2:
-        if (++appData->resetSequenceTimer >= 60) {
-            appData->timerState.buttonSequence = 6;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            ResetTimer(appData);
-            appData->resetSequenceTimer = 0;
-            appData->subState++;
-        }
-        break;
-    case 3:
-        if (PoketchStopwatchGraphics_TaskIsNotActive(appData->graphics, STOPWATCH_GRAPHICS_UPDATE)) {
-            appData->timerState.buttonSequence = 0;
-            PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_UPDATE);
-            ChangeState(appData, STATE_INACTIVE_TIMER);
-        }
-        break;
-    }
-
-    return FALSE;
-}
-
-static bool State_UnloadApp(PoketchStopwatch *appData)
-{
-    switch (appData->subState) {
-    case 0:
-        appData->timerState.buttonSequence = 7;
-        PoketchStopwatchGraphics_StartTask(appData->graphics, STOPWATCH_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchStopwatchGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
-    }
-
-    return FALSE;
-}
-
-static bool RegisterButtonCallback(PoketchStopwatch *appData)
-{
+static bool RegisterButtonCallback(PoketchStopwatch *appData) {
     static const TouchScreenHitTable buttonHitBox[] = {
-        { .circle = { .code = TOUCHSCREEN_USE_CIRCLE, .x = 112, .y = 112, .r = 39 } },
+        {.circle = {.code = TOUCHSCREEN_USE_CIRCLE, .x = 112, .y = 112, .r = 39}},
     };
 
     appData->buttonManager = PoketchButtonManager_New(buttonHitBox, NELEMS(buttonHitBox), ButtonChanged, appData);
@@ -395,19 +397,16 @@ static bool RegisterButtonCallback(PoketchStopwatch *appData)
     return FALSE;
 }
 
-static void FreeButtonManager(PoketchStopwatch *appData)
-{
+static void FreeButtonManager(PoketchStopwatch *appData) {
     PoketchButtonManager_Free(appData->buttonManager);
 }
 
-static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
-{
+static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
     PoketchStopwatch *stopwatch = appData;
     stopwatch->buttonState = buttonState;
 }
 
-static void ResetTimer(PoketchStopwatch *appData)
-{
+static void ResetTimer(PoketchStopwatch *appData) {
     appData->timerState.isActive = FALSE;
     appData->timerState.isReset = TRUE;
     appData->timerState.subseconds = 0;
@@ -418,8 +417,7 @@ static void ResetTimer(PoketchStopwatch *appData)
     appData->pauseTimestamp = 0;
 }
 
-static void StartTimer(PoketchStopwatch *appData)
-{
+static void StartTimer(PoketchStopwatch *appData) {
     if (appData->startTimestamp) {
         appData->startTimestamp += Timer_GetCurrentTimestamp() - appData->pauseTimestamp;
     } else {
@@ -430,14 +428,12 @@ static void StartTimer(PoketchStopwatch *appData)
     appData->timerState.isReset = FALSE;
 }
 
-static void PauseTimer(PoketchStopwatch *appData)
-{
+static void PauseTimer(PoketchStopwatch *appData) {
     appData->pauseTimestamp = Timer_GetCurrentTimestamp();
     appData->timerState.isActive = FALSE;
 }
 
-static void CalcTimerValues(PoketchStopwatch *appData, TimerState *timerState)
-{
+static void CalcTimerValues(PoketchStopwatch *appData, TimerState *timerState) {
     if (timerState->isActive) {
         uint64_t remainingTime, milliseconds, elapsedTime;
 

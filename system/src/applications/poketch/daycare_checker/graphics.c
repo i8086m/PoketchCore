@@ -22,22 +22,30 @@
 #include "res/sound/pl_sound_data.naix"
 
 static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus);
+
 static void UnloadSprites(DaycareCheckerGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawAppBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_ReloadDaycareState(SysTask *task, void *taskMan);
+
 static void Task_UpdateMosaicSize(SysTask *task, void *taskMan);
 
 static void TriggerMosaicUpdate(DaycareCheckerGraphics *graphics);
+
 static void LoadDaycareMonIcons(uint32_t offset, const DaycareStatus *daycareStatus);
+
 static void DrawSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus);
+
 static void SetLevelSprites(PoketchAnimation_AnimatedSpriteData **digitSprites, uint32_t level);
+
 static void SetGenderSprites(PoketchAnimation_AnimatedSpriteData *genderSymbol, enum Gender gender);
 
-bool PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const DaycareStatus *daycareStatus, BgConfig *bgConfig)
-{
+bool PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const DaycareStatus *daycareStatus, BgConfig *bgConfig) {
     DaycareCheckerGraphics *graphics = Heap_Alloc(sizeof(DaycareCheckerGraphics));
 
     if (graphics != NULL) {
@@ -60,8 +68,7 @@ bool PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const Dayc
     return FALSE;
 }
 
-void PoketchDaycareCheckerGraphics_Free(DaycareCheckerGraphics *graphics)
-{
+void PoketchDaycareCheckerGraphics_Free(DaycareCheckerGraphics *graphics) {
     if (graphics != NULL) {
         UnloadSprites(graphics);
         SysTask_Done(graphics->mosaicTask);
@@ -69,11 +76,10 @@ void PoketchDaycareCheckerGraphics_Free(DaycareCheckerGraphics *graphics)
     }
 }
 
-static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus)
-{
+static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus) {
     static const PoketchAnimation_AnimationData animationData[] = {
         {
-            .translation = { 56, 128 },
+            .translation = {56, 128},
             .animIdx = 7,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -81,7 +87,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = { 168, 128 },
+            .translation = {168, 128},
             .animIdx = 6,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -89,7 +95,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = { 112, 136 },
+            .translation = {112, 136},
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -97,7 +103,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = { 48, 40 },
+            .translation = {48, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -105,7 +111,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 64, 40 },
+            .translation = {64, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -113,7 +119,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 80, 40 },
+            .translation = {80, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -121,7 +127,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 152, 40 },
+            .translation = {152, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -129,7 +135,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 168, 40 },
+            .translation = {168, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -137,7 +143,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 184, 40 },
+            .translation = {184, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -145,7 +151,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 96, 40 },
+            .translation = {96, 40},
             .animIdx = 10,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -153,7 +159,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 200, 40 },
+            .translation = {200, 40},
             .animIdx = 10,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -188,8 +194,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
     DrawSprites(graphics, daycareStatus);
 }
 
-static void UnloadSprites(DaycareCheckerGraphics *graphics)
-{
+static void UnloadSprites(DaycareCheckerGraphics *graphics) {
     for (int index = 0; index < NUM_DAYCARE_SPRITES; index++) {
         if (graphics->sprites[index]) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->sprites[index]);
@@ -201,35 +206,30 @@ static void UnloadSprites(DaycareCheckerGraphics *graphics)
 }
 
 static const PoketchTask daycareTasks[] = {
-    { DAYCARE_CHECKER_GRAPHICS_INIT, Task_DrawAppBackground, 0 },
-    { DAYCARE_CHECKER_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { DAYCARE_CHECKER_GRAPHICS_RELOAD, Task_ReloadDaycareState, 0 },
-    { 0 }
+    {DAYCARE_CHECKER_GRAPHICS_INIT, Task_DrawAppBackground, 0},
+    {DAYCARE_CHECKER_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {DAYCARE_CHECKER_GRAPHICS_RELOAD, Task_ReloadDaycareState, 0},
+    {0}
 };
 
-void PoketchDaycareCheckerGraphics_StartTask(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID)
-{
+void PoketchDaycareCheckerGraphics_StartTask(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID) {
     PoketchTask_Start(daycareTasks, taskID, graphics, graphics->dayCareSummary, graphics->activeTasks, 2);
 }
 
-bool PoketchDaycareCheckerGraphics_TaskIsNotActive(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID)
-{
+bool PoketchDaycareCheckerGraphics_TaskIsNotActive(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchDaycareCheckerGraphics_NoActiveTasks(DaycareCheckerGraphics *graphics)
-{
+bool PoketchDaycareCheckerGraphics_NoActiveTasks(DaycareCheckerGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     DaycareCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawAppBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -263,77 +263,73 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     DaycareCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        graphics->clearMosaicSize = TRUE;
-        PoketchTask_IncrementState(taskMan);
-        break;
-    case 1:
-        if (PoketchDaycareCheckerGraphics_TaskIsNotActive(graphics, DAYCARE_CHECKER_GRAPHICS_RELOAD)) {
-            G2S_SetBGMosaicSize(0, 0);
-            G2S_SetOBJMosaicSize(0, 0);
-            Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
-            EndTask(taskMan);
-        }
-        break;
+        case 0:
+            graphics->clearMosaicSize = TRUE;
+            PoketchTask_IncrementState(taskMan);
+            break;
+        case 1:
+            if (PoketchDaycareCheckerGraphics_TaskIsNotActive(graphics, DAYCARE_CHECKER_GRAPHICS_RELOAD)) {
+                G2S_SetBGMosaicSize(0, 0);
+                G2S_SetOBJMosaicSize(0, 0);
+                Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
+                EndTask(taskMan);
+            }
+            break;
     }
 }
 
-static void Task_ReloadDaycareState(SysTask *task, void *taskMan)
-{
+static void Task_ReloadDaycareState(SysTask *task, void *taskMan) {
     DaycareCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const DaycareStatus *daycareSummary = PoketchTask_GetConstTaskData(taskMan);
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        graphics->clearMosaicSize = FALSE;
-        graphics->mosaicProgress = 0;
-        graphics->mosaicSize = 10;
-        TriggerMosaicUpdate(graphics);
-        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI12_sseq);
-        PoketchTask_IncrementState(taskMan);
-        break;
-    case 1:
-        LoadDaycareMonIcons(graphics->monIconOffset, daycareSummary);
-        DrawSprites(graphics, daycareSummary);
-        PoketchTask_IncrementState(taskMan);
-        break;
-    case 2:
-        if (graphics->clearMosaicSize) {
-            graphics->mosaicSize = 0;
+        case 0:
+            graphics->clearMosaicSize = FALSE;
+            graphics->mosaicProgress = 0;
+            graphics->mosaicSize = 10;
             TriggerMosaicUpdate(graphics);
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI12_sseq);
             PoketchTask_IncrementState(taskMan);
             break;
-        }
-
-        if (++graphics->mosaicProgress >= 4) {
-            graphics->mosaicProgress = 0;
-            graphics->mosaicSize--;
-
-            TriggerMosaicUpdate(graphics);
-
-            if (graphics->mosaicSize == 0) {
+        case 1:
+            LoadDaycareMonIcons(graphics->monIconOffset, daycareSummary);
+            DrawSprites(graphics, daycareSummary);
+            PoketchTask_IncrementState(taskMan);
+            break;
+        case 2:
+            if (graphics->clearMosaicSize) {
+                graphics->mosaicSize = 0;
+                TriggerMosaicUpdate(graphics);
                 PoketchTask_IncrementState(taskMan);
+                break;
             }
-        }
-        break;
-    case 3:
-        EndTask(taskMan);
-        break;
+
+            if (++graphics->mosaicProgress >= 4) {
+                graphics->mosaicProgress = 0;
+                graphics->mosaicSize--;
+
+                TriggerMosaicUpdate(graphics);
+
+                if (graphics->mosaicSize == 0) {
+                    PoketchTask_IncrementState(taskMan);
+                }
+            }
+            break;
+        case 3:
+            EndTask(taskMan);
+            break;
     }
 }
 
-static void TriggerMosaicUpdate(DaycareCheckerGraphics *graphics)
-{
+static void TriggerMosaicUpdate(DaycareCheckerGraphics *graphics) {
     graphics->updateMosaic = TRUE;
 }
 
-static void Task_UpdateMosaicSize(SysTask *task, void *taskMan)
-{
+static void Task_UpdateMosaicSize(SysTask *task, void *taskMan) {
     DaycareCheckerGraphics *graphics = taskMan;
 
     if (graphics->updateMosaic) {
@@ -343,8 +339,7 @@ static void Task_UpdateMosaicSize(SysTask *task, void *taskMan)
     }
 }
 
-static void LoadDaycareMonIcons(uint32_t offset, const DaycareStatus *daycareStatus)
-{
+static void LoadDaycareMonIcons(uint32_t offset, const DaycareStatus *daycareStatus) {
     uint32_t eggIcon;
     uint32_t iconIdxList[3];
 
@@ -357,8 +352,7 @@ static void LoadDaycareMonIcons(uint32_t offset, const DaycareStatus *daycareSta
     PoketchTask_LoadPokemonIcons(offset, iconIdxList, NELEMS(iconIdxList), TRUE);
 }
 
-static void DrawSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus)
-{
+static void DrawSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus) {
     bool hideSprite;
 
     for (int index = 0; index < daycareStatus->numMons; index++) {
@@ -399,8 +393,7 @@ static void DrawSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *d
     PoketchAnimation_HideSprite(graphics->sprites[2], !daycareStatus->hasEgg);
 }
 
-static void SetLevelSprites(PoketchAnimation_AnimatedSpriteData **digitSprites, uint32_t level)
-{
+static void SetLevelSprites(PoketchAnimation_AnimatedSpriteData **digitSprites, uint32_t level) {
     uint32_t digits[3];
 
     if (level > MAX_POKEMON_LEVEL) {
@@ -424,17 +417,16 @@ static void SetLevelSprites(PoketchAnimation_AnimatedSpriteData **digitSprites, 
     PoketchAnimation_HideSprite(digitSprites[1], level < 10);
 }
 
-static void SetGenderSprites(PoketchAnimation_AnimatedSpriteData *genderSymbol, enum Gender gender)
-{
+static void SetGenderSprites(PoketchAnimation_AnimatedSpriteData *genderSymbol, enum Gender gender) {
     switch (gender) {
-    case GENDER_MALE:
-        PoketchAnimation_UpdateAnimationIdx(genderSymbol, 10);
-        break;
-    case GENDER_FEMALE:
-        PoketchAnimation_UpdateAnimationIdx(genderSymbol, 11);
-        break;
-    default:
-        PoketchAnimation_UpdateAnimationIdx(genderSymbol, 12);
-        break;
+        case GENDER_MALE:
+            PoketchAnimation_UpdateAnimationIdx(genderSymbol, 10);
+            break;
+        case GENDER_FEMALE:
+            PoketchAnimation_UpdateAnimationIdx(genderSymbol, 11);
+            break;
+        default:
+            PoketchAnimation_UpdateAnimationIdx(genderSymbol, 12);
+            break;
     }
 }

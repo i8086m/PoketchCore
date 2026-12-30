@@ -13,11 +13,12 @@
 #include "res/graphics/poketch/poketch.naix"
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 
-bool PoketchUnusedApp1Graphics_New(UnusedApp1Graphics **dest, const Unused1Data *data, BgConfig *bgConfig)
-{
+bool PoketchUnusedApp1Graphics_New(UnusedApp1Graphics **dest, const Unused1Data *data, BgConfig *bgConfig) {
     UnusedApp1Graphics *graphics = Heap_Alloc(sizeof(UnusedApp1Graphics));
 
     if (graphics != NULL) {
@@ -35,42 +36,36 @@ bool PoketchUnusedApp1Graphics_New(UnusedApp1Graphics **dest, const Unused1Data 
     return FALSE;
 }
 
-void PoketchUnusedApp1Graphics_Free(UnusedApp1Graphics *graphics)
-{
+void PoketchUnusedApp1Graphics_Free(UnusedApp1Graphics *graphics) {
     if (graphics != NULL) {
         Heap_Free(graphics);
     }
 }
 
 static const PoketchTask sUnusedApp1Tasks[] = {
-    { 0, Task_DrawBackground, 0 },
-    { 1, Task_FreeBackground, 0 },
-    { 0 }
+    {0, Task_DrawBackground, 0},
+    {1, Task_FreeBackground, 0},
+    {0}
 };
 
-void PoketchUnusedApp1Graphics_StartTask(UnusedApp1Graphics *graphics, uint32_t taskID)
-{
+void PoketchUnusedApp1Graphics_StartTask(UnusedApp1Graphics *graphics, uint32_t taskID) {
     PoketchTask_Start(sUnusedApp1Tasks, taskID, graphics, graphics->data, graphics->activeTasks, 2);
 }
 
-bool PoketchUnusedApp1Graphics_TaskIsNotActive(UnusedApp1Graphics *graphics, uint32_t taskID)
-{
+bool PoketchUnusedApp1Graphics_TaskIsNotActive(UnusedApp1Graphics *graphics, uint32_t taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchUnusedApp1Graphics_NoActiveTasks(UnusedApp1Graphics *graphics)
-{
+bool PoketchUnusedApp1Graphics_NoActiveTasks(UnusedApp1Graphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     UnusedApp1Graphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -101,8 +96,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     UnusedApp1Graphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);

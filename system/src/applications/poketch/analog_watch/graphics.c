@@ -15,18 +15,24 @@
 #include "res/graphics/poketch/poketch.naix"
 
 static void EndTask(PoketchTaskManager *graphics);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_UpdateTime(SysTask *task, void *taskMan);
+
 static void Task_UpdateBrightness(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_Empty(SysTask *task, void *taskMan);
 
 static bool SetupSprites(AnalogWatchGraphics *graphics);
+
 static void UpdateClockHandSprites(AnalogWatchGraphics *graphics);
+
 static void UnloadSprites(AnalogWatchGraphics *graphics);
 
-bool PoketchAnalogWatch_New(AnalogWatchGraphics **dest, const AnalogWatchData *watchData, BgConfig *bgConfig)
-{
+bool PoketchAnalogWatch_New(AnalogWatchGraphics **dest, const AnalogWatchData *watchData, BgConfig *bgConfig) {
     AnalogWatchGraphics *graphics = Heap_Alloc(sizeof(AnalogWatchGraphics));
 
     if (graphics != NULL) {
@@ -50,8 +56,7 @@ bool PoketchAnalogWatch_New(AnalogWatchGraphics **dest, const AnalogWatchData *w
     return FALSE;
 }
 
-void PoketchAnalogWatchGraphics_Free(AnalogWatchGraphics *graphics)
-{
+void PoketchAnalogWatchGraphics_Free(AnalogWatchGraphics *graphics) {
     if (graphics != NULL) {
         UnloadSprites(graphics);
 
@@ -63,42 +68,36 @@ void PoketchAnalogWatchGraphics_Free(AnalogWatchGraphics *graphics)
     }
 }
 
-static void Task_Empty(SysTask *task, void *taskMan)
-{
+static void Task_Empty(SysTask *task, void *taskMan) {
     return;
 }
 
 static const PoketchTask sAnalogWatchTasks[] = {
-    { ANALOG_WATCH_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { ANALOG_WATCH_GRAPHICS_TIME, Task_UpdateTime, 0 },
-    { ANALOG_WATCH_GRAPHICS_BRIGHTNESS, Task_UpdateBrightness, 0 },
-    { ANALOG_WATCH_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { 0 },
+    {ANALOG_WATCH_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {ANALOG_WATCH_GRAPHICS_TIME, Task_UpdateTime, 0},
+    {ANALOG_WATCH_GRAPHICS_BRIGHTNESS, Task_UpdateBrightness, 0},
+    {ANALOG_WATCH_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {0},
 };
 
-void PoketchAnalogWatchGraphics_StartTask(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID)
-{
+void PoketchAnalogWatchGraphics_StartTask(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID) {
     PoketchTask_Start(sAnalogWatchTasks, taskID, graphics, graphics->watchData, graphics->activeTasks, 2);
 }
 
-bool PoketchAnalogWatchGraphics_TaskIsNotActive(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID)
-{
+bool PoketchAnalogWatchGraphics_TaskIsNotActive(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchAnalogWatchGraphics_NoActiveTasks(AnalogWatchGraphics *graphics)
-{
+bool PoketchAnalogWatchGraphics_NoActiveTasks(AnalogWatchGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     AnalogWatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -130,8 +129,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_UpdateTime(SysTask *task, void *taskMan)
-{
+static void Task_UpdateTime(SysTask *task, void *taskMan) {
     AnalogWatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     UpdateClockHandSprites(graphics);
@@ -139,8 +137,7 @@ static void Task_UpdateTime(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_UpdateBrightness(SysTask *task, void *taskMan)
-{
+static void Task_UpdateBrightness(SysTask *task, void *taskMan) {
     AnalogWatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     if (graphics->watchData->isBright) {
@@ -152,16 +149,14 @@ static void Task_UpdateBrightness(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     AnalogWatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }
 
-static void UpdateClockHandSprites(AnalogWatchGraphics *graphics)
-{
+static void UpdateClockHandSprites(AnalogWatchGraphics *graphics) {
     uint32_t animIdx;
 
 
@@ -174,11 +169,10 @@ static void UpdateClockHandSprites(AnalogWatchGraphics *graphics)
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[1], animIdx);
 }
 
-static bool SetupSprites(AnalogWatchGraphics *graphics)
-{
+static bool SetupSprites(AnalogWatchGraphics *graphics) {
     static const PoketchAnimation_AnimationData animData[] = {
         {
-            .translation = { 116, 100 },
+            .translation = {116, 100},
             .animIdx = 60,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -186,7 +180,7 @@ static bool SetupSprites(AnalogWatchGraphics *graphics)
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = { 116, 100 },
+            .translation = {116, 100},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -198,7 +192,6 @@ static bool SetupSprites(AnalogWatchGraphics *graphics)
     Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, analog_watch_NCGR_lz, 0, 0, TRUE);
 
     if (PoketchAnimation_LoadSpriteFromNARC(&graphics->clockHandSprites, NARC_INDEX_GRAPHIC__POKETCH, analog_watch_cell_NCER_lz, analog_watch_anim_NANR_lz)) {
-
         for (int i = 0; i < NUM_SPRITES; i++) {
             graphics->animSpriteData[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData[i], &graphics->clockHandSprites);
         }
@@ -209,8 +202,7 @@ static bool SetupSprites(AnalogWatchGraphics *graphics)
     return FALSE;
 }
 
-static void UnloadSprites(AnalogWatchGraphics *graphics)
-{
+static void UnloadSprites(AnalogWatchGraphics *graphics) {
     PoketchAnimation_FreeSpriteData(&graphics->clockHandSprites);
 
     for (int i = 0; i < NUM_SPRITES; i++) {

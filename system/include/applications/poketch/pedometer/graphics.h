@@ -39,9 +39,13 @@ enum PedometerGraphicsTask {
 };
 
 bool PoketchPedometerGraphics_New(PedometerGraphics **graphics, const PedometerData *pedometerData, BgConfig *bgConfig);
+
 void PoketchPedometerGraphics_Free(PedometerGraphics *graphics);
+
 void PoketchPedometerGraphics_StartTask(PedometerGraphics *graphics, enum PedometerGraphicsTask taskID);
+
 bool PoketchPedometerGraphics_TaskIsNotActive(PedometerGraphics *graphics, enum PedometerGraphicsTask taskID);
+
 bool PoketchPedometerGraphics_NoActiveTasks(PedometerGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_PEDOMETER_GRAPHICS_H

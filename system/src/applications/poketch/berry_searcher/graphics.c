@@ -27,17 +27,22 @@
 static void AddMapLegend(BerrySearcherGraphics *graphics, uint32_t tileOffset);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_RefreshMap(SysTask *task, void *taskMan);
+
 static void Task_UpdatePlayerPosition(SysTask *task, void *taskData);
 
 static void SetupSprites(BerrySearcherGraphics *graphics);
+
 static void UnloadSprites(BerrySearcherGraphics *graphics);
+
 static void SetBerryPositions(BerrySearcherGraphics *graphics);
 
-bool PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerrySearcherData *mapData, BgConfig *bgConfig)
-{
+bool PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerrySearcherData *mapData, BgConfig *bgConfig) {
     BerrySearcherGraphics *graphics = Heap_Alloc(sizeof(BerrySearcherGraphics));
 
     if (graphics != NULL) {
@@ -53,43 +58,37 @@ bool PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerryS
     return FALSE;
 }
 
-void PoketchBerrySearcherGraphics_Free(BerrySearcherGraphics *graphics)
-{
+void PoketchBerrySearcherGraphics_Free(BerrySearcherGraphics *graphics) {
     if (graphics != NULL) {
         Heap_Free(graphics);
     }
 }
 
 static const PoketchTask sBerrySearcherTasks[] = {
-    { BERRY_SEARCHER_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { BERRY_SEARCHER_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { BERRY_SEARCHER_GRAPHICS_REFRESH, Task_RefreshMap, 0 },
-    { 0 }
+    {BERRY_SEARCHER_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {BERRY_SEARCHER_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {BERRY_SEARCHER_GRAPHICS_REFRESH, Task_RefreshMap, 0},
+    {0}
 };
 
-void PoketchBerrySearcherGraphics_StartTask(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskID)
-{
+void PoketchBerrySearcherGraphics_StartTask(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskID) {
     PoketchTask_Start(sBerrySearcherTasks, taskID, graphics, graphics->mapData, graphics->activeTasks, 2);
 }
 
-bool PoketchBerrySearcherGraphics_TaskIsNotActive(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskID)
-{
+bool PoketchBerrySearcherGraphics_TaskIsNotActive(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchBerrySearcherGraphics_NoActiveTasks(BerrySearcherGraphics *graphics)
-{
+bool PoketchBerrySearcherGraphics_NoActiveTasks(BerrySearcherGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     BerrySearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -129,8 +128,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void AddMapLegend(BerrySearcherGraphics *graphics, uint32_t tileOffset)
-{
+static void AddMapLegend(BerrySearcherGraphics *graphics, uint32_t tileOffset) {
     String *title = MessageBank_GetNewStringFromNARC(NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKETCH_BERRY_SEARCHER, 0);
 
     if (title) {
@@ -145,70 +143,67 @@ static void AddMapLegend(BerrySearcherGraphics *graphics, uint32_t tileOffset)
     }
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     BerrySearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        graphics->killRefreshTask = TRUE;
-        PoketchTask_IncrementState(taskMan);
-        break;
-    case 1:
-        if (PoketchBerrySearcherGraphics_TaskIsNotActive(graphics, BERRY_SEARCHER_GRAPHICS_REFRESH)) {
-            UnloadSprites(graphics);
-            G2S_SetBGMosaicSize(0, 0);
-            G2S_SetOBJMosaicSize(0, 0);
-            Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
-            EndTask(taskMan);
-        }
-        break;
+        case 0:
+            graphics->killRefreshTask = TRUE;
+            PoketchTask_IncrementState(taskMan);
+            break;
+        case 1:
+            if (PoketchBerrySearcherGraphics_TaskIsNotActive(graphics, BERRY_SEARCHER_GRAPHICS_REFRESH)) {
+                UnloadSprites(graphics);
+                G2S_SetBGMosaicSize(0, 0);
+                G2S_SetOBJMosaicSize(0, 0);
+                Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
+                EndTask(taskMan);
+            }
+            break;
     }
 }
 
-static void Task_RefreshMap(SysTask *task, void *taskMan)
-{
+static void Task_RefreshMap(SysTask *task, void *taskMan) {
     BerrySearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const BerrySearcherData *mapData = PoketchTask_GetConstTaskData(taskMan);
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        graphics->mosaicSize = 6;
-        graphics->mosaicProgress = 0;
-        graphics->killRefreshTask = FALSE;
-
-        G2S_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
-        G2S_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
-        PoketchSystem_PlaySoundEffect(1656);
-        PoketchTask_IncrementState(taskMan);
-        break;
-    case 1:
-        SetBerryPositions(graphics);
-        PoketchTask_IncrementState(taskMan);
-        break;
-    case 2:
-        if (graphics->killRefreshTask) {
-            EndTask(taskMan);
-            break;
-        }
-
-        if (++graphics->mosaicProgress >= 3) {
+        case 0:
+            graphics->mosaicSize = 6;
             graphics->mosaicProgress = 0;
-            graphics->mosaicSize--;
+            graphics->killRefreshTask = FALSE;
 
             G2S_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
             G2S_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
-
-            if (graphics->mosaicSize == 0) {
+            PoketchSystem_PlaySoundEffect(1656);
+            PoketchTask_IncrementState(taskMan);
+            break;
+        case 1:
+            SetBerryPositions(graphics);
+            PoketchTask_IncrementState(taskMan);
+            break;
+        case 2:
+            if (graphics->killRefreshTask) {
                 EndTask(taskMan);
+                break;
             }
-        }
-        break;
+
+            if (++graphics->mosaicProgress >= 3) {
+                graphics->mosaicProgress = 0;
+                graphics->mosaicSize--;
+
+                G2S_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
+                G2S_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
+
+                if (graphics->mosaicSize == 0) {
+                    EndTask(taskMan);
+                }
+            }
+            break;
     }
 }
 
-static void SetupSprites(BerrySearcherGraphics *graphics)
-{
+static void SetupSprites(BerrySearcherGraphics *graphics) {
     const BerrySearcherData *mapData = graphics->mapData;
 
     Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, map_NCGR_lz, 0, 0, TRUE);
@@ -261,8 +256,7 @@ static void SetupSprites(BerrySearcherGraphics *graphics)
     graphics->updateTask = SysTask_Start(Task_UpdatePlayerPosition, graphics, 3);
 }
 
-static void SetBerryPositions(BerrySearcherGraphics *graphics)
-{
+static void SetBerryPositions(BerrySearcherGraphics *graphics) {
     int i;
     for (i = 0; i < graphics->mapData->berryCount; i++) {
         float x, y;
@@ -277,8 +271,7 @@ static void SetBerryPositions(BerrySearcherGraphics *graphics)
     }
 }
 
-static void UnloadSprites(BerrySearcherGraphics *graphics)
-{
+static void UnloadSprites(BerrySearcherGraphics *graphics) {
     if (graphics->updateTask) {
         SysTask_Done(graphics->updateTask);
         graphics->updateTask = NULL;
@@ -306,8 +299,7 @@ static void UnloadSprites(BerrySearcherGraphics *graphics)
     PoketchAnimation_FreeSpriteData(&graphics->animData);
 }
 
-static void Task_UpdatePlayerPosition(SysTask *task, void *taskData)
-{
+static void Task_UpdatePlayerPosition(SysTask *task, void *taskData) {
     BerrySearcherGraphics *graphics = taskData;
     const BerrySearcherData *mapData = graphics->mapData;
 

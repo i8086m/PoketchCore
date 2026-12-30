@@ -32,24 +32,30 @@ enum PartyStatusState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchPartyStatus *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchPartyStatus *appData);
+
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchPartyStatus *appData, uint32_t newState);
+
 static bool State_LoadApp(PoketchPartyStatus *appData);
+
 static bool State_UpdateApp(PoketchPartyStatus *appData);
+
 static bool State_UnloadApp(PoketchPartyStatus *appData);
+
 static void GetPartyMonInfo(PartyStatus *data, Party *playerParty);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchPartyStatus *partyStatus = Heap_Alloc(sizeof(PoketchPartyStatus));
 
     if (partyStatus != NULL) {
@@ -65,8 +71,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchPartyStatus *partyStatus, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchPartyStatus *partyStatus, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     if (PartyStatusGraphics_New(&partyStatus->graphics, &partyStatus->partyData, bgConfig)) {
         partyStatus->state = STATE_LOAD_APP;
         partyStatus->subState = 0;
@@ -86,14 +91,12 @@ static bool Init(PoketchPartyStatus *partyStatus, PoketchSystem *poketchSys, BgC
     return FALSE;
 }
 
-static void Free(PoketchPartyStatus *appData)
-{
+static void Free(PoketchPartyStatus *appData) {
     PartyStatusGraphics_Free(appData->graphics);
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -112,13 +115,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchPartyStatus *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchPartyStatus *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchPartyStatus *appData, uint32_t state)
-{
+static void ChangeState(PoketchPartyStatus *appData, uint32_t state) {
     if (appData->shouldExit == FALSE) {
         appData->state = state;
     } else {
@@ -128,26 +129,24 @@ static void ChangeState(PoketchPartyStatus *appData, uint32_t state)
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchPartyStatus *appData)
-{
+static bool State_LoadApp(PoketchPartyStatus *appData) {
     switch (appData->subState) {
-    case 0:
-        PartyStatusGraphics_StartTask(appData->graphics, PARTY_STATUS_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PartyStatusGraphics_TaskIsNotActive(appData->graphics, PARTY_STATUS_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PartyStatusGraphics_StartTask(appData->graphics, PARTY_STATUS_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PartyStatusGraphics_TaskIsNotActive(appData->graphics, PARTY_STATUS_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchPartyStatus *appData)
-{
+static bool State_UpdateApp(PoketchPartyStatus *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
         return FALSE;
@@ -160,9 +159,11 @@ static bool State_UpdateApp(PoketchPartyStatus *appData)
             appData->partyData.screenTapped = TouchScreen_Tapped();
 
             if (appData->partyData.screenTapped) {
-                uint32_t slot = PoketchPartyStatusGraphics_CheckTouchingMon(appData->partyData.touchX, appData->partyData.touchY, appData->partyData.partyCount);
+                uint32_t slot = PoketchPartyStatusGraphics_CheckTouchingMon(appData->partyData.touchX, appData->partyData.touchY,
+                                                                            appData->partyData.partyCount);
 
-                if (slot >= appData->partyData.partyCount) { // Tapped the screen but not any mon icons
+                if (slot >= appData->partyData.partyCount) {
+                    // Tapped the screen but not any mon icons
                     GetPartyMonInfo(&appData->partyData, SaveData_GetParty());
                     PartyStatusGraphics_StartTask(appData->graphics, PARTY_STATUS_GRAPHICS_REFRESH);
                 }
@@ -179,25 +180,23 @@ static bool State_UpdateApp(PoketchPartyStatus *appData)
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchPartyStatus *appData)
-{
+static bool State_UnloadApp(PoketchPartyStatus *appData) {
     switch (appData->subState) {
-    case 0:
-        PartyStatusGraphics_StartTask(appData->graphics, PARTY_STATUS_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PartyStatusGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PartyStatusGraphics_StartTask(appData->graphics, PARTY_STATUS_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PartyStatusGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static void GetPartyMonInfo(PartyStatus *data, Party *party)
-{
+static void GetPartyMonInfo(PartyStatus *data, Party *party) {
     Pokemon *mon;
     bool decrypted;
 
@@ -207,7 +206,7 @@ static void GetPartyMonInfo(PartyStatus *data, Party *party)
         mon = Party_GetPokemonBySlotIndex(party, i);
         decrypted = Pokemon_EnterDecryptionContext(mon);
 
-        data->mons[i].iconSpriteIndex = BoxPokemon_IconSpriteIndex((const BoxPokemon *)mon);
+        data->mons[i].iconSpriteIndex = BoxPokemon_IconSpriteIndex((const BoxPokemon *) mon);
         data->mons[i].species = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
         data->mons[i].currentHp = Pokemon_GetValue(mon, MON_DATA_HP, NULL);
         data->mons[i].maxHp = Pokemon_GetValue(mon, MON_DATA_MAX_HP, NULL);

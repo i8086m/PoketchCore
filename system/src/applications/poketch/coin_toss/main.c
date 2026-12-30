@@ -31,25 +31,30 @@ enum CoinTossState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchCoinToss *appData);
+
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchCoinToss *appData, enum CoinTossState newState);
+
 static bool State_LoadApp(PoketchCoinToss *appData);
+
 static bool State_UpdateApp(PoketchCoinToss *appData);
+
 static bool State_UnloadApp(PoketchCoinToss *appData);
 
 static bool CheckCoinTapped(void);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchCoinToss *coinToss = Heap_Alloc(sizeof(PoketchCoinToss));
 
     if (coinToss != NULL) {
@@ -66,8 +71,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     appData->appID = appID;
 
     if (!PoketchMemory_Read32(appID, &appData->coin, sizeof(appData->coin))) {
@@ -85,15 +89,13 @@ static bool Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *
     return FALSE;
 }
 
-static void Free(PoketchCoinToss *appData)
-{
+static void Free(PoketchCoinToss *appData) {
     PoketchMemory_Write32(appData->appID, &appData->coin, sizeof(appData->coin));
     PoketchCoinTossGraphics_Free(appData->graphics);
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -112,13 +114,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchCoinToss *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchCoinToss *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchCoinToss *appData, enum CoinTossState newState)
-{
+static void ChangeState(PoketchCoinToss *appData, enum CoinTossState newState) {
     if (!appData->shouldExit) {
         appData->state = newState;
     } else {
@@ -128,67 +128,63 @@ static void ChangeState(PoketchCoinToss *appData, enum CoinTossState newState)
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchCoinToss *appData)
-{
+static bool State_LoadApp(PoketchCoinToss *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchCoinTossGraphics_StartTask(appData->graphics, COIN_TOSS_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchCoinTossGraphics_TaskIsNotActive(appData->graphics, COIN_TOSS_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchCoinTossGraphics_StartTask(appData->graphics, COIN_TOSS_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchCoinTossGraphics_TaskIsNotActive(appData->graphics, COIN_TOSS_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchCoinToss *appData)
-{
+static bool State_UpdateApp(PoketchCoinToss *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
     }
 
     switch (appData->subState) {
-    case 0:
-        if (CheckCoinTapped()) {
-            appData->coin.isHeads = MTRNG_Next() % 2;
-            PoketchCoinTossGraphics_StartTask(appData->graphics, COIN_TOSS_GRAPHICS_TOSS_COIN);
-            appData->subState++;
-        }
-        break;
-    case 1:
-        if (PoketchCoinTossGraphics_TaskIsNotActive(appData->graphics, COIN_TOSS_GRAPHICS_TOSS_COIN)) {
-            appData->subState = 0;
-        }
-        break;
+        case 0:
+            if (CheckCoinTapped()) {
+                appData->coin.isHeads = MTRNG_Next() % 2;
+                PoketchCoinTossGraphics_StartTask(appData->graphics, COIN_TOSS_GRAPHICS_TOSS_COIN);
+                appData->subState++;
+            }
+            break;
+        case 1:
+            if (PoketchCoinTossGraphics_TaskIsNotActive(appData->graphics, COIN_TOSS_GRAPHICS_TOSS_COIN)) {
+                appData->subState = 0;
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchCoinToss *appData)
-{
+static bool State_UnloadApp(PoketchCoinToss *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchCoinTossGraphics_StartTask(appData->graphics, COIN_TOSS_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchCoinTossGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PoketchCoinTossGraphics_StartTask(appData->graphics, COIN_TOSS_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchCoinTossGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool CheckCoinTapped(void)
-{
+static bool CheckCoinTapped(void) {
     uint32_t x, y;
 
     if (PoketchSystem_GetDisplayTappedCoords(&x, &y)) {

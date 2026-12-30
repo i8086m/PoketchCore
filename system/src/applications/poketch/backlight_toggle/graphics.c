@@ -16,14 +16,18 @@
 #include "res/sound/pl_sound_data.naix"
 
 static void SetupSprites(BacklightToggleGraphics *graphics, const BacklightData *backlight);
+
 static void UnloadSprites(BacklightToggleGraphics *graphics);
+
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_UpdateSwitch(SysTask *task, void *taskMan);
 
-bool PoketchBacklightToggleGraphics_New(BacklightToggleGraphics **dest, const BacklightData *backlight, BgConfig *bgConfig)
-{
+bool PoketchBacklightToggleGraphics_New(BacklightToggleGraphics **dest, const BacklightData *backlight, BgConfig *bgConfig) {
     BacklightToggleGraphics *graphics = Heap_Alloc(sizeof(BacklightToggleGraphics));
 
     if (graphics != NULL) {
@@ -41,17 +45,15 @@ bool PoketchBacklightToggleGraphics_New(BacklightToggleGraphics **dest, const Ba
     return FALSE;
 }
 
-void PoketchBacklightToggleGraphics_Free(BacklightToggleGraphics *graphics)
-{
+void PoketchBacklightToggleGraphics_Free(BacklightToggleGraphics *graphics) {
     if (graphics != NULL) {
         Heap_Free(graphics);
     }
 }
 
-static void SetupSprites(BacklightToggleGraphics *graphics, const BacklightData *backlight)
-{
+static void SetupSprites(BacklightToggleGraphics *graphics, const BacklightData *backlight) {
     static const PoketchAnimation_AnimationData animData = {
-        .translation = { 112, 104 },
+        .translation = {112, 104},
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -69,43 +71,37 @@ static void SetupSprites(BacklightToggleGraphics *graphics, const BacklightData 
     }
 }
 
-static void UnloadSprites(BacklightToggleGraphics *graphics)
-{
+static void UnloadSprites(BacklightToggleGraphics *graphics) {
     PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->animation);
     PoketchAnimation_FreeSpriteData(&graphics->sprite);
 }
 
 static const PoketchTask sBacklightToggleGraphicsTasks[] = {
-    { BACKLIGHT_TOGGLE_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { BACKLIGHT_TOGGLE_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { BACKLIGHT_TOGGLE_GRAPHICS_UPDATE_SWITCH, Task_UpdateSwitch, 0 },
-    { 0 }
+    {BACKLIGHT_TOGGLE_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {BACKLIGHT_TOGGLE_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {BACKLIGHT_TOGGLE_GRAPHICS_UPDATE_SWITCH, Task_UpdateSwitch, 0},
+    {0}
 };
 
-void PoketchBacklightToggleGraphics_StartTask(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID)
-{
+void PoketchBacklightToggleGraphics_StartTask(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID) {
     PoketchTask_Start(sBacklightToggleGraphicsTasks, taskID, graphics, graphics->backlight, graphics->activeTasks, 2);
 }
 
-bool PoketchBacklighToggleGraphics_TaskIsNotActive(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID)
-{
+bool PoketchBacklighToggleGraphics_TaskIsNotActive(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchBacklightToggle_NoActiveTasks(BacklightToggleGraphics *graphics)
-{
+bool PoketchBacklightToggle_NoActiveTasks(BacklightToggleGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     BacklightToggleGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -135,8 +131,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     BacklightToggleGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     UnloadSprites(graphics);
@@ -144,8 +139,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_UpdateSwitch(SysTask *task, void *taskMan)
-{
+static void Task_UpdateSwitch(SysTask *task, void *taskMan) {
     BacklightToggleGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const BacklightData *backlight = PoketchTask_GetConstTaskData(taskMan);
 

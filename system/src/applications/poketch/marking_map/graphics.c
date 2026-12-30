@@ -23,15 +23,18 @@
 #define ANIMATION_INDEX_ROAMER          18
 
 static void SetupSprites(MarkingMapGraphics *graphics, const MarkingMapData *mapData);
+
 static void UnloadSprites(MarkingMapGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_UpdateMap(SysTask *task, void *taskData);
 
-bool PoketchMarkingMapGraphics_New(MarkingMapGraphics **dest, const MarkingMapData *mapData, BgConfig *bgConfig)
-{
+bool PoketchMarkingMapGraphics_New(MarkingMapGraphics **dest, const MarkingMapData *mapData, BgConfig *bgConfig) {
     MarkingMapGraphics *graphics = Heap_Alloc(sizeof(MarkingMapGraphics));
 
     if (graphics != NULL) {
@@ -50,16 +53,14 @@ bool PoketchMarkingMapGraphics_New(MarkingMapGraphics **dest, const MarkingMapDa
     return FALSE;
 }
 
-void PoketchMarkingMapGraphics_Free(MarkingMapGraphics *graphics)
-{
+void PoketchMarkingMapGraphics_Free(MarkingMapGraphics *graphics) {
     if (graphics != NULL) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }
 }
 
-static void SetupSprites(MarkingMapGraphics *graphics, const MarkingMapData *mapData)
-{
+static void SetupSprites(MarkingMapGraphics *graphics, const MarkingMapData *mapData) {
     Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, map_NCGR_lz, 0, 0, TRUE);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->animData, NARC_INDEX_GRAPHIC__POKETCH, map_cell_NCER_lz, map_anim_NANR_lz);
 
@@ -119,8 +120,7 @@ static void SetupSprites(MarkingMapGraphics *graphics, const MarkingMapData *map
     graphics->updateTask = SysTask_Start(Task_UpdateMap, graphics, 3);
 }
 
-static void UnloadSprites(MarkingMapGraphics *graphics)
-{
+static void UnloadSprites(MarkingMapGraphics *graphics) {
     SysTask_Done(graphics->updateTask);
 
     for (int i = 0; i < NUM_MARKING_MAP_ICONS; i++) {
@@ -149,35 +149,30 @@ static void UnloadSprites(MarkingMapGraphics *graphics)
 }
 
 static const PoketchTask sMarkingMapTasks[] = {
-    { MARKING_MAP_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { MARKING_MAP_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { 0 }
+    {MARKING_MAP_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {MARKING_MAP_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {0}
 };
 
-void PoketchMarkingMapGraphics_StartTask(MarkingMapGraphics *graphics, enum MarkingMapGraphicsTask taskID)
-{
+void PoketchMarkingMapGraphics_StartTask(MarkingMapGraphics *graphics, enum MarkingMapGraphicsTask taskID) {
     PoketchTask_Start(sMarkingMapTasks, taskID, graphics, graphics->mapData, graphics->activeTasks, 2);
 }
 
-bool PoketchMarkingMapGraphics_TaskIsNotActive(MarkingMapGraphics *graphics, enum MarkingMapGraphicsTask taskID)
-{
+bool PoketchMarkingMapGraphics_TaskIsNotActive(MarkingMapGraphics *graphics, enum MarkingMapGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchMarkingMapGraphics_NoActiveTasks(MarkingMapGraphics *graphics)
-{
+bool PoketchMarkingMapGraphics_NoActiveTasks(MarkingMapGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     MarkingMapGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -208,16 +203,14 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     MarkingMapGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }
 
-static void Task_UpdateMap(SysTask *task, void *taskData)
-{
+static void Task_UpdateMap(SysTask *task, void *taskData) {
     MarkingMapGraphics *graphics = taskData;
     const MarkingMapData *mapData = graphics->mapData;
 

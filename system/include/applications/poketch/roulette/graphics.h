@@ -53,9 +53,13 @@ enum RouletteGraphicsTask {
 };
 
 bool PoketchRouletteGraphics_New(RouletteGraphics **dest, const RouletteData *rouletteData, BgConfig *bgConfig);
+
 void PoketchRouletteGraphics_Free(RouletteGraphics *graphics);
+
 void PoketchRouletteGraphics_StartTask(RouletteGraphics *graphics, enum RouletteGraphicsTask taskID);
+
 bool PoketchRouletteGraphics_TaskIsNotActive(RouletteGraphics *graphics, enum RouletteGraphicsTask taskID);
+
 bool PoketchRouletteGraphics_NoActiveTasks(RouletteGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_ROULETTE_GRAPHICS_H

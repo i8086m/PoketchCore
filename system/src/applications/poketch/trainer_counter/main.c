@@ -35,24 +35,30 @@ enum TrainerCounterState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchTrainerCounter *appData);
+
 static void Exit(void *appData);
+
 static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchTrainerCounter *appData, enum TrainerCounterState newState);
+
 static bool State_LoadApp(PoketchTrainerCounter *appData);
+
 static bool State_UpdateApp(PoketchTrainerCounter *appData);
+
 static bool State_UnloadApp(PoketchTrainerCounter *appData);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchTrainerCounter *trainerCounter = Heap_Alloc(sizeof(PoketchTrainerCounter));
 
     if (trainerCounter != NULL) {
@@ -69,12 +75,11 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     static const TouchScreenRect sMonHitboxes[] = {
-        { .rect = { .top = 62, .bottom = 98, .left = 88, .right = 136 } },
-        { .rect = { .top = 78, .bottom = 114, .left = 152, .right = 200 } },
-        { .rect = { .top = 86, .bottom = 122, .left = 24, .right = 72 } }
+        {.rect = {.top = 62, .bottom = 98, .left = 88, .right = 136}},
+        {.rect = {.top = 78, .bottom = 114, .left = 152, .right = 200}},
+        {.rect = {.top = 86, .bottom = 122, .left = 24, .right = 72}}
     };
 
     FieldSystem *fieldSystem = PoketchSystem_GetFieldSystem(poketchSys);
@@ -108,16 +113,14 @@ static bool Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgCo
     return FALSE;
 }
 
-static void Free(PoketchTrainerCounter *appData)
-{
+static void Free(PoketchTrainerCounter *appData) {
     PoketchButtonManager_Free(appData->buttonManager);
     PoketchTrainerCounterGraphics_Free(appData->graphics);
 
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -138,21 +141,18 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchTrainerCounter *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchTrainerCounter *) appData)->shouldExit = TRUE;
 }
 
-static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
-{
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
     PoketchTrainerCounter *trainerCounter = appData;
 
     trainerCounter->pressedIcon = buttonID;
     trainerCounter->buttonState = buttonState;
 }
 
-static void ChangeState(PoketchTrainerCounter *appData, enum TrainerCounterState newState)
-{
+static void ChangeState(PoketchTrainerCounter *appData, enum TrainerCounterState newState) {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;
     } else {
@@ -162,26 +162,24 @@ static void ChangeState(PoketchTrainerCounter *appData, enum TrainerCounterState
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchTrainerCounter *appData)
-{
+static bool State_LoadApp(PoketchTrainerCounter *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchTrainerCounterGraphics_StartTask(appData->graphics, TRAINER_COUNTER_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchTrainerCounterGraphics_TaskIsNotActive(appData->graphics, TRAINER_COUNTER_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchTrainerCounterGraphics_StartTask(appData->graphics, TRAINER_COUNTER_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchTrainerCounterGraphics_TaskIsNotActive(appData->graphics, TRAINER_COUNTER_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchTrainerCounter *appData)
-{
+static bool State_UpdateApp(PoketchTrainerCounter *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
         return FALSE;
@@ -222,18 +220,17 @@ static bool State_UpdateApp(PoketchTrainerCounter *appData)
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchTrainerCounter *appData)
-{
+static bool State_UnloadApp(PoketchTrainerCounter *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchTrainerCounterGraphics_StartTask(appData->graphics, TRAINER_COUNTER_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchTrainerCounterGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PoketchTrainerCounterGraphics_StartTask(appData->graphics, TRAINER_COUNTER_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchTrainerCounterGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;

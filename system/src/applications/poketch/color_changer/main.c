@@ -32,25 +32,30 @@ enum ColorChangerState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchColorChanger *appData);
+
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchColorChanger *appData, enum ColorChangerState newState);
+
 static bool State_LoadApp(PoketchColorChanger *appData);
+
 static bool State_UpdateApp(PoketchColorChanger *appData);
+
 static bool State_UnloadApp(PoketchColorChanger *appData);
 
 static bool CheckColorChanged(PoketchColorChanger *appData);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchColorChanger *colorChanger = Heap_Alloc(sizeof(PoketchColorChanger));
 
     if (colorChanger != NULL) {
@@ -67,8 +72,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     appData->poketch = PoketchSystem_GetPoketchData(poketchSys);
     appData->colorData.color = Poketch_CurrentScreenColor(appData->poketch);
     appData->currentColor = appData->colorData.color;
@@ -84,14 +88,12 @@ static bool Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConf
     return FALSE;
 }
 
-static void Free(PoketchColorChanger *appData)
-{
+static void Free(PoketchColorChanger *appData) {
     PoketchColorChangerGraphics_Free(appData->graphics);
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -110,13 +112,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchColorChanger *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchColorChanger *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchColorChanger *appData, enum ColorChangerState newState)
-{
+static void ChangeState(PoketchColorChanger *appData, enum ColorChangerState newState) {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;
     } else {
@@ -126,50 +126,47 @@ static void ChangeState(PoketchColorChanger *appData, enum ColorChangerState new
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchColorChanger *appData)
-{
+static bool State_LoadApp(PoketchColorChanger *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchColorChangerGraphics_StartTask(appData->graphics, COLOR_CHANGER_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchColorChanger_TaskIsNotActive(appData->graphics, COLOR_CHANGER_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchColorChangerGraphics_StartTask(appData->graphics, COLOR_CHANGER_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchColorChanger_TaskIsNotActive(appData->graphics, COLOR_CHANGER_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchColorChanger *appData)
-{
+static bool State_UpdateApp(PoketchColorChanger *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
         return FALSE;
     }
 
     switch (appData->subState) {
-    case 0:
-        if (CheckColorChanged(appData)) {
-            PoketchColorChangerGraphics_StartTask(appData->graphics, COLOR_CHANGER_GRAPHICS_UPDATE_COLOR);
-            appData->subState++;
-        }
-        break;
-    case 1:
-        if (PoketchColorChanger_TaskIsNotActive(appData->graphics, COLOR_CHANGER_GRAPHICS_UPDATE_COLOR)) {
-            appData->subState = 0;
-        }
-        break;
+        case 0:
+            if (CheckColorChanged(appData)) {
+                PoketchColorChangerGraphics_StartTask(appData->graphics, COLOR_CHANGER_GRAPHICS_UPDATE_COLOR);
+                appData->subState++;
+            }
+            break;
+        case 1:
+            if (PoketchColorChanger_TaskIsNotActive(appData->graphics, COLOR_CHANGER_GRAPHICS_UPDATE_COLOR)) {
+                appData->subState = 0;
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool CheckColorChanged(PoketchColorChanger *appData)
-{
+static bool CheckColorChanged(PoketchColorChanger *appData) {
     if (!PoketechSystem_IsRunningTask(appData->poketchSys)) {
         uint32_t x, y;
 
@@ -194,18 +191,17 @@ static bool CheckColorChanged(PoketchColorChanger *appData)
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchColorChanger *appData)
-{
+static bool State_UnloadApp(PoketchColorChanger *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchColorChangerGraphics_StartTask(appData->graphics, COLOR_CHANGER_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchColorChangerGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PoketchColorChangerGraphics_StartTask(appData->graphics, COLOR_CHANGER_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchColorChangerGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;

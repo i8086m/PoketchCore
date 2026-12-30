@@ -46,25 +46,32 @@ enum CalendarState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchCalendar *appData);
+
 static void Exit(void *appData);
+
 static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appID);
+
 static void InitCalendarData(CalendarData *calendar, PoketchCalendar *appData, const RTCDate *date);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchCalendar *appData, enum CalendarState newState);
+
 static bool State_LoadApp(PoketchCalendar *appData);
+
 static bool State_UpdateApp(PoketchCalendar *appData);
+
 static bool State_UnloadApp(PoketchCalendar *appData);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchCalendar *calendar = Heap_Alloc(sizeof(PoketchCalendar));
 
     if (calendar != NULL) {
@@ -81,9 +88,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
-
+static bool Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     static const TouchScreenRect sHitboxes[] = {
         DAY_HITBOX(0, 0), DAY_HITBOX(0, 1), DAY_HITBOX(0, 2), DAY_HITBOX(0, 3), DAY_HITBOX(0, 4), DAY_HITBOX(0, 5), DAY_HITBOX(0, 6),
         DAY_HITBOX(1, 0), DAY_HITBOX(1, 1), DAY_HITBOX(1, 2), DAY_HITBOX(1, 3), DAY_HITBOX(1, 4), DAY_HITBOX(1, 5), DAY_HITBOX(1, 6),
@@ -116,8 +121,7 @@ static bool Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *
     return FALSE;
 }
 
-static void InitCalendarData(CalendarData *calendar, PoketchCalendar *appData, const RTCDate *date)
-{
+static void InitCalendarData(CalendarData *calendar, PoketchCalendar *appData, const RTCDate *date) {
     static const uint8_t daysInMonth[12] = {
         31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31
     };
@@ -145,24 +149,21 @@ static void InitCalendarData(CalendarData *calendar, PoketchCalendar *appData, c
     }
 }
 
-static void Free(PoketchCalendar *appData)
-{
+static void Free(PoketchCalendar *appData) {
     PoketchButtonManager_Free(appData->buttonManager);
     PoketchCalendarGraphics_Free(appData->graphics);
 
     Heap_Free(appData);
 }
 
-static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
-{
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
     PoketchCalendar *calendar = appData;
 
     calendar->touchedCell = buttonID;
     calendar->buttonState = buttonState;
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -183,13 +184,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchCalendar *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchCalendar *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchCalendar *appData, enum CalendarState newState)
-{
+static void ChangeState(PoketchCalendar *appData, enum CalendarState newState) {
     if (!appData->shouldExit) {
         appData->state = newState;
     } else {
@@ -199,74 +198,71 @@ static void ChangeState(PoketchCalendar *appData, enum CalendarState newState)
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchCalendar *appData)
-{
+static bool State_LoadApp(PoketchCalendar *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchCalendarGraphics_StartTask(appData->graphics, CALENDAR_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchCalendarGraphics_TaskIsNotActive(appData->graphics, CALENDAR_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchCalendarGraphics_StartTask(appData->graphics, CALENDAR_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchCalendarGraphics_TaskIsNotActive(appData->graphics, CALENDAR_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchCalendar *appData)
-{
+static bool State_UpdateApp(PoketchCalendar *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
         return FALSE;
     }
 
     switch (appData->subState) {
-    case 0:
-        if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
-            appData->buttonState = BUTTON_MANAGER_STATE_NULL;
+        case 0:
+            if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
+                appData->buttonState = BUTTON_MANAGER_STATE_NULL;
 
-            if (appData->touchedCell >= appData->firstDayPosition && appData->touchedCell <= appData->lastDayPosition) {
-                int dayIndex = (appData->touchedCell - appData->firstDayPosition);
+                if (appData->touchedCell >= appData->firstDayPosition && appData->touchedCell <= appData->lastDayPosition) {
+                    int dayIndex = (appData->touchedCell - appData->firstDayPosition);
 
-                if (Poketch_CalendarMarked(appData->poketch, appData->calendar.month, dayIndex + 1)) {
-                    Poketch_ClearCalendarMark(appData->poketch, appData->calendar.month, dayIndex + 1);
-                } else {
-                    Poketch_SetCalendarMark(appData->poketch, appData->calendar.month, dayIndex + 1);
+                    if (Poketch_CalendarMarked(appData->poketch, appData->calendar.month, dayIndex + 1)) {
+                        Poketch_ClearCalendarMark(appData->poketch, appData->calendar.month, dayIndex + 1);
+                    } else {
+                        Poketch_SetCalendarMark(appData->poketch, appData->calendar.month, dayIndex + 1);
+                    }
+
+                    appData->calendar.days[dayIndex].isMarked ^= 1;
+                    appData->calendar.updatedIndex = dayIndex;
+                    PoketchCalendarGraphics_StartTask(appData->graphics, CALENDAR_GRAPHICS_UPDATE);
+                    appData->subState++;
                 }
-
-                appData->calendar.days[dayIndex].isMarked ^= 1;
-                appData->calendar.updatedIndex = dayIndex;
-                PoketchCalendarGraphics_StartTask(appData->graphics, CALENDAR_GRAPHICS_UPDATE);
-                appData->subState++;
             }
-        }
-        break;
-    case 1:
-        if (PoketchCalendarGraphics_TaskIsNotActive(appData->graphics, CALENDAR_GRAPHICS_UPDATE)) {
-            appData->subState = 0;
-        }
-        break;
+            break;
+        case 1:
+            if (PoketchCalendarGraphics_TaskIsNotActive(appData->graphics, CALENDAR_GRAPHICS_UPDATE)) {
+                appData->subState = 0;
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchCalendar *appData)
-{
+static bool State_UnloadApp(PoketchCalendar *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchCalendarGraphics_StartTask(appData->graphics, CALENDAR_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchCalendarGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PoketchCalendarGraphics_StartTask(appData->graphics, CALENDAR_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchCalendarGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;

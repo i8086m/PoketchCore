@@ -23,15 +23,18 @@ static float sInitalSpeed = 0;
 static float sAcceleration = 0;
 
 static void SetupSprites(CoinTossGraphics *graphics);
+
 static void UnloadSprites(CoinTossGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_TossCoin(SysTask *task, void *taskMan);
 
-bool PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *coin, BgConfig *bgConfig)
-{
+bool PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *coin, BgConfig *bgConfig) {
     CoinTossGraphics *graphics = Heap_Alloc(sizeof(CoinTossGraphics));
 
     if (graphics != NULL) {
@@ -51,10 +54,9 @@ bool PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *
     return FALSE;
 }
 
-static void SetupSprites(CoinTossGraphics *graphics)
-{
+static void SetupSprites(CoinTossGraphics *graphics) {
     static const PoketchAnimation_AnimationData animationData = {
-        .translation = { COIN_REST_POSITION_X, COIN_REST_POSITION_Y },
+        .translation = {COIN_REST_POSITION_X, COIN_REST_POSITION_Y},
         .animIdx = ANIM_INDEX_HEADS,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -72,14 +74,12 @@ static void SetupSprites(CoinTossGraphics *graphics)
     }
 }
 
-static void UnloadSprites(CoinTossGraphics *graphics)
-{
+static void UnloadSprites(CoinTossGraphics *graphics) {
     PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->sprite);
     PoketchAnimation_FreeSpriteData(&graphics->animData);
 }
 
-void PoketchCoinTossGraphics_Free(CoinTossGraphics *graphics)
-{
+void PoketchCoinTossGraphics_Free(CoinTossGraphics *graphics) {
     if (graphics != NULL) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
@@ -87,35 +87,30 @@ void PoketchCoinTossGraphics_Free(CoinTossGraphics *graphics)
 }
 
 static const PoketchTask sCoinTossTasks[] = {
-    { COIN_TOSS_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { COIN_TOSS_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { COIN_TOSS_GRAPHICS_TOSS_COIN, Task_TossCoin, 0 },
-    { 0 }
+    {COIN_TOSS_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {COIN_TOSS_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {COIN_TOSS_GRAPHICS_TOSS_COIN, Task_TossCoin, 0},
+    {0}
 };
 
-void PoketchCoinTossGraphics_StartTask(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID)
-{
+void PoketchCoinTossGraphics_StartTask(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID) {
     PoketchTask_Start(sCoinTossTasks, taskID, graphics, graphics->coin, graphics->activeTasks, 2);
 }
 
-bool PoketchCoinTossGraphics_TaskIsNotActive(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID)
-{
+bool PoketchCoinTossGraphics_TaskIsNotActive(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchCoinTossGraphics_NoActiveTasks(CoinTossGraphics *graphics)
-{
+bool PoketchCoinTossGraphics_NoActiveTasks(CoinTossGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     CoinTossGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -145,62 +140,60 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     CoinTossGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        graphics->killCoinTask = TRUE;
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        if (PoketchCoinTossGraphics_TaskIsNotActive(graphics, COIN_TOSS_GRAPHICS_TOSS_COIN)) {
-            Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
-            EndTask(taskMan);
-        }
-        break;
+        case 0:
+            graphics->killCoinTask = TRUE;
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            if (PoketchCoinTossGraphics_TaskIsNotActive(graphics, COIN_TOSS_GRAPHICS_TOSS_COIN)) {
+                Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
+                EndTask(taskMan);
+            }
+            break;
     }
 }
 
-static void Task_TossCoin(SysTask *task, void *taskMan)
-{
+static void Task_TossCoin(SysTask *task, void *taskMan) {
     CoinTossGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const CoinTossResult *coin = PoketchTask_GetConstTaskData(taskMan);
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI09_sseq);
-        PoketchAnimation_UpdateAnimationIdx(graphics->sprite, ANIM_INDEX_SPINNING);
-        graphics->coinY = COIN_REST_POSITION_Y;
-        graphics->coinSpeed = sInitalSpeed;
-        graphics->killCoinTask = FALSE;
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        if (graphics->killCoinTask) {
-            EndTask(taskMan);
-            return;
-        }
-
-        graphics->coinY += graphics->coinSpeed;
-        graphics->coinSpeed += sAcceleration;
-
-        if (graphics->coinSpeed > 0 && graphics->coinY >= COIN_REST_POSITION_Y) {
-            graphics->coinSpeed = -((graphics->coinSpeed * 56) / 100);
-
-            if (graphics->coinSpeed < -2) {
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI10_sseq);
-                graphics->coinY = COIN_REST_POSITION_Y;
-            } else {
-                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI10_sseq);
-                PoketchAnimation_UpdateAnimationIdx(graphics->sprite, coin->isHeads ? ANIM_INDEX_HEADS : ANIM_INDEX_TAILS);
-                graphics->coinY = COIN_REST_POSITION_Y;
-                PoketchTask_IncrementState(taskMan);
+        case 0:
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI09_sseq);
+            PoketchAnimation_UpdateAnimationIdx(graphics->sprite, ANIM_INDEX_SPINNING);
+            graphics->coinY = COIN_REST_POSITION_Y;
+            graphics->coinSpeed = sInitalSpeed;
+            graphics->killCoinTask = FALSE;
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            if (graphics->killCoinTask) {
+                EndTask(taskMan);
+                return;
             }
-        }
 
-        PoketchAnimation_SetSpritePosition(graphics->sprite, COIN_REST_POSITION_X, graphics->coinY);
-        break;
-    case 2:
-        EndTask(taskMan);
+            graphics->coinY += graphics->coinSpeed;
+            graphics->coinSpeed += sAcceleration;
+
+            if (graphics->coinSpeed > 0 && graphics->coinY >= COIN_REST_POSITION_Y) {
+                graphics->coinSpeed = -((graphics->coinSpeed * 56) / 100);
+
+                if (graphics->coinSpeed < -2) {
+                    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI10_sseq);
+                    graphics->coinY = COIN_REST_POSITION_Y;
+                } else {
+                    PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI10_sseq);
+                    PoketchAnimation_UpdateAnimationIdx(graphics->sprite, coin->isHeads ? ANIM_INDEX_HEADS : ANIM_INDEX_TAILS);
+                    graphics->coinY = COIN_REST_POSITION_Y;
+                    PoketchTask_IncrementState(taskMan);
+                }
+            }
+
+            PoketchAnimation_SetSpritePosition(graphics->sprite, COIN_REST_POSITION_X, graphics->coinY);
+            break;
+        case 2:
+            EndTask(taskMan);
     }
 }

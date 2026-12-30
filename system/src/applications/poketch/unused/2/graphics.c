@@ -13,14 +13,18 @@
 #include "res/graphics/poketch/poketch.naix"
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_PressButton(SysTask *task, void *taskMan);
+
 static void Task_ReleaseButton(SysTask *task, void *taskMan);
+
 static void UpdateButtonPosition(UnusedApp2Graphics *graphics, uint32_t buttonID, bool showIcon, bool isPressed);
 
-bool PoketchUnusedApp2Graphics_New(UnusedApp2Graphics **dest, const Unused2Data *data, BgConfig *bgConfig)
-{
+bool PoketchUnusedApp2Graphics_New(UnusedApp2Graphics **dest, const Unused2Data *data, BgConfig *bgConfig) {
     UnusedApp2Graphics *graphics = Heap_Alloc(sizeof(UnusedApp2Graphics));
 
     if (graphics != NULL) {
@@ -38,44 +42,38 @@ bool PoketchUnusedApp2Graphics_New(UnusedApp2Graphics **dest, const Unused2Data 
     return FALSE;
 }
 
-void PoketchUnusedApp2Graphics_Free(UnusedApp2Graphics *graphics)
-{
+void PoketchUnusedApp2Graphics_Free(UnusedApp2Graphics *graphics) {
     if (graphics != NULL) {
         Heap_Free(graphics);
     }
 }
 
 static const PoketchTask sUnusedApp2Tasks[] = {
-    { 0, Task_DrawBackground, 0 },
-    { 1, Task_FreeBackground, 0 },
-    { 2, Task_PressButton, 0 },
-    { 3, Task_ReleaseButton, 0 },
-    { 0 }
+    {0, Task_DrawBackground, 0},
+    {1, Task_FreeBackground, 0},
+    {2, Task_PressButton, 0},
+    {3, Task_ReleaseButton, 0},
+    {0}
 };
 
-void PoketchUnusedApp2Graphics_StartTask(UnusedApp2Graphics *graphics, uint32_t taskID)
-{
+void PoketchUnusedApp2Graphics_StartTask(UnusedApp2Graphics *graphics, uint32_t taskID) {
     PoketchTask_Start(sUnusedApp2Tasks, taskID, graphics, graphics->appData, graphics->activeTasks, 2);
 }
 
-bool PoketchUnusedApp2Graphics_TaskIsNotActive(UnusedApp2Graphics *graphics, uint32_t taskID)
-{
+bool PoketchUnusedApp2Graphics_TaskIsNotActive(UnusedApp2Graphics *graphics, uint32_t taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchUnusedApp2Graphics_NoActiveTasks(UnusedApp2Graphics *graphics)
-{
+bool PoketchUnusedApp2Graphics_NoActiveTasks(UnusedApp2Graphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     UnusedApp2Graphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -111,16 +109,14 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     UnusedApp2Graphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }
 
-static void Task_PressButton(SysTask *task, void *taskMan)
-{
+static void Task_PressButton(SysTask *task, void *taskMan) {
     UnusedApp2Graphics *graphics = PoketchTask_GetTaskData(taskMan);
     const Unused2Data *data = PoketchTask_GetConstTaskData(taskMan);
 
@@ -129,8 +125,7 @@ static void Task_PressButton(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_ReleaseButton(SysTask *task, void *taskMan)
-{
+static void Task_ReleaseButton(SysTask *task, void *taskMan) {
     UnusedApp2Graphics *graphics = PoketchTask_GetTaskData(taskMan);
     const Unused2Data *data = PoketchTask_GetConstTaskData(taskMan);
 
@@ -139,8 +134,7 @@ static void Task_ReleaseButton(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void UpdateButtonPosition(UnusedApp2Graphics *graphics, uint32_t buttonID, bool showIcon, bool isPressed)
-{
+static void UpdateButtonPosition(UnusedApp2Graphics *graphics, uint32_t buttonID, bool showIcon, bool isPressed) {
     static const uint16_t tilemapButtonIndex[] = {
         66,
         84,

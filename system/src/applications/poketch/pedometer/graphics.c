@@ -16,18 +16,22 @@
 #include "res/sound/pl_sound_data.naix"
 
 static void SetupSprites(PedometerGraphics *graphics, const PedometerData *pedometerData);
+
 static void UnloadSprites(PedometerGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_UpdateButtonSprite(SysTask *task, void *taskMan);
+
 static void Task_UpdateValue(SysTask *task, void *taskMan);
 
 static void UpdateDigitSprites(PedometerGraphics *graphics, const PedometerData *pedometerData);
 
-bool PoketchPedometerGraphics_New(PedometerGraphics **dest, const PedometerData *pedometerData, BgConfig *bgConfig)
-{
+bool PoketchPedometerGraphics_New(PedometerGraphics **dest, const PedometerData *pedometerData, BgConfig *bgConfig) {
     PedometerGraphics *graphics = Heap_Alloc(sizeof(PedometerGraphics));
 
     if (graphics != NULL) {
@@ -46,18 +50,16 @@ bool PoketchPedometerGraphics_New(PedometerGraphics **dest, const PedometerData 
     return FALSE;
 }
 
-void PoketchPedometerGraphics_Free(PedometerGraphics *graphics)
-{
+void PoketchPedometerGraphics_Free(PedometerGraphics *graphics) {
     if (graphics != NULL) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }
 }
 
-static void SetupSprites(PedometerGraphics *graphics, const PedometerData *pedometerData)
-{
+static void SetupSprites(PedometerGraphics *graphics, const PedometerData *pedometerData) {
     static const PoketchAnimation_AnimationData buttonAnimData = {
-        .translation = { 114, 128 },
+        .translation = {114, 128},
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -65,7 +67,7 @@ static void SetupSprites(PedometerGraphics *graphics, const PedometerData *pedom
         .hasAffineTransform = FALSE,
     };
     static const PoketchAnimation_AnimationData digitsAnimData = {
-        .translation = { 0 },
+        .translation = {0},
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -90,8 +92,7 @@ static void SetupSprites(PedometerGraphics *graphics, const PedometerData *pedom
     UpdateDigitSprites(graphics, pedometerData);
 }
 
-static void UnloadSprites(PedometerGraphics *graphics)
-{
+static void UnloadSprites(PedometerGraphics *graphics) {
     PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->buttonAnimation);
 
     for (int i = 0; i < NUM_DIGITS; i++) {
@@ -103,36 +104,31 @@ static void UnloadSprites(PedometerGraphics *graphics)
 }
 
 static const PoketchTask sPedometerGraphicsTasks[] = {
-    { PEDOMETER_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { PEDOMETER_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { PEDOMETER_GRAPHICS_UPDATE_BUTTON, Task_UpdateButtonSprite, 0 },
-    { PEDOMETER_GRAPHICS_UPDATE_VALUE, Task_UpdateValue, 0 },
-    { 0 }
+    {PEDOMETER_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {PEDOMETER_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {PEDOMETER_GRAPHICS_UPDATE_BUTTON, Task_UpdateButtonSprite, 0},
+    {PEDOMETER_GRAPHICS_UPDATE_VALUE, Task_UpdateValue, 0},
+    {0}
 };
 
-void PoketchPedometerGraphics_StartTask(PedometerGraphics *graphics, enum PedometerGraphicsTask taskID)
-{
+void PoketchPedometerGraphics_StartTask(PedometerGraphics *graphics, enum PedometerGraphicsTask taskID) {
     PoketchTask_Start(sPedometerGraphicsTasks, taskID, graphics, graphics->pedometerData, graphics->activeTasks, 2);
 }
 
-bool PoketchPedometerGraphics_TaskIsNotActive(PedometerGraphics *graphics, enum PedometerGraphicsTask taskID)
-{
+bool PoketchPedometerGraphics_TaskIsNotActive(PedometerGraphics *graphics, enum PedometerGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchPedometerGraphics_NoActiveTasks(PedometerGraphics *graphics)
-{
+bool PoketchPedometerGraphics_NoActiveTasks(PedometerGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     PedometerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -165,32 +161,29 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     PedometerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }
 
-static void Task_UpdateButtonSprite(SysTask *task, void *taskMan)
-{
+static void Task_UpdateButtonSprite(SysTask *task, void *taskMan) {
     PedometerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     switch (graphics->pedometerData->buttonPosition) {
-    case PEDOMETER_BUTTON_PRESSED:
-        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
-        PoketchAnimation_UpdateAnimationIdx(graphics->buttonAnimation, 1);
-        break;
-    case PEDOMETER_BUTTON_UNPRESSED:
-        PoketchAnimation_UpdateAnimationIdx(graphics->buttonAnimation, 0);
-        break;
+        case PEDOMETER_BUTTON_PRESSED:
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
+            PoketchAnimation_UpdateAnimationIdx(graphics->buttonAnimation, 1);
+            break;
+        case PEDOMETER_BUTTON_UNPRESSED:
+            PoketchAnimation_UpdateAnimationIdx(graphics->buttonAnimation, 0);
+            break;
     }
 
     EndTask(taskMan);
 }
 
-static void Task_UpdateValue(SysTask *task, void *taskMan)
-{
+static void Task_UpdateValue(SysTask *task, void *taskMan) {
     PedometerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const PedometerData *pedometerData = PoketchTask_GetConstTaskData(taskMan);
 
@@ -198,8 +191,7 @@ static void Task_UpdateValue(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void UpdateDigitSprites(PedometerGraphics *graphics, const PedometerData *pedometerData)
-{
+static void UpdateDigitSprites(PedometerGraphics *graphics, const PedometerData *pedometerData) {
     int i;
     uint32_t pedometerValue = pedometerData->steps;
     uint32_t divisor = 10000;

@@ -45,27 +45,64 @@ enum MoveTesterMatchup {
 
 
 static const int8_t sMoveTesterTypeChart[NUM_POKEMON_TYPES][NUM_POKEMON_TYPES] =
-{ //                                                                                Defending Type
-                    //  Normal Fighting Flying  Poison  Ground  Rock    Bug    Ghost    Steel   Mystery Fire    Water   Grass  Electric Psychic Ice     Dragon  Dark
-  // Attacking Type  
-    [TYPE_NORMAL]   = { ______, ______, ______, ______, ______, X(0_5), ______, X(0_0), X(0_5), ______, ______, ______, ______, ______, ______, ______, ______, ______ },
-    [TYPE_FIGHTING] = { X(2_0), ______, X(0_5), X(0_5), ______, X(2_0), X(0_5), X(0_0), X(2_0), ______, ______, ______, ______, ______, X(0_5), X(2_0), ______, X(2_0) },
-    [TYPE_FLYING]   = { ______, X(2_0), ______, ______, ______, X(0_5), X(2_0), ______, X(0_5), ______, ______, ______, X(2_0), X(0_5), ______, ______, ______, ______ },
-    [TYPE_POISON]   = { ______, ______, ______, X(0_5), X(0_5), X(0_5), ______, X(0_5), X(0_0), ______, ______, ______, X(2_0), ______, ______, ______, ______, ______ },
-    [TYPE_GROUND]   = { ______, ______, X(0_0), X(2_0), ______, X(2_0), X(0_5), ______, X(2_0), ______, X(2_0), ______, X(0_5), X(2_0), ______, ______, ______, ______ },
-    [TYPE_ROCK]     = { ______, X(0_5), X(2_0), ______, X(0_5), ______, X(2_0), ______, X(0_5), ______, X(2_0), ______, ______, ______, ______, X(2_0), ______, ______ },
-    [TYPE_BUG]      = { ______, X(0_5), X(0_5), X(0_5), ______, ______, ______, X(0_5), X(0_5), ______, X(0_5), ______, X(2_0), ______, X(2_0), ______, ______, X(2_0) },
-    [TYPE_GHOST]    = { X(0_0), ______, ______, ______, ______, ______, ______, X(2_0), X(0_5), ______, ______, ______, ______, ______, X(2_0), ______, ______, X(0_5) },
-    [TYPE_STEEL]    = { ______, ______, ______, ______, ______, X(2_0), ______, ______, X(0_5), ______, X(0_5), X(0_5), ______, X(0_5), ______, X(2_0), ______, ______ },
-    [TYPE_MYSTERY]  = { ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______ },
-    [TYPE_FIRE]     = { ______, ______, ______, ______, ______, X(0_5), X(2_0), ______, X(2_0), ______, X(0_5), X(0_5), X(2_0), ______, ______, X(2_0), X(0_5), ______ },
-    [TYPE_WATER]    = { ______, ______, ______, ______, X(2_0), X(2_0), ______, ______, ______, ______, X(2_0), X(0_5), X(0_5), ______, ______, ______, X(0_5), ______ },
-    [TYPE_GRASS]    = { ______, ______, X(0_5), X(0_5), X(2_0), X(2_0), X(0_5), ______, X(0_5), ______, X(0_5), X(2_0), X(0_5), ______, ______, ______, X(0_5), ______ },
-    [TYPE_ELECTRIC] = { ______, ______, X(2_0), ______, X(0_0), ______, ______, ______, ______, ______, ______, X(2_0), X(0_5), X(0_5), ______, ______, X(0_5), ______ },
-    [TYPE_PSYCHIC]  = { ______, X(2_0), ______, X(2_0), ______, ______, ______, ______, X(0_5), ______, ______, ______, ______, ______, X(0_5), ______, ______, X(0_0) },
-    [TYPE_ICE]      = { ______, ______, X(2_0), ______, X(2_0), ______, ______, ______, X(0_5), ______, X(0_5), X(0_5), X(2_0), ______, ______, X(0_5), X(2_0), ______ },
-    [TYPE_DRAGON]   = { ______, ______, ______, ______, ______, ______, ______, ______, X(0_5), ______, ______, ______, ______, ______, ______, ______, X(2_0), ______ },
-    [TYPE_DARK]     = { ______, X(0_5), ______, ______, ______, ______, ______, X(2_0), X(0_5), ______, ______, ______, ______, ______, X(2_0), ______, ______, X(0_5) }
+{
+    //                                                                                Defending Type
+    //  Normal Fighting Flying  Poison  Ground  Rock    Bug    Ghost    Steel   Mystery Fire    Water   Grass  Electric Psychic Ice     Dragon  Dark
+    // Attacking Type  
+    [TYPE_NORMAL] = {
+        ______, ______, ______, ______, ______, X(0_5), ______, X(0_0), X(0_5), ______, ______, ______, ______, ______, ______, ______, ______, ______
+    },
+    [TYPE_FIGHTING] = {
+        X(2_0), ______, X(0_5), X(0_5), ______, X(2_0), X(0_5), X(0_0), X(2_0), ______, ______, ______, ______, ______, X(0_5), X(2_0), ______, X(2_0)
+    },
+    [TYPE_FLYING] = {
+        ______, X(2_0), ______, ______, ______, X(0_5), X(2_0), ______, X(0_5), ______, ______, ______, X(2_0), X(0_5), ______, ______, ______, ______
+    },
+    [TYPE_POISON] = {
+        ______, ______, ______, X(0_5), X(0_5), X(0_5), ______, X(0_5), X(0_0), ______, ______, ______, X(2_0), ______, ______, ______, ______, ______
+    },
+    [TYPE_GROUND] = {
+        ______, ______, X(0_0), X(2_0), ______, X(2_0), X(0_5), ______, X(2_0), ______, X(2_0), ______, X(0_5), X(2_0), ______, ______, ______, ______
+    },
+    [TYPE_ROCK] = {
+        ______, X(0_5), X(2_0), ______, X(0_5), ______, X(2_0), ______, X(0_5), ______, X(2_0), ______, ______, ______, ______, X(2_0), ______, ______
+    },
+    [TYPE_BUG] = {
+        ______, X(0_5), X(0_5), X(0_5), ______, ______, ______, X(0_5), X(0_5), ______, X(0_5), ______, X(2_0), ______, X(2_0), ______, ______, X(2_0)
+    },
+    [TYPE_GHOST] = {
+        X(0_0), ______, ______, ______, ______, ______, ______, X(2_0), X(0_5), ______, ______, ______, ______, ______, X(2_0), ______, ______, X(0_5)
+    },
+    [TYPE_STEEL] = {
+        ______, ______, ______, ______, ______, X(2_0), ______, ______, X(0_5), ______, X(0_5), X(0_5), ______, X(0_5), ______, X(2_0), ______, ______
+    },
+    [TYPE_MYSTERY] = {
+        ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______, ______
+    },
+    [TYPE_FIRE] = {
+        ______, ______, ______, ______, ______, X(0_5), X(2_0), ______, X(2_0), ______, X(0_5), X(0_5), X(2_0), ______, ______, X(2_0), X(0_5), ______
+    },
+    [TYPE_WATER] = {
+        ______, ______, ______, ______, X(2_0), X(2_0), ______, ______, ______, ______, X(2_0), X(0_5), X(0_5), ______, ______, ______, X(0_5), ______
+    },
+    [TYPE_GRASS] = {
+        ______, ______, X(0_5), X(0_5), X(2_0), X(2_0), X(0_5), ______, X(0_5), ______, X(0_5), X(2_0), X(0_5), ______, ______, ______, X(0_5), ______
+    },
+    [TYPE_ELECTRIC] = {
+        ______, ______, X(2_0), ______, X(0_0), ______, ______, ______, ______, ______, ______, X(2_0), X(0_5), X(0_5), ______, ______, X(0_5), ______
+    },
+    [TYPE_PSYCHIC] = {
+        ______, X(2_0), ______, X(2_0), ______, ______, ______, ______, X(0_5), ______, ______, ______, ______, ______, X(0_5), ______, ______, X(0_0)
+    },
+    [TYPE_ICE] = {
+        ______, ______, X(2_0), ______, X(2_0), ______, ______, ______, X(0_5), ______, X(0_5), X(0_5), X(2_0), ______, ______, X(0_5), X(2_0), ______
+    },
+    [TYPE_DRAGON] = {
+        ______, ______, ______, ______, ______, ______, ______, ______, X(0_5), ______, ______, ______, ______, ______, ______, ______, X(2_0), ______
+    },
+    [TYPE_DARK] = {
+        ______, X(0_5), ______, ______, ______, ______, ______, X(2_0), X(0_5), ______, ______, ______, ______, ______, X(2_0), ______, ______, X(0_5)
+    }
 };
 
 
@@ -96,29 +133,36 @@ static const uint8_t sMoveTesterTypeOrder[] = {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void InitData(MoveTesterData *moveTesterData);
+
 static void Free(PoketchMoveTester *appData);
+
 static void Exit(void *appData);
 
 static void ChangeState(PoketchMoveTester *appData, enum MoveTesterState newState);
+
 static void Task_Main(SysTask *task, void *appData);
+
 static bool State_LoadApp(PoketchMoveTester *appData);
+
 static bool State_UpdateApp(PoketchMoveTester *appData);
+
 static bool State_UnloadApp(PoketchMoveTester *appData);
 
 static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static uint32_t GetExclamationCount(uint32_t attackType, uint32_t defenderType1, uint32_t defenderType2);
+
 static uint32_t GetTypeAfterShift(int32_t type, int32_t shift, bool isType2);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchMoveTester *moveTester = Heap_Alloc(sizeof(PoketchMoveTester));
 
     if (moveTester != NULL) {
@@ -135,15 +179,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     static const TouchScreenRect sHitTableMoveTester[] = {
-        { .rect = { .top = 112, .bottom = 144, .left = 16, .right = 40 } },
-        { .rect = { .top = 112, .bottom = 144, .left = 104, .right = 128 } },
-        { .rect = { .top = 24, .bottom = 56, .left = 96, .right = 120 } },
-        { .rect = { .top = 24, .bottom = 56, .left = 184, .right = 208 } },
-        { .rect = { .top = 56, .bottom = 88, .left = 96, .right = 120 } },
-        { .rect = { .top = 56, .bottom = 88, .left = 184, .right = 208 } },
+        {.rect = {.top = 112, .bottom = 144, .left = 16, .right = 40}},
+        {.rect = {.top = 112, .bottom = 144, .left = 104, .right = 128}},
+        {.rect = {.top = 24, .bottom = 56, .left = 96, .right = 120}},
+        {.rect = {.top = 24, .bottom = 56, .left = 184, .right = 208}},
+        {.rect = {.top = 56, .bottom = 88, .left = 96, .right = 120}},
+        {.rect = {.top = 56, .bottom = 88, .left = 184, .right = 208}},
     };
 
     appData->appID = appID;
@@ -166,8 +209,7 @@ static bool Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig
     return FALSE;
 }
 
-static void InitData(MoveTesterData *moveTesterData)
-{
+static void InitData(MoveTesterData *moveTesterData) {
     moveTesterData->lastButtonPressed = TYPE_NORMAL;
     moveTesterData->attackType = TYPE_NORMAL;
     moveTesterData->defenderType1 = TYPE_NORMAL;
@@ -175,16 +217,14 @@ static void InitData(MoveTesterData *moveTesterData)
     moveTesterData->exclamCount = GetExclamationCount(moveTesterData->attackType, moveTesterData->defenderType1, moveTesterData->defenderType2);
 }
 
-static void Free(PoketchMoveTester *appData)
-{
+static void Free(PoketchMoveTester *appData) {
     PoketchMemory_Write32(appData->appID, &appData->moveTesterData, sizeof(appData->moveTesterData));
     PoketchButtonManager_Free(appData->buttonManager);
     PoketchMoveTesterGraphics_Free(appData->graphics);
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -205,22 +245,19 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
-{
+static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
     PoketchMoveTester *moveTester = appData;
 
     moveTester->moveTesterData.lastButtonPressed = buttonID;
     moveTester->buttonState = buttonState;
 }
 
-static void Exit(void *appData)
-{
+static void Exit(void *appData) {
     PoketchMoveTester *moveTester = appData;
     moveTester->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchMoveTester *appData, enum MoveTesterState newState)
-{
+static void ChangeState(PoketchMoveTester *appData, enum MoveTesterState newState) {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;
     } else {
@@ -230,26 +267,24 @@ static void ChangeState(PoketchMoveTester *appData, enum MoveTesterState newStat
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchMoveTester *appData)
-{
+static bool State_LoadApp(PoketchMoveTester *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchMoveTesterGraphics_TaskIsNotActive(appData->graphics, MOVE_TESTER_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchMoveTesterGraphics_TaskIsNotActive(appData->graphics, MOVE_TESTER_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchMoveTester *appData)
-{
+static bool State_UpdateApp(PoketchMoveTester *appData) {
     if (appData->shouldExit) {
         if (PoketchMoveTesterGraphics_NoActiveTasks(appData->graphics)) {
             ChangeState(appData, STATE_SHUTDOWN);
@@ -259,78 +294,78 @@ static bool State_UpdateApp(PoketchMoveTester *appData)
     }
 
     switch (appData->subState) {
-    case 0:
-        if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
-            PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_BUTTON_PRESSED);
-            appData->subState++;
-        }
-        break;
-    case 1:
-        if (appData->buttonState == BUTTON_MANAGER_STATE_DRAGGING) {
-            PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_BUTTON_RELEASED);
-            appData->subState = 0;
+        case 0:
+            if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
+                PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_BUTTON_PRESSED);
+                appData->subState++;
+            }
             break;
-        }
-
-        if (appData->buttonState == BUTTON_MANAGER_STATE_TAP) {
-            switch (appData->moveTesterData.lastButtonPressed) {
-            case 0:
-                appData->moveTesterData.attackType = GetTypeAfterShift(appData->moveTesterData.attackType, -1, FALSE);
-                break;
-            case 1:
-                appData->moveTesterData.attackType = GetTypeAfterShift(appData->moveTesterData.attackType, 1, FALSE);
-                break;
-            case 2:
-                appData->moveTesterData.defenderType1 = GetTypeAfterShift(appData->moveTesterData.defenderType1, -1, FALSE);
-                break;
-            case 3:
-                appData->moveTesterData.defenderType1 = GetTypeAfterShift(appData->moveTesterData.defenderType1, 1, FALSE);
-                break;
-            case 4:
-                appData->moveTesterData.defenderType2 = GetTypeAfterShift(appData->moveTesterData.defenderType2, -1, TRUE);
-                break;
-            case 5:
-                appData->moveTesterData.defenderType2 = GetTypeAfterShift(appData->moveTesterData.defenderType2, 1, TRUE);
+        case 1:
+            if (appData->buttonState == BUTTON_MANAGER_STATE_DRAGGING) {
+                PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_BUTTON_RELEASED);
+                appData->subState = 0;
                 break;
             }
 
-            appData->moveTesterData.exclamCount = GetExclamationCount(appData->moveTesterData.attackType, appData->moveTesterData.defenderType1, appData->moveTesterData.defenderType2);
-            PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_BUTTON_RELEASED);
-            PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_UPDATE);
+            if (appData->buttonState == BUTTON_MANAGER_STATE_TAP) {
+                switch (appData->moveTesterData.lastButtonPressed) {
+                    case 0:
+                        appData->moveTesterData.attackType = GetTypeAfterShift(appData->moveTesterData.attackType, -1, FALSE);
+                        break;
+                    case 1:
+                        appData->moveTesterData.attackType = GetTypeAfterShift(appData->moveTesterData.attackType, 1, FALSE);
+                        break;
+                    case 2:
+                        appData->moveTesterData.defenderType1 = GetTypeAfterShift(appData->moveTesterData.defenderType1, -1, FALSE);
+                        break;
+                    case 3:
+                        appData->moveTesterData.defenderType1 = GetTypeAfterShift(appData->moveTesterData.defenderType1, 1, FALSE);
+                        break;
+                    case 4:
+                        appData->moveTesterData.defenderType2 = GetTypeAfterShift(appData->moveTesterData.defenderType2, -1, TRUE);
+                        break;
+                    case 5:
+                        appData->moveTesterData.defenderType2 = GetTypeAfterShift(appData->moveTesterData.defenderType2, 1, TRUE);
+                        break;
+                }
+
+                appData->moveTesterData.exclamCount = GetExclamationCount(appData->moveTesterData.attackType, appData->moveTesterData.defenderType1,
+                                                                          appData->moveTesterData.defenderType2);
+                PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_BUTTON_RELEASED);
+                PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_UPDATE);
+                appData->subState++;
+                break;
+            }
+            break;
+        case 2:
+            if (PoketchMoveTesterGraphics_NoActiveTasks(appData->graphics)) {
+                appData->subState = 0;
+            }
+            break;
+    }
+
+    return FALSE;
+}
+
+static bool State_UnloadApp(PoketchMoveTester *appData) {
+    switch (appData->subState) {
+        case 0:
+            PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_FREE);
             appData->subState++;
             break;
-        }
-        break;
-    case 2:
-        if (PoketchMoveTesterGraphics_NoActiveTasks(appData->graphics)) {
-            appData->subState = 0;
-        }
-        break;
+        case 1:
+            if (PoketchMoveTesterGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchMoveTester *appData)
-{
-    switch (appData->subState) {
-    case 0:
-        PoketchMoveTesterGraphics_StartTask(appData->graphics, MOVE_TESTER_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchMoveTesterGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
-    }
-
-    return FALSE;
-}
-
-static uint32_t GetExclamationCount(uint32_t attackType, uint32_t defenderType1, uint32_t defenderType2)
-{
-    if ((sMoveTesterTypeChart[attackType][defenderType1] == MT_0_0_X) || ((defenderType2 != MOVE_TESTER_NONE_SELECTED) && (sMoveTesterTypeChart[attackType][defenderType2] == MT_0_0_X))) {
+static uint32_t GetExclamationCount(uint32_t attackType, uint32_t defenderType1, uint32_t defenderType2) {
+    if ((sMoveTesterTypeChart[attackType][defenderType1] == MT_0_0_X) || (
+            (defenderType2 != MOVE_TESTER_NONE_SELECTED) && (sMoveTesterTypeChart[attackType][defenderType2] == MT_0_0_X))) {
         return 0;
     } else {
         uint32_t exclamationCount = 3;
@@ -345,8 +380,7 @@ static uint32_t GetExclamationCount(uint32_t attackType, uint32_t defenderType1,
     }
 }
 
-static uint32_t GetTypeAfterShift(int32_t currentType, int32_t shift, bool isType2)
-{
+static uint32_t GetTypeAfterShift(int32_t currentType, int32_t shift, bool isType2) {
     int index;
 
     for (index = 0; index < NELEMS(sMoveTesterTypeOrder); index++) {
@@ -361,7 +395,7 @@ static uint32_t GetTypeAfterShift(int32_t currentType, int32_t shift, bool isTyp
 
     index += shift;
 
-    if (index >= (int)(NELEMS(sMoveTesterTypeOrder))) {
+    if (index >= (int) (NELEMS(sMoveTesterTypeOrder))) {
         if (isType2) {
             return MOVE_TESTER_NONE_SELECTED;
         }

@@ -45,9 +45,13 @@ enum MoveTesterGraphicsTask {
 };
 
 bool PoketchMoveTesterGraphics_New(PoketchMoveTesterGraphics **dest, const MoveTesterData *moveTesterData, BgConfig *bgConfig);
+
 void PoketchMoveTesterGraphics_Free(PoketchMoveTesterGraphics *graphics);
+
 void PoketchMoveTesterGraphics_StartTask(PoketchMoveTesterGraphics *graphics, enum MoveTesterGraphicsTask taskID);
+
 bool PoketchMoveTesterGraphics_TaskIsNotActive(PoketchMoveTesterGraphics *graphics, enum MoveTesterGraphicsTask taskID);
+
 bool PoketchMoveTesterGraphics_NoActiveTasks(PoketchMoveTesterGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_MOVE_TESTER_GRAPHICS_H

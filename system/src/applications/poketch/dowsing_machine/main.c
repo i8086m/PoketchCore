@@ -38,27 +38,34 @@ enum DowsingMachineState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchDowsingMachine *appData);
+
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchDowsingMachine *appData, enum DowsingMachineState newState);
+
 static bool State_LoadApp(PoketchDowsingMachine *appData);
+
 static bool State_UpdateApp(PoketchDowsingMachine *appData);
+
 static bool State_UnloadApp(PoketchDowsingMachine *appData);
 
 static bool CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint32_t *y);
+
 static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y);
+
 static void GetItemScreenPosition(int screenTileX, int screenTileZ, int *x, int *y);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchDowsingMachine *dowsingMachine = Heap_Alloc(sizeof(PoketchDowsingMachine));
 
     if (dowsingMachine != NULL) {
@@ -75,8 +82,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     if (PoketchDowsingMachineGraphics_New(&appData->graphics, &appData->dowsingData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
@@ -90,8 +96,7 @@ static bool Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgCo
     return FALSE;
 }
 
-static void Free(PoketchDowsingMachine *appData)
-{
+static void Free(PoketchDowsingMachine *appData) {
     if (appData->unused) {
         Heap_Free(appData->unused);
     }
@@ -100,8 +105,7 @@ static void Free(PoketchDowsingMachine *appData)
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -120,13 +124,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchDowsingMachine *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchDowsingMachine *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchDowsingMachine *appData, enum DowsingMachineState newState)
-{
+static void ChangeState(PoketchDowsingMachine *appData, enum DowsingMachineState newState) {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;
     } else {
@@ -136,26 +138,24 @@ static void ChangeState(PoketchDowsingMachine *appData, enum DowsingMachineState
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchDowsingMachine *appData)
-{
+static bool State_LoadApp(PoketchDowsingMachine *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchDowsingMachineGraphics_StartTask(appData->graphics, DOWSING_MACHINE_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchDowsingMachineGraphics_TaskIsNotActive(appData->graphics, DOWSING_MACHINE_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchDowsingMachineGraphics_StartTask(appData->graphics, DOWSING_MACHINE_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchDowsingMachineGraphics_TaskIsNotActive(appData->graphics, DOWSING_MACHINE_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchDowsingMachine *appData)
-{
+static bool State_UpdateApp(PoketchDowsingMachine *appData) {
     uint32_t x, y;
 
     if (appData->shouldExit) {
@@ -165,52 +165,51 @@ static bool State_UpdateApp(PoketchDowsingMachine *appData)
     }
 
     switch (appData->subState) {
-    case 0:
-        if (CheckScreenTapped(appData, &x, &y)) {
-            FindNearbyHiddenItems(appData, x, y);
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_009_sseq);
-            PoketchDowsingMachineGraphics_StartTask(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING);
-            appData->subState = 1;
-        }
-        break;
-    case 1:
-        if (PoketchDowsingMachineGraphics_TaskIsNotActive(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING)) {
-            appData->subState = 0;
+        case 0:
+            if (CheckScreenTapped(appData, &x, &y)) {
+                FindNearbyHiddenItems(appData, x, y);
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_009_sseq);
+                PoketchDowsingMachineGraphics_StartTask(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING);
+                appData->subState = 1;
+            }
             break;
-        }
+        case 1:
+            if (PoketchDowsingMachineGraphics_TaskIsNotActive(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING)) {
+                appData->subState = 0;
+                break;
+            }
 
-        if ((PoketchSystem_IsPlayerMoving(appData->poketchSys) == TRUE) || PoketechSystem_IsRunningTask(appData->poketchSys)) {
-            PoketchDowsingMachineGraphics_StopAllAnimations(appData->graphics);
-            appData->subState = 2;
-            break;
-        }
+            if ((PoketchSystem_IsPlayerMoving(appData->poketchSys) == TRUE) || PoketechSystem_IsRunningTask(appData->poketchSys)) {
+                PoketchDowsingMachineGraphics_StopAllAnimations(appData->graphics);
+                appData->subState = 2;
+                break;
+            }
 
-        if (CheckScreenTapped(appData, &x, &y)) {
-            FindNearbyHiddenItems(appData, x, y);
-            PoketchDowsingMachineGraphics_StopAllAnimations(appData->graphics);
-            appData->subState = 3;
+            if (CheckScreenTapped(appData, &x, &y)) {
+                FindNearbyHiddenItems(appData, x, y);
+                PoketchDowsingMachineGraphics_StopAllAnimations(appData->graphics);
+                appData->subState = 3;
+                break;
+            }
             break;
-        }
-        break;
-    case 2:
-        if (PoketchDowsingMachineGraphics_TaskIsNotActive(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING)) {
-            appData->subState = 0;
-        }
-        break;
-    case 3:
-        if (PoketchDowsingMachineGraphics_TaskIsNotActive(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING)) {
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_009_sseq);
-            PoketchDowsingMachineGraphics_StartTask(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING);
-            appData->subState = 1;
-        }
-        break;
+        case 2:
+            if (PoketchDowsingMachineGraphics_TaskIsNotActive(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING)) {
+                appData->subState = 0;
+            }
+            break;
+        case 3:
+            if (PoketchDowsingMachineGraphics_TaskIsNotActive(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING)) {
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_009_sseq);
+                PoketchDowsingMachineGraphics_StartTask(appData->graphics, DOWSING_MACHINE_GRAPHICS_START_PING);
+                appData->subState = 1;
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint32_t *y)
-{
+static bool CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint32_t *y) {
     if (PoketechSystem_IsRunningTask(appData->poketchSys) == FALSE) {
         if (TouchScreen_GetTapState(x, y)) {
             if ((*x - 24 < 176) & (*y - 24 < 144)) {
@@ -222,8 +221,7 @@ static bool CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint3
     return FALSE;
 }
 
-static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y)
-{
+static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y) {
     static const float sRangeDistances[] = {
         8,
         24,
@@ -263,8 +261,7 @@ static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y)
     }
 }
 
-static void GetItemScreenPosition(int screenTileX, int screenTileZ, int *x, int *y)
-{
+static void GetItemScreenPosition(int screenTileX, int screenTileZ, int *x, int *y) {
     screenTileX -= 7;
     screenTileZ -= 7;
 
@@ -272,18 +269,17 @@ static void GetItemScreenPosition(int screenTileX, int screenTileZ, int *x, int 
     *y = 101 + (screenTileZ * 11);
 }
 
-static bool State_UnloadApp(PoketchDowsingMachine *appData)
-{
+static bool State_UnloadApp(PoketchDowsingMachine *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchDowsingMachineGraphics_StartTask(appData->graphics, DOWSING_MACHINE_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchDowsingMachineGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PoketchDowsingMachineGraphics_StartTask(appData->graphics, DOWSING_MACHINE_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchDowsingMachineGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;

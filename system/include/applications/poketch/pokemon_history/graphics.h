@@ -19,6 +19,7 @@ typedef struct HistoryData {
         uint32_t form;
         int icon;
     } mons[MAX_HISTORY_SIZE];
+
     uint32_t count;
 } HistoryData;
 
@@ -38,9 +39,13 @@ enum PokemonHistoryGraphicsTask {
 };
 
 bool PoketchPokemonHistoryGraphics_New(PokemonHistoryGraphics **dest, const HistoryData *history, BgConfig *bgConfig);
+
 void PoketchPokemonHistoryGraphics_Free(PokemonHistoryGraphics *graphics);
+
 void PoketchPokemonHistoryGraphics_StartTask(PokemonHistoryGraphics *graphics, enum PokemonHistoryGraphicsTask taskID);
+
 bool PoketchPokemonHistoryGraphics_TaskIsNotActive(PokemonHistoryGraphics *graphics, enum PokemonHistoryGraphicsTask taskID);
+
 bool PoketchPokemonHistoryGraphics_NoActiveTasks(PokemonHistoryGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_POKEMON_HISTORY_GRAPHICS_H

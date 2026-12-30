@@ -42,9 +42,13 @@ enum MemoPadGraphicsTask {
 };
 
 bool MemoPadGraphics_New(MemoPadGraphics **graphics, const MemoPadData *padState, BgConfig *bgConfig);
+
 void MemoPadGraphics_Free(MemoPadGraphics *graphics);
+
 void PoketchMemoPadGraphics_StartTask(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID);
+
 bool PoketchMemoPadGraphics_TaskIsNotActive(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID);
+
 bool PoketchMemoPadGraphics_NoActiveTasks(MemoPadGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_MEMO_PAD_GRAPHICS_H

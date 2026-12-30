@@ -48,29 +48,44 @@ typedef struct ButtonBlinkManager {
 } ButtonBlinkManager;
 
 static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *timerState);
+
 static void UnloadSprites(PoketchStopwatchGraphics *graphics);
+
 static void UpdateTimerDigits(PoketchStopwatchGraphics *graphics);
+
 static bool LoadObjectTiles(PoketchStopwatchGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawAppScreen(SysTask *task, void *taskMan);
+
 static void Task_UpdateTimer(SysTask *task, void *graphics);
+
 static void Task_UpdateGraphics(SysTask *task, void *taskMan);
+
 static void Task_HandleInactiveTimerGraphics(SysTask *task, void *taskMan);
+
 static void Task_HandleTimerTransition(SysTask *task, void *taskMan);
+
 static void Task_HandleActiveTimer(SysTask *task, void *taskMan);
+
 static void Task_HandleBeginButtonBlinking(SysTask *task, void *taskMan);
+
 static void Task_HandleSpeedUpButtonBlinking(SysTask *task, void *taskMan);
+
 static void Task_BeginExplosion(SysTask *task, void *taskMan);
+
 static void Task_PostResetBlinkingAnimation(SysTask *task, void *taskMan);
+
 static void Task_FreeGraphics(SysTask *task, void *taskMan);
 
 static bool UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPerBlinkState);
+
 static void UpdateButtonTiles(BgConfig *bgConfig, enum ButtonTileGroup buttonTileGroup);
+
 struct PoketchSystem *FieldSystem_GetPoketchSystem(void);
 
-bool PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerState *timerState, BgConfig *bgConfig)
-{
+bool PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerState *timerState, BgConfig *bgConfig) {
     PoketchStopwatchGraphics *graphics = Heap_Alloc(sizeof(PoketchStopwatchGraphics));
 
     if (graphics != NULL) {
@@ -97,8 +112,7 @@ bool PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerSt
     return FALSE;
 }
 
-void PoketchStopwatchGraphics_Free(PoketchStopwatchGraphics *graphics)
-{
+void PoketchStopwatchGraphics_Free(PoketchStopwatchGraphics *graphics) {
     if (graphics) {
         if (graphics->bgConfig) {
             Heap_Free(graphics->bgConfig);
@@ -108,13 +122,11 @@ void PoketchStopwatchGraphics_Free(PoketchStopwatchGraphics *graphics)
     }
 }
 
-static void Task_UpdateTimer(SysTask *task, void *graphics)
-{
+static void Task_UpdateTimer(SysTask *task, void *graphics) {
     UpdateTimerDigits(graphics);
 }
 
-static void UpdateTimerDigits(PoketchStopwatchGraphics *graphics)
-{
+static void UpdateTimerDigits(PoketchStopwatchGraphics *graphics) {
     uint32_t tens_digit, ones_digit;
 
 
@@ -147,35 +159,30 @@ static void UpdateTimerDigits(PoketchStopwatchGraphics *graphics)
 }
 
 static const PoketchTask sStopwatchTasks[] = {
-    { STOPWATCH_GRAPHICS_INIT, Task_DrawAppScreen, 0 },
-    { STOPWATCH_GRAPHICS_UPDATE, Task_UpdateGraphics, sizeof(ButtonBlinkManager) },
-    { STOPWATCH_GRAPHICS_FREE, Task_FreeGraphics, 0 },
-    { 0 }
+    {STOPWATCH_GRAPHICS_INIT, Task_DrawAppScreen, 0},
+    {STOPWATCH_GRAPHICS_UPDATE, Task_UpdateGraphics, sizeof(ButtonBlinkManager)},
+    {STOPWATCH_GRAPHICS_FREE, Task_FreeGraphics, 0},
+    {0}
 };
 
-void PoketchStopwatchGraphics_StartTask(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID)
-{
+void PoketchStopwatchGraphics_StartTask(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID) {
     PoketchTask_Start(sStopwatchTasks, taskID, graphics, graphics->timerState, graphics->activeTasks, 2);
 }
 
-bool PoketchStopwatchGraphics_TaskIsNotActive(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID)
-{
+bool PoketchStopwatchGraphics_TaskIsNotActive(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchStopwatchGraphics_NoActiveTasks(PoketchStopwatchGraphics *graphics)
-{
+bool PoketchStopwatchGraphics_NoActiveTasks(PoketchStopwatchGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawAppScreen(SysTask *task, void *taskMan)
-{
+static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -220,19 +227,17 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static bool LoadObjectTiles(PoketchStopwatchGraphics *graphics)
-{
+static bool LoadObjectTiles(PoketchStopwatchGraphics *graphics) {
     Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, TRUE);
     Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, stopwatch_NCGR_lz, POKETCH_DIGITS_NCGR_NUM_TILES * TILE_SIZE_4BPP, 0, TRUE);
 
     return TRUE;
 }
 
-static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *timerState)
-{
+static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *timerState) {
     static const PoketchAnimation_AnimationData animData[] = {
         {
-            .translation = { 32, 40 },
+            .translation = {32, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -240,7 +245,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 32 + 16, 40 },
+            .translation = {32 + 16, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -248,7 +253,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 80, 40 },
+            .translation = {80, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -256,7 +261,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 80 + 16, 40 },
+            .translation = {80 + 16, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -264,7 +269,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 128, 40 },
+            .translation = {128, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -272,7 +277,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 128 + 16, 40 },
+            .translation = {128 + 16, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -280,7 +285,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 176, 40 },
+            .translation = {176, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -288,7 +293,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 176 + 16, 40 },
+            .translation = {176 + 16, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -296,7 +301,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 112, 96 },
+            .translation = {112, 96},
             .animIdx = 10,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -317,8 +322,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
     }
 }
 
-static void Task_UpdateGraphics(SysTask *task, void *taskMan)
-{
+static void Task_UpdateGraphics(SysTask *task, void *taskMan) {
     static void (*const buttonGraphicTasks[])(SysTask *, void *) = {
         Task_HandleInactiveTimerGraphics,
         Task_HandleTimerTransition,
@@ -335,8 +339,7 @@ static void Task_UpdateGraphics(SysTask *task, void *taskMan)
     buttonGraphicTasks[timerState->buttonSequence](task, taskMan);
 }
 
-static void Task_HandleInactiveTimerGraphics(SysTask *task, void *taskMan)
-{
+static void Task_HandleInactiveTimerGraphics(SysTask *task, void *taskMan) {
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const TimerState *timerState = PoketchTask_GetConstTaskData(taskMan);
 
@@ -346,8 +349,7 @@ static void Task_HandleInactiveTimerGraphics(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_HandleTimerTransition(SysTask *task, void *taskMan)
-{
+static void Task_HandleTimerTransition(SysTask *task, void *taskMan) {
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     PoketchAnimation_HideSprite(graphics->animSpriteData[BUTTON_SPRITES], FALSE);
@@ -360,8 +362,7 @@ static void Task_HandleTimerTransition(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_HandleActiveTimer(SysTask *task, void *taskMan)
-{
+static void Task_HandleActiveTimer(SysTask *task, void *taskMan) {
     const TimerState *timerState = PoketchTask_GetConstTaskData(taskMan);
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
@@ -371,19 +372,18 @@ static void Task_HandleActiveTimer(SysTask *task, void *taskMan)
     }
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 12);
-        UpdateButtonTiles(graphics->bgConfig, BUTTON_UNPRESSED);
-        Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
-        PoketchTask_IncrementState(taskMan);
-        break;
-    case 1:
-        break;
+        case 0:
+            PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 12);
+            UpdateButtonTiles(graphics->bgConfig, BUTTON_UNPRESSED);
+            Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
+            PoketchTask_IncrementState(taskMan);
+            break;
+        case 1:
+            break;
     }
 }
 
-static void Task_HandleBeginButtonBlinking(SysTask *task, void *taskMan)
-{
+static void Task_HandleBeginButtonBlinking(SysTask *task, void *taskMan) {
     const TimerState *timerState = PoketchTask_GetConstTaskData(taskMan);
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     ButtonBlinkManager *blinkManager = PoketchTask_GetExtraData(taskMan);
@@ -394,25 +394,24 @@ static void Task_HandleBeginButtonBlinking(SysTask *task, void *taskMan)
     }
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        blinkManager->frameCount = 6;
-        blinkManager->buttonTileGroup = BUTTON_BLINKING_BRIGHT;
-        blinkManager->blinkState = 0;
+        case 0:
+            blinkManager->frameCount = 6;
+            blinkManager->buttonTileGroup = BUTTON_BLINKING_BRIGHT;
+            blinkManager->blinkState = 0;
 
-        PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 13);
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        if (UpdateBlinkState(blinkManager, 6)) {
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
-            UpdateButtonTiles(graphics->bgConfig, blinkManager->buttonTileGroup);
-            Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
-        }
-        break;
+            PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 13);
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            if (UpdateBlinkState(blinkManager, 6)) {
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
+                UpdateButtonTiles(graphics->bgConfig, blinkManager->buttonTileGroup);
+                Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
+            }
+            break;
     }
 }
 
-static void Task_HandleSpeedUpButtonBlinking(SysTask *task, void *taskMan)
-{
+static void Task_HandleSpeedUpButtonBlinking(SysTask *task, void *taskMan) {
     const TimerState *timerState = PoketchTask_GetConstTaskData(taskMan);
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     ButtonBlinkManager *blinkManager = PoketchTask_GetExtraData(taskMan);
@@ -423,25 +422,24 @@ static void Task_HandleSpeedUpButtonBlinking(SysTask *task, void *taskMan)
     }
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        blinkManager->frameCount = 3;
-        blinkManager->buttonTileGroup = BUTTON_BLINKING_BRIGHT;
-        blinkManager->blinkState = 0;
+        case 0:
+            blinkManager->frameCount = 3;
+            blinkManager->buttonTileGroup = BUTTON_BLINKING_BRIGHT;
+            blinkManager->blinkState = 0;
 
-        PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 14);
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        if (UpdateBlinkState(blinkManager, 3)) {
-            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
-            UpdateButtonTiles(graphics->bgConfig, blinkManager->buttonTileGroup);
-            Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
-        }
-        break;
+            PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 14);
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            if (UpdateBlinkState(blinkManager, 3)) {
+                PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_010_sseq);
+                UpdateButtonTiles(graphics->bgConfig, blinkManager->buttonTileGroup);
+                Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
+            }
+            break;
     }
 }
 
-static void Task_BeginExplosion(SysTask *task, void *taskMan)
-{
+static void Task_BeginExplosion(SysTask *task, void *taskMan) {
     const TimerState *timerState = PoketchTask_GetConstTaskData(taskMan);
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     ButtonBlinkManager *blinkManager = PoketchTask_GetExtraData(taskMan);
@@ -452,28 +450,27 @@ static void Task_BeginExplosion(SysTask *task, void *taskMan)
     }
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        blinkManager->frameCount = 0;
-        blinkManager->blinkState = 0;
-        PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 15);
-        UpdateButtonTiles(graphics->bgConfig, BUTTON_EXPLODING_PRESSED);
-        Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
-        PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_006_sseq);
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        if (++(blinkManager->frameCount) > 2) {
+        case 0:
             blinkManager->frameCount = 0;
-            blinkManager->blinkState ^= 1;
-            blinkManager->buttonTileGroup = BUTTON_EXPLODING_PRESSED + blinkManager->blinkState;
-            UpdateButtonTiles(graphics->bgConfig, blinkManager->buttonTileGroup);
+            blinkManager->blinkState = 0;
+            PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 15);
+            UpdateButtonTiles(graphics->bgConfig, BUTTON_EXPLODING_PRESSED);
             Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
-        }
-        break;
+            PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_006_sseq);
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            if (++(blinkManager->frameCount) > 2) {
+                blinkManager->frameCount = 0;
+                blinkManager->blinkState ^= 1;
+                blinkManager->buttonTileGroup = BUTTON_EXPLODING_PRESSED + blinkManager->blinkState;
+                UpdateButtonTiles(graphics->bgConfig, blinkManager->buttonTileGroup);
+                Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
+            }
+            break;
     }
 }
 
-static void Task_PostResetBlinkingAnimation(SysTask *task, void *taskMan)
-{
+static void Task_PostResetBlinkingAnimation(SysTask *task, void *taskMan) {
     const TimerState *timerState = PoketchTask_GetConstTaskData(taskMan);
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     ButtonBlinkManager *blinkManager = PoketchTask_GetExtraData(taskMan);
@@ -484,22 +481,21 @@ static void Task_PostResetBlinkingAnimation(SysTask *task, void *taskMan)
     }
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 16);
-        UpdateButtonTiles(graphics->bgConfig, BUTTON_EXPLODING_UNPRESSED);
-        Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
-        PoketchTask_IncrementState(taskMan);
-        blinkManager->frameCount = 0;
-    case 1:
-        if (++blinkManager->frameCount > 80) {
-            EndTask(taskMan);
-        }
-        break;
+        case 0:
+            PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 16);
+            UpdateButtonTiles(graphics->bgConfig, BUTTON_EXPLODING_UNPRESSED);
+            Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
+            PoketchTask_IncrementState(taskMan);
+            blinkManager->frameCount = 0;
+        case 1:
+            if (++blinkManager->frameCount > 80) {
+                EndTask(taskMan);
+            }
+            break;
     }
 }
 
-static bool UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPerBlinkState)
-{
+static bool UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPerBlinkState) {
     static const uint8_t blinkingButtonTileGroups[] = {
         BUTTON_BLINKING_BRIGHT,
         BUTTON_BLINKING_NORMAL,
@@ -520,8 +516,7 @@ static bool UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPe
     return FALSE;
 }
 
-static void UpdateButtonTiles(BgConfig *bgConfig, enum ButtonTileGroup buttonTileGroup)
-{
+static void UpdateButtonTiles(BgConfig *bgConfig, enum ButtonTileGroup buttonTileGroup) {
     uint16_t *tilemapBuffer;
     uint32_t x, y;
     uint16_t buttonStartTile;
@@ -542,28 +537,26 @@ static void UpdateButtonTiles(BgConfig *bgConfig, enum ButtonTileGroup buttonTil
     }
 }
 
-static void Task_FreeGraphics(SysTask *task, void *taskMan)
-{
+static void Task_FreeGraphics(SysTask *task, void *taskMan) {
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     uint32_t taskState = PoketchTask_GetState(taskMan);
 
     switch (taskState) {
-    case 0:
-        UnloadSprites(graphics);
-        PoketchTask_IncrementState(taskMan);
-    case 1:
-        PoketchAnimation_FreeSpriteData(&(graphics->voltorbSprites));
-        PoketchAnimation_FreeSpriteData(&(graphics->digitSprites));
-        Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
-        SysTask_Done(graphics->timerUpdateTask);
-        graphics->timerUpdateTask = NULL;
-        EndTask(taskMan);
-        break;
+        case 0:
+            UnloadSprites(graphics);
+            PoketchTask_IncrementState(taskMan);
+        case 1:
+            PoketchAnimation_FreeSpriteData(&(graphics->voltorbSprites));
+            PoketchAnimation_FreeSpriteData(&(graphics->digitSprites));
+            Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
+            SysTask_Done(graphics->timerUpdateTask);
+            graphics->timerUpdateTask = NULL;
+            EndTask(taskMan);
+            break;
     }
 }
 
-static void UnloadSprites(PoketchStopwatchGraphics *graphics)
-{
+static void UnloadSprites(PoketchStopwatchGraphics *graphics) {
     for (uint32_t i = 0; i < 9; i++) {
         PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->animSpriteData[i]);
     }

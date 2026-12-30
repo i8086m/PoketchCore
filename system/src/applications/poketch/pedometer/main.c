@@ -34,24 +34,30 @@ enum PedometerState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchPedometer *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchPedometer *appData);
+
 static void Exit(void *appData);
+
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchPedometer *appData, enum PedometerState newState);
+
 static bool State_LoadApp(PoketchPedometer *appData);
+
 static bool State_UpdateApp(PoketchPedometer *appData);
+
 static bool State_UnloadApp(PoketchPedometer *appData);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchPedometer *pedometer = Heap_Alloc(sizeof(PoketchPedometer));
 
     if (pedometer != NULL) {
@@ -68,10 +74,9 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchPedometer *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchPedometer *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     static const TouchScreenRect buttonHitBox[] = {
-        { .rect = { .top = 100, .bottom = 156, .left = 82, .right = 146 } },
+        {.rect = {.top = 100, .bottom = 156, .left = 82, .right = 146}},
     };
 
     appData->poketchSys = poketchSys;
@@ -92,8 +97,7 @@ static bool Init(PoketchPedometer *appData, PoketchSystem *poketchSys, BgConfig 
     return FALSE;
 }
 
-static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
-{
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
     PoketchPedometer *pedometer = appData;
 
     if (buttonID == 0) {
@@ -101,15 +105,13 @@ static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t tou
     }
 }
 
-static void Free(PoketchPedometer *appData)
-{
+static void Free(PoketchPedometer *appData) {
     PoketchButtonManager_Free(appData->buttonManager);
     PoketchPedometerGraphics_Free(appData->graphics);
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -130,13 +132,11 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchPedometer *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchPedometer *) appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchPedometer *appData, enum PedometerState newState)
-{
+static void ChangeState(PoketchPedometer *appData, enum PedometerState newState) {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;
     } else {
@@ -146,26 +146,24 @@ static void ChangeState(PoketchPedometer *appData, enum PedometerState newState)
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchPedometer *appData)
-{
+static bool State_LoadApp(PoketchPedometer *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchPedometerGraphics_TaskIsNotActive(appData->graphics, PEDOMETER_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchPedometerGraphics_TaskIsNotActive(appData->graphics, PEDOMETER_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchPedometer *appData)
-{
+static bool State_UpdateApp(PoketchPedometer *appData) {
     PedometerData *pedometerData = &appData->pedometerData;
 
     if (appData->shouldExit) {
@@ -174,63 +172,62 @@ static bool State_UpdateApp(PoketchPedometer *appData)
     }
 
     switch (appData->subState) {
-    case 0:
-        if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
-            pedometerData->buttonPosition = PEDOMETER_BUTTON_PRESSED;
-            PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_UPDATE_BUTTON);
-            appData->buttonState = BUTTON_MANAGER_STATE_NULL;
-            appData->subState++;
+        case 0:
+            if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
+                pedometerData->buttonPosition = PEDOMETER_BUTTON_PRESSED;
+                PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_UPDATE_BUTTON);
+                appData->buttonState = BUTTON_MANAGER_STATE_NULL;
+                appData->subState++;
+                break;
+            }
+
+            if (PoketchSystem_PedometerUpdated(appData->poketchSys)) {
+                pedometerData->steps = Poketch_StepCount(appData->poketch);
+                PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_UPDATE_VALUE);
+                break;
+            }
             break;
-        }
+        case 1:
+            if (appData->buttonState == BUTTON_MANAGER_STATE_DRAGGING) {
+                pedometerData->buttonPosition = PEDOMETER_BUTTON_UNPRESSED;
 
-        if (PoketchSystem_PedometerUpdated(appData->poketchSys)) {
-            pedometerData->steps = Poketch_StepCount(appData->poketch);
-            PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_UPDATE_VALUE);
+                PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_UPDATE_BUTTON);
+
+                appData->buttonState = BUTTON_MANAGER_STATE_NULL;
+                appData->subState = 0;
+                break;
+            }
+
+            if (appData->buttonState == BUTTON_MANAGER_STATE_TAP) {
+                pedometerData->buttonPosition = PEDOMETER_BUTTON_UNPRESSED;
+                pedometerData->steps = 0;
+
+                Poketch_SetStepCount(appData->poketch, 0);
+
+                PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_UPDATE_BUTTON);
+                PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_UPDATE_VALUE);
+
+                appData->buttonState = BUTTON_MANAGER_STATE_NULL;
+                appData->subState = 0;
+                break;
+            }
             break;
-        }
-        break;
-    case 1:
-        if (appData->buttonState == BUTTON_MANAGER_STATE_DRAGGING) {
-            pedometerData->buttonPosition = PEDOMETER_BUTTON_UNPRESSED;
-
-            PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_UPDATE_BUTTON);
-
-            appData->buttonState = BUTTON_MANAGER_STATE_NULL;
-            appData->subState = 0;
-            break;
-        }
-
-        if (appData->buttonState == BUTTON_MANAGER_STATE_TAP) {
-            pedometerData->buttonPosition = PEDOMETER_BUTTON_UNPRESSED;
-            pedometerData->steps = 0;
-
-            Poketch_SetStepCount(appData->poketch, 0);
-
-            PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_UPDATE_BUTTON);
-            PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_UPDATE_VALUE);
-
-            appData->buttonState = BUTTON_MANAGER_STATE_NULL;
-            appData->subState = 0;
-            break;
-        }
-        break;
     }
 
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchPedometer *appData)
-{
+static bool State_UnloadApp(PoketchPedometer *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchPedometerGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PoketchPedometerGraphics_StartTask(appData->graphics, PEDOMETER_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchPedometerGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;

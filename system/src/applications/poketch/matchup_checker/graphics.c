@@ -28,24 +28,34 @@
 #define ANIM_COMMAND_UPDATE_SPRITE -7
 
 static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData);
+
 static void UnloadSprites(MatchupCheckerGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_PressButton(SysTask *task, void *taskMan);
+
 static void Task_ReleaseButton(SysTask *task, void *taskMan);
+
 static void Task_UpdateLeftMonIcon(SysTask *task, void *taskMan);
+
 static void Task_UpdateRightMonIcon(SysTask *task, void *taskMan);
+
 static void Task_RunMatchupAnimation(SysTask *task, void *taskMan);
 
 static void UpdateMonIcon(MatchupCheckerGraphics *graphics, uint32_t spriteIdx, uint32_t partyIdx, uint16_t species, uint16_t form);
+
 static void ResetIndicatorPositions(MatchupCheckerGraphics *graphics);
+
 static void InitAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData);
+
 static bool RunAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData);
 
-bool PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **dest, const MatchupCheckerData *matchupData, BgConfig *bgConfig)
-{
+bool PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **dest, const MatchupCheckerData *matchupData, BgConfig *bgConfig) {
     MatchupCheckerGraphics *graphics = Heap_Alloc(sizeof(MatchupCheckerGraphics));
 
     if (graphics != NULL) {
@@ -62,19 +72,17 @@ bool PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **dest, const Matc
     return FALSE;
 }
 
-void PoketchMatchupCheckerGraphics_Free(MatchupCheckerGraphics *graphics)
-{
+void PoketchMatchupCheckerGraphics_Free(MatchupCheckerGraphics *graphics) {
     if (graphics != NULL) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }
 }
 
-static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData)
-{
+static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData) {
     static const PoketchAnimation_AnimationData sAnimData[] = {
         [SPRITE_BUTTON] = {
-            .translation = { 112, 148 },
+            .translation = {112, 148},
             .animIdx = 9,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -82,7 +90,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
             .hasAffineTransform = FALSE,
         },
         [SPRITE_HEART_METER] = {
-            .translation = { 112, 32 },
+            .translation = {112, 32},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -90,7 +98,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
             .hasAffineTransform = FALSE,
         },
         [SPRITE_LUVDISC_LEFT] = {
-            .translation = { 48, 88 },
+            .translation = {48, 88},
             .animIdx = 5,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -98,7 +106,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
             .hasAffineTransform = FALSE,
         },
         [SPRITE_LUVDISC_RIGHT] = {
-            .translation = { 176, 88 },
+            .translation = {176, 88},
             .animIdx = 6,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -106,7 +114,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MON_ICON_LEFT] = {
-            .translation = { 48, 140 },
+            .translation = {48, 140},
             .animIdx = 5,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -114,7 +122,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
             .hasAffineTransform = TRUE,
         },
         [SPRITE_MON_ICON_RIGHT] = {
-            .translation = { 176, 140 },
+            .translation = {176, 140},
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -130,7 +138,8 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
     graphics->monIconTileOffset = indicatorsTileCount;
 
     PoketchTask_LoadPokemonIcons(indicatorsTileCount, matchupData->spriteIndices, matchupData->partySize, FALSE);
-    PoketchAnimation_LoadSpriteFromNARC(&graphics->indicatorSpriteData, NARC_INDEX_GRAPHIC__POKETCH, matchup_checker_cell_NCER_lz, matchup_checker_anim_NANR_lz);
+    PoketchAnimation_LoadSpriteFromNARC(&graphics->indicatorSpriteData, NARC_INDEX_GRAPHIC__POKETCH, matchup_checker_cell_NCER_lz,
+                                        matchup_checker_anim_NANR_lz);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->monIconData, NARC_INDEX_GRAPHIC__POKETCH, poke_icon_cell_NCER_lz, poke_icon_anim_NANR_lz);
 
     int i;
@@ -142,8 +151,10 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
         graphics->sprites[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &sAnimData[i], &graphics->monIconData);
     }
 
-    UpdateMonIcon(graphics, SPRITE_MON_ICON_LEFT, matchupData->leftMonIdx, matchupData->species[matchupData->leftMonIdx], matchupData->forms[matchupData->leftMonIdx]);
-    UpdateMonIcon(graphics, SPRITE_MON_ICON_RIGHT, matchupData->rightMonIdx, matchupData->species[matchupData->rightMonIdx], matchupData->forms[matchupData->rightMonIdx]);
+    UpdateMonIcon(graphics, SPRITE_MON_ICON_LEFT, matchupData->leftMonIdx, matchupData->species[matchupData->leftMonIdx],
+                  matchupData->forms[matchupData->leftMonIdx]);
+    UpdateMonIcon(graphics, SPRITE_MON_ICON_RIGHT, matchupData->rightMonIdx, matchupData->species[matchupData->rightMonIdx],
+                  matchupData->forms[matchupData->rightMonIdx]);
 
     if (matchupData->partySize <= 1) {
         PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MON_ICON_RIGHT], TRUE);
@@ -152,8 +163,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
     }
 }
 
-static void UnloadSprites(MatchupCheckerGraphics *graphics)
-{
+static void UnloadSprites(MatchupCheckerGraphics *graphics) {
     PoketchAnimation_FreeSpriteData(&graphics->monIconData);
     PoketchAnimation_FreeSpriteData(&graphics->indicatorSpriteData);
 
@@ -165,39 +175,34 @@ static void UnloadSprites(MatchupCheckerGraphics *graphics)
 }
 
 static const PoketchTask sMatchupCheckerTasks[] = {
-    { MATCHUP_CHECKER_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { MATCHUP_CHECKER_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { MATCHUP_CHECKER_GRAPHICS_PRESS_BUTTON, Task_PressButton, 0 },
-    { MATCHUP_CHECKER_GRAPHICS_RELEASE_BUTTON, Task_ReleaseButton, 0 },
-    { MATCHUP_CHECKER_GRAPHICS_UPDATE_LEFT, Task_UpdateLeftMonIcon, 0 },
-    { MATCHUP_CHECKER_GRAPHICS_UPDATE_RIGHT, Task_UpdateRightMonIcon, 0 },
-    { MATCHUP_CHECKER_GRAPHICS_CHECK_MATCHUP, Task_RunMatchupAnimation, 0 },
-    { 0 }
+    {MATCHUP_CHECKER_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {MATCHUP_CHECKER_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {MATCHUP_CHECKER_GRAPHICS_PRESS_BUTTON, Task_PressButton, 0},
+    {MATCHUP_CHECKER_GRAPHICS_RELEASE_BUTTON, Task_ReleaseButton, 0},
+    {MATCHUP_CHECKER_GRAPHICS_UPDATE_LEFT, Task_UpdateLeftMonIcon, 0},
+    {MATCHUP_CHECKER_GRAPHICS_UPDATE_RIGHT, Task_UpdateRightMonIcon, 0},
+    {MATCHUP_CHECKER_GRAPHICS_CHECK_MATCHUP, Task_RunMatchupAnimation, 0},
+    {0}
 };
 
-void PoketchMatchupCheckerGraphics_StartTask(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID)
-{
+void PoketchMatchupCheckerGraphics_StartTask(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID) {
     PoketchTask_Start(sMatchupCheckerTasks, taskID, graphics, graphics->matchupData, graphics->activeTasks, 2);
 }
 
-bool PoketchMatchupCheckerGraphics_TaskIsNotActive(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID)
-{
+bool PoketchMatchupCheckerGraphics_TaskIsNotActive(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchMatchupCheckerGraphics_NoActiveTasks(MatchupCheckerGraphics *graphics)
-{
+bool PoketchMatchupCheckerGraphics_NoActiveTasks(MatchupCheckerGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     MatchupCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -229,26 +234,24 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     MatchupCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        graphics->killIndicatorTask = TRUE;
-        PoketchTask_IncrementState(taskMan);
-        break;
-    case 1:
-        if (PoketchMatchupCheckerGraphics_TaskIsNotActive(graphics, MATCHUP_CHECKER_GRAPHICS_CHECK_MATCHUP)) {
-            Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
-            EndTask(taskMan);
-        }
-        break;
+        case 0:
+            graphics->killIndicatorTask = TRUE;
+            PoketchTask_IncrementState(taskMan);
+            break;
+        case 1:
+            if (PoketchMatchupCheckerGraphics_TaskIsNotActive(graphics, MATCHUP_CHECKER_GRAPHICS_CHECK_MATCHUP)) {
+                Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
+                EndTask(taskMan);
+            }
+            break;
     }
 }
 
-static void Task_PressButton(SysTask *task, void *taskMan)
-{
+static void Task_PressButton(SysTask *task, void *taskMan) {
     MatchupCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const MatchupCheckerData *matchupData = PoketchTask_GetConstTaskData(taskMan);
 
@@ -257,8 +260,7 @@ static void Task_PressButton(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_ReleaseButton(SysTask *task, void *taskMan)
-{
+static void Task_ReleaseButton(SysTask *task, void *taskMan) {
     MatchupCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const MatchupCheckerData *matchupData = PoketchTask_GetConstTaskData(taskMan);
 
@@ -266,8 +268,7 @@ static void Task_ReleaseButton(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_UpdateLeftMonIcon(SysTask *task, void *taskMan)
-{
+static void Task_UpdateLeftMonIcon(SysTask *task, void *taskMan) {
     MatchupCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const MatchupCheckerData *matchupData = PoketchTask_GetConstTaskData(taskMan);
     int idx = matchupData->leftMonIdx;
@@ -278,8 +279,7 @@ static void Task_UpdateLeftMonIcon(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_UpdateRightMonIcon(SysTask *task, void *taskMan)
-{
+static void Task_UpdateRightMonIcon(SysTask *task, void *taskMan) {
     MatchupCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const MatchupCheckerData *matchupData = PoketchTask_GetConstTaskData(taskMan);
     int idx = matchupData->rightMonIdx;
@@ -290,8 +290,7 @@ static void Task_UpdateRightMonIcon(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void UpdateMonIcon(MatchupCheckerGraphics *graphics, uint32_t spriteIdx, uint32_t partyIdx, uint16_t species, uint16_t form)
-{
+static void UpdateMonIcon(MatchupCheckerGraphics *graphics, uint32_t spriteIdx, uint32_t partyIdx, uint16_t species, uint16_t form) {
     PoketchAnimation_AnimatedSpriteData *sprite = graphics->sprites[spriteIdx];
     uint32_t animIdx;
 
@@ -310,8 +309,7 @@ static void UpdateMonIcon(MatchupCheckerGraphics *graphics, uint32_t spriteIdx, 
     PoketchAnimation_SetCParam(sprite, 1 + PokeIconPaletteIndex(species, form, 0));
 }
 
-static void ResetIndicatorPositions(MatchupCheckerGraphics *graphics)
-{
+static void ResetIndicatorPositions(MatchupCheckerGraphics *graphics) {
     PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_LEFT], 48, 88);
     PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_RIGHT], 176, 88);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_LUVDISC_LEFT], 5);
@@ -319,8 +317,7 @@ static void ResetIndicatorPositions(MatchupCheckerGraphics *graphics)
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HEART_METER], 0);
 }
 
-static void Task_RunMatchupAnimation(SysTask *task, void *taskMan)
-{
+static void Task_RunMatchupAnimation(SysTask *task, void *taskMan) {
     MatchupCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const MatchupCheckerData *matchupData = PoketchTask_GetConstTaskData(taskMan);
     uint32_t indicatorState = PoketchTask_GetState(taskMan);
@@ -331,17 +328,17 @@ static void Task_RunMatchupAnimation(SysTask *task, void *taskMan)
     }
 
     switch (PoketchTask_GetState(taskMan)) {
-    case 0:
-        graphics->killIndicatorTask = FALSE;
-        ResetIndicatorPositions(graphics);
-        InitAnimationSequence(graphics, matchupData);
-        PoketchTask_IncrementState(taskMan);
-        break;
-    case 1:
-        if (RunAnimationSequence(graphics, matchupData)) {
-            EndTask(taskMan);
-        }
-        break;
+        case 0:
+            graphics->killIndicatorTask = FALSE;
+            ResetIndicatorPositions(graphics);
+            InitAnimationSequence(graphics, matchupData);
+            PoketchTask_IncrementState(taskMan);
+            break;
+        case 1:
+            if (RunAnimationSequence(graphics, matchupData)) {
+                EndTask(taskMan);
+            }
+            break;
     }
 }
 
@@ -386,107 +383,105 @@ static const int sCommandsMaxCompatibility[] = {
 };
 
 
-static void InitAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData)
-{
+static void InitAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData) {
     graphics->commandState = 0;
     graphics->commandIdx = 0;
     graphics->luvdiscOffset = 0;
     graphics->commandTimer = 0;
 
     switch (matchupData->compatibility) {
-    case 3:
-        graphics->animationCommands = sCommandsIncompatible;
-        break;
-    case 2:
-        graphics->animationCommands = sCommandsLowCompatibility;
-        PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HEART_METER], 1);
-        break;
-    case 1:
-        graphics->animationCommands = sCommandsMedCompatibility;
-        PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HEART_METER], 2);
-        break;
-    case 0:
-        graphics->animationCommands = sCommandsMaxCompatibility;
-        PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HEART_METER], 3);
-        break;
+        case 3:
+            graphics->animationCommands = sCommandsIncompatible;
+            break;
+        case 2:
+            graphics->animationCommands = sCommandsLowCompatibility;
+            PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HEART_METER], 1);
+            break;
+        case 1:
+            graphics->animationCommands = sCommandsMedCompatibility;
+            PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HEART_METER], 2);
+            break;
+        case 0:
+            graphics->animationCommands = sCommandsMaxCompatibility;
+            PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HEART_METER], 3);
+            break;
     }
 
     RunAnimationSequence(graphics, matchupData);
 }
 
-static bool RunAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData)
-{
+static bool RunAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData) {
 func_start:
     switch (graphics->commandState) {
-    case 0:
-        while (graphics->commandState == 0) {
-            switch (graphics->animationCommands[graphics->commandIdx++]) {
-            case ANIM_COMMAND_END:
-                return TRUE;
-            case ANIM_COMMAND_MOVE_FORWARD:
-                graphics->commandTimer = graphics->animationCommands[graphics->commandIdx++];
-                graphics->offsetStep = graphics->animationCommands[graphics->commandIdx++];
-                graphics->offsetStep *= 1.0f;
-                graphics->commandEndOffset = graphics->luvdiscOffset + graphics->offsetStep;
-                graphics->offsetStep /= graphics->commandTimer;
-                graphics->commandState = 1;
-                break;
-            case ANIM_COMMAND_MOVE_BACKWARD:
-                graphics->commandTimer = graphics->animationCommands[graphics->commandIdx++];
-                graphics->offsetStep = graphics->animationCommands[graphics->commandIdx++];
-                graphics->offsetStep *= 1.0f;
-                graphics->offsetStep *= -1;
-                graphics->commandEndOffset = graphics->luvdiscOffset + graphics->offsetStep;
-                graphics->offsetStep /= graphics->commandTimer;
-                graphics->commandState = 1;
-                break;
-            case ANIM_COMMAND_WAIT:
-                graphics->commandTimer = graphics->animationCommands[graphics->commandIdx++];
-                graphics->commandState = 2;
-                break;
-            case ANIM_COMMAND_PLAY_SOUND:
-                PoketchSystem_PlaySoundEffect(graphics->animationCommands[graphics->commandIdx++]);
-                break;
-            case ANIM_COMMAND_FLIP_LUVDISCS:
-                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_LUVDISC_LEFT], 6);
-                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_LUVDISC_RIGHT], 5);
-                break;
-            case ANIM_COMMAND_UPDATE_SPRITE:
-                uint32_t sprite = graphics->animationCommands[graphics->commandIdx++];
-                uint32_t animIdx = graphics->animationCommands[graphics->commandIdx++];
-                PoketchAnimation_UpdateAnimationIdx(graphics->sprites[sprite], animIdx);
-                break;
+        case 0:
+            while (graphics->commandState == 0) {
+                switch (graphics->animationCommands[graphics->commandIdx++]) {
+                    case ANIM_COMMAND_END:
+                        return TRUE;
+                    case ANIM_COMMAND_MOVE_FORWARD:
+                        graphics->commandTimer = graphics->animationCommands[graphics->commandIdx++];
+                        graphics->offsetStep = graphics->animationCommands[graphics->commandIdx++];
+                        graphics->offsetStep *= 1.0f;
+                        graphics->commandEndOffset = graphics->luvdiscOffset + graphics->offsetStep;
+                        graphics->offsetStep /= graphics->commandTimer;
+                        graphics->commandState = 1;
+                        break;
+                    case ANIM_COMMAND_MOVE_BACKWARD:
+                        graphics->commandTimer = graphics->animationCommands[graphics->commandIdx++];
+                        graphics->offsetStep = graphics->animationCommands[graphics->commandIdx++];
+                        graphics->offsetStep *= 1.0f;
+                        graphics->offsetStep *= -1;
+                        graphics->commandEndOffset = graphics->luvdiscOffset + graphics->offsetStep;
+                        graphics->offsetStep /= graphics->commandTimer;
+                        graphics->commandState = 1;
+                        break;
+                    case ANIM_COMMAND_WAIT:
+                        graphics->commandTimer = graphics->animationCommands[graphics->commandIdx++];
+                        graphics->commandState = 2;
+                        break;
+                    case ANIM_COMMAND_PLAY_SOUND:
+                        PoketchSystem_PlaySoundEffect(graphics->animationCommands[graphics->commandIdx++]);
+                        break;
+                    case ANIM_COMMAND_FLIP_LUVDISCS:
+                        PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_LUVDISC_LEFT], 6);
+                        PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_LUVDISC_RIGHT], 5);
+                        break;
+                    case ANIM_COMMAND_UPDATE_SPRITE:
+                        uint32_t sprite = graphics->animationCommands[graphics->commandIdx++];
+                        uint32_t animIdx = graphics->animationCommands[graphics->commandIdx++];
+                        PoketchAnimation_UpdateAnimationIdx(graphics->sprites[sprite], animIdx);
+                        break;
+                }
             }
-        }
-        break;
-    case 1:
-        if (graphics->commandTimer) {
-            graphics->commandTimer--;
-
+            break;
+        case 1:
             if (graphics->commandTimer) {
-                graphics->luvdiscOffset += graphics->offsetStep;
-            } else {
-                graphics->luvdiscOffset = graphics->commandEndOffset;
+                graphics->commandTimer--;
+
+                if (graphics->commandTimer) {
+                    graphics->luvdiscOffset += graphics->offsetStep;
+                } else {
+                    graphics->luvdiscOffset = graphics->commandEndOffset;
+                }
+
+                PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_LEFT], 48 + graphics->luvdiscOffset, 88);
+                PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_RIGHT], 176 - graphics->luvdiscOffset, 88);
             }
 
-            PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_LEFT], 48 + graphics->luvdiscOffset, 88);
-            PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_RIGHT], 176 - graphics->luvdiscOffset, 88);
-        }
+            if (graphics->commandTimer == 0) {
+                graphics->commandState = 0;
+                goto func_start;
+            }
+            break;
+        case 2:
+            if (graphics->commandTimer) {
+                graphics->commandTimer--;
+            } else {
+                graphics->commandState = 0;
+                goto func_start;
+            }
 
-        if (graphics->commandTimer == 0) {
-            graphics->commandState = 0;
-            goto func_start;
-        }
-        break;
-    case 2:
-        if (graphics->commandTimer) {
-            graphics->commandTimer--;
-        } else {
-            graphics->commandState = 0;
-            goto func_start;
-        }
-
-        break;
+            break;
     }
 
     return FALSE;

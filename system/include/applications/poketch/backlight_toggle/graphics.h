@@ -28,9 +28,13 @@ enum BacklightToggleGraphicsTask {
 };
 
 bool PoketchBacklightToggleGraphics_New(BacklightToggleGraphics **dest, const BacklightData *backlight, BgConfig *bgConfig);
+
 void PoketchBacklightToggleGraphics_Free(BacklightToggleGraphics *graphics);
+
 void PoketchBacklightToggleGraphics_StartTask(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID);
+
 bool PoketchBacklighToggleGraphics_TaskIsNotActive(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID);
+
 bool PoketchBacklightToggle_NoActiveTasks(BacklightToggleGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_BACKLIGHT_TOGGLE_GRAPHICS_H

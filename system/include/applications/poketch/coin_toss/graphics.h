@@ -35,9 +35,13 @@ enum CoinTossGraphicsTask {
 };
 
 bool PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *coin, BgConfig *bgConfig);
+
 void PoketchCoinTossGraphics_Free(CoinTossGraphics *graphics);
+
 void PoketchCoinTossGraphics_StartTask(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID);
+
 bool PoketchCoinTossGraphics_TaskIsNotActive(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID);
+
 bool PoketchCoinTossGraphics_NoActiveTasks(CoinTossGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_COIN_TOSS_GRAPHICS_H

@@ -73,8 +73,7 @@ static const uint16_t mapPositionsY[] = {
     186
 };
 
-void PoketchMap_GetPositionOnMap(uint32_t x, uint32_t y, float *mapX, float *mapY)
-{
+void PoketchMap_GetPositionOnMap(uint32_t x, uint32_t y, float *mapX, float *mapY) {
     GF_ASSERT(x < NELEMS(mapPositionsX));
     GF_ASSERT(y < NELEMS(mapPositionsY));
 
@@ -90,16 +89,15 @@ void PoketchMap_GetPositionOnMap(uint32_t x, uint32_t y, float *mapX, float *map
     *mapY = mapPositionsY[y];
 }
 
-void PoketchMap_GetHiddenLocationPosition(int hiddenLocation, float *mapX, float *mapY)
-{
+void PoketchMap_GetHiddenLocationPosition(int hiddenLocation, float *mapX, float *mapY) {
     static const struct {
         uint32_t x;
         uint32_t y;
     } hiddenLocationPositions[] = {
-        { 32, 42 },
-        { 50, 42 },
-        { 168, 122 },
-        { 194, 58 },
+        {32, 42},
+        {50, 42},
+        {168, 122},
+        {194, 58},
     };
 
     GF_ASSERT(hiddenLocation < NELEMS(hiddenLocationPositions));
@@ -108,42 +106,41 @@ void PoketchMap_GetHiddenLocationPosition(int hiddenLocation, float *mapX, float
     *mapY = hiddenLocationPositions[hiddenLocation].y;
 }
 
-bool PoketchMap_GetPositionFromMapID(enum MapFileID mapID, float *x, float *y)
-{
+bool PoketchMap_GetPositionFromMapID(enum MapFileID mapID, float *x, float *y) {
     static const struct {
         uint16_t mapID;
         uint8_t x;
         uint8_t y;
     } positions[] = {
-        { MAP_342, 47, 150 },
-        { MAP_343, 56, 144 },
-        { MAP_344, 65, 132 },
-        { MAP_345, 50, 126 },
-        { MAP_346, 50, 120 },
-        { MAP_347, 62, 108 },
-        { MAP_349, 74, 90 },
-        { MAP_350, 80, 111 },
-        { MAP_353, 83, 126 },
-        { MAP_354, 101, 126 },
-        { MAP_356, 125, 126 },
-        { MAP_362, 128, 102 },
-        { MAP_363, 122, 90 },
-        { MAP_365, 92, 90 },
-        { MAP_366, 104, 90 },
-        { MAP_367, 110, 138 },
-        { MAP_371, 119, 150 },
-        { MAP_373, 152, 147 },
-        { MAP_380, 152, 120 },
-        { MAP_382, 140, 102 },
-        { MAP_383, 86, 66 },
-        { MAP_385, 80, 51 },
-        { MAP_388, 41, 132 },
-        { MAP_391, 56, 156 },
-        { MAP_467, 59, 162 },
-        { MAP_392, 74, 162 },
-        { MAP_395, 170, 138 },
-        { MAP_200, 68, 114 },
-        { MAP_204, 56, 102 }
+        {MAP_342, 47, 150},
+        {MAP_343, 56, 144},
+        {MAP_344, 65, 132},
+        {MAP_345, 50, 126},
+        {MAP_346, 50, 120},
+        {MAP_347, 62, 108},
+        {MAP_349, 74, 90},
+        {MAP_350, 80, 111},
+        {MAP_353, 83, 126},
+        {MAP_354, 101, 126},
+        {MAP_356, 125, 126},
+        {MAP_362, 128, 102},
+        {MAP_363, 122, 90},
+        {MAP_365, 92, 90},
+        {MAP_366, 104, 90},
+        {MAP_367, 110, 138},
+        {MAP_371, 119, 150},
+        {MAP_373, 152, 147},
+        {MAP_380, 152, 120},
+        {MAP_382, 140, 102},
+        {MAP_383, 86, 66},
+        {MAP_385, 80, 51},
+        {MAP_388, 41, 132},
+        {MAP_391, 56, 156},
+        {MAP_467, 59, 162},
+        {MAP_392, 74, 162},
+        {MAP_395, 170, 138},
+        {MAP_200, 68, 114},
+        {MAP_204, 56, 102}
     };
 
     for (int i = 0; i < NELEMS(positions); i++) {

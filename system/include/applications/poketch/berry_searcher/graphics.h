@@ -17,10 +17,12 @@ typedef struct BerrySearcherData {
     int playerX;
     int playerY;
     int berryCount;
+
     struct {
         uint8_t x;
         uint8_t y;
     } berries[MAX_MAP_BERRIES];
+
     bool unused;
     bool playerPosUpdated;
     bool showHiddenLocations[HIDDEN_LOCATION_MAX];
@@ -49,9 +51,13 @@ enum BerrySearcherGraphicsTask {
 };
 
 bool PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerrySearcherData *mapData, BgConfig *bgConfig);
+
 void PoketchBerrySearcherGraphics_Free(BerrySearcherGraphics *graphics);
+
 void PoketchBerrySearcherGraphics_StartTask(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskId);
+
 bool PoketchBerrySearcherGraphics_TaskIsNotActive(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskId);
+
 bool PoketchBerrySearcherGraphics_NoActiveTasks(BerrySearcherGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_BERRY_SEARCHER_GRAPHICS_H

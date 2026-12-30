@@ -15,11 +15,13 @@ typedef struct CalendarData {
     uint32_t month;
     uint32_t daysInMonth;
     uint32_t currentDay;
+
     struct {
         uint16_t num;
         uint8_t calendarCell;
         uint8_t isMarked;
     } days[31];
+
     uint32_t updatedIndex;
 } CalendarData;
 
@@ -39,9 +41,13 @@ enum CalendarGraphicsTask {
 };
 
 bool PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *calendar, BgConfig *bgConfig);
+
 void PoketchCalendarGraphics_Free(CalendarGraphics *graphics);
+
 void PoketchCalendarGraphics_StartTask(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID);
+
 bool PoketchCalendarGraphics_TaskIsNotActive(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID);
+
 bool PoketchCalendarGraphics_NoActiveTasks(CalendarGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_CALENDAR_GRAPHICS_H

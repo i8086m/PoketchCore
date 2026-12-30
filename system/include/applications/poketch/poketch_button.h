@@ -56,10 +56,15 @@ typedef struct PoketchButtonManager {
 } PoketchButtonManager;
 
 PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTable, uint32_t numButtons, PoketchButtonCallback callback, void *callbackData);
+
 void PoketchButtonManager_Free(PoketchButtonManager *buttonManager);
+
 void PoketchButtonManager_Update(PoketchButtonManager *buttonManager);
+
 void PoketchButtonManager_SetButtonTimer(PoketchButtonManager *buttonManager, uint32_t buttonIndex, uint32_t timerIndex, uint16_t time);
+
 void PoketchButtonManager_SetRepeatTime(PoketchButtonManager *buttonManager, uint32_t index, uint16_t repeatTime);
+
 void PoketchButtonManager_ResetButtonState(PoketchButtonManager *buttonManager, uint32_t index);
 
 #endif // POKEPLATINUM_POKETCH_BUTTON_H

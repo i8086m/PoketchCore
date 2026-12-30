@@ -53,9 +53,13 @@ enum CalculatorGraphicsTask {
 };
 
 bool PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorData *calcState, BgConfig *bgConfig);
+
 void PoketchCalculatorGraphics_Free(CalculatorGraphics *graphics);
+
 void PoketchCalculatorGraphics_StartTask(CalculatorGraphics *graphics, enum CalculatorGraphicsTask taskID);
+
 bool PoketchCalculatorGraphics_TaskIsNotActive(CalculatorGraphics *graphics, enum CalculatorGraphicsTask taskID);
+
 bool PoketchCalculatorGraphics_NoActiveTasks(CalculatorGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_CALCULATOR_GRAPHICS_H

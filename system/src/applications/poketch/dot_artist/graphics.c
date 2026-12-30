@@ -12,15 +12,18 @@
 #include "memory.h"
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_UpdateCanvas(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 
 static void GenerateDotTiles(BgConfig *bgConfig);
+
 static void UpdateTilemap(BgConfig *bgConfig, const DotArt *dotArt);
 
-bool PoketchDotArtistGraphics_New(DotArtistGraphics **dest, const DotArt *dotArt, BgConfig *bgConfig)
-{
+bool PoketchDotArtistGraphics_New(DotArtistGraphics **dest, const DotArt *dotArt, BgConfig *bgConfig) {
     DotArtistGraphics *graphics = Heap_Alloc(sizeof(DotArtistGraphics));
 
     if (graphics != NULL) {
@@ -38,43 +41,37 @@ bool PoketchDotArtistGraphics_New(DotArtistGraphics **dest, const DotArt *dotArt
     return FALSE;
 }
 
-void PoketchDotArtistGraphics_Free(DotArtistGraphics *graphics)
-{
+void PoketchDotArtistGraphics_Free(DotArtistGraphics *graphics) {
     if (graphics != NULL) {
         Heap_Free(graphics);
     }
 }
 
 static const PoketchTask sDotArtistGraphicsTasks[] = {
-    { DOT_ARTIST_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { DOT_ARTIST_GRAPHICS_UPDATE, Task_UpdateCanvas, 0 },
-    { DOT_ARTIST_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { 0 }
+    {DOT_ARTIST_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {DOT_ARTIST_GRAPHICS_UPDATE, Task_UpdateCanvas, 0},
+    {DOT_ARTIST_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {0}
 };
 
-void PoketchDotArtistGraphics_StartTask(DotArtistGraphics *graphics, enum DotArtistGraphicsTask taskID)
-{
+void PoketchDotArtistGraphics_StartTask(DotArtistGraphics *graphics, enum DotArtistGraphicsTask taskID) {
     PoketchTask_Start(sDotArtistGraphicsTasks, taskID, graphics, graphics->dotArt, graphics->activeTasks, 2);
 }
 
-bool PoketchDotArtistGraphics_TaskIsNotActive(DotArtistGraphics *graphics, enum DotArtistGraphicsTask taskID)
-{
+bool PoketchDotArtistGraphics_TaskIsNotActive(DotArtistGraphics *graphics, enum DotArtistGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchDotArtistGraphics_NoActiveTasks(DotArtistGraphics *graphics)
-{
+bool PoketchDotArtistGraphics_NoActiveTasks(DotArtistGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     DotArtistGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -105,8 +102,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void GenerateDotTiles(BgConfig *bgConfig)
-{
+static void GenerateDotTiles(BgConfig *bgConfig) {
     uint8_t *tiles = Heap_Alloc(TILE_SIZE_4BPP * PALETTE_SIZE);
 
     if (tiles) {
@@ -122,8 +118,7 @@ static void GenerateDotTiles(BgConfig *bgConfig)
     }
 }
 
-static void Task_UpdateCanvas(SysTask *task, void *taskMan)
-{
+static void Task_UpdateCanvas(SysTask *task, void *taskMan) {
     DotArtistGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     UpdateTilemap(graphics->bgConfig, graphics->dotArt);
@@ -131,16 +126,14 @@ static void Task_UpdateCanvas(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     DotArtistGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }
 
-static void UpdateTilemap(BgConfig *bgConfig, const DotArt *dotArt)
-{
+static void UpdateTilemap(BgConfig *bgConfig, const DotArt *dotArt) {
     static const uint8_t tileAssignments[] = {
         4, 15, 8, 1
     };

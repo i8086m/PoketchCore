@@ -18,22 +18,30 @@
 #define UNMARKED_CELL_TILE_IDX 131
 
 static void SetupSprites(CalendarGraphics *graphics, const CalendarData *calendar);
+
 static void SetCurrentDayBoxPosition(PoketchAnimation_AnimatedSpriteData *sprite, uint32_t position);
+
 static void UnloadSprites(CalendarGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void Task_UpdateCalendarCell(SysTask *task, void *taskMan);
 
 static void SetMarkedCells(CalendarGraphics *graphics, const CalendarData *calendar);
+
 static void UpdateCalendarCellBackground(BgConfig *bgConfig, uint16_t tileIdx, uint32_t calendarCell);
+
 static void DrawCalendarNumbers(CalendarGraphics *graphics, const CalendarData *calendar);
+
 static void DrawCurrentMonthNum(BgConfig *bgConfig, uint32_t month);
+
 static void DrawCalenderCellNum(BgConfig *bgConfig, uint32_t date, uint32_t calendarCell);
 
-bool PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *calendar, BgConfig *bgConfig)
-{
+bool PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *calendar, BgConfig *bgConfig) {
     CalendarGraphics *graphics = Heap_Alloc(sizeof(CalendarGraphics));
 
     if (graphics != NULL) {
@@ -50,18 +58,16 @@ bool PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *ca
     return FALSE;
 }
 
-void PoketchCalendarGraphics_Free(CalendarGraphics *graphics)
-{
+void PoketchCalendarGraphics_Free(CalendarGraphics *graphics) {
     if (graphics != NULL) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }
 }
 
-static void SetupSprites(CalendarGraphics *graphics, const CalendarData *calendar)
-{
+static void SetupSprites(CalendarGraphics *graphics, const CalendarData *calendar) {
     static const PoketchAnimation_AnimationData animData = {
-        .translation = { 0, 0 },
+        .translation = {0, 0},
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -76,50 +82,43 @@ static void SetupSprites(CalendarGraphics *graphics, const CalendarData *calenda
     SetCurrentDayBoxPosition(graphics->sprite, calendar->days[calendar->currentDay - 1].calendarCell);
 }
 
-static void SetCurrentDayBoxPosition(PoketchAnimation_AnimatedSpriteData *boxSprite, uint32_t position)
-{
+static void SetCurrentDayBoxPosition(PoketchAnimation_AnimatedSpriteData *boxSprite, uint32_t position) {
     float x = ((CALENDAR_CELL_WIDTH_TILES + 1) * (position % RTC_WEEK_MAX) + 5) * TILE_WIDTH_PIXELS;
     float y = ((CALENDAR_CELL_HEIGHT_TILES + 1) * (position / RTC_WEEK_MAX) + 6) * TILE_HEIGHT_PIXELS;
 
     PoketchAnimation_SetSpritePosition(boxSprite, x, y);
 }
 
-static void UnloadSprites(CalendarGraphics *graphics)
-{
+static void UnloadSprites(CalendarGraphics *graphics) {
     PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->sprite);
     PoketchAnimation_FreeSpriteData(&graphics->spriteData);
 }
 
 static const PoketchTask sCalendarTasks[] = {
-    { CALENDAR_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { CALENDAR_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { CALENDAR_GRAPHICS_UPDATE, Task_UpdateCalendarCell, 0 },
-    { 0 }
+    {CALENDAR_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {CALENDAR_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {CALENDAR_GRAPHICS_UPDATE, Task_UpdateCalendarCell, 0},
+    {0}
 };
 
-void PoketchCalendarGraphics_StartTask(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID)
-{
+void PoketchCalendarGraphics_StartTask(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID) {
     PoketchTask_Start(sCalendarTasks, taskID, graphics, graphics->calendar, graphics->activeTasks, 2);
 }
 
-bool PoketchCalendarGraphics_TaskIsNotActive(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID)
-{
+bool PoketchCalendarGraphics_TaskIsNotActive(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchCalendarGraphics_NoActiveTasks(CalendarGraphics *graphics)
-{
+bool PoketchCalendarGraphics_NoActiveTasks(CalendarGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     CalendarGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate layer2BgTemplate = {
         .x = 0,
         .y = 0,
@@ -168,8 +167,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     CalendarGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
@@ -178,8 +176,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_UpdateCalendarCell(SysTask *task, void *taskMan)
-{
+static void Task_UpdateCalendarCell(SysTask *task, void *taskMan) {
     CalendarGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const CalendarData *calendar = PoketchTask_GetConstTaskData(taskMan);
     uint32_t tileIdx = (calendar->days[calendar->updatedIndex].isMarked) ? MARKED_CELL_TILE_IDX : UNMARKED_CELL_TILE_IDX;
@@ -189,8 +186,7 @@ static void Task_UpdateCalendarCell(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void SetMarkedCells(CalendarGraphics *graphics, const CalendarData *calendar)
-{
+static void SetMarkedCells(CalendarGraphics *graphics, const CalendarData *calendar) {
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, calendar_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_3, 0, 0, TRUE);
 
     for (uint32_t i = 0; i < calendar->daysInMonth; i++) {
@@ -200,16 +196,14 @@ static void SetMarkedCells(CalendarGraphics *graphics, const CalendarData *calen
     }
 }
 
-static void UpdateCalendarCellBackground(BgConfig *bgConfig, uint16_t tileIdx, uint32_t calendarCell)
-{
+static void UpdateCalendarCellBackground(BgConfig *bgConfig, uint16_t tileIdx, uint32_t calendarCell) {
     uint32_t x = 4 + (CALENDAR_CELL_WIDTH_TILES + 1) * (calendarCell % RTC_WEEK_MAX);
     uint32_t y = 5 + (CALENDAR_CELL_HEIGHT_TILES + 1) * (calendarCell / RTC_WEEK_MAX);
 
     Bg_FillTilemapRect(bgConfig, BG_LAYER_SUB_3, tileIdx, x, y, CALENDAR_CELL_WIDTH_TILES, CALENDAR_CELL_HEIGHT_TILES, 0);
 }
 
-static void DrawCalendarNumbers(CalendarGraphics *graphics, const CalendarData *calendar)
-{
+static void DrawCalendarNumbers(CalendarGraphics *graphics, const CalendarData *calendar) {
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, 130, 0, 0, 32, 32, 0);
     DrawCurrentMonthNum(graphics->bgConfig, calendar->month);
 
@@ -218,8 +212,7 @@ static void DrawCalendarNumbers(CalendarGraphics *graphics, const CalendarData *
     }
 }
 
-static void DrawCurrentMonthNum(BgConfig *bgConfig, uint32_t month)
-{
+static void DrawCurrentMonthNum(BgConfig *bgConfig, uint32_t month) {
     static const uint16_t monthNumberTileIndices[12] = {
         0, 4, 8, 24, 28, 32, 48, 52, 56, 72, 76, 80
     };
@@ -234,11 +227,10 @@ static void DrawCurrentMonthNum(BgConfig *bgConfig, uint32_t month)
     }
 }
 
-static void DrawCalenderCellNum(BgConfig *bgConfig, uint32_t date, uint32_t calendarCell)
-{
+static void DrawCalenderCellNum(BgConfig *bgConfig, uint32_t date, uint32_t calendarCell) {
     static const uint16_t tileIndices[2][10] = {
-        { 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 },
-        { 120, 121, 122, 123, 124, 125, 126, 127, 128, 129 }
+        {96, 97, 98, 99, 100, 101, 102, 103, 104, 105},
+        {120, 121, 122, 123, 124, 125, 126, 127, 128, 129}
     };
 
     uint32_t cellX = 4 + 3 * (calendarCell % RTC_WEEK_MAX);

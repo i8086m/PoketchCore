@@ -40,9 +40,13 @@ enum LinkSearcherGraphicsTask {
 };
 
 bool PoketchLinkSearcherGraphics_New(LinkSearcherGraphics **dest, const LinkResults *results, BgConfig *bgConfig);
+
 void PoketchLinkSearchGraphics_Free(LinkSearcherGraphics *graphics);
+
 void PoketchLinkSearcherGraphics_StartTask(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID);
+
 bool PoketchLinkSearcherGraphics_TaskIsNotActive(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID);
+
 bool PoketchLinkSearcherGraphics_NoActiveTasks(LinkSearcherGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_LINK_SEARCHER_GRAPHICS_H

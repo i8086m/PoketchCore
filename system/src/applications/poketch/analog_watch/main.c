@@ -36,24 +36,30 @@ enum AnalogWatchState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchAnalogWatch *appData);
+
 static void Exit(void *appData);
+
 static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *taskMan);
+
 static void ChangeState(PoketchAnalogWatch *appData, enum AnalogWatchState newState);
+
 static bool State_LoadApp(PoketchAnalogWatch *appData);
+
 static bool State_UpdateApp(PoketchAnalogWatch *appData);
+
 static bool State_UnloadApp(PoketchAnalogWatch *appData);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchAnalogWatch *analogWatch = Heap_Alloc(sizeof(PoketchAnalogWatch));
 
     if (analogWatch != NULL) {
@@ -70,10 +76,9 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     static const TouchScreenRect sScreenHitBox[] = {
-        { .rect = { .top = POKETCH_SCREEN_MIN_Y, .bottom = POKETCH_SCREEN_MAX_Y, .left = POKETCH_SCREEN_MIN_X, .right = POKETCH_SCREEN_MAX_X } }
+        {.rect = {.top = POKETCH_SCREEN_MIN_Y, .bottom = POKETCH_SCREEN_MAX_Y, .left = POKETCH_SCREEN_MIN_X, .right = POKETCH_SCREEN_MAX_X}}
     };
 
     if (PoketchAnalogWatch_New(&appData->graphics, &appData->watchData, bgConfig)) {
@@ -108,15 +113,13 @@ static bool Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfi
     return FALSE;
 }
 
-static void Free(PoketchAnalogWatch *appData)
-{
+static void Free(PoketchAnalogWatch *appData) {
     PoketchAnalogWatchGraphics_Free(appData->graphics);
     PoketchButtonManager_Free(appData->buttonManager);
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *taskMan)
-{
+static void Task_Main(SysTask *task, void *taskMan) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -137,29 +140,26 @@ static void Task_Main(SysTask *task, void *taskMan)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchAnalogWatch *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchAnalogWatch *) appData)->shouldExit = TRUE;
 }
 
-static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
-{
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
     PoketchAnalogWatch *analogWatch = appData;
 
     switch (touchState) {
-    case BUTTON_TOUCH_PRESSED:
-        analogWatch->watchData.isBright = TRUE;
-        analogWatch->brightnessChangePending = TRUE;
-        break;
-    case BUTTON_TOUCH_RELEASED:
-        analogWatch->watchData.isBright = FALSE;
-        analogWatch->brightnessChangePending = TRUE;
-        break;
+        case BUTTON_TOUCH_PRESSED:
+            analogWatch->watchData.isBright = TRUE;
+            analogWatch->brightnessChangePending = TRUE;
+            break;
+        case BUTTON_TOUCH_RELEASED:
+            analogWatch->watchData.isBright = FALSE;
+            analogWatch->brightnessChangePending = TRUE;
+            break;
     }
 }
 
-static void ChangeState(PoketchAnalogWatch *appData, enum AnalogWatchState newState)
-{
+static void ChangeState(PoketchAnalogWatch *appData, enum AnalogWatchState newState) {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;
     } else {
@@ -169,26 +169,24 @@ static void ChangeState(PoketchAnalogWatch *appData, enum AnalogWatchState newSt
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchAnalogWatch *appData)
-{
+static bool State_LoadApp(PoketchAnalogWatch *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchAnalogWatchGraphics_StartTask(appData->graphics, ANALOG_WATCH_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchAnalogWatchGraphics_TaskIsNotActive(appData->graphics, ANALOG_WATCH_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE);
-        }
-        break;
+        case 0:
+            PoketchAnalogWatchGraphics_StartTask(appData->graphics, ANALOG_WATCH_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchAnalogWatchGraphics_TaskIsNotActive(appData->graphics, ANALOG_WATCH_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchAnalogWatch *appData)
-{
+static bool State_UpdateApp(PoketchAnalogWatch *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
         return FALSE;
@@ -211,19 +209,18 @@ static bool State_UpdateApp(PoketchAnalogWatch *appData)
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchAnalogWatch *appData)
-{
+static bool State_UnloadApp(PoketchAnalogWatch *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchAnalogWatchGraphics_StartTask(appData->graphics, ANALOG_WATCH_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchAnalogWatchGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
+        case 0:
+            PoketchAnalogWatchGraphics_StartTask(appData->graphics, ANALOG_WATCH_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchAnalogWatchGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
 
-        break;
+            break;
     }
 
     return FALSE;

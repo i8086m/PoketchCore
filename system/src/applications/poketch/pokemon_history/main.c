@@ -44,24 +44,30 @@ enum PokemonHistoryState {
 static void NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static bool Init(PoketchPokemonHistory *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+
 static void Free(PoketchPokemonHistory *appData);
+
 static void Exit(void *appData);
+
 static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
+
 static void ChangeState(PoketchPokemonHistory *appData, enum PokemonHistoryState newState);
+
 static bool State_LoadApp(PoketchPokemonHistory *appData);
+
 static bool State_UpdateApp(PoketchPokemonHistory *appData);
+
 static bool State_UnloadApp(PoketchPokemonHistory *appData);
 
-static void NitroStaticInit(void)
-{
+static void NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchPokemonHistory *pokemonHistory = Heap_Alloc(sizeof(PoketchPokemonHistory));
 
     if (pokemonHistory != NULL) {
@@ -78,8 +84,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static bool Init(PoketchPokemonHistory *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
-{
+static bool Init(PoketchPokemonHistory *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     static const TouchScreenRect sHitboxes[] = {
         MON_HITBOX(0, 0),
         MON_HITBOX(0, 1),
@@ -118,16 +123,14 @@ static bool Init(PoketchPokemonHistory *appData, PoketchSystem *poketchSys, BgCo
     return FALSE;
 }
 
-static void Free(PoketchPokemonHistory *appData)
-{
+static void Free(PoketchPokemonHistory *appData) {
     PoketchButtonManager_Free(appData->buttonManager);
     PoketchPokemonHistoryGraphics_Free(appData->graphics);
 
     Heap_Free(appData);
 }
 
-static void Task_Main(SysTask *task, void *appData)
-{
+static void Task_Main(SysTask *task, void *appData) {
     static const StateFunc stateFuncs[] = {
         State_LoadApp,
         State_UpdateApp,
@@ -148,21 +151,18 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void Exit(void *appData)
-{
-    ((PoketchPokemonHistory *)appData)->shouldExit = TRUE;
+static void Exit(void *appData) {
+    ((PoketchPokemonHistory *) appData)->shouldExit = TRUE;
 }
 
-static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
-{
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
     PoketchPokemonHistory *pokemonHistory = appData;
 
     pokemonHistory->pressedIdx = buttonID;
     pokemonHistory->buttonState = buttonState;
 }
 
-static void ChangeState(PoketchPokemonHistory *appData, enum PokemonHistoryState newState)
-{
+static void ChangeState(PoketchPokemonHistory *appData, enum PokemonHistoryState newState) {
     if (!appData->shouldExit) {
         appData->state = newState;
     } else {
@@ -172,26 +172,24 @@ static void ChangeState(PoketchPokemonHistory *appData, enum PokemonHistoryState
     appData->subState = 0;
 }
 
-static bool State_LoadApp(PoketchPokemonHistory *appData)
-{
+static bool State_LoadApp(PoketchPokemonHistory *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchPokemonHistoryGraphics_StartTask(appData->graphics, POKEMON_HISTORY_GRAPHICS_INIT);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchPokemonHistoryGraphics_TaskIsNotActive(appData->graphics, POKEMON_HISTORY_GRAPHICS_INIT)) {
-            PoketchSystem_NotifyAppLoaded(appData->poketchSys);
-            ChangeState(appData, STATE_UPDATE_LOOP);
-        }
-        break;
+        case 0:
+            PoketchPokemonHistoryGraphics_StartTask(appData->graphics, POKEMON_HISTORY_GRAPHICS_INIT);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchPokemonHistoryGraphics_TaskIsNotActive(appData->graphics, POKEMON_HISTORY_GRAPHICS_INIT)) {
+                PoketchSystem_NotifyAppLoaded(appData->poketchSys);
+                ChangeState(appData, STATE_UPDATE_LOOP);
+            }
+            break;
     }
 
     return FALSE;
 }
 
-static bool State_UpdateApp(PoketchPokemonHistory *appData)
-{
+static bool State_UpdateApp(PoketchPokemonHistory *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
         return FALSE;
@@ -210,18 +208,17 @@ static bool State_UpdateApp(PoketchPokemonHistory *appData)
     return FALSE;
 }
 
-static bool State_UnloadApp(PoketchPokemonHistory *appData)
-{
+static bool State_UnloadApp(PoketchPokemonHistory *appData) {
     switch (appData->subState) {
-    case 0:
-        PoketchPokemonHistoryGraphics_StartTask(appData->graphics, POKEMON_HISTORY_GRAPHICS_FREE);
-        appData->subState++;
-        break;
-    case 1:
-        if (PoketchPokemonHistoryGraphics_NoActiveTasks(appData->graphics)) {
-            return TRUE;
-        }
-        break;
+        case 0:
+            PoketchPokemonHistoryGraphics_StartTask(appData->graphics, POKEMON_HISTORY_GRAPHICS_FREE);
+            appData->subState++;
+            break;
+        case 1:
+            if (PoketchPokemonHistoryGraphics_NoActiveTasks(appData->graphics)) {
+                return TRUE;
+            }
+            break;
     }
 
     return FALSE;

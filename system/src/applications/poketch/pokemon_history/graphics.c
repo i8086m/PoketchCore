@@ -30,13 +30,16 @@
     }
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawBackground(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
+
 static void SetupSprites(PokemonHistoryGraphics *graphics, const HistoryData *history);
+
 static void UnloadSprites(PokemonHistoryGraphics *graphics);
 
-bool PoketchPokemonHistoryGraphics_New(PokemonHistoryGraphics **dest, const HistoryData *history, BgConfig *bgConfig)
-{
+bool PoketchPokemonHistoryGraphics_New(PokemonHistoryGraphics **dest, const HistoryData *history, BgConfig *bgConfig) {
     PokemonHistoryGraphics *graphics = Heap_Alloc(sizeof(PokemonHistoryGraphics));
 
     if (graphics != NULL) {
@@ -52,42 +55,36 @@ bool PoketchPokemonHistoryGraphics_New(PokemonHistoryGraphics **dest, const Hist
     return FALSE;
 }
 
-void PoketchPokemonHistoryGraphics_Free(PokemonHistoryGraphics *graphics)
-{
+void PoketchPokemonHistoryGraphics_Free(PokemonHistoryGraphics *graphics) {
     if (graphics != NULL) {
         Heap_Free(graphics);
     }
 }
 
 static const PoketchTask sPokemonHistoryTasks[] = {
-    { POKEMON_HISTORY_GRAPHICS_INIT, Task_DrawBackground, 0 },
-    { POKEMON_HISTORY_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { 0 }
+    {POKEMON_HISTORY_GRAPHICS_INIT, Task_DrawBackground, 0},
+    {POKEMON_HISTORY_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {0}
 };
 
-void PoketchPokemonHistoryGraphics_StartTask(PokemonHistoryGraphics *graphics, enum PokemonHistoryGraphicsTask taskID)
-{
+void PoketchPokemonHistoryGraphics_StartTask(PokemonHistoryGraphics *graphics, enum PokemonHistoryGraphicsTask taskID) {
     PoketchTask_Start(sPokemonHistoryTasks, taskID, graphics, graphics->history, graphics->activeTasks, 2);
 }
 
-bool PoketchPokemonHistoryGraphics_TaskIsNotActive(PokemonHistoryGraphics *graphics, enum PokemonHistoryGraphicsTask taskID)
-{
+bool PoketchPokemonHistoryGraphics_TaskIsNotActive(PokemonHistoryGraphics *graphics, enum PokemonHistoryGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchPokemonHistoryGraphics_NoActiveTasks(PokemonHistoryGraphics *graphics)
-{
+bool PoketchPokemonHistoryGraphics_NoActiveTasks(PokemonHistoryGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     PokemonHistoryGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawBackground(SysTask *task, void *taskMan) {
     static const BgTemplate bgTemplate = {
         .x = 0,
         .y = 0,
@@ -120,7 +117,8 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     String *string = MessageBank_GetNewStringFromNARC(NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKETCH_POKEMON_HISTORY, 0);
 
     if (string) {
-        Text_AddPrinterWithParamsAndColor(&window, FONT_SYSTEM, string, (192 - Font_CalcStringWidth(FONT_SYSTEM, string, 0)) / 2, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
+        Text_AddPrinterWithParamsAndColor(&window, FONT_SYSTEM, string, (192 - Font_CalcStringWidth(FONT_SYSTEM, string, 0)) / 2, 0, TEXT_SPEED_NO_TRANSFER,
+                                          TEXT_COLOR(1, 8, 4), NULL);
         Window_LoadTiles(&window);
         String_Free(string);
     }
@@ -135,8 +133,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     PokemonHistoryGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     UnloadSprites(graphics);
@@ -144,8 +141,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void SetupSprites(PokemonHistoryGraphics *graphics, const HistoryData *history)
-{
+static void SetupSprites(PokemonHistoryGraphics *graphics, const HistoryData *history) {
     static const PoketchAnimation_AnimationData animData[] = {
         MON_ANIM_DATA(0, 0),
         MON_ANIM_DATA(0, 1),
@@ -180,8 +176,7 @@ static void SetupSprites(PokemonHistoryGraphics *graphics, const HistoryData *hi
     PoketchTask_LoadPokemonIcons(0, graphics->iconIndices, history->count, FALSE);
 }
 
-static void UnloadSprites(PokemonHistoryGraphics *graphics)
-{
+static void UnloadSprites(PokemonHistoryGraphics *graphics) {
     for (int i = 0; i < MAX_HISTORY_SIZE; i++) {
         if (graphics->sprites[i] != NULL) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->sprites[i]);

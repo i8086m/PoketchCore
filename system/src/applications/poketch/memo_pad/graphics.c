@@ -28,18 +28,24 @@
 static bool SetupWindow(MemoPadGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
+
 static void Task_DrawAppBackground(SysTask *task, void *taskMan);
+
 static void Task_ChangeActiveDrawingTool(SysTask *task, void *taskMan);
+
 static void Task_PrintWindow(SysTask *task, void *taskMan);
+
 static void Task_UpdateMemoContent(SysTask *task, void *taskMan);
+
 static void Task_PrintWindow2(SysTask *task, void *taskMan);
+
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 
 static void SetupSprites(MemoPadGraphics *graphics);
+
 static void UnloadSprites(MemoPadGraphics *graphics);
 
-bool MemoPadGraphics_New(MemoPadGraphics **dest, const MemoPadData *padState, BgConfig *bgConfig)
-{
+bool MemoPadGraphics_New(MemoPadGraphics **dest, const MemoPadData *padState, BgConfig *bgConfig) {
     MemoPadGraphics *graphics = Heap_Alloc(sizeof(MemoPadGraphics));
 
     if (graphics != NULL) {
@@ -56,8 +62,7 @@ bool MemoPadGraphics_New(MemoPadGraphics **dest, const MemoPadData *padState, Bg
     return FALSE;
 }
 
-static bool SetupWindow(MemoPadGraphics *graphics)
-{
+static bool SetupWindow(MemoPadGraphics *graphics) {
     static const WindowTemplate windowTemplate = {
         .bgLayer = BG_LAYER_SUB_3,
         .tilemapLeft = 2,
@@ -83,10 +88,8 @@ static bool SetupWindow(MemoPadGraphics *graphics)
     return FALSE;
 }
 
-void MemoPadGraphics_Free(MemoPadGraphics *graphics)
-{
+void MemoPadGraphics_Free(MemoPadGraphics *graphics) {
     if (graphics != NULL) {
-
         if (graphics->window) {
             PoketchMemory_WriteFast(graphics->padData->appID, graphics->window->pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP);
             Window_Remove(graphics->window);
@@ -98,38 +101,33 @@ void MemoPadGraphics_Free(MemoPadGraphics *graphics)
 }
 
 static const PoketchTask memoPadTasks[] = {
-    { MEMO_PAD_GRAPHICS_INIT, Task_DrawAppBackground, 0 },
-    { MEMO_PAD_GRAPHICS_CHANGE_TOOL, Task_ChangeActiveDrawingTool, 0 },
-    { MEMO_PAD_GRAPHICS_PRINT_WINDOW, Task_PrintWindow, 0 },
-    { MEMO_PAD_GRAPHICS_UPDATE_CONTENT, Task_UpdateMemoContent, 0 },
-    { MEMO_PAD_GRAPHICS_PRINT_WINDOW_2, Task_PrintWindow2, 0 },
-    { MEMO_PAD_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { 0 }
+    {MEMO_PAD_GRAPHICS_INIT, Task_DrawAppBackground, 0},
+    {MEMO_PAD_GRAPHICS_CHANGE_TOOL, Task_ChangeActiveDrawingTool, 0},
+    {MEMO_PAD_GRAPHICS_PRINT_WINDOW, Task_PrintWindow, 0},
+    {MEMO_PAD_GRAPHICS_UPDATE_CONTENT, Task_UpdateMemoContent, 0},
+    {MEMO_PAD_GRAPHICS_PRINT_WINDOW_2, Task_PrintWindow2, 0},
+    {MEMO_PAD_GRAPHICS_FREE, Task_FreeBackground, 0},
+    {0}
 };
 
-void PoketchMemoPadGraphics_StartTask(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID)
-{
+void PoketchMemoPadGraphics_StartTask(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID) {
     PoketchTask_Start(memoPadTasks, taskID, graphics, graphics->padData, graphics->activeTasks, 2);
 }
 
-bool PoketchMemoPadGraphics_TaskIsNotActive(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID)
-{
+bool PoketchMemoPadGraphics_TaskIsNotActive(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-bool PoketchMemoPadGraphics_NoActiveTasks(MemoPadGraphics *graphics)
-{
+bool PoketchMemoPadGraphics_NoActiveTasks(MemoPadGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
 
-static void EndTask(PoketchTaskManager *taskMan)
-{
+static void EndTask(PoketchTaskManager *taskMan) {
     MemoPadGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     PoketchTask_EndTask(graphics->activeTasks, taskMan);
 }
 
-static void Task_DrawAppBackground(SysTask *task, void *taskMan)
-{
+static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
     static const BgTemplate mainBgTemplate = {
         .x = 0,
         .y = 0,
@@ -185,11 +183,9 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan)
     dispCnt = GXS_GetDispCnt();
     GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     EndTask(taskMan);
-
 }
 
-static void Task_ChangeActiveDrawingTool(SysTask *task, void *taskMan)
-{
+static void Task_ChangeActiveDrawingTool(SysTask *task, void *taskMan) {
     MemoPadGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     if (graphics->padData->pencilActive == TRUE) {
@@ -204,15 +200,13 @@ static void Task_ChangeActiveDrawingTool(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_PrintWindow(SysTask *task, void *taskMan)
-{
+static void Task_PrintWindow(SysTask *task, void *taskMan) {
     MemoPadGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     Window_LoadTiles(graphics->window);
     EndTask(taskMan);
 }
 
-static void RedrawWindowRegion(uint8_t *pixelsAddr, int x, int y, int width, int height)
-{
+static void RedrawWindowRegion(uint8_t *pixelsAddr, int x, int y, int width, int height) {
     int startTile, tileX, tileY, tileWidth, tileHeight;
 
     width--;
@@ -233,8 +227,7 @@ static void RedrawWindowRegion(uint8_t *pixelsAddr, int x, int y, int width, int
     }
 }
 
-static void Task_UpdateMemoContent(SysTask *task, void *taskMan)
-{
+static void Task_UpdateMemoContent(SysTask *task, void *taskMan) {
     int32_t x, y;
     MemoPadGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
@@ -268,15 +261,13 @@ static void Task_UpdateMemoContent(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void Task_PrintWindow2(SysTask *task, void *taskMan)
-{
+static void Task_PrintWindow2(SysTask *task, void *taskMan) {
     MemoPadGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     Window_LoadTiles(graphics->window);
     EndTask(taskMan);
 }
 
-static void Task_FreeBackground(SysTask *task, void *taskMan)
-{
+static void Task_FreeBackground(SysTask *task, void *taskMan) {
     MemoPadGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     UnloadSprites(graphics);
@@ -285,11 +276,10 @@ static void Task_FreeBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void SetupSprites(MemoPadGraphics *graphics)
-{
+static void SetupSprites(MemoPadGraphics *graphics) {
     static const PoketchAnimation_AnimationData animationData[] = {
         {
-            .translation = { 192, 56 },
+            .translation = {192, 56},
             .animIdx = ERASER_UNPRESSED,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -297,7 +287,7 @@ static void SetupSprites(MemoPadGraphics *graphics)
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { 192, 136 },
+            .translation = {192, 136},
             .animIdx = PENCIL_PRESSED,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -309,15 +299,13 @@ static void SetupSprites(MemoPadGraphics *graphics)
     Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_NCGR_lz, 0, 0, TRUE);
 
     if (PoketchAnimation_LoadSpriteFromNARC(&graphics->animData, NARC_INDEX_GRAPHIC__POKETCH, memo_pad_cell_NCER_lz, memo_pad_anim_NANR_lz)) {
-
         for (int i = 0; i < NUM_SPRITES; i++) {
             graphics->sprites[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animationData[i], &graphics->animData);
         }
     }
 }
 
-static void UnloadSprites(MemoPadGraphics *graphics)
-{
+static void UnloadSprites(MemoPadGraphics *graphics) {
     for (uint32_t i = 0; i < NUM_SPRITES; i++) {
         PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->sprites[i]);
     }

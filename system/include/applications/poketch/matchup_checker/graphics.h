@@ -58,9 +58,13 @@ enum MatchupCheckerGraphicsTask {
 };
 
 bool PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **graphics, const MatchupCheckerData *matchupData, BgConfig *bgConfig);
+
 void PoketchMatchupCheckerGraphics_Free(MatchupCheckerGraphics *graphics);
+
 void PoketchMatchupCheckerGraphics_StartTask(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID);
+
 bool PoketchMatchupCheckerGraphics_TaskIsNotActive(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID);
+
 bool PoketchMatchupCheckerGraphics_NoActiveTasks(MatchupCheckerGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_MATCHUP_CHECKER_GRAPHICS_H

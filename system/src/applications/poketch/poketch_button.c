@@ -7,17 +7,24 @@
 #include "touch_screen.h"
 
 static void PoketchButton_Init(PoketchButton *button);
+
 static void PoketchButton_ChangeState(PoketchButton *button, enum ButtonEventState state);
+
 static void PoketchButton_IncrementTimer(PoketchButton *button);
+
 static uint32_t PoketchButton_CheckTimers(PoketchButton *button);
+
 static uint32_t Button_OnIdle(PoketchButton *button, bool touched, bool tapped);
+
 static uint32_t Button_OnPressed(PoketchButton *button, bool touched, bool tapped);
+
 static uint32_t Button_OnCheckDoubleTap(PoketchButton *button, bool touched, bool tapped);
+
 static uint32_t Button_OnDoubleTap(PoketchButton *button, bool touched, bool tapped);
+
 static uint32_t Button_OnReset(PoketchButton *button, bool touched, bool tapped);
 
-PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTable, uint32_t numButtons, PoketchButtonCallback callback, void *callbackData)
-{
+PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTable, uint32_t numButtons, PoketchButtonCallback callback, void *callbackData) {
     GF_ASSERT(numButtons > 0);
 
     PoketchButtonManager *buttonManager = Heap_Alloc(sizeof(PoketchButtonManager));
@@ -42,8 +49,7 @@ PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTab
     return buttonManager;
 }
 
-void PoketchButtonManager_Free(PoketchButtonManager *buttonManager)
-{
+void PoketchButtonManager_Free(PoketchButtonManager *buttonManager) {
     GF_ASSERT(buttonManager);
     Heap_Free(buttonManager->buttons);
     Heap_Free(buttonManager);
@@ -51,6 +57,7 @@ void PoketchButtonManager_Free(PoketchButtonManager *buttonManager)
 
 // These functions all return ButtonManagerState values.
 typedef uint32_t (*const ButtonEvent[])(PoketchButton *button, bool touched, bool tapped);
+
 static ButtonEvent sButtonEvents = {
     Button_OnIdle,
     Button_OnPressed,
@@ -59,8 +66,7 @@ static ButtonEvent sButtonEvents = {
     Button_OnReset
 };
 
-void PoketchButtonManager_Update(PoketchButtonManager *buttonManager)
-{
+void PoketchButtonManager_Update(PoketchButtonManager *buttonManager) {
     bool touched, tapped;
     uint32_t i, buttonState, touchState;
 
@@ -112,24 +118,20 @@ void PoketchButtonManager_Update(PoketchButtonManager *buttonManager)
     }
 }
 
-void PoketchButtonManager_SetButtonTimer(PoketchButtonManager *buttonManager, uint32_t buttonIndex, uint32_t timerIndex, uint16_t time)
-{
+void PoketchButtonManager_SetButtonTimer(PoketchButtonManager *buttonManager, uint32_t buttonIndex, uint32_t timerIndex, uint16_t time) {
     buttonManager->buttons[buttonIndex].timerDurations[timerIndex] = time;
 }
 
-void PoketchButtonManager_SetRepeatTime(PoketchButtonManager *buttonManager, uint32_t index, uint16_t repeatTime)
-{
+void PoketchButtonManager_SetRepeatTime(PoketchButtonManager *buttonManager, uint32_t index, uint16_t repeatTime) {
     buttonManager->buttons[index].repeatTime = repeatTime;
 }
 
-void PoketchButtonManager_ResetButtonState(PoketchButtonManager *buttonManager, uint32_t index)
-{
+void PoketchButtonManager_ResetButtonState(PoketchButtonManager *buttonManager, uint32_t index) {
     buttonManager->buttons[index].timer = 0;
     buttonManager->buttons[index].state = BUTTON_STATE_RESET;
 }
 
-static void PoketchButton_Init(PoketchButton *button)
-{
+static void PoketchButton_Init(PoketchButton *button) {
     button->state = BUTTON_STATE_IDLE;
     button->screenTouched = FALSE;
     button->prevScreenTouched = FALSE;
@@ -144,27 +146,23 @@ static void PoketchButton_Init(PoketchButton *button)
 }
 
 /** Use enum ButtonEventState for state input. */
-static void PoketchButton_ChangeState(PoketchButton *button, enum ButtonEventState state)
-{
+static void PoketchButton_ChangeState(PoketchButton *button, enum ButtonEventState state) {
     button->state = state;
     button->timer = 0;
 }
 
 /** Use enum ButtonEventState for state input. */
-static void PoketchButton_ChangeState_NoReset(PoketchButton *button, enum ButtonEventState state)
-{
+static void PoketchButton_ChangeState_NoReset(PoketchButton *button, enum ButtonEventState state) {
     button->state = state;
 }
 
-static void PoketchButton_IncrementTimer(PoketchButton *button)
-{
+static void PoketchButton_IncrementTimer(PoketchButton *button) {
     if (button->timer < BUTTON_TIMER_MAX) {
         button->timer++;
     }
 }
 
-static uint32_t PoketchButton_CheckTimers(PoketchButton *button)
-{
+static uint32_t PoketchButton_CheckTimers(PoketchButton *button) {
     for (uint32_t i = 0; i < BUTTON_MANAGER_NUM_TIMERS_PER_BUTTON; i++) {
         if (button->timerDurations[i] == button->timer) {
             return BUTTON_MANAGER_STATE_TIMER0 + i;
@@ -174,8 +172,7 @@ static uint32_t PoketchButton_CheckTimers(PoketchButton *button)
     return BUTTON_MANAGER_STATE_NULL;
 }
 
-static uint32_t Button_OnIdle(PoketchButton *button, bool touched, bool tapped)
-{
+static uint32_t Button_OnIdle(PoketchButton *button, bool touched, bool tapped) {
     if (button->screenTouched) {
         if (tapped) {
             PoketchButton_ChangeState(button, BUTTON_STATE_TAP);
@@ -186,8 +183,7 @@ static uint32_t Button_OnIdle(PoketchButton *button, bool touched, bool tapped)
     return BUTTON_MANAGER_STATE_NULL;
 }
 
-static uint32_t Button_OnPressed(PoketchButton *button, bool touched, bool tapped)
-{
+static uint32_t Button_OnPressed(PoketchButton *button, bool touched, bool tapped) {
     PoketchButton_IncrementTimer(button);
 
     if (button->screenTouched) {
@@ -217,8 +213,7 @@ static uint32_t Button_OnPressed(PoketchButton *button, bool touched, bool tappe
     return BUTTON_MANAGER_STATE_NULL;
 }
 
-static uint32_t Button_OnCheckDoubleTap(PoketchButton *button, bool touched, bool tapped)
-{
+static uint32_t Button_OnCheckDoubleTap(PoketchButton *button, bool touched, bool tapped) {
     PoketchButton_IncrementTimer(button);
 
     // Missed the double tap window
@@ -235,8 +230,7 @@ static uint32_t Button_OnCheckDoubleTap(PoketchButton *button, bool touched, boo
     return BUTTON_MANAGER_STATE_NULL;
 }
 
-static uint32_t Button_OnDoubleTap(PoketchButton *button, bool touched, bool tapped)
-{
+static uint32_t Button_OnDoubleTap(PoketchButton *button, bool touched, bool tapped) {
     if (button->screenTouched) {
         PoketchButton_IncrementTimer(button);
     } else {
@@ -246,8 +240,7 @@ static uint32_t Button_OnDoubleTap(PoketchButton *button, bool touched, bool tap
     return BUTTON_MANAGER_STATE_NULL;
 }
 
-static uint32_t Button_OnReset(PoketchButton *button, bool touched, bool tapped)
-{
+static uint32_t Button_OnReset(PoketchButton *button, bool touched, bool tapped) {
     if (button->screenTouched == FALSE) {
         PoketchButton_ChangeState(button, BUTTON_STATE_IDLE);
     }
