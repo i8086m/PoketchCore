@@ -4,34 +4,34 @@
 #include <nitro/g2d/g2d_Load.h>
 
 
-#define NNS_G2D_BINBLK_SIG_CHARACTERDATA          (u32)'CHAR'
-#define NNS_G2D_BINBLK_SIG_CHAR_POSITION          (u32)'CPOS'
-#define NNS_G2D_BINBLK_SIG_PALETTEDATA            (u32)'PLTT'
-#define NNS_G2D_BINBLK_SIG_PALETTECOMPINFO        (u32)'PCMP'
-#define NNS_G2D_BINBLK_SIG_SCRDATA                (u32)'SCRN'
+#define NNS_G2D_BINBLK_SIG_CHARACTERDATA          (uint32_t)'CHAR'
+#define NNS_G2D_BINBLK_SIG_CHAR_POSITION          (uint32_t)'CPOS'
+#define NNS_G2D_BINBLK_SIG_PALETTEDATA            (uint32_t)'PLTT'
+#define NNS_G2D_BINBLK_SIG_PALETTECOMPINFO        (uint32_t)'PCMP'
+#define NNS_G2D_BINBLK_SIG_SCRDATA                (uint32_t)'SCRN'
 
-#define NNS_G2D_BINFILE_SIG_CHARACTERDATA         (u32)'NCGR'
-#define NNS_G2D_BINFILE_SIG_CELL                  (u32)'NCER'
-#define NNS_G2D_BINFILE_SIG_CELLANIM              (u32)'NANR'
-#define NNS_G2D_BINFILE_SIG_MULTICELLANIM         (u32)'NMAR'
-#define NNS_G2D_BINFILE_SIG_PALETTEDATA           (u32)'NCLR'
-#define NNS_G2D_BINFILE_SIG_PALETTEDATA_OLD       (u32)'NCPR'
-#define NNS_G2D_BINFILE_SIG_SCRDATA               (u32)'NSCR'
+#define NNS_G2D_BINFILE_SIG_CHARACTERDATA         (uint32_t)'NCGR'
+#define NNS_G2D_BINFILE_SIG_CELL                  (uint32_t)'NCER'
+#define NNS_G2D_BINFILE_SIG_CELLANIM              (uint32_t)'NANR'
+#define NNS_G2D_BINFILE_SIG_MULTICELLANIM         (uint32_t)'NMAR'
+#define NNS_G2D_BINFILE_SIG_PALETTEDATA           (uint32_t)'NCLR'
+#define NNS_G2D_BINFILE_SIG_PALETTEDATA_OLD       (uint32_t)'NCPR'
+#define NNS_G2D_BINFILE_SIG_SCRDATA               (uint32_t)'NSCR'
 
-#define NNS_G2D_BLKSIG_ANIMBANK                   (u32)'ABNK'
-#define NNS_G2D_BLKSIG_CELLBANK                   (u32)'CEBK'
+#define NNS_G2D_BLKSIG_ANIMBANK                   (uint32_t)'ABNK'
+#define NNS_G2D_BLKSIG_CELLBANK                   (uint32_t)'CEBK'
 
 
 #define NNS_G2D_UNPACK_OFFSET_PTR(ptr, baseOffs) (ptr) = (void *)((uintptr_t)(ptr) + (uintptr_t)(baseOffs))
 
 
 typedef struct NNSG2dBinaryFileHeader {
-    u32 signature;
-    u16 byteOrder;
-    u16 version;
-    u32 fileSize;
-    u16 headerSize;
-    u16 dataBlocks;
+    uint32_t signature;
+    uint16_t byteOrder;
+    uint16_t version;
+    uint32_t fileSize;
+    uint16_t headerSize;
+    uint16_t dataBlocks;
 } NNSG2dBinaryFileHeader;
 
 typedef struct NNSG2dCharacterDataBlock {
@@ -52,7 +52,7 @@ static BOOL CheckAnimSequenceValidity_(const NNSG2dAnimSequenceData *pSeq) {
     return bHasEffectiveFrame;
 }
 
-static NNSG2dCharacterFmt NNSi_G2dGetCharacterFmtType(const u32 characterFmt) {
+static NNSG2dCharacterFmt NNSi_G2dGetCharacterFmtType(const uint32_t characterFmt) {
     return characterFmt & 0xFF;
 }
 
@@ -78,10 +78,10 @@ static void NNS_G2dUnpackNAN(NNSG2dAnimBankData *pData) {
     NNSG2dAnimFrameData *pFrameBase = pData->pFrameArrayHead;
     void *pContentsBase = pData->pAnimContents;
 
-    for (u16 i = 0; i < pData->numSequences; i++) {
+    for (uint16_t i = 0; i < pData->numSequences; i++) {
         pSeq[i].pAnmFrameArray = NNS_G2D_UNPACK_OFFSET_PTR(pSeq[i].pAnmFrameArray, pFrameBase);
 
-        for (u16 j = 0; j < pSeq[i].numFrames; j++) {
+        for (uint16_t j = 0; j < pSeq[i].numFrames; j++) {
             pSeq[i].pAnmFrameArray[j].pContent = NNS_G2D_UNPACK_OFFSET_PTR(pSeq[i].pAnmFrameArray[j].pContent, pContentsBase);
         }
 
@@ -93,8 +93,8 @@ static void NNS_G2dUnpackNAN(NNSG2dAnimBankData *pData) {
     /*if (pData->pExtendedData != NULL) {
         pData->pExtendedData = NNS_G2D_UNPACK_OFFSET_PTR(pData->pExtendedData, pData);
         {
-            u32 i = 0;
-            u32 j = 0;
+            uint32_t i = 0;
+            uint32_t j = 0;
 
             NNSG2dUserExDataBlock *pExBlk = (NNSG2dUserExDataBlock *) pData->pExtendedData;
             NNSG2dUserExAnimAttrBank *pAnmExAttrBank = (NNSG2dUserExAnimAttrBank *) (pExBlk + 1);
@@ -114,12 +114,12 @@ static void NNS_G2dUnpackNAN(NNSG2dAnimBankData *pData) {
     }*/
 }
 
-static u16 NNS_G2dMakeVersionData(const u8 majorVer, const u8 minorVer) {
-    return (u16) ((u16) majorVer << 8 | ((u16) minorVer & 0x00FF));
+static uint16_t NNS_G2dMakeVersionData(const uint8_t majorVer, const uint8_t minorVer) {
+    return (uint16_t) ((uint16_t) majorVer << 8 | ((uint16_t) minorVer & 0x00FF));
 }
 
 
-static u16 NNS_G2dGetNumAnimSequence(const NNSG2dAnimBankData *pAnimBank) {
+static uint16_t NNS_G2dGetNumAnimSequence(const NNSG2dAnimBankData *pAnimBank) {
     RUNTIME_NULL_ASSERT(pAnimBank);
     return pAnimBank->numSequences;
 }
@@ -129,7 +129,7 @@ static BOOL NNSi_G2dCellBankHasBR(const NNSG2dCellDataBank *pCellBank) {
     return pCellBank->cellBankAttr & 0x1;
 }
 
-static BOOL NNSi_G2dIsBinFileSignatureValid(const NNSG2dBinaryFileHeader *pBinFile, const u32 binFileSig) {
+static BOOL NNSi_G2dIsBinFileSignatureValid(const NNSG2dBinaryFileHeader *pBinFile, const uint32_t binFileSig) {
     if (pBinFile != NULL) {
         if ((pBinFile->signature == binFileSig)) {
             return TRUE;
@@ -149,7 +149,7 @@ static void *GetPtrOamArrayHead_(const NNSG2dCellDataBank *pCellBank) {
 
 /*
 static void NNSi_G2dUnpackUserExCellAttrBank(NNSG2dUserExCellAttrBank *pCellAttrBank) {
-    u16 i;
+    uint16_t i;
 
     pCellAttrBank->pCellAttrArray = NNS_G2D_UNPACK_OFFSET_PTR(pCellAttrBank->pCellAttrArray, pCellAttrBank);
     for (i = 0; i < pCellAttrBank->numCells; i++) {
@@ -158,7 +158,7 @@ static void NNSi_G2dUnpackUserExCellAttrBank(NNSG2dUserExCellAttrBank *pCellAttr
 }
 */
 
-static const NNSG2dCellData *NNS_G2dGetCellDataByIdx(const NNSG2dCellDataBank *pCellData, const u16 idx) {
+static const NNSG2dCellData *NNS_G2dGetCellDataByIdx(const NNSG2dCellDataBank *pCellData, const uint16_t idx) {
     RUNTIME_NULL_ASSERT(pCellData);
 
     if (idx >= pCellData->numCells) {
@@ -191,7 +191,7 @@ static void NNS_G2dUnpackNCE(NNSG2dCellDataBank *pCellData) {
     void *pHeadOfOAMData = GetPtrOamArrayHead_(pCellData);
 
     NNSG2dCellData *pCell = nullptr;
-    for (u16 i = 0; i < pCellData->numCells; i++) {
+    for (uint16_t i = 0; i < pCellData->numCells; i++) {
         pCell = (NNSG2dCellData *) (NNS_G2dGetCellDataByIdx(pCellData, i));
         pCell->pOamAttrArray = NNS_G2D_UNPACK_OFFSET_PTR(pCell->pOamAttrArray, pHeadOfOAMData);
     }
@@ -211,7 +211,7 @@ static void NNS_G2dUnpackNCE(NNSG2dCellDataBank *pCellData) {
     }*/
 }
 
-static BOOL NNSi_G2dIsBinFileVersionValid(const NNSG2dBinaryFileHeader *pBinFile, const u16 version) {
+static BOOL NNSi_G2dIsBinFileVersionValid(const NNSG2dBinaryFileHeader *pBinFile, const uint16_t version) {
     if (pBinFile != NULL) {
         if (pBinFile->version >= version) {
             return TRUE;
@@ -220,18 +220,18 @@ static BOOL NNSi_G2dIsBinFileVersionValid(const NNSG2dBinaryFileHeader *pBinFile
     return FALSE;
 }
 
-static NNSG2dBinaryBlockHeader *NNS_G2dFindBinaryBlock(NNSG2dBinaryFileHeader *pBinFileHeader, const u32 signature) {
+static NNSG2dBinaryBlockHeader *NNS_G2dFindBinaryBlock(NNSG2dBinaryFileHeader *pBinFileHeader, const uint32_t signature) {
     RUNTIME_NULL_ASSERT(pBinFileHeader);
 
-    NNSG2dBinaryBlockHeader *pCursor = (NNSG2dBinaryBlockHeader *) ((u8 *) pBinFileHeader + pBinFileHeader->headerSize);
-    u16 count = 0;
+    NNSG2dBinaryBlockHeader *pCursor = (NNSG2dBinaryBlockHeader *) ((uint8_t *) pBinFileHeader + pBinFileHeader->headerSize);
+    uint16_t count = 0;
     while (count < pBinFileHeader->dataBlocks) {
         RUNTIME_NULL_ASSERT(pCursor);
 
         if (pCursor->kind == signature) {
             return pCursor;
         }
-        pCursor = (NNSG2dBinaryBlockHeader *) ((u8 *) pCursor + pCursor->size);
+        pCursor = (NNSG2dBinaryBlockHeader *) ((uint8_t *) pCursor + pCursor->size);
         count++;
     }
 
@@ -270,7 +270,7 @@ static void NNS_G2dUnpackNCG(NNSG2dCharacterData *pCharData) {
     }
 }
 
-static BOOL NNS_G2dIsBinFileValid(const NNSG2dBinaryFileHeader *pBinFile, const u32 binFileSig, const u16 version) {
+static BOOL NNS_G2dIsBinFileValid(const NNSG2dBinaryFileHeader *pBinFile, const uint32_t binFileSig, const uint16_t version) {
     if (pBinFile != NULL) {
         return NNSi_G2dIsBinFileSignatureValid(pBinFile, binFileSig) && NNSi_G2dIsBinFileVersionValid(pBinFile, version);
     }
@@ -286,7 +286,7 @@ static void NNS_G2dUnpackNCL(NNSG2dPaletteData *pPlttData) {
 }
 
 
-const NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(const NNSG2dAnimBankData *pAnimBank, const u16 idx) {
+const NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(const NNSG2dAnimBankData *pAnimBank, const uint16_t idx) {
     RUNTIME_NULL_ASSERT(pAnimBank);
 
     if (NNS_G2dGetNumAnimSequence(pAnimBank) > idx) {

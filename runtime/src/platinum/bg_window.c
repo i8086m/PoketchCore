@@ -12,28 +12,28 @@
 #include "nitro/memory.h"
 #include "nitro/uncompress.h"
 
-static u8 ConvertToGxBgScreenSize(u8 bgScreenSize, u8 bgType);
+static uint8_t ConvertToGxBgScreenSize(uint8_t bgScreenSize, uint8_t bgType);
 
-static void GetBgScreenTileDimensions(u8 bgScreenSize, u8 *outXTiles, u8 *outYTiles);
+static void GetBgScreenTileDimensions(uint8_t bgScreenSize, uint8_t *outXTiles, uint8_t *outYTiles);
 
 static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int val);
 
-static void CopyOrDecompressData(const void *src, void *dest, u32 size);
+static void CopyOrDecompressData(const void *src, void *dest, uint32_t size);
 
-static void LoadBgVRAMScr(u8 bgLayer, void *src, u32 offset, u32 size);
+static void LoadBgVRAMScr(uint8_t bgLayer, void *src, uint32_t offset, uint32_t size);
 
-static void LoadBgVRAMChar(u8 bgLayer, void *src, u32 offset, u32 size);
+static void LoadBgVRAMChar(uint8_t bgLayer, void *src, uint32_t offset, uint32_t size);
 
-static u16 CalcTilemapIndexFromCoords(u8 x, u8 y, u8 bgScreenSize);
+static uint16_t CalcTilemapIndexFromCoords(uint8_t x, uint8_t y, uint8_t bgScreenSize);
 
-static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u16 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
-                                    u8 mode);
+static void CopyToBgTilemapRectText(Background *bg, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, uint16_t *src, uint8_t srcX, uint8_t srcY, uint8_t srcWidth, uint8_t srcHeight,
+                                    uint8_t mode);
 
-static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette);
+static void FillBgTilemapRectText(Background *bg, uint16_t fillVal, uint8_t x, uint8_t y, uint8_t width, uint8_t height, uint8_t palette);
 
-static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette);
+static void Copy4bppTo8bpp(const uint8_t *src, uint32_t size, uint8_t *dest, uint8_t palette);
 
-static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette);
+static void *Convert4bppTo8bpp(const uint8_t *src, uint32_t size, uint8_t palette);
 
 static void CopyWindowToVramText(Window *window);
 
@@ -51,8 +51,8 @@ BgConfig *BgConfig_New() {
 }
 
 
-void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTemplate, u8 bgType) {
-    u8 screenSize = ConvertToGxBgScreenSize(bgTemplate->screenSize, bgType);
+void Bg_InitFromTemplate(BgConfig *bgConfig, uint8_t bgLayer, const BgTemplate *bgTemplate, uint8_t bgType) {
+    uint8_t screenSize = ConvertToGxBgScreenSize(bgTemplate->screenSize, bgType);
 
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
@@ -116,7 +116,7 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
     Bg_SetOffset(bgConfig, bgLayer, 3, bgTemplate->y);
 }
 
-static u8 ConvertToGxBgScreenSize(u8 bgScreenSize, u8 bgType) {
+static uint8_t ConvertToGxBgScreenSize(uint8_t bgScreenSize, uint8_t bgType) {
     if (bgScreenSize == BG_SCREEN_SIZE_256x256) {
         return GX_BG_SCRSIZE_TEXT_256x256;
     }
@@ -136,7 +136,7 @@ static u8 ConvertToGxBgScreenSize(u8 bgScreenSize, u8 bgType) {
     return BG_SCREEN_SIZE_128x128;
 }
 
-static void GetBgScreenTileDimensions(u8 bgScreenSize, u8 *outXTiles, u8 *outYTiles) {
+static void GetBgScreenTileDimensions(uint8_t bgScreenSize, uint8_t *outXTiles, uint8_t *outYTiles) {
     switch (bgScreenSize) {
         case BG_SCREEN_SIZE_128x128:
             *outXTiles = 16;
@@ -170,7 +170,7 @@ static void GetBgScreenTileDimensions(u8 bgScreenSize, u8 *outXTiles, u8 *outYTi
     }
 }
 
-void Bg_FreeTilemapBuffer(BgConfig *bgConfig, u8 bgLayer) {
+void Bg_FreeTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer) {
     if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
         return;
     }
@@ -179,7 +179,7 @@ void Bg_FreeTilemapBuffer(BgConfig *bgConfig, u8 bgLayer) {
     bgConfig->bgs[bgLayer].tilemapBuffer = NULL;
 }
 
-void Bg_SetOffset(BgConfig *bgConfig, u8 bgLayer, u8 bgOffsetUpdateOp, int val) {
+void Bg_SetOffset(BgConfig *bgConfig, uint8_t bgLayer, uint8_t bgOffsetUpdateOp, int val) {
     UpdateBgOffsetWithVal(&bgConfig->bgs[bgLayer], bgOffsetUpdateOp, val);
 
     int hOffset = bgConfig->bgs[bgLayer].xOffset;
@@ -232,7 +232,7 @@ static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int 
     }
 }
 
-static void CopyOrDecompressData(const void *src, void *dest, u32 size) {
+static void CopyOrDecompressData(const void *src, void *dest, uint32_t size) {
     if (size == 0) {
         MI_UncompressLZ8(src, dest);
         return;
@@ -241,12 +241,12 @@ static void CopyOrDecompressData(const void *src, void *dest, u32 size) {
     MI_CpuCopy16(src, dest, size);
 }
 
-void Bg_CopyTilemapBufferToVRAM(BgConfig *bgConfig, u8 bgLayer) {
+void Bg_CopyTilemapBufferToVRAM(BgConfig *bgConfig, uint8_t bgLayer) {
     Bg_CopyTilemapBufferRangeToVRAM(bgConfig, bgLayer, bgConfig->bgs[bgLayer].tilemapBuffer, bgConfig->bgs[bgLayer].bufferSize,
                                     bgConfig->bgs[bgLayer].baseTile);
 }
 
-void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 offset) {
+void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size, uint32_t offset) {
     if (size == 0) {
         void *buf = bgConfig->bgs[bgLayer].tilemapBuffer;
         if (buf != NULL) {
@@ -256,7 +256,7 @@ void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, 
             return;
         }
 
-        u32 decompressedSize = MI_GetUncompressedSize(src);
+        uint32_t decompressedSize = MI_GetUncompressedSize(src);
         void *tmp = Heap_Alloc(decompressedSize);
 
         CopyOrDecompressData(src, tmp, size);
@@ -269,7 +269,7 @@ void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, 
     LoadBgVRAMScr(bgLayer, src, offset * 2, size);
 }
 
-static void LoadBgVRAMScr(u8 bgLayer, void *src, u32 offset, u32 size) {
+static void LoadBgVRAMScr(uint8_t bgLayer, void *src, uint32_t offset, uint32_t size) {
     DC_FlushRange(src, size);
 
     switch (bgLayer) {
@@ -291,11 +291,11 @@ static void LoadBgVRAMScr(u8 bgLayer, void *src, u32 offset, u32 size) {
     }
 }
 
-void Bg_LoadTilemapBuffer(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size) {
+void Bg_LoadTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size) {
     CopyOrDecompressData(src, bgConfig->bgs[bgLayer].tilemapBuffer, size);
 }
 
-void Bg_LoadTiles(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 tileStart) {
+void Bg_LoadTiles(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size, uint32_t tileStart) {
     if (bgConfig->bgs[bgLayer].colorMode == GX_BG_COLORMODE_16) {
         Bg_LoadTilesToVRAM(bgConfig, bgLayer, src, size, tileStart * TILE_SIZE_4BPP);
     } else {
@@ -303,9 +303,9 @@ void Bg_LoadTiles(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 tileS
     }
 }
 
-void Bg_LoadTilesToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 offset) {
+void Bg_LoadTilesToVRAM(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size, uint32_t offset) {
     if (size == 0) {
-        u32 decompressedSize = MI_GetUncompressedSize(src);
+        uint32_t decompressedSize = MI_GetUncompressedSize(src);
         void *tmp = Heap_Alloc(decompressedSize);
 
         CopyOrDecompressData(src, tmp, size);
@@ -318,7 +318,7 @@ void Bg_LoadTilesToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32
     LoadBgVRAMChar(bgLayer, src, offset, size);
 }
 
-static void LoadBgVRAMChar(u8 bgLayer, void *src, u32 offset, u32 size) {
+static void LoadBgVRAMChar(uint8_t bgLayer, void *src, uint32_t offset, uint32_t size) {
     DC_FlushRange(src, size);
 
     switch (bgLayer) {
@@ -340,9 +340,9 @@ static void LoadBgVRAMChar(u8 bgLayer, void *src, u32 offset, u32 size) {
     }
 }
 
-void Bg_FillTilesRange(BgConfig *bgConfig, u32 bgLayer, u32 fillVal, u32 numTiles, u32 offset) {
-    u32 size = numTiles * bgConfig->bgs[bgLayer].tileSize;
-    u32 *buf = Heap_Alloc(size);
+void Bg_FillTilesRange(BgConfig *bgConfig, uint32_t bgLayer, uint32_t fillVal, uint32_t numTiles, uint32_t offset) {
+    uint32_t size = numTiles * bgConfig->bgs[bgLayer].tileSize;
+    uint32_t *buf = Heap_Alloc(size);
 
     if (bgConfig->bgs[bgLayer].tileSize == TILE_SIZE_4BPP) {
         fillVal = (fillVal << 12) | (fillVal << 8) | (fillVal << 4) | fillVal;
@@ -356,8 +356,8 @@ void Bg_FillTilesRange(BgConfig *bgConfig, u32 bgLayer, u32 fillVal, u32 numTile
     Heap_Free(buf);
 }
 
-static u16 CalcTilemapIndexFromCoords(u8 x, u8 y, u8 bgScreenSize) {
-    u16 ret;
+static uint16_t CalcTilemapIndexFromCoords(uint8_t x, uint8_t y, uint8_t bgScreenSize) {
+    uint16_t ret;
 
     switch (bgScreenSize) {
         case BG_SCREEN_SIZE_128x128:
@@ -386,11 +386,11 @@ static u16 CalcTilemapIndexFromCoords(u8 x, u8 y, u8 bgScreenSize) {
     return ret;
 }
 
-static u16 CalcTilemapIndexFromCoordsWidthHeight(u8 x, u8 y, u8 width, u8 height) {
-    u8 coordType = 0;
-    u16 tilemapIndex = 0;
-    s16 adjustedWidth = width - 32;
-    s16 adjustedHeight = height - 32;
+static uint16_t CalcTilemapIndexFromCoordsWidthHeight(uint8_t x, uint8_t y, uint8_t width, uint8_t height) {
+    uint8_t coordType = 0;
+    uint16_t tilemapIndex = 0;
+    int16_t adjustedWidth = width - 32;
+    int16_t adjustedHeight = height - 32;
 
     if (x / 32) {
         coordType += 1;
@@ -438,27 +438,27 @@ static u16 CalcTilemapIndexFromCoordsWidthHeight(u8 x, u8 y, u8 width, u8 height
     return tilemapIndex;
 }
 
-void Bg_LoadToTilemapRect(BgConfig *bgConfig, u8 bgLayer, const void *src, u8 destX, u8 destY, u8 destWidth, u8 destHeight) {
+void Bg_LoadToTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, const void *src, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight) {
     Bg_CopyToTilemapRect(bgConfig, bgLayer, destX, destY, destWidth, destHeight, src, 0, 0, destWidth, destHeight);
 }
 
-void Bg_CopyToTilemapRect(BgConfig *bgConfig, u8 bgLayer, u8 destX, u8 destY, u8 destWidth, u8 destHeight, const void *src, u8 srcX, u8 srcY, u8 srcWidth,
-                          u8 srcHeight) {
-    CopyToBgTilemapRectText(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (u16 *) src, srcX, srcY, srcWidth, srcHeight,
+void Bg_CopyToTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, const void *src, uint8_t srcX, uint8_t srcY, uint8_t srcWidth,
+                          uint8_t srcHeight) {
+    CopyToBgTilemapRectText(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (uint16_t *) src, srcX, srcY, srcWidth, srcHeight,
                                 TILEMAP_COPY_SRC_FLAT);
 }
 
-static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destWidth, u8 destHeight, u16 *src, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight,
-                                    u8 mode) {
-    u16 *dest = bg->tilemapBuffer;
+static void CopyToBgTilemapRectText(Background *bg, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, uint16_t *src, uint8_t srcX, uint8_t srcY, uint8_t srcWidth, uint8_t srcHeight,
+                                    uint8_t mode) {
+    uint16_t *dest = bg->tilemapBuffer;
     if (dest == NULL) {
         return;
     }
 
-    u8 widthTiles, heightTiles;
+    uint8_t widthTiles, heightTiles;
     GetBgScreenTileDimensions(bg->screenSize, &widthTiles, &heightTiles);
 
-    u8 i, j;
+    uint8_t i, j;
     if (mode == TILEMAP_COPY_SRC_FLAT) {
         for (i = 0; i < destHeight; i++) {
             if (destY + i >= heightTiles || srcY + i >= srcHeight) {
@@ -491,30 +491,30 @@ static void CopyToBgTilemapRectText(Background *bg, u8 destX, u8 destY, u8 destW
     }
 }
 
-void Bg_FillTilemapRect(BgConfig *bgConfig, u8 bgLayer, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette) {
+void Bg_FillTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal, uint8_t x, uint8_t y, uint8_t width, uint8_t height, uint8_t palette) {
     FillBgTilemapRectText(&bgConfig->bgs[bgLayer], fillVal, x, y, width, height, palette);
 }
 
-static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette) {
-    u16 *dest = bg->tilemapBuffer;
+static void FillBgTilemapRectText(Background *bg, uint16_t fillVal, uint8_t x, uint8_t y, uint8_t width, uint8_t height, uint8_t palette) {
+    uint16_t *dest = bg->tilemapBuffer;
     if (dest == NULL) {
         return;
     }
 
-    u8 widthTiles, heightTiles;
+    uint8_t widthTiles, heightTiles;
     GetBgScreenTileDimensions(bg->screenSize, &widthTiles, &heightTiles);
 
-    for (u8 i = y; i < y + height; i++) {
+    for (uint8_t i = y; i < y + height; i++) {
         if (i >= heightTiles) {
             break;
         }
 
-        for (u8 j = x; j < x + width; j++) {
+        for (uint8_t j = x; j < x + width; j++) {
             if (j >= widthTiles) {
                 break;
             }
 
-            u16 idx = CalcTilemapIndexFromCoords(j, i, bg->screenSize);
+            uint16_t idx = CalcTilemapIndexFromCoords(j, i, bg->screenSize);
             if (palette == TILEMAP_FILL_VAL_INCLUDES_PALETTE) {
                 dest[idx] = fillVal;
             } else if (palette == TILEMAP_FILL_VAL_KEEP_PALETTE) {
@@ -526,7 +526,7 @@ static void FillBgTilemapRectText(Background *bg, u16 fillVal, u8 x, u8 y, u8 wi
     }
 }
 
-void Bg_FillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal) {
+void Bg_FillTilemap(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal) {
     if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
         return;
     }
@@ -535,10 +535,10 @@ void Bg_FillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal) {
     Bg_CopyTilemapBufferToVRAM(bgConfig, bgLayer);
 }
 
-static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette) {
+static void Copy4bppTo8bpp(const uint8_t *src, uint32_t size, uint8_t *dest, uint8_t palette) {
     palette <<= 4;
 
-    for (u32 i = 0; i < size; i++) {
+    for (uint32_t i = 0; i < size; i++) {
         dest[i * 2] = src[i] & 0xf;
         if (dest[i * 2] != 0) {
             dest[i * 2] += palette;
@@ -551,22 +551,22 @@ static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette) {
     }
 }
 
-static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette) {
+static void *Convert4bppTo8bpp(const uint8_t *src, uint32_t size, uint8_t palette) {
     void *dest = Heap_Alloc(size * 2);
     Copy4bppTo8bpp(src, size, dest, palette);
 
     return dest;
 }
 
-void *Bg_GetTilemapBuffer(BgConfig *bgConfig, u8 bgLayer) {
+void *Bg_GetTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer) {
     return bgConfig->bgs[bgLayer].tilemapBuffer;
 }
 
-#define CalcPixelAddressFromBlit4bpp(ptr, x, y, width) ((u8 *)((ptr) + (((x) >> 1) & 3) + (((x) << 2) & 0x3FE0) + ((((y) << 2) & 0x3FE0) * (width)) + (((u32)(((y) << 2) & 0x1C)))))
-#define CalcPixelAddressFromBlit8bpp(ptr, x, y, width) ((u8 *)((ptr) + ((x) & 7) + (((x) << 3) & 0x7FC0) + ((((y) << 3) & 0x7FC0) * (width)) + (((u32)(((y) << 3) & 0x38)))))
+#define CalcPixelAddressFromBlit4bpp(ptr, x, y, width) ((uint8_t *)((ptr) + (((x) >> 1) & 3) + (((x) << 2) & 0x3FE0) + ((((y) << 2) & 0x3FE0) * (width)) + (((uint32_t)(((y) << 2) & 0x1C)))))
+#define CalcPixelAddressFromBlit8bpp(ptr, x, y, width) ((uint8_t *)((ptr) + ((x) & 7) + (((x) << 3) & 0x7FC0) + ((((y) << 3) & 0x7FC0) * (width)) + (((uint32_t)(((y) << 3) & 0x38)))))
 #define ConvertPixelsToTiles(x)                        (((x) + ((x) & 7)) >> 3)
 
-void Bitmap_FillRect4bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 height, u8 fillVal) {
+void Bitmap_FillRect4bpp(const Bitmap *bitmap, uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint8_t fillVal) {
     int xEnd = x + width;
     if (xEnd > bitmap->width) {
         xEnd = bitmap->width;
@@ -581,7 +581,7 @@ void Bitmap_FillRect4bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 heig
 
     for (int i = y; i < yEnd; i++) {
         for (int j = x; j < xEnd; j++) {
-            u8 *pixels = CalcPixelAddressFromBlit4bpp(bitmap->pixels, j, i, blitWidth);
+            uint8_t *pixels = CalcPixelAddressFromBlit4bpp(bitmap->pixels, j, i, blitWidth);
 
             if (j & 1) {
                 *pixels &= 0xF;
@@ -594,7 +594,7 @@ void Bitmap_FillRect4bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 heig
     }
 }
 
-void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 height, u8 fillVal) {
+void Bitmap_FillRect8bpp(const Bitmap *bitmap, uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint8_t fillVal) {
     int xEnd = x + width;
     if (xEnd > bitmap->width) {
         xEnd = bitmap->width;
@@ -609,16 +609,16 @@ void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 heig
 
     for (int i = y; i < yEnd; i++) {
         for (int j = x; j < xEnd; j++) {
-            u8 *pixels = CalcPixelAddressFromBlit8bpp(bitmap->pixels, j, i, blitWidth);
+            uint8_t *pixels = CalcPixelAddressFromBlit8bpp(bitmap->pixels, j, i, blitWidth);
             *pixels = fillVal;
         }
     }
 }
 
-Window *Window_New(u8 numWindows) {
+Window *Window_New(uint8_t numWindows) {
     Window *windows = Heap_Alloc(sizeof(Window) * numWindows);
 
-    for (u16 i = 0; i < numWindows; i++) {
+    for (uint16_t i = 0; i < numWindows; i++) {
         Window_Init(&windows[i]);
     }
 
@@ -638,12 +638,12 @@ void Window_Init(Window *window) {
     window->colorMode = BG_COLOR_MODE_4BPP;
 }
 
-void Window_Add(BgConfig *bgConfig, Window *window, u8 bgLayer, u8 tilemapLeft, u8 tilemapTop, u8 width, u8 height, u8 palette, u16 baseTile) {
+void Window_Add(BgConfig *bgConfig, Window *window, uint8_t bgLayer, uint8_t tilemapLeft, uint8_t tilemapTop, uint8_t width, uint8_t height, uint8_t palette, uint16_t baseTile) {
     if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
         return;
     }
 
-    u32 size = width * height * bgConfig->bgs[bgLayer].tileSize;
+    uint32_t size = width * height * bgConfig->bgs[bgLayer].tileSize;
     void *pixels = Heap_Alloc(size);
 
     if (pixels == NULL) {
@@ -684,7 +684,7 @@ void Window_Remove(Window *window) {
 typedef void (*WindowFunc)(Window *);
 
 
-static const u8 sScreenSizeToTilemapWidth[] = {
+static const uint8_t sScreenSizeToTilemapWidth[] = {
     [BG_SCREEN_SIZE_128x128] = 0x10, [BG_SCREEN_SIZE_256x256] = 0x20, [BG_SCREEN_SIZE_256x512] = 0x20, [BG_SCREEN_SIZE_512x256] = 0x20,
     [BG_SCREEN_SIZE_512x512] = 0x20, [BG_SCREEN_SIZE_1024x1024] = 0x20,
 };
@@ -701,20 +701,20 @@ void Window_PutToTilemap(Window *window) {
 }
 
 static void PutWindowToTilemapText(Window *window) {
-    u16 *tilemap = window->bgConfig->bgs[window->bgLayer].tilemapBuffer;
+    uint16_t *tilemap = window->bgConfig->bgs[window->bgLayer].tilemapBuffer;
 
     if (tilemap == NULL) {
         return;
     }
 
-    u32 tile = window->baseTile;
-    u32 tilemapRight = window->tilemapLeft + window->width;
-    u32 tilemapBottom = window->tilemapTop + window->height;
+    uint32_t tile = window->baseTile;
+    uint32_t tilemapRight = window->tilemapLeft + window->width;
+    uint32_t tilemapBottom = window->tilemapTop + window->height;
 
-    for (u32 y = window->tilemapTop; y < tilemapBottom; y++) {
-        for (u32 x = window->tilemapLeft; x < tilemapRight; x++) {
-            u32 tilemapWidth = 32;
-            u32 idx = ((y & 0x20) * 32) + ((x & 0x20) * 32) + ((y & 0x1F) * tilemapWidth) + (x & 0x1F);
+    for (uint32_t y = window->tilemapTop; y < tilemapBottom; y++) {
+        for (uint32_t x = window->tilemapLeft; x < tilemapRight; x++) {
+            uint32_t tilemapWidth = 32;
+            uint32_t idx = ((y & 0x20) * 32) + ((x & 0x20) * 32) + ((y & 0x1F) * tilemapWidth) + (x & 0x1F);
             tilemap[idx] = tile | (window->palette << 12);
             tile++;
         }
@@ -729,22 +729,22 @@ static void CopyWindowToVramText(Window *window) {
 }
 
 void Window_LoadTiles(Window *window) {
-    u32 size = window->width * window->height * window->bgConfig->bgs[window->bgLayer].tileSize;
+    uint32_t size = window->width * window->height * window->bgConfig->bgs[window->bgLayer].tileSize;
     Bg_LoadTiles(window->bgConfig, window->bgLayer, window->pixels, size, window->baseTile);
 }
 
-void Window_FillTilemap(Window *window, u8 val) {
+void Window_FillTilemap(Window *window, uint8_t val) {
     if (window->bgConfig->bgs[window->bgLayer].tileSize == TILE_SIZE_4BPP) {
         val = (val << 4) | val;
     }
 
-    u32 fill = (val << 24) | (val << 16) | (val << 8) | val;
-    u32 size = window->bgConfig->bgs[window->bgLayer].tileSize * window->width * window->height;
+    uint32_t fill = (val << 24) | (val << 16) | (val << 8) | val;
+    uint32_t size = window->bgConfig->bgs[window->bgLayer].tileSize * window->width * window->height;
 
     MI_CpuFill32(window->pixels, fill, size);
 }
 
-void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width, u16 height) {
+void Window_FillRectWithColor(Window *window, uint8_t color, uint16_t x, uint16_t y, uint16_t width, uint16_t height) {
     Bitmap bmp;
 
     bmp.pixels = window->pixels;
@@ -761,12 +761,12 @@ void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width,
 #define CopyGlyph4bpp(glyphPixels, srcX, srcY, srcWidth, srcHeight, windowPixels, destX, destY, destWidth, table) \
     {                                                                                                             \
         int srcJ, destJ, srcI, destI, bits;                                                                       \
-        u8 toOrr;                                                                                                 \
-        u8 tableFlag;                                                                                             \
-        u8 tableBit;                                                                                              \
-        u8 *dest;                                                                                                 \
-        const u8 *src;                                                                                            \
-        u32 pixelData;                                                                                            \
+        uint8_t toOrr;                                                                                                 \
+        uint8_t tableFlag;                                                                                             \
+        uint8_t tableBit;                                                                                              \
+        uint8_t *dest;                                                                                                 \
+        const uint8_t *src;                                                                                            \
+        uint32_t pixelData;                                                                                            \
                                                                                                                   \
         src = glyphPixels + (srcY / 8 * 64) + (srcX / 8 * 32);                                                    \
         if (srcY == 0) {                                                                                          \
@@ -782,7 +782,7 @@ void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width,
             tableBit = table >> 8;                                                                                \
         }                                                                                                         \
         for (srcI = 0; srcI < srcHeight; srcI++) {                                                                \
-            pixelData = *(u32 *)src;                                                                              \
+            pixelData = *(uint32_t *)src;                                                                              \
             tableFlag = (tableBit >> srcI) & 1;                                                                   \
             for (srcJ = 0, destJ = destX + srcX; srcJ < srcWidth; srcJ++, destJ++) {                              \
                 dest = CalcPixelAddressFromBlit4bpp(windowPixels, destJ, destI, destWidth);                       \
@@ -809,12 +809,12 @@ void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width,
 #define CopyGlyph8bpp(glyphPixels, srcX, srcY, srcWidth, srcHeight, windowPixels, destX, destY, destWidth, table) \
     {                                                                                                             \
         int srcJ, destJ, srcI, destI;                                                                             \
-        u8 toOrr;                                                                                                 \
-        u8 tableFlag;                                                                                             \
-        u8 tableBit;                                                                                              \
-        u8 *dest;                                                                                                 \
-        const u8 *src;                                                                                            \
-        u8 *pixelData;                                                                                            \
+        uint8_t toOrr;                                                                                                 \
+        uint8_t tableFlag;                                                                                             \
+        uint8_t tableBit;                                                                                              \
+        uint8_t *dest;                                                                                                 \
+        const uint8_t *src;                                                                                            \
+        uint8_t *pixelData;                                                                                            \
                                                                                                                   \
         src = glyphPixels + (srcY / 8 * 128) + (srcX / 8 * 64);                                                   \
         if (srcY == 0) {                                                                                          \
@@ -830,7 +830,7 @@ void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width,
             tableBit = table >> 8;                                                                                \
         }                                                                                                         \
         for (srcI = 0; srcI < srcHeight; srcI++) {                                                                \
-            pixelData = (u8 *)src;                                                                                \
+            pixelData = (uint8_t *)src;                                                                                \
             tableFlag = (tableBit >> srcI) & 1;                                                                   \
             for (srcJ = 0, destJ = destX + srcX; srcJ < srcWidth; srcJ++, destJ++) {                              \
                 dest = CalcPixelAddressFromBlit8bpp(windowPixels, destJ, destI, destWidth);                       \
@@ -852,11 +852,11 @@ void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width,
         }                                                                                                         \
     }
 
-void Window_CopyGlyph(Window *window, const u8 *glyphPixels, u16 srcWidth, u16 srcHeight, u16 destX, u16 destY, u16 table) {
-    u8 *windowPixels = window->pixels;
-    u16 destWidth = window->width * 8, destHeight = window->height * 8;
+void Window_CopyGlyph(Window *window, const uint8_t *glyphPixels, uint16_t srcWidth, uint16_t srcHeight, uint16_t destX, uint16_t destY, uint16_t table) {
+    uint8_t *windowPixels = window->pixels;
+    uint16_t destWidth = window->width * 8, destHeight = window->height * 8;
     int srcRight, srcBottom;
-    u8 glyphSizeParam;
+    uint8_t glyphSizeParam;
 
     if (destWidth - destX < srcWidth) {
         srcRight = destWidth - destX;
@@ -901,7 +901,7 @@ void Window_CopyGlyph(Window *window, const u8 *glyphPixels, u16 srcWidth, u16 s
                 return;
         }
     } else {
-        u8 *convertedSrc = Convert4bppTo8bpp(glyphPixels, srcWidth * 4 * srcHeight * 8, window->palette);
+        uint8_t *convertedSrc = Convert4bppTo8bpp(glyphPixels, srcWidth * 4 * srcHeight * 8, window->palette);
         switch (glyphSizeParam) {
             case 0: // 1x1
                 CopyGlyph8bpp(convertedSrc, 0, 0, srcRight, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);

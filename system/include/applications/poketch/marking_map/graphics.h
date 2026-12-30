@@ -20,10 +20,10 @@ typedef struct {
     int playerY;
     BOOL positionsUpdated;
     struct {
-        u8 x;
-        u8 y;
-        u8 priority;
-        u8 isMoving;
+        uint8_t x;
+        uint8_t y;
+        uint8_t priority;
+        uint8_t isMoving;
     } markers[NUM_MARKING_MAP_ICONS];
     int activeMarker;
     BOOL markerMoving;
@@ -37,7 +37,7 @@ typedef struct {
 typedef struct MarkingMapGraphics {
     const MarkingMapData *mapData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + MARKING_MAP_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + MARKING_MAP_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *markerSprites[NUM_MARKING_MAP_ICONS];
     PoketchAnimation_AnimatedSpriteData *hiddenLocationSprites[HIDDEN_LOCATION_MAX];

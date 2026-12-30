@@ -14,15 +14,15 @@
 #include "touch_screen.h"
 
 typedef struct PoketchMoveTester {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
-    u32 appID;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
+    uint32_t appID;
     MoveTesterData moveTesterData;
     PoketchMoveTesterGraphics *graphics;
     PoketchSystem *poketchSys;
     PoketchButtonManager *buttonManager;
-    u32 buttonState;
+    uint32_t buttonState;
 } PoketchMoveTester;
 
 typedef BOOL (*StateFunc)(PoketchMoveTester *);
@@ -44,7 +44,7 @@ enum MoveTesterMatchup {
 };
 
 
-static const s8 sMoveTesterTypeChart[NUM_POKEMON_TYPES][NUM_POKEMON_TYPES] = 
+static const int8_t sMoveTesterTypeChart[NUM_POKEMON_TYPES][NUM_POKEMON_TYPES] =
 { //                                                                                Defending Type
                     //  Normal Fighting Flying  Poison  Ground  Rock    Bug    Ghost    Steel   Mystery Fire    Water   Grass  Electric Psychic Ice     Dragon  Dark
   // Attacking Type  
@@ -73,7 +73,7 @@ static const s8 sMoveTesterTypeChart[NUM_POKEMON_TYPES][NUM_POKEMON_TYPES] =
 #undef ______
 
 // This table is the order in which the types are displayed in the Move Tester app. It's only used for the order visually and has no relevance for the order of the above table.
-static const u8 sMoveTesterTypeOrder[] = {
+static const uint8_t sMoveTesterTypeOrder[] = {
     TYPE_NORMAL,
     TYPE_FIRE,
     TYPE_WATER,
@@ -95,8 +95,8 @@ static const u8 sMoveTesterTypeOrder[] = {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void InitData(MoveTesterData *moveTesterData);
 static void Free(PoketchMoveTester *appData);
 static void Exit(void *appData);
@@ -107,17 +107,17 @@ static BOOL State_LoadApp(PoketchMoveTester *appData);
 static BOOL State_UpdateApp(PoketchMoveTester *appData);
 static BOOL State_UnloadApp(PoketchMoveTester *appData);
 
-static void ButtonChanged(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
-static u32 GetExclamationCount(u32 attackType, u32 defenderType1, u32 defenderType2);
-static u32 GetTypeAfterShift(s32 type, s32 shift, BOOL isType2);
+static uint32_t GetExclamationCount(uint32_t attackType, uint32_t defenderType1, uint32_t defenderType2);
+static uint32_t GetTypeAfterShift(int32_t type, int32_t shift, BOOL isType2);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchMoveTester *moveTester = Heap_Alloc(sizeof(PoketchMoveTester));
 
@@ -135,7 +135,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sHitTableMoveTester[] = {
         { .rect = { .top = 112, .bottom = 144, .left = 16, .right = 40 } },
@@ -205,7 +205,7 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void ButtonChanged(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchMoveTester *moveTester = appData;
 
@@ -328,12 +328,12 @@ static BOOL State_UnloadApp(PoketchMoveTester *appData)
     return FALSE;
 }
 
-static u32 GetExclamationCount(u32 attackType, u32 defenderType1, u32 defenderType2)
+static uint32_t GetExclamationCount(uint32_t attackType, uint32_t defenderType1, uint32_t defenderType2)
 {
     if ((sMoveTesterTypeChart[attackType][defenderType1] == MT_0_0_X) || ((defenderType2 != MOVE_TESTER_NONE_SELECTED) && (sMoveTesterTypeChart[attackType][defenderType2] == MT_0_0_X))) {
         return 0;
     } else {
-        u32 exclamationCount = 3;
+        uint32_t exclamationCount = 3;
 
         exclamationCount += sMoveTesterTypeChart[attackType][defenderType1];
 
@@ -345,7 +345,7 @@ static u32 GetExclamationCount(u32 attackType, u32 defenderType1, u32 defenderTy
     }
 }
 
-static u32 GetTypeAfterShift(s32 currentType, s32 shift, BOOL isType2)
+static uint32_t GetTypeAfterShift(int32_t currentType, int32_t shift, BOOL isType2)
 {
     int index;
 

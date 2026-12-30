@@ -8,19 +8,19 @@
 #include "res/pokemon/pl_poke_icon.naix"
 #include "res/pokemon/species_icon_palettes.h"
 
-static u32 IconTilesIndex(u32 icon) {
+static uint32_t IconTilesIndex(uint32_t icon) {
     return icon + icon_00000_NCGR;
 }
 
-u32 BoxPokemon_IconSpriteIndex(const BoxPokemon *boxMon) {
+uint32_t BoxPokemon_IconSpriteIndex(const BoxPokemon *boxMon) {
     return PokeIconSpriteIndex(boxMon->species, boxMon->isEgg, boxMon->isEgg);
 }
 
-u32 Pokemon_IconSpriteIndex(Pokemon *mon) {
+uint32_t Pokemon_IconSpriteIndex(Pokemon *mon) {
     return BoxPokemon_IconSpriteIndex(Pokemon_GetBoxPokemon(mon));
 }
 
-u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form) {
+uint32_t PokeIconSpriteIndex(uint32_t species, uint32_t isEgg, uint32_t form) {
     if (isEgg == TRUE) {
         if (species == SPECIES_MANAPHY) {
             return IconTilesIndex(ICON_MANAPHY_EGG);
@@ -76,7 +76,7 @@ u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form) {
 }
 
 
-u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg) {
+uint8_t PokeIconPaletteIndex(uint32_t species, uint32_t form, uint32_t isEgg) {
     if (isEgg == TRUE) {
         if (species == SPECIES_MANAPHY) {
             species = ICON_MANAPHY_EGG;
@@ -110,18 +110,18 @@ u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg) {
     return sPokemonIconPaletteIndex[species];
 }
 
-u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon) {
-    u32 form = BoxPokemon_IconFormOffset(boxMon);
-    u32 species = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_SPECIES, NULL);
-    u32 isEgg = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_IS_EGG, NULL);
+uint8_t BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon) {
+    uint32_t form = BoxPokemon_IconFormOffset(boxMon);
+    uint32_t species = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_SPECIES, NULL);
+    uint32_t isEgg = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_IS_EGG, NULL);
 
     return PokeIconPaletteIndex(species, form, isEgg);
 }
 
-u8 Pokemon_IconPaletteIndex(Pokemon *mon) {
+uint8_t Pokemon_IconPaletteIndex(Pokemon *mon) {
     return BoxPokemon_IconPaletteIndex(Pokemon_GetBoxPokemon(mon));
 }
 
-u32 PokeIconPalettesFileIndex() {
+uint32_t PokeIconPalettesFileIndex() {
     return shared_pals_NCLR;
 }

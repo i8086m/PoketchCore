@@ -20,8 +20,8 @@ typedef struct {
 } FontWork;
 
 static const struct {
-    u16 arcFileIdx;
-    u16 isMonospace;
+    uint16_t arcFileIdx;
+    uint16_t isMonospace;
 } sFontArchiveData[FONT_MAX] = {
     [FONT_SYSTEM] = {.arcFileIdx = font_system_NFGR, .isMonospace = FALSE,}, [FONT_MESSAGE] = {.arcFileIdx = font_message_NFGR, .isMonospace = FALSE,},
     [FONT_SUBSCREEN] = {.arcFileIdx = font_subscreen_NFGR, .isMonospace = FALSE,}, [FONT_UNOWN] = {.arcFileIdx = font_unown_NFGR, .isMonospace = FALSE,},
@@ -93,13 +93,13 @@ enum RenderResult Font_RenderText(enum Font font, TextPrinter *printer) {
     return RenderText(printer);
 }
 
-u32 Font_CalcStringWidth(enum Font font, const String *string, u32 letterSpacing) {
+uint32_t Font_CalcStringWidth(enum Font font, const String *string, uint32_t letterSpacing) {
     GF_ASSERT(sFontWork->fontManagers[font] != NULL);
     return FontManager_CalcStringWidth(sFontWork->fontManagers[font], String_GetData(string), letterSpacing);
 }
 
-u8 Font_GetAttribute(u8 font, u8 attribute) {
-    u8 result = 0;
+uint8_t Font_GetAttribute(uint8_t font, uint8_t attribute) {
+    uint8_t result = 0;
 
     switch (attribute) {
         case FONTATTR_MAX_LETTER_WIDTH:
@@ -138,13 +138,13 @@ u8 Font_GetAttribute(u8 font, u8 attribute) {
     return result;
 }
 
-u32 Font_CalcMaxLineWidth(enum Font font, const String *string, u32 letterSpacing) {
+uint32_t Font_CalcMaxLineWidth(enum Font font, const String *string, uint32_t letterSpacing) {
     GF_ASSERT(sFontWork->fontManagers[font] != NULL);
     return FontManager_CalcMaxLineWidth(sFontWork->fontManagers[font], String_GetData(string), letterSpacing);
 }
 
-u32 Font_CalcCenterAlignment(enum Font font, const String *string, u32 letterSpacing, u32 windowWidth) {
-    u32 width = Font_CalcStringWidth(font, string, letterSpacing);
+uint32_t Font_CalcCenterAlignment(enum Font font, const String *string, uint32_t letterSpacing, uint32_t windowWidth) {
+    uint32_t width = Font_CalcStringWidth(font, string, letterSpacing);
 
     return width < windowWidth ? (windowWidth - width) / 2 : 0;
 }

@@ -14,30 +14,30 @@
 #define DRAWING_REGION_HEIGHT 150
 
 typedef struct RouletteData {
-    u32 x;
-    u32 y;
-    u32 appID;
-    u8 pixels[DRAWING_REGION_WIDTH][DRAWING_REGION_HEIGHT];
-    u8 playButtonPressed;
-    u8 stopButtonPressed;
-    u8 clearButtonPressed;
+    uint32_t x;
+    uint32_t y;
+    uint32_t appID;
+    uint8_t pixels[DRAWING_REGION_WIDTH][DRAWING_REGION_HEIGHT];
+    uint8_t playButtonPressed;
+    uint8_t stopButtonPressed;
+    uint8_t clearButtonPressed;
 } RouletteData;
 
 typedef struct RouletteGraphics {
     const RouletteData *rouletteData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + ROULETTE_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + ROULETTE_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprites[NUM_SPRITES];
     PoketchAnimation_SpriteData animData;
     Window window;
-    u32 windowBaseTile;
+    uint32_t windowBaseTile;
     BOOL killSpinnerTask;
     BOOL stopSpinner;
     BOOL spinnerUpToSpeed;
-    u16 spinnerAngle;
-    u16 rotationSpeed;
-    u32 stopDelay;
+    uint16_t spinnerAngle;
+    uint16_t rotationSpeed;
+    uint32_t stopDelay;
 } RouletteGraphics;
 
 enum RouletteGraphicsTask {

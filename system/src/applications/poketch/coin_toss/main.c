@@ -11,10 +11,10 @@
 #include "sys_task_manager.h"
 
 typedef struct PoketchCoinToss {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
-    u32 appID;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
+    uint32_t appID;
     CoinTossResult coin;
     CoinTossGraphics *graphics;
     PoketchSystem *poketchSys;
@@ -30,8 +30,8 @@ enum CoinTossState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchCoinToss *appData);
 static void Exit(void *appData);
 
@@ -48,7 +48,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchCoinToss *coinToss = Heap_Alloc(sizeof(PoketchCoinToss));
 
@@ -66,7 +66,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     appData->appID = appID;
 
@@ -189,7 +189,7 @@ static BOOL State_UnloadApp(PoketchCoinToss *appData)
 
 static BOOL CheckCoinTapped(void)
 {
-    u32 x, y;
+    uint32_t x, y;
 
     if (PoketchSystem_GetDisplayTappedCoords(&x, &y)) {
         x = (COIN_REST_POSITION_X - x) * (COIN_REST_POSITION_X - x);

@@ -9,7 +9,7 @@
  * @param boxMon
  * @return Index of the sprite-tiles file for this Pokemon in pl_poke_icon.narc
  */
-u32 BoxPokemon_IconSpriteIndex(const BoxPokemon *boxMon);
+uint32_t BoxPokemon_IconSpriteIndex(const BoxPokemon *boxMon);
 
 /**
  * @brief Get the index of the sprite-tiles file used for a given Pokemon.
@@ -17,7 +17,7 @@ u32 BoxPokemon_IconSpriteIndex(const BoxPokemon *boxMon);
  * @param mon
  * @return Index of the sprite-tiles file for this Pokemon in pl_poke_icon.narc
  */
-u32 Pokemon_IconSpriteIndex(Pokemon *mon);
+uint32_t Pokemon_IconSpriteIndex(Pokemon *mon);
 
 /**
  * @brief Get the index of the sprite-tiles file used for a given combination
@@ -28,7 +28,7 @@ u32 Pokemon_IconSpriteIndex(Pokemon *mon);
  * @param form
  * @return Index of the sprite-tiles file for the given tuple in pl_poke_icon.narc
  */
-u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form);
+uint32_t PokeIconSpriteIndex(uint32_t species, uint32_t isEgg, uint32_t form);
 
 /**
  * @brief Get the form offset for a given BoxPokemon's icon.
@@ -39,7 +39,7 @@ u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form);
  * @param boxMon
  * @return Form offset
  */
-u16 BoxPokemon_IconFormOffset(const BoxPokemon *boxMon);
+uint16_t BoxPokemon_IconFormOffset(const BoxPokemon *boxMon);
 
 /**
  * @brief Get the index of the palette used by a given combination of species+form
@@ -50,7 +50,7 @@ u16 BoxPokemon_IconFormOffset(const BoxPokemon *boxMon);
  * @param isEgg
  * @return Index in the shared palette file for all Pokemon icons.
  */
-u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg);
+uint8_t PokeIconPaletteIndex(uint32_t species, uint32_t form, uint32_t isEgg);
 
 /**
  * @brief Get the index of the palette used by a given BoxPokemon.
@@ -58,7 +58,7 @@ u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg);
  * @param boxMon
  * @return Index in the shared palette file for all Pokemon icons.
  */
-u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon);
+uint8_t BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon);
 
 /**
  * @brief Get the index of the palette used by a given Pokemon.
@@ -66,11 +66,11 @@ u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon);
  * @param mon
  * @return Index in the shared palette file for all Pokemon icons.
  */
-u8 Pokemon_IconPaletteIndex(Pokemon *mon);
+uint8_t Pokemon_IconPaletteIndex(Pokemon *mon);
 
 /**
  * @brief Get the file-index of the shared palettes file in pl_poke_icon.narc.
  *
  * @return File-index of the shared palettes file
  */
-u32 PokeIconPalettesFileIndex();
+uint32_t PokeIconPalettesFileIndex();

@@ -20,7 +20,7 @@ typedef struct ColorChangerData {
 typedef struct ColorChangerGraphics {
     const ColorChangerData *colorData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + COLOR_CHANGER_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + COLOR_CHANGER_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprite;
     PoketchAnimation_SpriteData spriteData;

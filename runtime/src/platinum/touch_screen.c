@@ -6,7 +6,7 @@
 #include "system.h"
 
 
-static BOOL IsTouchInCircle(const TouchScreenHitTable *hitTable, u32 touchX, u32 touchY) {
+static BOOL IsTouchInCircle(const TouchScreenHitTable *hitTable, uint32_t touchX, uint32_t touchY) {
     touchX = (hitTable->circle.x - touchX) * (hitTable->circle.x - touchX);
     touchY = (hitTable->circle.y - touchY) * (hitTable->circle.y - touchY);
 
@@ -17,7 +17,7 @@ static BOOL IsTouchInCircle(const TouchScreenHitTable *hitTable, u32 touchX, u32
     return FALSE;
 }
 
-static BOOL IsTouchInRectangle(const TouchScreenHitTable *hitTable, u32 touchX, u32 touchY) {
+static BOOL IsTouchInRectangle(const TouchScreenHitTable *hitTable, uint32_t touchX, uint32_t touchY) {
     if ((touchX - hitTable->rect.left < hitTable->rect.right - hitTable->rect.left) & (
             touchY - hitTable->rect.top < hitTable->rect.bottom - hitTable->rect.top)) {
         return TRUE;
@@ -56,7 +56,7 @@ BOOL TouchScreen_Tapped() {
     return gSystem.touchPressed;
 }
 
-BOOL TouchScreen_GetHoldState(u32 *x, u32 *y) {
+BOOL TouchScreen_GetHoldState(uint32_t *x, uint32_t *y) {
     if (gSystem.touchHeld) {
         *x = gSystem.touchX;
         *y = gSystem.touchY;
@@ -66,7 +66,7 @@ BOOL TouchScreen_GetHoldState(u32 *x, u32 *y) {
     return FALSE;
 }
 
-BOOL TouchScreen_GetTapState(u32 *x, u32 *y) {
+BOOL TouchScreen_GetTapState(uint32_t *x, uint32_t *y) {
     if (gSystem.touchPressed) {
         *x = gSystem.touchX;
         *y = gSystem.touchY;

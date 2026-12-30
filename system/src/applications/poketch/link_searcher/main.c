@@ -20,15 +20,15 @@
 #define COMM_STATE_CLOSE     3
 
 typedef struct PoketchLinkSearcher {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     LinkResults results;
     LinkSearcherGraphics *graphics;
     PoketchSystem *poketchSys;
-    u32 subStateTimer;
-    u8 commState;
-    u8 killCommSys;
+    uint32_t subStateTimer;
+    uint8_t commState;
+    uint8_t killCommSys;
 } PoketchLinkSearcher;
 
 typedef BOOL (*StateFunc)(PoketchLinkSearcher *);
@@ -44,8 +44,8 @@ enum LinkSearcherState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchLinkSearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchLinkSearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchLinkSearcher *appData);
 static void Exit(void *appData);
 
@@ -72,7 +72,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchLinkSearcher *linkSearcher = Heap_Alloc(sizeof(PoketchLinkSearcher));
 
@@ -90,7 +90,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchLinkSearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchLinkSearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     if (PoketchLinkSearcherGraphics_New(&appData->graphics, &appData->results, bgConfig)) {
         appData->state = STATE_LOAD_APP;
@@ -338,7 +338,7 @@ static BOOL State_UnloadApp(PoketchLinkSearcher *appData)
 static BOOL ScreenIsPressed(PoketchLinkSearcher *appData)
 {
     if (!PoketechSystem_IsRunningTask(appData->poketchSys)) {
-        u32 x, y;
+        uint32_t x, y;
 
         if (TouchScreen_GetTapState(&x, &y)) {
             if (INSIDE_POKETCH_SCREEN(x, y)) {
@@ -352,21 +352,21 @@ static BOOL ScreenIsPressed(PoketchLinkSearcher *appData)
 
 static BOOL UpdateLinkSearchResults(PoketchLinkSearcher *appData)
 {
-    static const u8 sUnionRoomLinkIDs[] = {
+    static const uint8_t sUnionRoomLinkIDs[] = {
         9, 13, 7, 18, 26
     };
-    static const u8 sUndergroundIDs[] = {
+    static const uint8_t sUndergroundIDs[] = {
         10
     };
-    static const u8 sColosseumIDs[] = {
+    static const uint8_t sColosseumIDs[] = {
         1, 2, 3, 4, 5
     };
-    static const u8 sOtherLinksLinkIDs[] = {
+    static const uint8_t sOtherLinksLinkIDs[] = {
         0, 6, 8, 11, 12, 14, 16, 27, 28, 30, 31, 32
     };
     static const struct {
-        const u8 *linkIDs;
-        u32 numElems;
+        const uint8_t *linkIDs;
+        uint32_t numElems;
     } linkTypes[] = {
         { sUnionRoomLinkIDs, NELEMS(sUnionRoomLinkIDs) },
         { sUndergroundIDs, NELEMS(sUndergroundIDs) },

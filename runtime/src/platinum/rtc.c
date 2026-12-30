@@ -25,13 +25,13 @@ void GetCurrentDate(RTCDate *date) {
     *date = sRTCState.date;
 }
 
-void RTC_SetCurrentTime(u32 hour, u32 minute, u32 second) {
+void RTC_SetCurrentTime(uint32_t hour, uint32_t minute, uint32_t second) {
     sRTCState.time.hour = hour;
     sRTCState.time.minute = minute;
     sRTCState.time.second = second;
 }
 
-void RTC_SetCurrentData(u32 year, u32 month, u32 day, RTCWeek week) {
+void RTC_SetCurrentData(uint32_t year, uint32_t month, uint32_t day, RTCWeek week) {
     sRTCState.date.year = year;
     sRTCState.date.month = month;
     sRTCState.date.day = day;

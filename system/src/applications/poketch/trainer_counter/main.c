@@ -13,15 +13,15 @@
 #include "touch_screen.h"
 
 typedef struct PoketchTrainerCounter {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     TrainerCounterData chainData;
     TrainerCounterGraphics *graphics;
     PoketchSystem *poketchSys;
     PoketchButtonManager *buttonManager;
     enum ButtonManagerState buttonState;
-    u32 pressedIcon;
+    uint32_t pressedIcon;
 } PoketchTrainerCounter;
 
 typedef BOOL (*StateFunc)(PoketchTrainerCounter *);
@@ -34,11 +34,11 @@ enum TrainerCounterState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchTrainerCounter *appData);
 static void Exit(void *appData);
-static void TouchCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchTrainerCounter *appData, enum TrainerCounterState newState);
@@ -51,7 +51,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchTrainerCounter *trainerCounter = Heap_Alloc(sizeof(PoketchTrainerCounter));
 
@@ -69,7 +69,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sMonHitboxes[] = {
         { .rect = { .top = 62, .bottom = 98, .left = 88, .right = 136 } },
@@ -143,7 +143,7 @@ static void Exit(void *appData)
     ((PoketchTrainerCounter *)appData)->shouldExit = TRUE;
 }
 
-static void TouchCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchTrainerCounter *trainerCounter = appData;
 

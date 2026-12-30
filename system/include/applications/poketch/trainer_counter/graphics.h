@@ -27,17 +27,17 @@ typedef struct TrainerCounterData {
 typedef struct TrainerCounterGraphics {
     const TrainerCounterData *chainData;
     BgConfig *bgConfig;
-    u32 activeTask[POKETCH_TASK_SLOT_BASE + TRAINER_COUNTER_TASK_SLOTS];
+    uint32_t activeTask[POKETCH_TASK_SLOT_BASE + TRAINER_COUNTER_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprites[NUM_SPRITES];
     PoketchAnimation_SpriteData digitData;
     PoketchAnimation_SpriteData monData;
-    u32 spriteIndices[NUM_POKE_ICONS];
+    uint32_t spriteIndices[NUM_POKE_ICONS];
     PoketchAnimation_AnimatedSpriteData *cryingIcon;
     float cryingIconY;
     float cryingIconX;
     float unused;
-    u32 monIconTileOffset;
+    uint32_t monIconTileOffset;
 } TrainerCounterGraphics;
 
 enum TrainerCounterGraphicsTask {

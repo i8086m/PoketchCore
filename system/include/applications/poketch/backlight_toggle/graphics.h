@@ -15,7 +15,7 @@ typedef struct BacklightData {
 typedef struct BacklightToggleGraphics {
     const BacklightData *backlight;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + BACKLIGHT_TOGGLE_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + BACKLIGHT_TOGGLE_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *animation;
     PoketchAnimation_SpriteData sprite;

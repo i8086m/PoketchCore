@@ -21,12 +21,12 @@ void G2_SetOBJPosition(GXOamAttr *oam, int x, int y) {
                        (x & (GX_OAM_ATTR01_X_MASK >> GX_OAM_ATTR01_X_SHIFT)) << GX_OAM_ATTR01_X_SHIFT));
 }
 
-static s16 affine_coefficient(float value) {
+static int16_t affine_coefficient(float value) {
     float scaled = value * 256.0f;
     if (scaled >= INT16_MAX) return INT16_MAX;
     if (scaled <= INT16_MIN) return INT16_MIN;
     if (!isfinite(scaled)) return 0;
-    return (s16)roundf(scaled);
+    return (int16_t)roundf(scaled);
 }
 
 void G2_SetOBJAffine(GXOamAffine *oam, const Mtx22 *mtx) {
@@ -36,7 +36,7 @@ void G2_SetOBJAffine(GXOamAffine *oam, const Mtx22 *mtx) {
     oam->PD = affine_coefficient(mtx->_11);
 }
 
-void GXS_LoadOAM(const void *pSrc, u32 offset, u32 szByte) {
+void GXS_LoadOAM(const void *pSrc, uint32_t offset, uint32_t szByte) {
     if (offset + szByte <= sizeof(rocketGraphicsState.oam)) {
         memcpy(rocketGraphicsState.oam + offset, pSrc, szByte);
     }

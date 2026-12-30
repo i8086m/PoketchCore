@@ -11,8 +11,8 @@
 #include "sys_task_manager.h"
 
 static const struct {
-    u8 x;
-    u8 y;
+    uint8_t x;
+    uint8_t y;
 } sBerryPositions[] = {
     { 5, 20 },
     { 5, 20 },
@@ -135,9 +135,9 @@ static const struct {
 };
 
 typedef struct PoketchBerrySearcher {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     BerrySearcherData mapData;
     BerrySearcherGraphics *graphics;
     PoketchSystem *poketchSys;
@@ -153,8 +153,8 @@ enum BerrySearcherState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchBerrySearcher *appData);
 static void Exit(void *appData);
 
@@ -173,7 +173,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchBerrySearcher *berrySearcher = Heap_Alloc(sizeof(PoketchBerrySearcher));
 
@@ -191,7 +191,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     appData->poketchSys = poketchSys;
     appData->mapData.berryCount = GetReadyBerryPatches(appData);
@@ -280,7 +280,7 @@ static BOOL State_UpdateApp(PoketchBerrySearcher *appData)
     appData->mapData.playerPosUpdated = CheckPlayerPositionUpdated(appData);
 
     if (PoketchBerrySearcherGraphics_TaskIsNotActive(appData->graphics, BERRY_SEARCHER_GRAPHICS_REFRESH)) {
-        u32 x, y;
+        uint32_t x, y;
 
         if (PoketchSystem_GetDisplayTappedCoords(&x, &y)) {
             if ((x - POKETCH_SCREEN_MIN_X < 192) & (y - POKETCH_SCREEN_MIN_Y < 192)) {

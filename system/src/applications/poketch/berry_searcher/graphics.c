@@ -24,7 +24,7 @@
 #define ANIM_INDEX_BERRY           7
 #define ANIM_INDEX_HIDDEN_LOCATION 14
 
-static void AddMapLegend(BerrySearcherGraphics *graphics, u32 tileOffset);
+static void AddMapLegend(BerrySearcherGraphics *graphics, uint32_t tileOffset);
 
 static void EndTask(PoketchTaskManager *taskMan);
 static void Task_DrawBackground(SysTask *task, void *taskMan);
@@ -112,7 +112,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
 
-    u32 tileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, map_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    uint32_t tileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, map_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
     tileCount /= TILE_SIZE_4BPP;
 
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, berry_searcher_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
@@ -129,7 +129,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void AddMapLegend(BerrySearcherGraphics *graphics, u32 tileOffset)
+static void AddMapLegend(BerrySearcherGraphics *graphics, uint32_t tileOffset)
 {
     String *title = MessageBank_GetNewStringFromNARC(NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKETCH_BERRY_SEARCHER, 0);
 

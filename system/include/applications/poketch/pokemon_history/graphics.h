@@ -16,20 +16,20 @@
 typedef struct HistoryData {
     struct {
         int species;
-        u32 form;
+        uint32_t form;
         int icon;
     } mons[MAX_HISTORY_SIZE];
-    u32 count;
+    uint32_t count;
 } HistoryData;
 
 typedef struct PokemonHistoryGraphics {
     const HistoryData *history;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + POKEMON_HISTORY_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + POKEMON_HISTORY_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprites[MAX_HISTORY_SIZE];
     PoketchAnimation_SpriteData spriteData;
-    u32 iconIndices[MAX_HISTORY_SIZE];
+    uint32_t iconIndices[MAX_HISTORY_SIZE];
 } PokemonHistoryGraphics;
 
 enum PokemonHistoryGraphicsTask {

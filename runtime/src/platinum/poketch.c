@@ -13,8 +13,8 @@ int Poketch_SaveSize() {
 }
 
 static const struct {
-    u8 x;
-    u8 y;
+    uint8_t x;
+    uint8_t y;
 } sDefaultMapMarkers[POKETCH_MAPMARKER_COUNT] = {{.x = 104, .y = 152}, {.x = 120, .y = 152}, {.x = 136, .y = 152}, {.x = 152, .y = 152}, {.x = 168, .y = 152}, {.x = 184, .y = 152}};
 
 void Poketch_Init(Poketch *poketch) {
@@ -154,23 +154,23 @@ int Poketch_DecrementAppID(Poketch *poketch) {
     return poketch->appIndex;
 }
 
-u32 Poketch_CurrentScreenColor(const Poketch *poketch) {
+uint32_t Poketch_CurrentScreenColor(const Poketch *poketch) {
     GF_ASSERT(poketch);
     return poketch->screenColor;
 }
 
-void Poketch_SetScreenColor(Poketch *poketch, u32 screenColor) {
+void Poketch_SetScreenColor(Poketch *poketch, uint32_t screenColor) {
     GF_ASSERT(poketch);
     GF_ASSERT(screenColor < POKETCH_SCREEN_COLOR_MAX);
 
     poketch->screenColor = screenColor;
 }
 
-u32 Poketch_StepCount(const Poketch *poketch) {
+uint32_t Poketch_StepCount(const Poketch *poketch) {
     return poketch->stepCount;
 }
 
-void Poketch_SetStepCount(Poketch *poketch, u32 value) {
+void Poketch_SetStepCount(Poketch *poketch, uint32_t value) {
     if (poketch->pedometerEnabled) {
         poketch->stepCount = value;
     }
@@ -180,18 +180,18 @@ BOOL Poketch_IsAlarmSet(const Poketch *poketch) {
     return poketch->alarmSet;
 }
 
-void Poketch_AlarmTime(const Poketch *poketch, u32 *hour, u32 *minute) {
+void Poketch_AlarmTime(const Poketch *poketch, uint32_t *hour, uint32_t *minute) {
     *hour = poketch->alarmHour;
     *minute = poketch->alarmMinute;
 }
 
-void Poketch_SetAlarm(Poketch *poketch, BOOL enabled, u32 hour, u32 minute) {
+void Poketch_SetAlarm(Poketch *poketch, BOOL enabled, uint32_t hour, uint32_t minute) {
     poketch->alarmSet = enabled;
     poketch->alarmHour = hour;
     poketch->alarmMinute = minute;
 }
 
-void Poketch_SetCalendarMark(Poketch *poketch, u32 month, u32 day) {
+void Poketch_SetCalendarMark(Poketch *poketch, uint32_t month, uint32_t day) {
     if (poketch->calendarMonth == month) {
         poketch->calendarMarkBitmap |= (1 << (day - 1));
     } else {
@@ -200,7 +200,7 @@ void Poketch_SetCalendarMark(Poketch *poketch, u32 month, u32 day) {
     }
 }
 
-void Poketch_ClearCalendarMark(Poketch *poketch, u32 month, u32 day) {
+void Poketch_ClearCalendarMark(Poketch *poketch, uint32_t month, uint32_t day) {
     if (poketch->calendarMonth == month) {
         poketch->calendarMarkBitmap &= ~(1 << (day - 1));
     } else {
@@ -209,7 +209,7 @@ void Poketch_ClearCalendarMark(Poketch *poketch, u32 month, u32 day) {
     }
 }
 
-BOOL Poketch_CalendarMarked(const Poketch *poketch, u32 month, u32 day) {
+BOOL Poketch_CalendarMarked(const Poketch *poketch, uint32_t month, uint32_t day) {
     if (poketch->calendarMonth == month) {
         return (poketch->calendarMarkBitmap >> (day - 1)) & 1;
     }
@@ -217,14 +217,14 @@ BOOL Poketch_CalendarMarked(const Poketch *poketch, u32 month, u32 day) {
     return FALSE;
 }
 
-void Poketch_SetMapMarker(Poketch *poketch, int index, u8 x, u8 y) {
+void Poketch_SetMapMarker(Poketch *poketch, int index, uint8_t x, uint8_t y) {
     GF_ASSERT(index < POKETCH_MAPMARKER_COUNT);
 
     poketch->markMapPositions[index].x = x;
     poketch->markMapPositions[index].y = y;
 }
 
-void Poketch_MapMarkerPos(const Poketch *poketch, int index, u8 *x, u8 *y) {
+void Poketch_MapMarkerPos(const Poketch *poketch, int index, uint8_t *x, uint8_t *y) {
     GF_ASSERT(index < POKETCH_MAPMARKER_COUNT);
 
     *x = poketch->markMapPositions[index].x;
@@ -235,13 +235,13 @@ BOOL Poketch_DotArtModified(const Poketch *poketch) {
     return poketch->dotArtModifiedByPlayer;
 }
 
-void Poketch_CopyDotArtData(const Poketch *poketch, u8 *dst) {
+void Poketch_CopyDotArtData(const Poketch *poketch, uint8_t *dst) {
     if (poketch->dotArtModifiedByPlayer) {
         MI_CpuCopy8(poketch->dotArtData, dst, POKETCH_DOTART_SIZE_BYTES);
     }
 }
 
-void Poketch_ModifyDotArtData(Poketch *poketch, const u8 *src) {
+void Poketch_ModifyDotArtData(Poketch *poketch, const uint8_t *src) {
     MI_CpuCopy8(src, poketch->dotArtData, POKETCH_DOTART_SIZE_BYTES);
     poketch->dotArtModifiedByPlayer = TRUE;
 }
@@ -284,7 +284,7 @@ void Poketch_PokemonHistorySpeciesAndIcon(const Poketch *poketch, int index, int
     *icon = poketch->pokemonHistoryQueue[index].icon;
 }
 
-u32 Poketch_PokemonHistoryForm(const Poketch *poketch, int index) {
+uint32_t Poketch_PokemonHistoryForm(const Poketch *poketch, int index) {
     GF_ASSERT(index < POKETCH_POKEMONHISTORY_MAX);
     GF_ASSERT(poketch->pokemonHistoryQueue[index].species);
 

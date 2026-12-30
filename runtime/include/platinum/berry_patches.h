@@ -12,16 +12,16 @@ enum BerryGrowthStage {
 };
 
 typedef struct BerryPatch {
-    u8 berryID;
-    u8 growthStage;
-    u16 stageMinutesRemaining;
-    u16 moistureMinutesRemaining;
-    u8 replantCount;
-    u16 yield;
-    u8 moistureRating;
-    u8 yieldRating;
-    u8 mulchType;
-    u8 isGrowing;
+    uint8_t berryID;
+    uint8_t growthStage;
+    uint16_t stageMinutesRemaining;
+    uint16_t moistureMinutesRemaining;
+    uint8_t replantCount;
+    uint16_t yield;
+    uint8_t moistureRating;
+    uint8_t yieldRating;
+    uint8_t mulchType;
+    uint8_t isGrowing;
 } BerryPatch;
 
 enum BerryGrowthStage BerryPatches_GetPatchGrowthStage(const BerryPatch *patches, int patchID);

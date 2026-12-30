@@ -18,13 +18,13 @@ SpecialEncounter *SaveData_GetSpecialEncounters() {
     return &enc;
 }
 
-Roamer *SpecialEncounter_GetRoamer(SpecialEncounter *speEnc, const u8 slot) {
+Roamer *SpecialEncounter_GetRoamer(SpecialEncounter *speEnc, const uint8_t slot) {
     GF_ASSERT(slot < ROAMING_SLOT_MAX);
     return &(speEnc->roamers[slot]);
 }
 
-u32 Roamer_GetData(const Roamer *roamer, const u8 dataType) {
-    u32 data; // awesome uninitialized variable with no default case
+uint32_t Roamer_GetData(const Roamer *roamer, const uint8_t dataType) {
+    uint32_t data; // awesome uninitialized variable with no default case
 
     switch (dataType) {
         case ROAMER_DATA_MAP_ID:

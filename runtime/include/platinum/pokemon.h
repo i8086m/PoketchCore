@@ -19,20 +19,20 @@
 
 
 typedef struct BoxPokemon {
-    u16 species;
+    uint16_t species;
     BOOL hasItem;
-    u8 friendship;
-    u32 isEgg: 1;
-    u32 hasNickname: 1;
-    u8 gender: 2;
-    u8 form: 5;
-    u8 level;
+    uint8_t friendship;
+    uint32_t isEgg: 1;
+    uint32_t hasNickname: 1;
+    uint8_t gender: 2;
+    uint8_t form: 5;
+    uint8_t level;
 } BoxPokemon;
 
 typedef struct PartyPokemon {
-    u32 status;
-    u16 hp;
-    u16 maxHP;
+    uint32_t status;
+    uint16_t hp;
+    uint16_t maxHP;
 } PartyPokemon;
 
 typedef struct Pokemon {
@@ -74,13 +74,13 @@ typedef struct TrainerClassGraphicIndex {
 } TrainerClassGraphicIndex;
 
 
-u32 Pokemon_GetValue(Pokemon *mon, enum PokemonDataParam param, void *dest);
+uint32_t Pokemon_GetValue(Pokemon *mon, enum PokemonDataParam param, void *dest);
 
-u32 BoxPokemon_GetValue(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest);
+uint32_t BoxPokemon_GetValue(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest);
 
 BoxPokemon *Pokemon_GetBoxPokemon(Pokemon *mon);
 
-u16 Pokemon_NationalDexNumber(u16 sinnohDexNumber);
+uint16_t Pokemon_NationalDexNumber(uint16_t sinnohDexNumber);
 
 BOOL BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon);
 
@@ -90,6 +90,6 @@ BOOL Pokemon_EnterDecryptionContext(Pokemon *boxMon);
 
 BOOL Pokemon_ExitDecryptionContext(Pokemon *boxMon, BOOL reencrypt);
 
-u8 Pokemon_GetGender(Pokemon *mon);
+uint8_t Pokemon_GetGender(Pokemon *mon);
 
-u8 BoxPokemon_GetGender(BoxPokemon *boxMon);
+uint8_t BoxPokemon_GetGender(BoxPokemon *boxMon);

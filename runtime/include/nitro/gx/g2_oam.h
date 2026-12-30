@@ -29,68 +29,68 @@ typedef enum {
 
 typedef struct {
     union {
-        u32 attr01;
+        uint32_t attr01;
 
         struct {
-            u16 attr0;
-            u16 attr1;
+            uint16_t attr0;
+            uint16_t attr1;
         };
 
         struct {
-            u32 y: 8;
-            u32 rsMode: 2;
-            u32 objMode: 2;
-            u32 mosaic: 1;
-            u32 colorMode: 1;
-            u32 shape: 2;
+            uint32_t y: 8;
+            uint32_t rsMode: 2;
+            uint32_t objMode: 2;
+            uint32_t mosaic: 1;
+            uint32_t colorMode: 1;
+            uint32_t shape: 2;
 
-            u32 x: 9;
-            u32 rsParam: 5;
-            u32 size: 2;
+            uint32_t x: 9;
+            uint32_t rsParam: 5;
+            uint32_t size: 2;
         };
 
         struct {
-            u32 _0: 28;
-            u32 flipH: 1;
-            u32 flipV: 1;
-            u32 _1: 2;
+            uint32_t _0: 28;
+            uint32_t flipH: 1;
+            uint32_t flipV: 1;
+            uint32_t _1: 2;
         };
     };
 
     union {
         struct {
-            u16 attr2;
-            u16 _3;
+            uint16_t attr2;
+            uint16_t _3;
         };
 
-        u32 attr23;
+        uint32_t attr23;
 
         struct {
-            u32 charNo: 10;
-            u32 priority: 2;
-            u32 cParam: 4;
-            u32 _2: 16;
+            uint32_t charNo: 10;
+            uint32_t priority: 2;
+            uint32_t cParam: 4;
+            uint32_t _2: 16;
         };
     };
 } GXOamAttr;
 
 typedef struct {
-    u16 _0;
-    u16 _1;
-    u16 _2;
-    s16 PA;
-    u16 _4;
-    u16 _5;
-    u16 _6;
-    s16 PB;
-    u16 _8;
-    u16 _9;
-    u16 _10;
-    s16 PC;
-    u16 _12;
-    u16 _13;
-    u16 _14;
-    s16 PD;
+    uint16_t _0;
+    uint16_t _1;
+    uint16_t _2;
+    int16_t PA;
+    uint16_t _4;
+    uint16_t _5;
+    uint16_t _6;
+    int16_t PB;
+    uint16_t _8;
+    uint16_t _9;
+    uint16_t _10;
+    int16_t PC;
+    uint16_t _12;
+    uint16_t _13;
+    uint16_t _14;
+    int16_t PD;
 } GXOamAffine;
 
 

@@ -14,15 +14,15 @@ typedef struct SysTask {
     SysTaskManager *manager;
     SysTask *prevTask;
     SysTask *nextTask;
-    u32 priority;
+    uint32_t priority;
     void *param;
     SysTaskFunc callback;
     enum TaskState state;
 } SysTask;
 
 typedef struct SysTaskManager {
-    u16 maxTasks;
-    u16 stackPointer;
+    uint16_t maxTasks;
+    uint16_t stackPointer;
     SysTask sentinelTask;
     SysTask **taskStack;
     SysTask *tasks;
@@ -31,15 +31,15 @@ typedef struct SysTaskManager {
     SysTask *nextTask; // The task that will be executed next
 } SysTaskManager;
 
-u32 SysTaskManager_GetRequiredSize(u32 maxTasks);
+uint32_t SysTaskManager_GetRequiredSize(uint32_t maxTasks);
 
-SysTaskManager *SysTaskManager_Init(u32 maxTasks, void *memory);
+SysTaskManager *SysTaskManager_Init(uint32_t maxTasks, void *memory);
 
 void SysTaskManager_InternalInit(SysTaskManager *sysTaskMgr);
 
 void SysTaskManager_ExecuteTasks(SysTaskManager *sysTaskMgr);
 
-SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, u32 priority);
+SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority);
 
 void SysTask_Delete(SysTask *task);
 
@@ -47,4 +47,4 @@ void SysTask_SetCallback(SysTask *task, SysTaskFunc callback);
 
 void *SysTask_GetParam(SysTask *task);
 
-u32 SysTask_GetPriority(SysTask *task);
+uint32_t SysTask_GetPriority(SysTask *task);

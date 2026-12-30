@@ -2,8 +2,8 @@
 
 
 typedef struct TrainerInfo {
-    u8 gender;
+    uint8_t gender;
 } TrainerInfo;
 
 
-u32 TrainerInfo_Gender();
+uint32_t TrainerInfo_Gender();

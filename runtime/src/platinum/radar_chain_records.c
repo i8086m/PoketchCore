@@ -22,7 +22,7 @@ int RadarChainRecords_GetNumFilledSlots(FieldSystem *fieldSystem) {
     return filledSlots;
 }
 
-int RadarChainRecords_GetSpecies(FieldSystem *fieldSystem, const u8 slot) {
+int RadarChainRecords_GetSpecies(FieldSystem *fieldSystem, const uint8_t slot) {
     ChainRecord *records[NUM_RADAR_RECORDS];
 
     GF_ASSERT(slot < NUM_RADAR_RECORDS);
@@ -33,7 +33,7 @@ int RadarChainRecords_GetSpecies(FieldSystem *fieldSystem, const u8 slot) {
     return records[slot]->species;
 }
 
-int RadarChainRecords_GetChainCount(FieldSystem *fieldSystem, const u8 slot) {
+int RadarChainRecords_GetChainCount(FieldSystem *fieldSystem, const uint8_t slot) {
     ChainRecord *records[NUM_RADAR_RECORDS];
 
     GF_ASSERT(slot < NUM_RADAR_RECORDS);

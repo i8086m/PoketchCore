@@ -17,16 +17,16 @@
 #define ROULETTE_BUTTON_CLEAR 2
 
 typedef struct Poketch_Roulette {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
-    u8 currentlyDrawing;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
+    uint8_t currentlyDrawing;
     RouletteData rouletteData;
     RouletteGraphics *graphics;
     PoketchSystem *poketchSys;
     PoketchButtonManager *buttonManager;
     enum ButtonManagerState buttonState;
-    u32 button;
+    uint32_t button;
 } PoketchRoulette;
 
 typedef BOOL (*StateFunc)(PoketchRoulette *);
@@ -39,11 +39,11 @@ enum RouletteState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchRoulette *appData);
 static void Exit(void *appData);
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchRoulette *appData, enum RouletteState newState);
@@ -53,7 +53,7 @@ static BOOL State_UnloadApp(PoketchRoulette *appData);
 
 static BOOL GetTouchStartPosition(PoketchRoulette *appData);
 static BOOL GetTouchContinuePosition(PoketchRoulette *appData);
-static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX, u32 endY);
+static void UpdatePixelsOnPath(PoketchRoulette *appData, uint32_t x, uint32_t y, uint32_t endX, uint32_t endY);
 static void ClearPixelArray(RouletteData *rouletteData);
 
 static void NitroStaticInit(void)
@@ -61,7 +61,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchRoulette *roulette = Heap_Alloc(sizeof(PoketchRoulette));
 
@@ -79,7 +79,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sButtonHitboxes[] = {
         { .rect = { .top = 34, .bottom = 66, .left = 167, .right = 207 } },
@@ -139,7 +139,7 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchRoulette *roulette = appData;
 
@@ -220,8 +220,8 @@ static BOOL State_UpdateApp(PoketchRoulette *appData)
         }
 
         if (appData->currentlyDrawing) {
-            u32 prevX = appData->rouletteData.x;
-            u32 prevY = appData->rouletteData.y;
+            uint32_t prevX = appData->rouletteData.x;
+            uint32_t prevY = appData->rouletteData.y;
 
             if (GetTouchContinuePosition(appData)) {
                 UpdatePixelsOnPath(appData, prevX, prevY, appData->rouletteData.x, appData->rouletteData.y);
@@ -288,7 +288,7 @@ static BOOL State_UpdateApp(PoketchRoulette *appData)
 
 static BOOL GetTouchStartPosition(PoketchRoulette *appData)
 {
-    u32 x, y;
+    uint32_t x, y;
 
     if (PoketchSystem_GetDisplayHeldCoords(&x, &y)) {
         if ((x - POKETCH_SCREEN_MIN_X < DRAWING_REGION_WIDTH - 1) & (y - POKETCH_SCREEN_MIN_Y < DRAWING_REGION_HEIGHT - 1)) {
@@ -308,7 +308,7 @@ static BOOL GetTouchStartPosition(PoketchRoulette *appData)
 
 static BOOL GetTouchContinuePosition(PoketchRoulette *appData)
 {
-    u32 x, y;
+    uint32_t x, y;
 
     if (PoketchSystem_GetDisplayHeldCoords(&x, &y)) {
         if ((x - POKETCH_SCREEN_MIN_X < DRAWING_REGION_WIDTH - 1) & (y - POKETCH_SCREEN_MIN_Y < DRAWING_REGION_HEIGHT - 1)) {
@@ -324,7 +324,7 @@ static BOOL GetTouchContinuePosition(PoketchRoulette *appData)
     return FALSE;
 }
 
-static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX, u32 endY)
+static void UpdatePixelsOnPath(PoketchRoulette *appData, uint32_t x, uint32_t y, uint32_t endX, uint32_t endY)
 {
     float minorAxisStep;
 
@@ -332,11 +332,11 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX,
         return;
     }
 
-    u32 deltaX = endX > x ? endX - x : x - endX;
-    u32 deltaY = endY > y ? endY - y : y - endY;
+    uint32_t deltaX = endX > x ? endX - x : x - endX;
+    uint32_t deltaY = endY > y ? endY - y : y - endY;
 
     if (deltaX > deltaY) {
-        u32 xStep = endX > x ? 1 : -1;
+        uint32_t xStep = endX > x ? 1 : -1;
 
         if (deltaX) {
             minorAxisStep = (float)(endY - y) * 1.0f;
@@ -349,7 +349,7 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX,
         x += xStep;
 
         while (x != endX) {
-            u32 minorAxisRounded = (u32)minorAxis;
+            uint32_t minorAxisRounded = (uint32_t)minorAxis;
 
             if ((x < DRAWING_REGION_WIDTH) && (minorAxisRounded < DRAWING_REGION_HEIGHT)) {
                 if (appData->rouletteData.pixels[x][minorAxisRounded] == 0) {
@@ -364,7 +364,7 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX,
             minorAxis += minorAxisStep;
         }
     } else {
-        u32 yStep = endY > y ? 1 : -1;
+        uint32_t yStep = endY > y ? 1 : -1;
 
         if (deltaY) {
             minorAxisStep = (float)(endX - x) * 1.0f;
@@ -377,7 +377,7 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX,
         y += yStep;
 
         while (y != endY) {
-            u32 minorAxisRounded = (u32)minorAxis;
+            uint32_t minorAxisRounded = (uint32_t)minorAxis;
 
             if ((y < DRAWING_REGION_HEIGHT) && (minorAxisRounded < DRAWING_REGION_WIDTH)) {
                 if (appData->rouletteData.pixels[minorAxisRounded][y] == 0) {

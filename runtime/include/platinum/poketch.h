@@ -27,45 +27,45 @@ enum PoketchScreenColor {
  * @brief All of the Poketch's internally tracked data including settings, registered apps, and the data for some apps (eg. pedometer, alarm clock).
  */
 typedef struct Poketch {
-    u8 poketchEnabled: 1;
-    u8 pedometerEnabled: 1; //!< Whether or not the pedometer is registered and will take step count updates.
-    u8 dotArtModifiedByPlayer: 1;
+    uint8_t poketchEnabled: 1;
+    uint8_t pedometerEnabled: 1; //!< Whether or not the pedometer is registered and will take step count updates.
+    uint8_t dotArtModifiedByPlayer: 1;
     //!< Whether or not the dot art data has ever been modified by the user. This flag can never be set to FALSE.
-    u8 screenColor: 3; //!< Screen palette color (see PoketchScreenColor enum above)
-    // u8 padding : 2;
+    uint8_t screenColor: 3; //!< Screen palette color (see PoketchScreenColor enum above)
+    // uint8_t padding : 2;
 
-    s8 appCount; //!< Number of currently registered apps
-    s8 appIndex; //!< Currently selected app
-    u8 appRegistry[POKETCH_REGISTRY_SIZE];
+    int8_t appCount; //!< Number of currently registered apps
+    int8_t appIndex; //!< Currently selected app
+    uint8_t appRegistry[POKETCH_REGISTRY_SIZE];
     //!< Registration status of all apps. Indices 0-24 correspond to the App IDs in poketch.h. Indices 25-31 are unused.
 
-    u32 stepCount;
+    uint32_t stepCount;
 
-    u16 alarmSet: 1;
-    u16 alarmHour: 5;
-    u16 alarmMinute: 6;
-    // u16 padding : 4;
+    uint16_t alarmSet: 1;
+    uint16_t alarmHour: 5;
+    uint16_t alarmMinute: 6;
+    // uint16_t padding : 4;
 
-    u8 dotArtData[POKETCH_DOTART_SIZE_BYTES]; //!< All pixel information for the Dot Art app
+    uint8_t dotArtData[POKETCH_DOTART_SIZE_BYTES]; //!< All pixel information for the Dot Art app
 
-    u32 calendarMarkBitmap; //!< Bitmap for every day in the calendar month and whether it's been marked
-    u8 calendarMonth;
+    uint32_t calendarMarkBitmap; //!< Bitmap for every day in the calendar month and whether it's been marked
+    uint8_t calendarMonth;
 
     /**
      * @brief XY coordinates of a single Map Marker in the Marking Map app
      */
     struct {
-        u8 x;
-        u8 y;
+        uint8_t x;
+        uint8_t y;
     } markMapPositions[POKETCH_MAPMARKER_COUNT];
 
     /**
      * @brief Relevant data for Pokemon History app
      */
     struct {
-        u16 species;
-        u16 icon;
-        u32 form;
+        uint16_t species;
+        uint16_t icon;
+        uint32_t form;
     } pokemonHistoryQueue[POKETCH_POKEMONHISTORY_MAX]; //!< The pokemon to display in the Pokemon History app
 } Poketch;
 
@@ -93,50 +93,50 @@ int Poketch_IncrementAppID(Poketch *poketch);
  */
 int Poketch_DecrementAppID(Poketch *poketch);
 
-u32 Poketch_CurrentScreenColor(const Poketch *poketch);
+uint32_t Poketch_CurrentScreenColor(const Poketch *poketch);
 
 /**
  * Sets the Poketch's color setting with values from the PoketchScreenColor enum above.
  * This function asserts that the given value is less than POKETCH_SCREEN_COLOR_MAX.
  */
-void Poketch_SetScreenColor(Poketch *poketch, u32 screenColor);
+void Poketch_SetScreenColor(Poketch *poketch, uint32_t screenColor);
 
-u32 Poketch_StepCount(const Poketch *poketch);
+uint32_t Poketch_StepCount(const Poketch *poketch);
 
 /**
  * Overwrites the current step count. This function will not do anything unless the Pedometer app is registered.
  */
-void Poketch_SetStepCount(Poketch *poketch, u32 value);
+void Poketch_SetStepCount(Poketch *poketch, uint32_t value);
 
 BOOL Poketch_IsAlarmSet(const Poketch *poketch);
 
-void Poketch_AlarmTime(const Poketch *poketch, u32 *hour, u32 *minute);
+void Poketch_AlarmTime(const Poketch *poketch, uint32_t *hour, uint32_t *minute);
 
-void Poketch_SetAlarm(Poketch *poketch, BOOL enabled, u32 hour, u32 minute);
+void Poketch_SetAlarm(Poketch *poketch, BOOL enabled, uint32_t hour, uint32_t minute);
 
 /**
  * Marks the given date on the Calendar app as highlighted.
  * Passing this function a new month will change the month on the calendar and clear all days except the given one.
  */
-void Poketch_SetCalendarMark(Poketch *poketch, u32 month, u32 day);
+void Poketch_SetCalendarMark(Poketch *poketch, uint32_t month, uint32_t day);
 
 /**
  * Clears the mark on the given date on the Calendar app.
  * Passing this function a new month will change the month on the calendar and clear every day.
  */
-void Poketch_ClearCalendarMark(Poketch *poketch, u32 month, u32 day);
+void Poketch_ClearCalendarMark(Poketch *poketch, uint32_t month, uint32_t day);
 
-BOOL Poketch_CalendarMarked(const Poketch *poketch, u32 month, u32 day);
+BOOL Poketch_CalendarMarked(const Poketch *poketch, uint32_t month, uint32_t day);
 
 /**
  * Sets the location of a map marker. Asserts that index is less than POKETCH_MAPMARKER_COUNT.
  */
-void Poketch_SetMapMarker(Poketch *poketch, int index, u8 x, u8 y);
+void Poketch_SetMapMarker(Poketch *poketch, int index, uint8_t x, uint8_t y);
 
 /**
  * Gets the location of a map marker. Asserts that index is less than POKETCH_MAPMARKER_COUNT.
  */
-void Poketch_MapMarkerPos(const Poketch *poketch, int index, u8 *x, u8 *y);
+void Poketch_MapMarkerPos(const Poketch *poketch, int index, uint8_t *x, uint8_t *y);
 
 /**
  * Checks whether or not the Dot Art data has been modified at any point.
@@ -144,9 +144,9 @@ void Poketch_MapMarkerPos(const Poketch *poketch, int index, u8 *x, u8 *y);
  */
 BOOL Poketch_DotArtModified(const Poketch *poketch);
 
-void Poketch_CopyDotArtData(const Poketch *poketch, u8 *dst);
+void Poketch_CopyDotArtData(const Poketch *poketch, uint8_t *dst);
 
-void Poketch_ModifyDotArtData(Poketch *poketch, const u8 *src);
+void Poketch_ModifyDotArtData(Poketch *poketch, const uint8_t *src);
 
 /**
  * Adds a new Pokemon to the end of the Pokemon History list.
@@ -165,6 +165,6 @@ void Poketch_PokemonHistorySpeciesAndIcon(const Poketch *poketch, int index, int
  * Gets the form info of a given index in the pokemon history.
  * This function asserts that index is less than POKETCH_POKEMONHISTORY_MAX.
  */
-u32 Poketch_PokemonHistoryForm(const Poketch *poketch, int index);
+uint32_t Poketch_PokemonHistoryForm(const Poketch *poketch, int index);
 
 Poketch *SaveData_GetPoketch();

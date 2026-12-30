@@ -1,7 +1,7 @@
 #pragma once
 
 
-typedef u16 charcode_t;
+typedef uint16_t charcode_t;
 
 // Control codes for how to pad numeric strings.
 enum PaddingMode {
@@ -16,13 +16,13 @@ enum PaddingMode {
  */
 typedef struct String {
     /// Maximum allocated size of the buffer.
-    u16 maxSize;
+    uint16_t maxSize;
 
     /// Size of the buffer, at present; the length of the underlying string.
-    u16 size;
+    uint16_t size;
 
     /// Integrity value specified at allocation time.
-    u32 integrity;
+    uint32_t integrity;
 
     /// The underlying character buffer.
     ///
@@ -39,7 +39,7 @@ typedef struct String {
  * @param size The size of the new String to allocate from the heap.
  * @return Address to the new String.
  */
-String *String_Init(u32 size);
+String *String_Init(uint32_t size);
 
 /**
  * @brief Free routine. Destroys an existing String and returns its memory
@@ -68,7 +68,7 @@ void String_Clear(String *string);
  * @param maxDigits Maximum number of digits to format, right-justified.
  * @param paddingMode Padding mode to use when formatting the number.
  */
-void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode paddingMode);
+void String_FormatInt(String *dst, int num, uint32_t maxDigits, enum PaddingMode paddingMode);
 
 /**
  * @brief Counts the number of lines in a string.
@@ -76,7 +76,7 @@ void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode padd
  * @param string
  * @return The number of lines in `string`.
  */
-u32 String_NumLines(const String *string);
+uint32_t String_NumLines(const String *string);
 
 /**
  * @brief Copies a specific number of values from a raw character buffer into
@@ -86,7 +86,7 @@ u32 String_NumLines(const String *string);
  * @param src Raw character source buffer.
  * @param num Number of values to copy.
  */
-void String_CopyNumChars(String *dst, const charcode_t *src, u32 num);
+void String_CopyNumChars(String *dst, const charcode_t *src, uint32_t num);
 
 /**
  * @brief Accessor for the underlying data buffer of a managed string.

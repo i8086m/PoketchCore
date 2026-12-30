@@ -11,40 +11,40 @@
 #include "nitro/gx/gx_load.h"
 
 
-static u32 LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size);
+static uint32_t LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size);
 
-static void LoadTilemapToBgLayer(void *nscrBuffer, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size);
+static void LoadTilemapToBgLayer(void *nscrBuffer, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size);
 
-static u32 LoadObjectTiles(void *ncgrBuffer, u32 offset, u32 size);
+static uint32_t LoadObjectTiles(void *ncgrBuffer, uint32_t offset, uint32_t size);
 
-static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, u32 srcOffset, u32 offset, u32 size);
+static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, uint32_t srcOffset, uint32_t offset, uint32_t size);
 
-u32 Graphics_LoadTilesToBgLayer(enum NarcID narcID, u32 narcMemberIdx, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size, BOOL compressed) {
+uint32_t Graphics_LoadTilesToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed) {
     void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, FALSE);
     return LoadTilesToBgLayer(ncgrBuffer, bgConfig, bgLayer, offset, size);
 }
 
-void Graphics_LoadTilemapToBgLayer(enum NarcID narcID, u32 narcMemberIdx, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size, BOOL compressed) {
+void Graphics_LoadTilemapToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed) {
     void *nscrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, TRUE);
     LoadTilemapToBgLayer(nscrBuffer, bgConfig, bgLayer, offset, size);
 }
 
-void Graphics_LoadPalette(enum NarcID narcID, u32 narcMemberIdx, enum PaletteLoadLocation loadLocation, u32 palOffset, u32 size) {
+void Graphics_LoadPalette(enum NarcID narcID, uint32_t narcMemberIdx, enum PaletteLoadLocation loadLocation, uint32_t palOffset, uint32_t size) {
     Graphics_LoadPaletteWithSrcOffset(narcID, narcMemberIdx, loadLocation, 0, palOffset, size);
 }
 
-void Graphics_LoadPaletteWithSrcOffset(enum NarcID narcID, u32 narcMemberIdx, enum PaletteLoadLocation loadLocation, u32 srcOffset, u32 palOffset, u32 size) {
+void Graphics_LoadPaletteWithSrcOffset(enum NarcID narcID, uint32_t narcMemberIdx, enum PaletteLoadLocation loadLocation, uint32_t srcOffset, uint32_t palOffset, uint32_t size) {
     void *nclrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, FALSE, TRUE);
     LoadPaletteWithSrcOffset(nclrBuffer, loadLocation, srcOffset, palOffset, size);
 }
 
-u32 Graphics_LoadObjectTiles(enum NarcID narcID, u32 narcMemberIdx, u32 offset, u32 size, BOOL compressed) {
+uint32_t Graphics_LoadObjectTiles(enum NarcID narcID, uint32_t narcMemberIdx, uint32_t offset, uint32_t size, BOOL compressed) {
     void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, TRUE);
     return LoadObjectTiles(ncgrBuffer, offset, size);
 }
 
 
-void *Graphics_GetScrnData(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, NNSG2dScreenData **outScreenData) {
+void *Graphics_GetScrnData(enum NarcID narcID, uint32_t narcMemberIdx, BOOL compressed, NNSG2dScreenData **outScreenData) {
     void *nscrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, FALSE);
 
     if (nscrBuffer != NULL) {
@@ -57,7 +57,7 @@ void *Graphics_GetScrnData(enum NarcID narcID, u32 narcMemberIdx, BOOL compresse
     return nscrBuffer;
 }
 
-void *Graphics_GetPlttData(enum NarcID narcID, u32 narcMemberIdx, NNSG2dPaletteData **outPaletteData) {
+void *Graphics_GetPlttData(enum NarcID narcID, uint32_t narcMemberIdx, NNSG2dPaletteData **outPaletteData) {
     void *nclrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, FALSE, FALSE);
 
     if (nclrBuffer != NULL) {
@@ -70,12 +70,12 @@ void *Graphics_GetPlttData(enum NarcID narcID, u32 narcMemberIdx, NNSG2dPaletteD
     return nclrBuffer;
 }
 
-void *LoadCompressedMemberFromNARC(enum NarcID narcID, u32 narcMemberIdx) {
+void *LoadCompressedMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx) {
     return LoadMemberFromNARC(narcID, narcMemberIdx, TRUE, FALSE);
 }
 
 
-void *LoadMemberFromNARC(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, BOOL allocAtEnd) {
+void *LoadMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx, BOOL compressed, BOOL allocAtEnd) {
     void *data;
 
     if (compressed || allocAtEnd == TRUE) {
@@ -109,24 +109,24 @@ void *LoadMemberFromNARC(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed,
 }
 
 
-u32 Graphics_LoadTilesToBgLayerFromOpenNARC(NARC *narc, u32 narcMemberIdx, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size, BOOL compressed) {
+uint32_t Graphics_LoadTilesToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed) {
     void *ncgrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, FALSE);
     return LoadTilesToBgLayer(ncgrBuffer, bgConfig, bgLayer, offset, size);
 }
 
-void Graphics_LoadTilemapToBgLayerFromOpenNARC(NARC *narc, u32 narcMemberIdx, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size, BOOL compressed) {
+void Graphics_LoadTilemapToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed) {
     void *nscrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, TRUE);
     LoadTilemapToBgLayer(nscrBuffer, bgConfig, bgLayer, offset, size);
 }
 
-void Graphics_LoadPaletteFromOpenNARC(NARC *narc, u32 narcMemberIdx, enum PaletteLoadLocation loadLocation, u32 offset, u32 size) {
+void Graphics_LoadPaletteFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, enum PaletteLoadLocation loadLocation, uint32_t offset, uint32_t size) {
     void *nclrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, FALSE, TRUE);
     LoadPaletteWithSrcOffset(nclrBuffer, loadLocation, FALSE, offset, size);
 }
 
-void *LoadMemberFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, BOOL allocAtEnd) {
+void *LoadMemberFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BOOL compressed, BOOL allocAtEnd) {
     void *data;
-    u32 fileSize = NARC_GetMemberSize(narc, narcMemberIdx);
+    uint32_t fileSize = NARC_GetMemberSize(narc, narcMemberIdx);
 
     if (compressed || allocAtEnd == TRUE) {
         data = Heap_Alloc(fileSize);
@@ -160,7 +160,7 @@ void *LoadMemberFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, BOO
 }
 
 
-static u32 LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size) {
+static uint32_t LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size) {
     if (ncgrBuffer != NULL) {
         NNSG2dCharacterData *tiles;
 
@@ -178,7 +178,7 @@ static u32 LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, u32 bgLayer,
     return size;
 }
 
-static void LoadTilemapToBgLayer(void *nscrBuffer, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size) {
+static void LoadTilemapToBgLayer(void *nscrBuffer, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size) {
     if (nscrBuffer != NULL) {
         NNSG2dScreenData *tilemap;
 
@@ -199,7 +199,7 @@ static void LoadTilemapToBgLayer(void *nscrBuffer, BgConfig *bgConfig, u32 bgLay
 }
 
 
-static u32 LoadObjectTiles(void *ncgrBuffer, u32 offset, u32 size) {
+static uint32_t LoadObjectTiles(void *ncgrBuffer, uint32_t offset, uint32_t size) {
     if (ncgrBuffer != NULL) {
         NNSG2dCharacterData *v1;
 
@@ -218,18 +218,18 @@ static u32 LoadObjectTiles(void *ncgrBuffer, u32 offset, u32 size) {
     return size;
 }
 
-static void (*const sPaletteLoadFuncs[])(const void *, u32, u32) = {
+static void (*const sPaletteLoadFuncs[])(const void *, uint32_t, uint32_t) = {
     GXS_LoadBGPltt, GXS_LoadOBJPltt
 };
 
-static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, u32 srcOffset, u32 offset, u32 size) {
+static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, uint32_t srcOffset, uint32_t offset, uint32_t size) {
     RUNTIME_ASSERT(loadLocation == PAL_LOAD_SUB_BG || loadLocation == PAL_LOAD_SUB_OBJ);
 
     if (nclrBuffer != NULL) {
         NNSG2dPaletteData *palette;
 
         if (NNS_G2dGetUnpackedPaletteData(nclrBuffer, &palette)) {
-            palette->pRawData = (u8 *) palette->pRawData + srcOffset;
+            palette->pRawData = (uint8_t *) palette->pRawData + srcOffset;
 
             if (size == 0) {
                 size = palette->szByte - srcOffset;

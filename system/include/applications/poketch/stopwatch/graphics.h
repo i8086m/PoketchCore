@@ -12,18 +12,18 @@
 typedef struct TimerState {
     BOOL isActive;
     BOOL isReset;
-    u32 subseconds;
-    u32 seconds;
-    u32 minutes;
-    u32 hours;
+    uint32_t subseconds;
+    uint32_t seconds;
+    uint32_t minutes;
+    uint32_t hours;
     int buttonSequence;
 } TimerState;
 
 typedef struct PoketchStopwatchGraphics {
     const TimerState *timerState;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + STOPWATCH_TASK_SLOTS];
-    u32 unused;
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + STOPWATCH_TASK_SLOTS];
+    uint32_t unused;
     PoketchAnimation_SpriteData voltorbSprites;
     PoketchAnimation_SpriteData digitSprites;
     PoketchAnimation_AnimationManager *animMan;

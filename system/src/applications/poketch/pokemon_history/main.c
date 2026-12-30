@@ -22,15 +22,15 @@
     }
 
 typedef struct PoketchPokemonHistory {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     HistoryData history;
     PokemonHistoryGraphics *graphics;
     PoketchSystem *poketchSys;
     PoketchButtonManager *buttonManager;
-    u32 buttonState;
-    u32 pressedIdx;
+    uint32_t buttonState;
+    uint32_t pressedIdx;
 } PoketchPokemonHistory;
 
 typedef BOOL (*StateFunc)(PoketchPokemonHistory *);
@@ -43,11 +43,11 @@ enum PokemonHistoryState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchPokemonHistory *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchPokemonHistory *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchPokemonHistory *appData);
 static void Exit(void *appData);
-static void TouchCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchPokemonHistory *appData, enum PokemonHistoryState newState);
@@ -60,7 +60,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchPokemonHistory *pokemonHistory = Heap_Alloc(sizeof(PoketchPokemonHistory));
 
@@ -78,7 +78,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchPokemonHistory *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchPokemonHistory *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sHitboxes[] = {
         MON_HITBOX(0, 0),
@@ -153,7 +153,7 @@ static void Exit(void *appData)
     ((PoketchPokemonHistory *)appData)->shouldExit = TRUE;
 }
 
-static void TouchCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchPokemonHistory *pokemonHistory = appData;
 

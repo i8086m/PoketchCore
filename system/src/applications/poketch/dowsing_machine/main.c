@@ -18,9 +18,9 @@
 #define DOWSING_RESULT_NEARBY_ITEMS 2
 
 typedef struct PoketchDowsingMachine {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     DowsingMachineData dowsingData;
     DowsingMachineGraphics *graphics;
     PoketchSystem *poketchSys;
@@ -37,8 +37,8 @@ enum DowsingMachineState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchDowsingMachine *appData);
 static void Exit(void *appData);
 
@@ -48,7 +48,7 @@ static BOOL State_LoadApp(PoketchDowsingMachine *appData);
 static BOOL State_UpdateApp(PoketchDowsingMachine *appData);
 static BOOL State_UnloadApp(PoketchDowsingMachine *appData);
 
-static BOOL CheckScreenTapped(PoketchDowsingMachine *appData, u32 *x, u32 *y);
+static BOOL CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint32_t *y);
 static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y);
 static void GetItemScreenPosition(int screenTileX, int screenTileZ, int *x, int *y);
 
@@ -57,7 +57,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchDowsingMachine *dowsingMachine = Heap_Alloc(sizeof(PoketchDowsingMachine));
 
@@ -75,7 +75,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     if (PoketchDowsingMachineGraphics_New(&appData->graphics, &appData->dowsingData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
@@ -156,7 +156,7 @@ static BOOL State_LoadApp(PoketchDowsingMachine *appData)
 
 static BOOL State_UpdateApp(PoketchDowsingMachine *appData)
 {
-    u32 x, y;
+    uint32_t x, y;
 
     if (appData->shouldExit) {
         PoketchDowsingMachineGraphics_StopAllAnimations(appData->graphics);
@@ -209,7 +209,7 @@ static BOOL State_UpdateApp(PoketchDowsingMachine *appData)
     return FALSE;
 }
 
-static BOOL CheckScreenTapped(PoketchDowsingMachine *appData, u32 *x, u32 *y)
+static BOOL CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint32_t *y)
 {
     if (PoketechSystem_IsRunningTask(appData->poketchSys) == FALSE) {
         if (TouchScreen_GetTapState(x, y)) {

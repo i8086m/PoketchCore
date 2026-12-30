@@ -11,11 +11,11 @@ typedef struct System {
     SysTaskManager *vBlankTaskMgr;
     SysTaskManager *postVBlankTaskMgr;
     SysTaskManager *printTaskMgr;
-    u32 heldKeys;
-    u16 touchX;
-    u16 touchY;
-    u16 touchPressed;
-    u16 touchHeld;
+    uint32_t heldKeys;
+    uint16_t touchX;
+    uint16_t touchY;
+    uint16_t touchPressed;
+    uint16_t touchHeld;
 } System;
 
 extern System gSystem;
@@ -24,4 +24,4 @@ void InitSystem();
 
 void InitKeypadAndTouchpad();
 
-void SetTouchpad(u16 x, u16 y, u16 touch);
+void SetTouchpad(uint16_t x, uint16_t y, uint16_t touch);

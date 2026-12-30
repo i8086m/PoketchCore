@@ -55,7 +55,7 @@ enum FormIconIndex {
     ICON_ROTOM_MOW,
 };
 
-static const u8 sPokemonIconPaletteIndex[] = {
+static const uint8_t sPokemonIconPaletteIndex[] = {
     [SPECIES_NONE] = 0,
     [SPECIES_BULBASAUR] = 1,
     [SPECIES_IVYSAUR] = 1,

@@ -11,13 +11,13 @@
 #define CANVAS_HEIGHT 20
 
 typedef struct DotArt {
-    u8 dots[CANVAS_HEIGHT][CANVAS_WIDTH];
+    uint8_t dots[CANVAS_HEIGHT][CANVAS_WIDTH];
 } DotArt;
 
 typedef struct DotArtistGraphics {
     const DotArt *dotArt;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + DOT_ARTIST_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + DOT_ARTIST_TASK_SLOTS];
 } DotArtistGraphics;
 
 enum DotArtistGraphicsTask {

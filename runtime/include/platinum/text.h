@@ -5,7 +5,7 @@
 #include "render_text.h"
 #include "string_gf.h"
 
-typedef u32 TextColor;
+typedef uint32_t TextColor;
 
 #define TEXT_COLOR_MASK         0xFF
 #define TEXT_COLOR_FG_SHIFT     16
@@ -34,20 +34,20 @@ void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes);
 
 void Text_ResetAllPrinters();
 
-u8 Text_IsPrinterActive(u8 printerID);
+uint8_t Text_IsPrinterActive(uint8_t printerID);
 
-void Text_RemovePrinter(u8 printerID);
+void Text_RemovePrinter(uint8_t printerID);
 
-u8 Text_AddPrinterWithParams(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextPrinterCallback callback);
+uint8_t Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextPrinterCallback callback);
 
-u8 Text_AddPrinterWithParamsAndColor(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color,
+uint8_t Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
                                      TextPrinterCallback callback);
 
-u8 Text_AddPrinterWithParamsColorAndSpacing(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color,
-                                            u32 letterSpacing, u32 lineSpacing, TextPrinterCallback callback);
+uint8_t Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
+                                            uint32_t letterSpacing, uint32_t lineSpacing, TextPrinterCallback callback);
 
-u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPrinterCallback callback);
+uint8_t Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDelay, TextPrinterCallback callback);
 
-void Text_GenerateFontHalfRowLookupTable(u8 fgColor, u8 bgColor, u8 shadowColor);
+void Text_GenerateFontHalfRowLookupTable(uint8_t fgColor, uint8_t bgColor, uint8_t shadowColor);
 
-void Text_DecompressGlyph(const u8 *src, u8 *dst);
+void Text_DecompressGlyph(const uint8_t *src, uint8_t *dst);

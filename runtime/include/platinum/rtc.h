@@ -14,16 +14,16 @@ typedef enum RTCWeek {
 
 
 typedef struct RTCDate {
-    u32 year;
-    u32 month;
-    u32 day;
+    uint32_t year;
+    uint32_t month;
+    uint32_t day;
     RTCWeek week;
 } RTCDate;
 
 typedef struct RTCTime {
-    u32 hour;
-    u32 minute;
-    u32 second;
+    uint32_t hour;
+    uint32_t minute;
+    uint32_t second;
 } RTCTime;
 
 
@@ -31,6 +31,6 @@ void RTC_GetCurrentTime(RTCTime *time);
 
 void GetCurrentDate(RTCDate *date);
 
-void RTC_SetCurrentTime(u32 hour, u32 minute, u32 second);
+void RTC_SetCurrentTime(uint32_t hour, uint32_t minute, uint32_t second);
 
-void RTC_SetCurrentData(u32 year, u32 month, u32 day, RTCWeek week);
+void RTC_SetCurrentData(uint32_t year, uint32_t month, uint32_t day, RTCWeek week);

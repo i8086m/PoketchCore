@@ -12,7 +12,7 @@ static SysTask *SysTaskManager_AllocTask(SysTaskManager *sysTaskMgr);
 
 static BOOL SysTaskManager_FreeTask(SysTaskManager *sysTaskMgr, SysTask *task);
 
-static SysTask *SysTaskManager_InternalAddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, u32 priority);
+static SysTask *SysTaskManager_InternalAddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority);
 
 static void SysTaskManager_InitTask(SysTaskManager *sysTaskMgr, SysTask *task) {
     task->manager = sysTaskMgr;
@@ -59,16 +59,16 @@ static BOOL SysTaskManager_FreeTask(SysTaskManager *sysTaskMgr, SysTask *task) {
     return TRUE;
 }
 
-u32 SysTaskManager_GetRequiredSize(u32 maxTasks) {
+uint32_t SysTaskManager_GetRequiredSize(uint32_t maxTasks) {
     return sizeof(SysTaskManager) + (sizeof(SysTask *) + sizeof(SysTask)) * maxTasks;
 }
 
-SysTaskManager *SysTaskManager_Init(u32 maxTasks, void *memory) {
+SysTaskManager *SysTaskManager_Init(uint32_t maxTasks, void *memory) {
     GF_ASSERT(memory);
     SysTaskManager *sysTaskMgr = memory;
 
-    sysTaskMgr->taskStack = (SysTask **) ((u8 *) (sysTaskMgr) + sizeof(SysTaskManager));
-    sysTaskMgr->tasks = (SysTask *) ((u8 *) (sysTaskMgr->taskStack) + sizeof(SysTask *) * maxTasks);
+    sysTaskMgr->taskStack = (SysTask **) ((uint8_t *) (sysTaskMgr) + sizeof(SysTaskManager));
+    sysTaskMgr->tasks = (SysTask *) ((uint8_t *) (sysTaskMgr->taskStack) + sizeof(SysTask *) * maxTasks);
     sysTaskMgr->maxTasks = maxTasks;
     sysTaskMgr->stackPointer = 0;
     sysTaskMgr->locked = FALSE;
@@ -113,7 +113,7 @@ void SysTaskManager_ExecuteTasks(SysTaskManager *sysTaskMgr) {
     sysTaskMgr->currentTask->callback = NULL;
 }
 
-SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, u32 priority) {
+SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority) {
     sysTaskMgr->locked = TRUE;
     SysTask *task = SysTaskManager_InternalAddTask(sysTaskMgr, callback, param, priority);
     sysTaskMgr->locked = FALSE;
@@ -121,7 +121,7 @@ SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback
     return task;
 }
 
-static SysTask *SysTaskManager_InternalAddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, u32 priority) {
+static SysTask *SysTaskManager_InternalAddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority) {
     SysTask *task = SysTaskManager_AllocTask(sysTaskMgr);
     if (task == NULL) {
         return NULL;
@@ -193,6 +193,6 @@ void *SysTask_GetParam(SysTask *task) {
     return task->param;
 }
 
-u32 SysTask_GetPriority(SysTask *task) {
+uint32_t SysTask_GetPriority(SysTask *task) {
     return task->priority;
 }

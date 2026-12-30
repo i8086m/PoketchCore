@@ -14,8 +14,8 @@ typedef enum {
 typedef struct {
     Vec2f scale;
     Vec2 trans;
-    u16 rotZ;
-    u16 SRT_EnableFlag;
+    uint16_t rotZ;
+    uint16_t SRT_EnableFlag;
 } NNSG2dSRTData;
 
 typedef struct {

@@ -15,9 +15,9 @@
 #include "touch_screen.h"
 
 typedef struct PoketchDaycare {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     DaycareStatus daycareStatus;
     DaycareCheckerGraphics *graphics;
     PoketchSystem *poketchSys;
@@ -34,12 +34,12 @@ enum DaycareCheckerState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchDaycareChecker *appData);
 static void Task_Main(SysTask *task, void *appData);
 static void Exit(void *appData);
-static void ChangeState(PoketchDaycareChecker *appData, u32 newState);
+static void ChangeState(PoketchDaycareChecker *appData, uint32_t newState);
 static BOOL State_LoadApp(PoketchDaycareChecker *appData);
 static BOOL State_UpdateApp(PoketchDaycareChecker *appData);
 static BOOL State_UnloadApp(PoketchDaycareChecker *appData);
@@ -51,7 +51,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchDaycareChecker *daycareApp = Heap_Alloc(sizeof(PoketchDaycareChecker));
 
@@ -67,7 +67,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     appData->daycareSaveData = SaveData_GetDaycare();
 
@@ -116,7 +116,7 @@ static void Exit(void *appData)
     ((PoketchDaycareChecker *)appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchDaycareChecker *appData, u32 newState)
+static void ChangeState(PoketchDaycareChecker *appData, uint32_t newState)
 {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;
@@ -190,7 +190,7 @@ static BOOL State_UnloadApp(PoketchDaycareChecker *appData)
 static BOOL ScreenIsPressed(PoketchDaycareChecker *apData)
 {
     if (PoketechSystem_IsRunningTask(apData->poketchSys) == FALSE) {
-        u32 x, y;
+        uint32_t x, y;
 
         if (TouchScreen_GetTapState(&x, &y)) {
             if (INSIDE_POKETCH_SCREEN(x, y)) {

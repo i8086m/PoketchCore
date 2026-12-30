@@ -4,7 +4,7 @@
 
 #include "enums/fieldmap.h"
 
-static const u16 mapPositionsX[] = {
+static const uint16_t mapPositionsX[] = {
     26,
     32,
     38,
@@ -37,7 +37,7 @@ static const u16 mapPositionsX[] = {
     200
 };
 
-static const u16 mapPositionsY[] = {
+static const uint16_t mapPositionsY[] = {
     0,
     0,
     0,
@@ -73,7 +73,7 @@ static const u16 mapPositionsY[] = {
     186
 };
 
-void PoketchMap_GetPositionOnMap(u32 x, u32 y, float *mapX, float *mapY)
+void PoketchMap_GetPositionOnMap(uint32_t x, uint32_t y, float *mapX, float *mapY)
 {
     GF_ASSERT(x < NELEMS(mapPositionsX));
     GF_ASSERT(y < NELEMS(mapPositionsY));
@@ -93,8 +93,8 @@ void PoketchMap_GetPositionOnMap(u32 x, u32 y, float *mapX, float *mapY)
 void PoketchMap_GetHiddenLocationPosition(int hiddenLocation, float *mapX, float *mapY)
 {
     static const struct {
-        u32 x;
-        u32 y;
+        uint32_t x;
+        uint32_t y;
     } hiddenLocationPositions[] = {
         { 32, 42 },
         { 50, 42 },
@@ -111,9 +111,9 @@ void PoketchMap_GetHiddenLocationPosition(int hiddenLocation, float *mapX, float
 BOOL PoketchMap_GetPositionFromMapID(enum MapFileID mapID, float *x, float *y)
 {
     static const struct {
-        u16 mapID;
-        u8 x;
-        u8 y;
+        uint16_t mapID;
+        uint8_t x;
+        uint8_t y;
     } positions[] = {
         { MAP_342, 47, 150 },
         { MAP_343, 56, 144 },

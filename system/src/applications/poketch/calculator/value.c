@@ -4,7 +4,7 @@
 #include "heap.h"
 #include "vec_math.h"
 
-static const u64 powersOfTen[] = {
+static const uint64_t powersOfTen[] = {
     1,
     10,
     100,
@@ -18,13 +18,13 @@ static const u64 powersOfTen[] = {
     10000000000
 };
 
-static u32 GetLengthLeftOfDecimal(const CalculatorValue *value);
-static u32 GetLength(const CalculatorValue *value);
+static uint32_t GetLengthLeftOfDecimal(const CalculatorValue *value);
+static uint32_t GetLength(const CalculatorValue *value);
 static void Simplify(CalculatorValue *value);
 static void AlignDecimalPoints(const CalculatorValue *value1, const CalculatorValue *value2, CalculatorValue *result1, CalculatorValue *result2);
 static BOOL IsEqual(const CalculatorValue *value1, const CalculatorValue *value2);
 
-BOOL CalculatorValue_New(CalculatorValue **dest, u32 maxDigits)
+BOOL CalculatorValue_New(CalculatorValue **dest, uint32_t maxDigits)
 {
     *dest = Heap_Alloc(sizeof(CalculatorValue));
 
@@ -133,8 +133,8 @@ void CalculatorValue_Multiply(const CalculatorValue *value1, const CalculatorVal
 void CalculatorValue_Divide(const CalculatorValue *value1, const CalculatorValue *value2, CalculatorValue *result)
 {
     CalculatorValue dividend, divisor;
-    u64 remainder;
-    u32 resultLength;
+    uint64_t remainder;
+    uint32_t resultLength;
 
     if (value2->significand == 0) {
         result->invalid = TRUE;
@@ -145,8 +145,8 @@ void CalculatorValue_Divide(const CalculatorValue *value1, const CalculatorValue
     value1 = &dividend;
     value2 = &divisor;
 
-    const u64 numer1 = dividend.significand;
-    const u64 denom1 = divisor.significand;
+    const uint64_t numer1 = dividend.significand;
+    const uint64_t denom1 = divisor.significand;
 
     result->significand = (numer1 / denom1);
     result->decimalPlaces = 0;
@@ -161,8 +161,8 @@ void CalculatorValue_Divide(const CalculatorValue *value1, const CalculatorValue
 
         remainder *= 10;
 
-        const u64 numer2 = remainder;
-        const u64 denom2 = divisor.significand;
+        const uint64_t numer2 = remainder;
+        const uint64_t denom2 = divisor.significand;
 
         result->significand *= 10;
         result->significand += (numer2 / denom2);
@@ -174,7 +174,7 @@ void CalculatorValue_Divide(const CalculatorValue *value1, const CalculatorValue
     result->isNegative = value1->isNegative ^ value2->isNegative;
 }
 
-BOOL CalculatorValue_AppendDigit(CalculatorValue *value, u32 newDigit)
+BOOL CalculatorValue_AppendDigit(CalculatorValue *value, uint32_t newDigit)
 {
     if (GetLength(value) >= value->maxDigits) {
         return FALSE;
@@ -188,7 +188,7 @@ BOOL CalculatorValue_AppendDigit(CalculatorValue *value, u32 newDigit)
     return TRUE;
 }
 
-BOOL CalculatorValue_AppendDecimalDigit(CalculatorValue *value, u32 newDigit)
+BOOL CalculatorValue_AppendDecimalDigit(CalculatorValue *value, uint32_t newDigit)
 {
     if (GetLength(value) >= value->maxDigits) {
         return FALSE;
@@ -220,9 +220,9 @@ static BOOL IsEqual(const CalculatorValue *value, const CalculatorValue *value2)
     return TRUE;
 }
 
-BOOL CalculatorValue_CanBeDisplayed(const CalculatorValue *value, u32 maxDigits)
+BOOL CalculatorValue_CanBeDisplayed(const CalculatorValue *value, uint32_t maxDigits)
 {
-    u32 length;
+    uint32_t length;
 
     if (value->invalid) {
         return FALSE;
@@ -241,12 +241,12 @@ BOOL CalculatorValue_CanBeDisplayed(const CalculatorValue *value, u32 maxDigits)
     return TRUE;
 }
 
-BOOL CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, u16 *displaySymbols)
+BOOL CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, uint16_t *displaySymbols)
 {
-    u64 significand;
-    u32 numDigits, totalSymbols;
-    s32 numLeadingZeros;
-    u16 *displayIdx;
+    uint64_t significand;
+    uint32_t numDigits, totalSymbols;
+    int32_t numLeadingZeros;
+    uint16_t *displayIdx;
 
     if (value->invalid) {
         return FALSE;
@@ -301,11 +301,11 @@ BOOL CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, u16 *displa
             *displayIdx++ = 0;
         }
     } else {
-        s32 integerDigits = numLeadingZeros * -1;
+        int32_t integerDigits = numLeadingZeros * -1;
 
         for (numLeadingZeros = 0; numLeadingZeros < integerDigits; numLeadingZeros++) {
-            const u64 numer3 = significand;
-            const u64 denom3 = powersOfTen[numDigits - 1 - numLeadingZeros];
+            const uint64_t numer3 = significand;
+            const uint64_t denom3 = powersOfTen[numDigits - 1 - numLeadingZeros];
             *displayIdx++ = 0 + (numer3 / denom3);
             significand = (numer3 % denom3);
         }
@@ -316,11 +316,11 @@ BOOL CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, u16 *displa
     }
 
     if ((displayIdx - displaySymbols) < totalSymbols) {
-        s32 fractionalDigits = totalSymbols - (displayIdx - displaySymbols);
+        int32_t fractionalDigits = totalSymbols - (displayIdx - displaySymbols);
 
         for (numLeadingZeros = 0; numLeadingZeros < fractionalDigits; numLeadingZeros++) {
-            const u64 numer4 = significand;
-            const u64 denom4 = powersOfTen[fractionalDigits - 1 - numLeadingZeros];
+            const uint64_t numer4 = significand;
+            const uint64_t denom4 = powersOfTen[fractionalDigits - 1 - numLeadingZeros];
             *displayIdx++ = 0 + (numer4 / denom4);
             significand = (numer4 % denom4);
         }
@@ -331,9 +331,9 @@ BOOL CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, u16 *displa
     return TRUE;
 }
 
-s64 CalculatorValue_GetSignedInt(const CalculatorValue *value)
+int64_t CalculatorValue_GetSignedInt(const CalculatorValue *value)
 {
-    s64 integer = value->significand;
+    int64_t integer = value->significand;
 
     integer /= powersOfTen[value->decimalPlaces];
 
@@ -344,10 +344,10 @@ s64 CalculatorValue_GetSignedInt(const CalculatorValue *value)
     return integer;
 }
 
-static u32 GetLengthLeftOfDecimal(const CalculatorValue *value)
+static uint32_t GetLengthLeftOfDecimal(const CalculatorValue *value)
 {
-    u64 powerOfTen = 10;
-    u32 length = 1;
+    uint64_t powerOfTen = 10;
+    uint32_t length = 1;
 
     while (value->significand >= powerOfTen) {
         if (++length > value->maxDigits) {
@@ -368,9 +368,9 @@ static u32 GetLengthLeftOfDecimal(const CalculatorValue *value)
     return length;
 }
 
-static u32 GetLength(const CalculatorValue *value)
+static uint32_t GetLength(const CalculatorValue *value)
 {
-    u32 length = GetLengthLeftOfDecimal(value);
+    uint32_t length = GetLengthLeftOfDecimal(value);
 
     if (value->decimalPlaces) {
         length += (1 + value->decimalPlaces);
@@ -381,7 +381,7 @@ static u32 GetLength(const CalculatorValue *value)
 
 static void Simplify(CalculatorValue *value)
 {
-    u32 length;
+    uint32_t length;
 
     // Remove trailing zeroes after decimal point
     if (value->decimalPlaces) {
@@ -400,7 +400,7 @@ static void Simplify(CalculatorValue *value)
         length += 1 + value->decimalPlaces;
 
         if (length > value->maxDigits) {
-            u32 extraLength = length - value->maxDigits;
+            uint32_t extraLength = length - value->maxDigits;
 
             if (extraLength <= value->decimalPlaces) {
                 value->significand = (value->significand / powersOfTen[extraLength]);
@@ -421,7 +421,7 @@ static void AlignDecimalPoints(const CalculatorValue *value1, const CalculatorVa
         result2 = swap;
     }
 
-    u32 padding = result1->decimalPlaces - result2->decimalPlaces;
+    uint32_t padding = result1->decimalPlaces - result2->decimalPlaces;
 
     result2->significand *= powersOfTen[padding];
     result2->decimalPlaces = result1->decimalPlaces;

@@ -8,9 +8,9 @@ enum BGMFadeInType {
     BGM_FADE_IN_TYPE_FROM_CURRENT = 1, // Fade in from the current volume
 };
 
-void Sound_PlayEffect(u16 seqID);
+void Sound_PlayEffect(uint16_t seqID);
 
-void Sound_PlayPokemonCry(u16 species, u8 form);
+void Sound_PlayPokemonCry(uint16_t species, uint8_t form);
 
 void Sound_StopPokemonCries();
 

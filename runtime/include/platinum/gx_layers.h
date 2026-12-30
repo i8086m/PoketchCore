@@ -3,4 +3,4 @@
 
 void GXLayers_DisableEngineBLayers();
 
-void GXLayers_EngineBToggleLayers(u8 layerMask, u8 enable);
+void GXLayers_EngineBToggleLayers(uint8_t layerMask, uint8_t enable);

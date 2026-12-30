@@ -12,15 +12,15 @@
 #include "touch_screen.h"
 
 typedef struct PoketchDigitalWatch {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
-    u8 unused_0;
-    u8 unused_1;
-    u8 hour;
-    u8 minute;
-    u8 backlightChange;
-    u8 unused_2[8];
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
+    uint8_t unused_0;
+    uint8_t unused_1;
+    uint8_t hour;
+    uint8_t minute;
+    uint8_t backlightChange;
+    uint8_t unused_2[8];
     PoketchButtonManager *buttonManager;
     DigitalWatchData watchData;
     PoketchDigitalWatchGraphics *graphics;
@@ -37,8 +37,8 @@ enum DigitalWatchState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchDigitalWatch *appData);
 static void Exit(void *appData);
 
@@ -48,14 +48,14 @@ static BOOL State_LoadApp(PoketchDigitalWatch *appData);
 static BOOL State_UpdateApp(PoketchDigitalWatch *appData);
 static BOOL State_UnloadApp(PoketchDigitalWatch *appData);
 
-static void ToggleBacklight(u32 btnNumber, u32 buttonState, u32 touchState, void *appDataIn);
+static void ToggleBacklight(uint32_t btnNumber, uint32_t buttonState, uint32_t touchState, void *appDataIn);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchDigitalWatch *digitalWatch = Heap_Alloc(sizeof(PoketchDigitalWatch));
 
@@ -72,7 +72,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sButtonHitTable[] = {
         { .rect = { .top = POKETCH_SCREEN_MIN_Y, .bottom = POKETCH_SCREEN_MAX_Y, .left = POKETCH_SCREEN_MIN_X, .right = POKETCH_SCREEN_MAX_X } }
@@ -146,7 +146,7 @@ static void Exit(void *appData)
     ((PoketchDigitalWatch *)appData)->shouldExit = TRUE;
 }
 
-static void ToggleBacklight(u32 btnNumber, u32 buttonState, u32 touchState, void *appDataIn)
+static void ToggleBacklight(uint32_t btnNumber, uint32_t buttonState, uint32_t touchState, void *appDataIn)
 {
     PoketchDigitalWatch *appData = appDataIn;
 

@@ -182,15 +182,15 @@ const charcode_t sObtainedPokemonText[] = {
 const charcode_t sBerriesText[] = {CHAR_B, CHAR_E, CHAR_R, CHAR_R, CHAR_I, CHAR_E, CHAR_S, CHAR_EOS};
 
 
-String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID) {
+String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, uint32_t bankID, uint32_t entryID) {
     String *string;
 
     if (narcID == NARC_INDEX_MSGDATA__PL_MSG && bankID == TEXT_BANK_POKETCH_BERRY_SEARCHER && entryID == 0) {
-        const u32 length = sizeof(sBerriesText) / sizeof(charcode_t);
+        const uint32_t length = sizeof(sBerriesText) / sizeof(charcode_t);
         string = String_Init(length);
         String_CopyNumChars(string, sBerriesText, length);
     } else if (narcID == NARC_INDEX_MSGDATA__PL_MSG && bankID == TEXT_BANK_POKETCH_POKEMON_HISTORY && entryID == 0) {
-        const u32 length = sizeof(sObtainedPokemonText) / sizeof(charcode_t);
+        const uint32_t length = sizeof(sObtainedPokemonText) / sizeof(charcode_t);
         string = String_Init(length);
         String_CopyNumChars(string, sObtainedPokemonText, length);
     } else {
@@ -200,7 +200,7 @@ String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 ent
     return string;
 }
 
-MessageLoader *MessageLoader_Init(enum NarcID narcID, u32 bankID) {
+MessageLoader *MessageLoader_Init(enum NarcID narcID, uint32_t bankID) {
     MessageLoader *loader = Heap_Alloc(sizeof(MessageLoader));
 
     if (loader) {
@@ -218,14 +218,14 @@ void MessageLoader_Free(MessageLoader *loader) {
 }
 
 static void MessageLoader_CopyString(String *dst, const charcode_t *src) {
-    u32 length = 0;
+    uint32_t length = 0;
     while (src[length] != CHAR_EOS) {
         length++;
     }
     String_CopyNumChars(dst, src, length + 1);
 }
 
-void MessageLoader_GetString(const MessageLoader *loader, u32 entryID, String *string) {
+void MessageLoader_GetString(const MessageLoader *loader, uint32_t entryID, String *string) {
     if (loader->narcID == NARC_INDEX_MSGDATA__PL_MSG && loader->bankID == TEXT_BANK_POKEMON_TYPE_NAMES) {
         MessageLoader_CopyString(string, sPokemonTypeNames[entryID]);
     } else if (loader->narcID == NARC_INDEX_MSGDATA__PL_MSG && loader->bankID == TEXT_BANK_POKETCH_MOVE_TESTER) {

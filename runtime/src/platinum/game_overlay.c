@@ -77,7 +77,7 @@ static char *Overlay_GetNameById(FSOverlayID overlay_id) {
 }
 
 
-void Overlay_LoadByID(const FSOverlayID overlayID, u32 unused) {
+void Overlay_LoadByID(const FSOverlayID overlayID, uint32_t unused) {
     printf("Loading %s (id=%d)\n", Overlay_GetNameById(overlayID), overlayID);
     overlayInitalizers[overlayID]();
 }

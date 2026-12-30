@@ -33,14 +33,14 @@ enum FontAttribute {
 };
 
 typedef struct FontAttributes {
-    u8 maxLetterWidth;
-    u8 maxLetterHeight;
-    u8 letterSpacing;
-    u8 lineSpacing;
-    u8 dummy;
-    u8 fgColor;
-    u8 bgColor;
-    u8 shadowColor;
+    uint8_t maxLetterWidth;
+    uint8_t maxLetterHeight;
+    uint8_t letterSpacing;
+    uint8_t lineSpacing;
+    uint8_t dummy;
+    uint8_t fgColor;
+    uint8_t bgColor;
+    uint8_t shadowColor;
 } FontAttributes;
 
 void Fonts_Init();
@@ -51,8 +51,8 @@ const TextGlyph *Font_TryLoadGlyph(enum Font font, charcode_t c);
 
 enum RenderResult Font_RenderText(enum Font font, TextPrinter *printer);
 
-u32 Font_CalcStringWidth(enum Font font, const String *string, u32 letterSpacing);
+uint32_t Font_CalcStringWidth(enum Font font, const String *string, uint32_t letterSpacing);
 
-u8 Font_GetAttribute(u8 font, u8 attribute);
+uint8_t Font_GetAttribute(uint8_t font, uint8_t attribute);
 
-u32 Font_CalcMaxLineWidth(enum Font font, const String *string, u32 letterSpacing);
+uint32_t Font_CalcMaxLineWidth(enum Font font, const String *string, uint32_t letterSpacing);

@@ -12,17 +12,17 @@
 #define MOVE_TESTER_TASK_SLOTS 8
 
 typedef struct MoveTesterData {
-    u32 lastButtonPressed;
-    u16 exclamCount;
-    u16 attackType;
-    u16 defenderType1;
-    u16 defenderType2;
+    uint32_t lastButtonPressed;
+    uint16_t exclamCount;
+    uint16_t attackType;
+    uint16_t defenderType1;
+    uint16_t defenderType2;
 } MoveTesterData;
 
 typedef struct PoketchMoveTesterGraphics {
     const MoveTesterData *moveTesterData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + MOVE_TESTER_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + MOVE_TESTER_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *animSpriteData[6];
     PoketchAnimation_AnimatedSpriteData *exclamSprites[5];

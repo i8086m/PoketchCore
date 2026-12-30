@@ -73,30 +73,30 @@ enum PoketchEventID {
 
 typedef struct PoketchSystem PoketchSystem;
 
-typedef BOOL (*PoketchAppInitFunction)(void **app, PoketchSystem *poketchSys, BgConfig *bgl, u32 appID);
+typedef BOOL (*PoketchAppInitFunction)(void **app, PoketchSystem *poketchSys, BgConfig *bgl, uint32_t appID);
 typedef void (*PoketchAppShutdownFunction)(void *app);
 typedef void (*PoketchAppSaveFunction)(void *app);
 
 struct PoketchSystem {
-    u8 systemState;
-    u8 subState; // each systemState has its own sub-state machine, they all share this variable
-    u8 appState;
-    u8 touchingScreen;
-    u8 playerMoving;
-    u8 appChanging;
-    u8 appStarting;
-    u8 pedometerUpdated;
-    u32 buttonState;
+    uint8_t systemState;
+    uint8_t subState; // each systemState has its own sub-state machine, they all share this variable
+    uint8_t appState;
+    uint8_t touchingScreen;
+    uint8_t playerMoving;
+    uint8_t appChanging;
+    uint8_t appStarting;
+    uint8_t pedometerUpdated;
+    uint32_t buttonState;
     BOOL skipApp;
-    u32 appSkipTimer;
+    uint32_t appSkipTimer;
     enum PoketchAppID loadedAppID;
     FSOverlayID loadedAppOverlayID;
     PoketchGraphics_TaskData *taskData;
     PoketchGraphics_ConstTaskData constTaskData;
     void *appData;
     PoketchButtonManager *buttonManager;
-    u32 nextBtnTask;
-    u32 lastBtnReleaseTask;
+    uint32_t nextBtnTask;
+    uint32_t lastBtnReleaseTask;
     PoketchSystem **poketchSysPtr;
     SysTask *postRenderTask;
 
@@ -116,7 +116,7 @@ struct PoketchSystem {
 void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager);
 void PoketchSystem_StartShutdown(PoketchSystem *poketchSys);
 BOOL PoketchSystem_IsSystemShutdown(PoketchSystem *poketchSys);
-void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID eventID, u32);
+void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID eventID, uint32_t);
 BOOL PoketchSystem_IsTapped(PoketchSystem *poketchSys);
 enum PoketchAppID PoketchSystem_CurrentAppID(PoketchSystem *poketchSys);
 void PoketchSystem_SetAppFunctions(PoketchAppInitFunction initFunction, PoketchAppShutdownFunction shutdownFunction);
@@ -124,10 +124,10 @@ void PoketchSystem_NotifyAppLoaded(PoketchSystem *poketchSys);
 void PoketchSystem_NotifyAppUnloaded(PoketchSystem *poketchSys);
 void PoketchSystem_SetSaveFunction(PoketchAppSaveFunction saveFunction, void *saveData);
 PoketchGraphics_TaskData *PoketchSystem_GetTaskData(void);
-void PoketchSystem_PlaySoundEffect(u32 soundID);
-void PoketchSystem_PlayCry(u32 species, u32 form);
-BOOL PoketchSystem_GetDisplayHeldCoords(u32 *x, u32 *y);
-BOOL PoketchSystem_GetDisplayTappedCoords(u32 *x, u32 *y);
+void PoketchSystem_PlaySoundEffect(uint32_t soundID);
+void PoketchSystem_PlayCry(uint32_t species, uint32_t form);
+BOOL PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y);
+BOOL PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y);
 BOOL PoketechSystem_IsRunningTask(const PoketchSystem *poketchSys);
 void PoketechSystem_UpdateButtonManager(const PoketchSystem *poketchSys, PoketchButtonManager *buttonManager);
 BOOL PoketchSystem_IsPlayerMoving(const PoketchSystem *poketchSys);

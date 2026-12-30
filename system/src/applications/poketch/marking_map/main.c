@@ -11,16 +11,16 @@
 #include "sys_task_manager.h"
 
 typedef struct {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     MarkingMapData mapData;
     MarkingMapGraphics *graphics;
     PoketchSystem *poketchSys;
     Poketch *poketch;
     Roamer *roamers[ROAMING_SLOT_MAX];
-    u8 markerOrder[NUM_MARKING_MAP_ICONS];
-    u8 roamerLookups;
+    uint8_t markerOrder[NUM_MARKING_MAP_ICONS];
+    uint8_t roamerLookups;
 } PoketchMarkingMap;
 
 typedef BOOL (*StateFunc)(PoketchMarkingMap *);
@@ -34,8 +34,8 @@ enum MarkingMapState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfi, u32 appID);
-static BOOL Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfi, uint32_t appID);
+static BOOL Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchMarkingMap *appData);
 static void Exit(void *appData);
 
@@ -54,7 +54,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchMarkingMap *markingMap = Heap_Alloc(sizeof(PoketchMarkingMap));
 
@@ -72,7 +72,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     int i;
 
@@ -195,7 +195,7 @@ static BOOL State_Idle(PoketchMarkingMap *appData)
     appData->mapData.positionsUpdated = CheckPositionsUpdated(appData);
     appData->mapData.markerMoving = FALSE;
 
-    u32 x, y;
+    uint32_t x, y;
     if (PoketchSystem_GetDisplayTappedCoords(&x, &y)) {
 
         for (int i = 0; i < NUM_MARKING_MAP_ICONS; i++) {
@@ -232,7 +232,7 @@ static BOOL State_MovingMarker(PoketchMarkingMap *appData)
 
     appData->mapData.positionsUpdated = CheckPositionsUpdated(appData);
 
-    u32 x, y;
+    uint32_t x, y;
     if (PoketchSystem_GetDisplayHeldCoords(&x, &y)) {
         appData->mapData.markers[appData->mapData.activeMarker].x = x;
         appData->mapData.markers[appData->mapData.activeMarker].y = y;

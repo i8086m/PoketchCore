@@ -16,26 +16,26 @@
 #define NUM_DAYCARE_SPRITES 11
 
 typedef struct DaycareStatus {
-    u8 numMons;
-    u8 hasEgg;
-    u32 iconSpriteIndices[NUM_DAYCARE_MONS];
-    u32 levels[NUM_DAYCARE_MONS];
+    uint8_t numMons;
+    uint8_t hasEgg;
+    uint32_t iconSpriteIndices[NUM_DAYCARE_MONS];
+    uint32_t levels[NUM_DAYCARE_MONS];
     enum Gender genders[NUM_DAYCARE_MONS];
-    u16 species[NUM_DAYCARE_MONS];
-    u16 forms[NUM_DAYCARE_MONS];
+    uint16_t species[NUM_DAYCARE_MONS];
+    uint16_t forms[NUM_DAYCARE_MONS];
 } DaycareStatus;
 
 typedef struct DaycareCheckerGraphics {
     const DaycareStatus *dayCareSummary;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + DAYCARE_CHECKER_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + DAYCARE_CHECKER_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprites[NUM_DAYCARE_SPRITES];
     PoketchAnimation_SpriteData symbolAnimData;
     PoketchAnimation_SpriteData monAnimData;
-    u32 monIconOffset;
-    u32 mosaicSize;
-    u32 mosaicProgress;
+    uint32_t monIconOffset;
+    uint32_t mosaicSize;
+    uint32_t mosaicProgress;
     BOOL clearMosaicSize;
     BOOL updateMosaic;
     SysTask *mosaicTask;

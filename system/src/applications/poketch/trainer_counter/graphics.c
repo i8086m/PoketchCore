@@ -28,7 +28,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
 
 static void UnloadSprites(TrainerCounterGraphics *graphics);
 
-static void UpdateChainCountDigits(PoketchAnimation_AnimatedSpriteData **sprites, u32 chainLength);
+static void UpdateChainCountDigits(PoketchAnimation_AnimatedSpriteData **sprites, uint32_t chainLength);
 
 BOOL PoketchTrainerCounterGraphics_New(TrainerCounterGraphics **dest, const TrainerCounterData *chainData, BgConfig *bgConfig) {
     TrainerCounterGraphics *graphics = Heap_Alloc(sizeof(TrainerCounterGraphics));
@@ -120,7 +120,7 @@ static void Task_RefreshActiveChain(SysTask *task, void *taskMan) {
     const TrainerCounterData *chainData = PoketchTask_GetConstTaskData(taskMan);
 
     if (chainData->activeSpecies) {
-        u32 spriteIdx = PokeIconSpriteIndex(chainData->activeSpecies, FALSE, 0);
+        uint32_t spriteIdx = PokeIconSpriteIndex(chainData->activeSpecies, FALSE, 0);
 
         PoketchTask_LoadPokemonIcons(graphics->monIconTileOffset, &spriteIdx, 1, TRUE);
         PoketchAnimation_SetCParam(graphics->sprites[0], 1 + PokeIconPaletteIndex(chainData->activeSpecies, 0, FALSE));
@@ -153,7 +153,7 @@ static void Task_PlayCry(SysTask *task, void *taskMan) {
         default: {
             float offset;
 
-            int jumpProgress = (s32) (180.0f / 16.0f * cryState + 0.5f);
+            int jumpProgress = (int32_t) (180.0f / 16.0f * cryState + 0.5f);
             offset = CalcSineDegrees(jumpProgress) * 24;
             PoketchAnimation_SetSpritePosition(graphics->cryingIcon, graphics->cryingIconX, graphics->cryingIconY - offset);
         }
@@ -302,7 +302,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
     PoketchAnimation_LoadSpriteFromNARC(&graphics->monData, NARC_INDEX_GRAPHIC__POKETCH, poke_icon_cell_NCER_lz, poke_icon_anim_NANR_lz);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->digitData, NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_cell_NCER_lz, trainer_counter_anim_NANR_lz);
 
-    u32 digitTileCount = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_NCGR_lz, 0, 0, TRUE);
+    uint32_t digitTileCount = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_NCGR_lz, 0, 0, TRUE);
     digitTileCount /= TILE_SIZE_4BPP;
     graphics->monIconTileOffset = digitTileCount;
 
@@ -360,7 +360,7 @@ static void UnloadSprites(TrainerCounterGraphics *graphics) {
     PoketchAnimation_FreeSpriteData(&graphics->digitData);
 }
 
-static void UpdateChainCountDigits(PoketchAnimation_AnimatedSpriteData **sprites, u32 chainLength) {
+static void UpdateChainCountDigits(PoketchAnimation_AnimatedSpriteData **sprites, uint32_t chainLength) {
     int digit;
     BOOL numberStarted = FALSE;
 

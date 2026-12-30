@@ -13,7 +13,7 @@
 
 #include "res/graphics/poketch/poketch.naix"
 
-static void CopyDigitTilemap(const u16 *rawScreenData, u16 *dst);
+static void CopyDigitTilemap(const uint16_t *rawScreenData, uint16_t *dst);
 
 static void EndTask(PoketchTaskManager *taskMan);
 static void Task_DrawAppScreen(SysTask *sysTask, void *taskMan);
@@ -42,7 +42,7 @@ BOOL PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const D
             return FALSE;
         }
 
-        CopyDigitTilemap((const u16 *)screenData->rawData, graphics->digitsTilemap);
+        CopyDigitTilemap((const uint16_t *)screenData->rawData, graphics->digitsTilemap);
         Heap_Free(nscrBuffer);
 
         *dest = graphics;
@@ -52,14 +52,14 @@ BOOL PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const D
     return FALSE;
 }
 
-static void CopyDigitTilemap(const u16 *rawScreenData, u16 *dst)
+static void CopyDigitTilemap(const uint16_t *rawScreenData, uint16_t *dst)
 {
     int offset = 9 * 32;
     int row;
 
     for (row = 0; row < 9; row++) {
-        MI_CpuCopy16(rawScreenData, dst, 32 * sizeof(u16));
-        MI_CpuCopy16(&rawScreenData[offset], &dst[32], 8 * sizeof(u16));
+        MI_CpuCopy16(rawScreenData, dst, 32 * sizeof(uint16_t));
+        MI_CpuCopy16(&rawScreenData[offset], &dst[32], 8 * sizeof(uint16_t));
 
         rawScreenData += 32;
         dst += 40;
@@ -169,8 +169,8 @@ static void Task_FreeGraphics(SysTask *sysTask, void *taskMan)
 static void DrawClockDigits(PoketchDigitalWatchGraphics *graphics)
 {
 
-    u32 tensDigitOffset = (graphics->watchData->time.hour / POKETCH_NUM_CLOCK_DIGITS);
-    u32 onesDigitOffset = (graphics->watchData->time.hour % POKETCH_NUM_CLOCK_DIGITS);
+    uint32_t tensDigitOffset = (graphics->watchData->time.hour / POKETCH_NUM_CLOCK_DIGITS);
+    uint32_t onesDigitOffset = (graphics->watchData->time.hour % POKETCH_NUM_CLOCK_DIGITS);
 
     Bg_CopyToTilemapRect(graphics->bgConfig,
         BG_LAYER_SUB_2,

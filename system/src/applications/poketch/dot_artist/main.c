@@ -15,15 +15,15 @@
 #define PACKED_SIZE ((CANVAS_WIDTH * CANVAS_HEIGHT) / 4)
 
 typedef struct PoketchDotArtist {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
-    u32 x;
-    u32 y;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
+    uint32_t x;
+    uint32_t y;
     DotArt dotArt;
     DotArtistGraphics *graphics;
     PoketchSystem *poketchSys;
-    u8 packedData[PACKED_SIZE];
+    uint8_t packedData[PACKED_SIZE];
 } PoketchDotArtist;
 
 typedef BOOL (*StateFunc)(PoketchDotArtist *);
@@ -36,14 +36,14 @@ enum DotArtistState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchDotArtist *appData);
 static void Exit(void *appData);
 
 static void SetupDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt);
-static inline u8 LoadDot(const u8 *packedData, int index);
-static inline void SaveDot(u8 *packedData, int index, int value);
+static inline uint8_t LoadDot(const uint8_t *packedData, int index);
+static inline void SaveDot(uint8_t *packedData, int index, int value);
 static void LoadDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *poketch);
 static void SaveDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *poketch);
 static void InitDotArtGrid(DotArt *dotArt);
@@ -60,7 +60,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchDotArtist *dotArtist = Heap_Alloc(sizeof(PoketchDotArtist));
 
@@ -79,7 +79,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     appData->poketchSys = poketchSys;
     SetupDotArtGrid(appData, &appData->dotArt);
@@ -108,12 +108,12 @@ static void SetupDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt)
     }
 }
 
-static inline u8 LoadDot(const u8 *packedData, int index)
+static inline uint8_t LoadDot(const uint8_t *packedData, int index)
 {
     return (packedData[(index / 4)] >> ((index & 0x3) * 2)) & 0x3;
 }
 
-static inline void SaveDot(u8 *packedData, int index, int value)
+static inline void SaveDot(uint8_t *packedData, int index, int value)
 {
     packedData[(index / 4)] |= ((value & 0x3) << ((index & 0x3) * 2));
 }
@@ -152,7 +152,7 @@ static void SaveDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *p
 
 static void InitDotArtGrid(DotArt *dotArt)
 {
-    static const u8 defaultArt[CANVAS_HEIGHT][CANVAS_WIDTH] = {
+    static const uint8_t defaultArt[CANVAS_HEIGHT][CANVAS_WIDTH] = {
         { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
         { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
         { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
@@ -259,7 +259,7 @@ static BOOL State_UpdateApp(PoketchDotArtist *appData)
     }
 
     if (PoketchDotArtistGraphics_TaskIsNotActive(appData->graphics, DOT_ARTIST_GRAPHICS_UPDATE)) {
-        u32 x, y;
+        uint32_t x, y;
 
         if (PoketchSystem_GetDisplayHeldCoords(&x, &y)) {
             if ((x >= POKETCH_SCREEN_MIN_X) && (y >= POKETCH_SCREEN_MIN_Y)) {

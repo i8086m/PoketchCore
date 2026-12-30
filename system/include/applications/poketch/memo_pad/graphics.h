@@ -16,16 +16,16 @@
 
 typedef struct MemoPadData {
     BOOL pencilActive;
-    u32 x;
-    u32 y;
-    u8 pixels[MEMO_PAD_WIDTH][MEMO_PAD_HEIGHT];
-    u32 appID;
+    uint32_t x;
+    uint32_t y;
+    uint8_t pixels[MEMO_PAD_WIDTH][MEMO_PAD_HEIGHT];
+    uint32_t appID;
 } MemoPadData;
 
 typedef struct MemoPadGraphics {
     const MemoPadData *padData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + MEMO_PAD_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + MEMO_PAD_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_SpriteData animData;
     PoketchAnimation_AnimatedSpriteData *sprites[NUM_SPRITES];

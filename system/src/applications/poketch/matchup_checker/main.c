@@ -22,15 +22,15 @@
 #define BUTTON_CHANGE_RIGHT_MON 2
 
 typedef struct PoketchMatchupChecker {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     MatchupCheckerData matchupData;
     MatchupCheckerGraphics *graphics;
     PoketchSystem *poketchSys;
     PoketchButtonManager *buttonManager;
-    u16 pressedButton;
-    u16 buttonState;
+    uint16_t pressedButton;
+    uint16_t buttonState;
     BoxPokemon *pokemon[MAX_PARTY_SIZE];
     BoxPokemon *boxMonPair[2];
 } PoketchMatchupChecker;
@@ -45,11 +45,11 @@ enum MatchupCheckerState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchMatchupChecker *appData);
 static void Exit(void *appData);
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchMatchupChecker *appData, enum MatchupCheckerState newState);
@@ -65,7 +65,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchMatchupChecker *matchupChecker = Heap_Alloc(sizeof(PoketchMatchupChecker));
 
@@ -83,7 +83,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     Party *party = SaveData_GetParty();
     int nonEggMon = 0;
@@ -135,7 +135,7 @@ static void Free(PoketchMatchupChecker *appData)
     Heap_Free(appData);
 }
 
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchMatchupChecker *matchupChecker = appData;
 

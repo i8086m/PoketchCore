@@ -107,10 +107,10 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
 
 static void GenerateDotTiles(BgConfig *bgConfig)
 {
-    u8 *tiles = Heap_Alloc(TILE_SIZE_4BPP * PALETTE_SIZE);
+    uint8_t *tiles = Heap_Alloc(TILE_SIZE_4BPP * PALETTE_SIZE);
 
     if (tiles) {
-        u32 tileFillValue;
+        uint32_t tileFillValue;
 
         for (int i = 0; i < PALETTE_SIZE; i++) {
             tileFillValue = (i << 28) | (i << 24) | (i << 20) | (i << 16) | (i << 12) | (i << 8) | (i << 4) | i;
@@ -141,12 +141,12 @@ static void Task_FreeBackground(SysTask *task, void *taskMan)
 
 static void UpdateTilemap(BgConfig *bgConfig, const DotArt *dotArt)
 {
-    static const u8 tileAssignments[] = {
+    static const uint8_t tileAssignments[] = {
         4, 15, 8, 1
     };
     int x, y;
 
-    u16 *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
+    uint16_t *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
     tilemapBuffer += ((POKETCH_SCREEN_TILE_OFFSET_Y * POKETCH_WIDTH_TILES) + POKETCH_SCREEN_TILE_OFFSET_X);
 
     for (y = 0; y < CANVAS_HEIGHT; y++) {

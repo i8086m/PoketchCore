@@ -202,12 +202,12 @@ static void Task_UpdateValue(SysTask *task, void *taskMan)
 static void UpdateDigitSprites(CounterGraphics *graphics, const CounterData *counterData)
 {
     int i;
-    u32 counterValue = counterData->value;
-    u32 divisor = 1000;
+    uint32_t counterValue = counterData->value;
+    uint32_t divisor = 1000;
 
     for (i = 0; i < NUM_DIGITS; i++) {
-        const u32 numer1 = counterValue;
-        const u32 denom1 = divisor;
+        const uint32_t numer1 = counterValue;
+        const uint32_t denom1 = divisor;
         counterValue = (numer1 / denom1);
         PoketchAnimation_UpdateAnimationIdx(graphics->digitsAnimation[i], counterValue);
         counterValue = (numer1 % denom1);

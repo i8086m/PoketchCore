@@ -40,131 +40,131 @@ static void Task_FreeBackground(SysTask *task, void *taskMan);
 
 static void UpdateOperatorGraphic(BgConfig *bgConfig, const CalculatorData *calcState);
 static void ClearOperatorGraphic(BgConfig *bgConfig);
-static void UpdateValueGraphic(BgConfig *bgConfig, const u16 *displayValues);
+static void UpdateValueGraphic(BgConfig *bgConfig, const uint16_t *displayValues);
 
 
 // These are all indices of tiles in the background tile NCGR that draw the
 // button in a pressed state
-static const u16 sPressed0Tiles[BUTTON_SIZE_TILES_LARGE] = {
+static const uint16_t sPressed0Tiles[BUTTON_SIZE_TILES_LARGE] = {
     251, 252, 252, 252, 252, 252, 252, 253,
     291,  85,  86, 292, 292, 292, 292, 293,
     291, 125, 126, 292, 292, 292, 292, 293,
     337, 338, 338, 338, 338, 338, 338, 339,
 };
 
-static const u16 sPressed1Tiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressed1Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291,  87,  88, 293,
     291, 127, 128, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressed2Tiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressed2Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291,  89,  90, 293,
     291, 129, 130, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressed3Tiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressed3Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291,  91,  92, 293,
     291, 131, 132, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressed4Tiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressed4Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291,  93,  94, 293,
     291, 133, 134, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressed5Tiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressed5Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291,  95,  96, 293,
     291, 135, 136, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressed6Tiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressed6Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291,  97,  98, 293,
     291, 137, 138, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressed7Tiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressed7Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291,  99, 100, 293,
     291, 139, 140, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressed8Tiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressed8Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291, 101, 102, 293,
     291, 141, 142, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressed9Tiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressed9Tiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291, 103, 104, 293,
     291, 143, 144, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressedDotTiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressedDotTiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291, 105, 106, 293,
     291, 145, 146, 293,
     337, 338, 338, 339,
 };
 
-static const u16 sPressedClearTiles[BUTTON_SIZE_TILES_LARGE] = {
+static const uint16_t sPressedClearTiles[BUTTON_SIZE_TILES_LARGE] = {
     251, 252, 252, 252, 252, 252, 252, 253,
     291, 117, 118, 292, 292, 292, 292, 293,
     291, 157, 158, 292, 292, 292, 292, 293,
     331, 332, 332, 332, 332, 332, 332, 333,
 };
 
-static const u16 sPressedPlusTiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressedPlusTiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291, 109, 110, 293,
     291, 149, 150, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressedMinusTiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressedMinusTiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291, 107, 108, 293,
     291, 147, 148, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressedTimesTiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressedTimesTiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291, 111, 112, 293,
     291, 151, 152, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressedDivideTiles[BUTTON_SIZE_TILES_SMALL] = {
+static const uint16_t sPressedDivideTiles[BUTTON_SIZE_TILES_SMALL] = {
     251, 252, 252, 253,
     291, 113, 114, 293,
     291, 153, 154, 293,
     331, 332, 332, 333,
 };
 
-static const u16 sPressedEqualsTiles[BUTTON_SIZE_TILES_LARGE] = {
+static const uint16_t sPressedEqualsTiles[BUTTON_SIZE_TILES_LARGE] = {
     251, 252, 252, 252, 252, 252, 252, 253,
     291, 115, 116, 292, 292, 292, 292, 293,
     291, 155, 156, 292, 292, 292, 292, 293,
     337, 338, 338, 338, 338, 338, 338, 339,
 };
 
-static const u16 *const sPressedButtonTiles[] = {
+static const uint16_t *const sPressedButtonTiles[] = {
     sPressed0Tiles,
     sPressed1Tiles,
     sPressed2Tiles,
@@ -185,10 +185,10 @@ static const u16 *const sPressedButtonTiles[] = {
 };
 
 static const struct {
-    u8 x;
-    u8 y;
-    u8 width;
-    u8 height;
+    uint8_t x;
+    uint8_t y;
+    uint8_t width;
+    uint8_t height;
 } sButtonPositions[] = {
     {  4, 18, 8, 4 }, // 0
     {  4, 14, 4, 4 }, // 1
@@ -306,13 +306,13 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
 
 static void SaveReleasedButtonTiles(CalculatorGraphics *graphics)
 {
-    u16 *tilemapBuffer = Bg_GetTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
+    uint16_t *tilemapBuffer = Bg_GetTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    for (u32 button = 0; button < NUM_BUTTONS; button++) {
-        u32 tile = 0;
+    for (uint32_t button = 0; button < NUM_BUTTONS; button++) {
+        uint32_t tile = 0;
 
-        for (u32 y = sButtonPositions[button].y; y < sButtonPositions[button].y + sButtonPositions[button].height; y++) {
-            for (u32 x = sButtonPositions[button].x; x < sButtonPositions[button].x + sButtonPositions[button].width; x++) {
+        for (uint32_t y = sButtonPositions[button].y; y < sButtonPositions[button].y + sButtonPositions[button].height; y++) {
+            for (uint32_t x = sButtonPositions[button].x; x < sButtonPositions[button].x + sButtonPositions[button].width; x++) {
                 graphics->releasedButtonTiles[button][tile++] = tilemapBuffer[y * POKETCH_WIDTH_TILES + x];
             }
         }
@@ -323,7 +323,7 @@ static void Task_PressButton(SysTask *task, void *taskMan)
 {
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
-    u32 button = calcState->pressedButton;
+    uint32_t button = calcState->pressedButton;
 
     PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
 
@@ -336,7 +336,7 @@ static void Task_PressButton(SysTask *task, void *taskMan)
 static void Task_ReleaseButton(SysTask *task, void *taskMan)
 {
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
-    u32 button = calcState->pressedButton;
+    uint32_t button = calcState->pressedButton;
 
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
@@ -406,7 +406,7 @@ static void Task_DisplayOperatorAndResult(SysTask *task, void *taskMan)
 
 static void Task_DisplayInvalidValue(SysTask *task, void *taskMan)
 {
-    u32 i;
+    uint32_t i;
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     for (i = 0; i < CALCULATOR_MAX_DIGITS; i++) {
@@ -432,19 +432,19 @@ static void Task_UpdateOperator(SysTask *task, void *taskMan)
 
 static void UpdateOperatorGraphic(BgConfig *bgConfig, const CalculatorData *calcState)
 {
-    u16 *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
+    uint16_t *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
 
     if (calcState->pendingOperation == CALC_BUTTON_NULL) {
         ClearOperatorGraphic(bgConfig);
     } else {
-        u32 startTile = INDEX_OPERATORS + (calcState->pendingOperation - CALC_BUTTON_MINUS) * 2;
+        uint32_t startTile = INDEX_OPERATORS + (calcState->pendingOperation - CALC_BUTTON_MINUS) * 2;
         PoketchTask_UpdateTilemap2x2(tilemapBuffer, 3, 3, POKETCH_WIDTH_TILES, startTile, CALCULATOR_NCGR_WIDTH_TILES, 0);
     }
 }
 
 static void ClearOperatorGraphic(BgConfig *bgConfig)
 {
-    u16 *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
+    uint16_t *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
     PoketchTask_UpdateTilemap2x2(tilemapBuffer, 3, 3, POKETCH_WIDTH_TILES, INDEX_BLANK_OPERATOR, CALCULATOR_NCGR_WIDTH_TILES, 0);
 }
 
@@ -455,10 +455,10 @@ static void Task_FreeBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void UpdateValueGraphic(BgConfig *bgConfig, const u16 *displayValues)
+static void UpdateValueGraphic(BgConfig *bgConfig, const uint16_t *displayValues)
 {
-    u32 valueLength, displayIdx, valuesIdx;
-    u16 *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
+    uint32_t valueLength, displayIdx, valuesIdx;
+    uint16_t *tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
 
     for (valueLength = 0; displayValues[valueLength] != DISPLAY_SYMBOL_TERMINATE; valueLength++) {
         (void)0;

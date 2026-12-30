@@ -241,7 +241,7 @@ static void Task_UpdateMap(SysTask *task, void *taskData)
         PoketchMap_GetPositionOnMap(mapData->playerX, mapData->playerY, &x, &y);
         PoketchAnimation_SetSpritePosition(graphics->playerCursorSprite, x, y);
 
-        for (u32 i = 0; i < ROAMING_SLOT_MAX; i++) {
+        for (uint32_t i = 0; i < ROAMING_SLOT_MAX; i++) {
             if (mapData->roamerData[i].isActive) {
                 if (PoketchMap_GetPositionFromMapID(mapData->roamerData[i].mapID, &x, &y)) {
                     PoketchAnimation_SetSpritePosition(graphics->roamerSprites[i], x, y);

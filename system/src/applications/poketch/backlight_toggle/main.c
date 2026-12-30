@@ -14,15 +14,15 @@
 #define BACKLIGHT_BUTTON_OFF 1
 
 typedef struct PoketchBacklightToggle {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     BacklightData backlight;
     BacklightToggleGraphics *graphics;
     PoketchSystem *poketchSys;
     PoketchButtonManager *buttonManager;
-    u32 buttonState;
-    u32 pressedButton;
+    uint32_t buttonState;
+    uint32_t pressedButton;
 } PoketchBacklightToggle;
 
 typedef BOOL (*StateFunc)(PoketchBacklightToggle *);
@@ -35,11 +35,11 @@ enum BacklightToggleState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchBacklightToggle *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchBacklightToggle *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchBacklightToggle *appData);
 static void Exit(void *appData);
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchBacklightToggle *appData, enum BacklightToggleState newState);
@@ -52,7 +52,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchBacklightToggle *backlightToggle = Heap_Alloc(sizeof(PoketchBacklightToggle));
 
@@ -70,7 +70,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchBacklightToggle *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchBacklightToggle *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sButtonHitBoxes[] = {
         [BACKLIGHT_BUTTON_ON] = { .rect = { .top = 72, .bottom = 104, .left = 92, .right = 132 } },
@@ -102,7 +102,7 @@ static void Free(PoketchBacklightToggle *appData)
     Heap_Free(appData);
 }
 
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchBacklightToggle *backlightToggle = appData;
 

@@ -11,10 +11,10 @@
 #include "touch_screen.h"
 
 typedef struct PoketchColorChanger {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
-    u8 currentColor;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
+    uint8_t currentColor;
     ColorChangerData colorData;
     ColorChangerGraphics *graphics;
     PoketchSystem *poketchSys;
@@ -31,8 +31,8 @@ enum ColorChangerState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchColorChanger *appData);
 static void Exit(void *appData);
 
@@ -49,7 +49,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchColorChanger *colorChanger = Heap_Alloc(sizeof(PoketchColorChanger));
 
@@ -67,7 +67,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     appData->poketch = PoketchSystem_GetPoketchData(poketchSys);
     appData->colorData.color = Poketch_CurrentScreenColor(appData->poketch);
@@ -171,11 +171,11 @@ static BOOL State_UpdateApp(PoketchColorChanger *appData)
 static BOOL CheckColorChanged(PoketchColorChanger *appData)
 {
     if (!PoketechSystem_IsRunningTask(appData->poketchSys)) {
-        u32 x, y;
+        uint32_t x, y;
 
         if (TouchScreen_GetHoldState(&x, &y)) {
             if (136 <= y && y < 160 && 48 <= x && x < 184) {
-                u32 newColor = (x - 48) / COLOR_SLIDER_WIDTH;
+                uint32_t newColor = (x - 48) / COLOR_SLIDER_WIDTH;
 
                 if (newColor >= POKETCH_SCREEN_COLOR_MAX) {
                     newColor = POKETCH_SCREEN_COLOR_MAX - 1;

@@ -14,24 +14,24 @@
 
 typedef struct SavedTimerValue {
     BOOL isActive;
-    u32 hours;
-    u32 minutes;
-    u32 seconds;
-    u32 subseconds;
-    u64 startTimestamp;
-    u64 pauseTimestamp;
+    uint32_t hours;
+    uint32_t minutes;
+    uint32_t seconds;
+    uint32_t subseconds;
+    uint64_t startTimestamp;
+    uint64_t pauseTimestamp;
 } SavedTimerValue;
 
 typedef struct PoketchStopwatch {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
-    u8 previousTask;
-    u8 buttonState;
-    u16 resetSequenceTimer;
-    u32 appID;
-    u64 startTimestamp;
-    u64 pauseTimestamp;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
+    uint8_t previousTask;
+    uint8_t buttonState;
+    uint16_t resetSequenceTimer;
+    uint32_t appID;
+    uint64_t startTimestamp;
+    uint64_t pauseTimestamp;
     TimerState timerState;
     SavedTimerValue savedTimerValue;
     PoketchButtonManager *buttonManager;
@@ -52,8 +52,8 @@ enum StopwatchTask {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchStopwatch *appData, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchStopwatch *appData);
 static void Exit(void *appData);
 
@@ -68,7 +68,7 @@ static BOOL State_UnloadApp(PoketchStopwatch *appData);
 
 static BOOL RegisterButtonCallback(PoketchStopwatch *appData);
 static void FreeButtonManager(PoketchStopwatch *appData);
-static void ButtonChanged(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 static void ResetTimer(PoketchStopwatch *appData);
 static void StartTimer(PoketchStopwatch *appData);
 static void PauseTimer(PoketchStopwatch *appData);
@@ -79,7 +79,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchStopwatch *stopwatch = Heap_Alloc(sizeof(PoketchStopwatch));
 
@@ -100,7 +100,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchStopwatch *appData, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID)
 {
     appData->appID = appID;
 
@@ -400,7 +400,7 @@ static void FreeButtonManager(PoketchStopwatch *appData)
     PoketchButtonManager_Free(appData->buttonManager);
 }
 
-static void ButtonChanged(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchStopwatch *stopwatch = appData;
     stopwatch->buttonState = buttonState;
@@ -439,26 +439,26 @@ static void PauseTimer(PoketchStopwatch *appData)
 static void CalcTimerValues(PoketchStopwatch *appData, TimerState *timerState)
 {
     if (timerState->isActive) {
-        u64 remainingTime, milliseconds, elapsedTime;
+        uint64_t remainingTime, milliseconds, elapsedTime;
 
         elapsedTime = Timer_GetCurrentTimestamp() - appData->startTimestamp;
 
-        const u64 numer1 = Timer_TicksToMilliSeconds(elapsedTime);
-        const u64 denom1 = 1000;
+        const uint64_t numer1 = Timer_TicksToMilliSeconds(elapsedTime);
+        const uint64_t denom1 = 1000;
 
         remainingTime = (numer1 / denom1);
         milliseconds = (numer1 % denom1);
 
         timerState->subseconds = (milliseconds / 10);
 
-        const u64 numer3 = remainingTime;
-        const u64 denom3 = 60;
+        const uint64_t numer3 = remainingTime;
+        const uint64_t denom3 = 60;
 
         remainingTime = (numer3 / denom3);
         timerState->seconds = (numer3 % denom3);
 
-        const u64 numer4 = remainingTime;
-        const u64 denom4 = 60;
+        const uint64_t numer4 = remainingTime;
+        const uint64_t denom4 = 60;
 
         remainingTime = (numer4 / denom4);
         timerState->minutes = (numer4 % denom4);

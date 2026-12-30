@@ -39,7 +39,7 @@ static void Task_UpdateLeftMonIcon(SysTask *task, void *taskMan);
 static void Task_UpdateRightMonIcon(SysTask *task, void *taskMan);
 static void Task_RunMatchupAnimation(SysTask *task, void *taskMan);
 
-static void UpdateMonIcon(MatchupCheckerGraphics *graphics, u32 spriteIdx, u32 partyIdx, u16 species, u16 form);
+static void UpdateMonIcon(MatchupCheckerGraphics *graphics, uint32_t spriteIdx, uint32_t partyIdx, uint16_t species, uint16_t form);
 static void ResetIndicatorPositions(MatchupCheckerGraphics *graphics);
 static void InitAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData);
 static BOOL RunAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData);
@@ -125,7 +125,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
 
     PoketchTask_LoadPokemonIconLuminancePalette(1);
 
-    u32 indicatorsTileCount = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, matchup_checker_NCGR_lz, 0, 0, TRUE);
+    uint32_t indicatorsTileCount = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, matchup_checker_NCGR_lz, 0, 0, TRUE);
     indicatorsTileCount /= 20;
     graphics->monIconTileOffset = indicatorsTileCount;
 
@@ -290,10 +290,10 @@ static void Task_UpdateRightMonIcon(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void UpdateMonIcon(MatchupCheckerGraphics *graphics, u32 spriteIdx, u32 partyIdx, u16 species, u16 form)
+static void UpdateMonIcon(MatchupCheckerGraphics *graphics, uint32_t spriteIdx, uint32_t partyIdx, uint16_t species, uint16_t form)
 {
     PoketchAnimation_AnimatedSpriteData *sprite = graphics->sprites[spriteIdx];
-    u32 animIdx;
+    uint32_t animIdx;
 
     if (spriteIdx == SPRITE_MON_ICON_RIGHT) {
         animIdx = 4;
@@ -323,7 +323,7 @@ static void Task_RunMatchupAnimation(SysTask *task, void *taskMan)
 {
     MatchupCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const MatchupCheckerData *matchupData = PoketchTask_GetConstTaskData(taskMan);
-    u32 indicatorState = PoketchTask_GetState(taskMan);
+    uint32_t indicatorState = PoketchTask_GetState(taskMan);
 
     if (indicatorState != 0 && graphics->killIndicatorTask) {
         EndTask(taskMan);
@@ -452,8 +452,8 @@ func_start:
                 PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_LUVDISC_RIGHT], 5);
                 break;
             case ANIM_COMMAND_UPDATE_SPRITE:
-                u32 sprite = graphics->animationCommands[graphics->commandIdx++];
-                u32 animIdx = graphics->animationCommands[graphics->commandIdx++];
+                uint32_t sprite = graphics->animationCommands[graphics->commandIdx++];
+                uint32_t animIdx = graphics->animationCommands[graphics->commandIdx++];
                 PoketchAnimation_UpdateAnimationIdx(graphics->sprites[sprite], animIdx);
                 break;
             }

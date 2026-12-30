@@ -24,14 +24,14 @@
 
 typedef struct {
     RTCTime time;
-    u32 backlightActive;
+    uint32_t backlightActive;
 } DigitalWatchData;
 
 typedef struct PoketchDigitalWatchGraphics {
     const DigitalWatchData *watchData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + DIGITAL_WATCH_TASK_SLOTS];
-    u16 digitsTilemap[POKETCH_DIGIT_TILEMAP_SIZE_BYTES];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + DIGITAL_WATCH_TASK_SLOTS];
+    uint16_t digitsTilemap[POKETCH_DIGIT_TILEMAP_SIZE_BYTES];
 } PoketchDigitalWatchGraphics;
 
 enum DigitalWatchGraphicsTask {

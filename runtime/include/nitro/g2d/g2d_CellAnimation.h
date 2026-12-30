@@ -29,7 +29,7 @@ typedef struct NNSG2dCellAnimation {
     NNSG2dAnimController animCtrl;
     const NNSG2dCellData *pCurrentCell;
     const NNSG2dCellDataBank *pCellDataBank;
-    u32 cellTransferStateHandle;
+    uint32_t cellTransferStateHandle;
     NNSG2dSRTControl srtCtrl;
 } NNSG2dCellAnimation;
 
@@ -37,8 +37,8 @@ BOOL NNS_G2dIsAnimCtrlActive(const NNSG2dAnimController *pAnimCtrl);
 
 void NNS_G2dTickCellAnimation(NNSG2dCellAnimation *pCellAnim, float frames);
 
-u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellData *pCell, const Mtx22 *pMtxSR, const Vec2f *pBaseTrans,
-                          u16 affineIndex, BOOL bDoubleAffine);
+uint16_t NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, uint16_t numDstOam, const NNSG2dCellData *pCell, const Mtx22 *pMtxSR, const Vec2f *pBaseTrans,
+                          uint16_t affineIndex, BOOL bDoubleAffine);
 
 
 const NNSG2dCellData *NNS_G2dGetCellAnimationCurrentCell(const NNSG2dCellAnimation *pCellAnim);

@@ -6,8 +6,8 @@
 
 
 typedef struct ChainRecord {
-    u16 species;
-    u16 chainCount;
+    uint16_t species;
+    uint16_t chainCount;
 } ChainRecord;
 
 typedef struct RadarChainRecords {
@@ -17,9 +17,9 @@ typedef struct RadarChainRecords {
 
 int RadarChainRecords_GetNumFilledSlots(FieldSystem *fieldSystem);
 
-int RadarChainRecords_GetSpecies(FieldSystem *fieldSystem, u8 slot);
+int RadarChainRecords_GetSpecies(FieldSystem *fieldSystem, uint8_t slot);
 
-int RadarChainRecords_GetChainCount(FieldSystem *fieldSystem, u8 slot);
+int RadarChainRecords_GetChainCount(FieldSystem *fieldSystem, uint8_t slot);
 
 int RadarChainRecords_GetActiveChain(FieldSystem *fieldSystem);
 

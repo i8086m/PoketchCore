@@ -11,23 +11,23 @@
 #define NUM_SPRITES 13
 
 typedef struct AlarmClockData {
-    u8 alarmSet;
-    s8 currentHour;
-    s8 currentMinute;
-    s8 alarmHour;
-    s8 alarmMinute;
+    uint8_t alarmSet;
+    int8_t currentHour;
+    int8_t currentMinute;
+    int8_t alarmHour;
+    int8_t alarmMinute;
 } AlarmClockData;
 
 typedef struct AlarmClockGraphics {
     const AlarmClockData *clockData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + ALARM_CLOCK_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + ALARM_CLOCK_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprites[NUM_SPRITES];
     PoketchAnimation_SpriteData alarmSprites;
     PoketchAnimation_SpriteData digitSprites;
     BOOL stopAlarm;
-    u32 digitBlinkTimer;
+    uint32_t digitBlinkTimer;
     BOOL showDigits;
 } AlarmClockGraphics;
 

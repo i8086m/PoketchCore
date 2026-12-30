@@ -72,13 +72,13 @@ static void ShowShadowSprite(FriendshipCheckerGraphics *graphics, int slot);
 static void HideActionSprite(FriendshipCheckerGraphics *graphics, int slot);
 
 static BOOL NoJumpingMons(FriendshipCheckerGraphics *graphics);
-static u32 CheckIfTouchingMon(FriendshipCheckerGraphics *graphics);
+static uint32_t CheckIfTouchingMon(FriendshipCheckerGraphics *graphics);
 static void RunIconActions(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData);
 static void UpdateIconAction(FriendshipCheckerGraphics *graphics, int slot, enum IconActions newAction);
 static inline void UpdateIconDirection(PokemonGraphic *pokemon);
 
-static void LimitIconSpeed(float maxSpeed, u32 slowdownRate, Vec3f *velocity);
-static BOOL PointWithinDistance(u32 x, u32 y, u32 distance, const Vec3f *point);
+static void LimitIconSpeed(float maxSpeed, uint32_t slowdownRate, Vec3f *velocity);
+static BOOL PointWithinDistance(uint32_t x, uint32_t y, uint32_t distance, const Vec3f *point);
 static BOOL VectorIsZero(const Vec3f *vec);
 static inline BOOL VectorIsZeroInline(const Vec3f *vec);
 static inline void InvertVector(Vec3f *vec);
@@ -207,8 +207,8 @@ static void Task_InitGraphics(SysTask *task, void *taskMan)
 static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData)
 {
     static const struct {
-        u16 x;
-        u16 y;
+        uint16_t x;
+        uint16_t y;
     } initialLocations[] = {
         { 48, 44 },
         { 176, 44 },
@@ -372,7 +372,7 @@ static void Task_UpdateGraphics(SysTask *task, void *taskData)
     }
 }
 
-static u32 CheckIfTouchingMon(FriendshipCheckerGraphics *graphics)
+static uint32_t CheckIfTouchingMon(FriendshipCheckerGraphics *graphics)
 {
     int x, y;
 
@@ -390,7 +390,7 @@ static u32 CheckIfTouchingMon(FriendshipCheckerGraphics *graphics)
     return graphics->friendshipData->monCount;
 }
 
-static BOOL PointWithinDistance(u32 x, u32 y, u32 distance, const Vec3f *point)
+static BOOL PointWithinDistance(uint32_t x, uint32_t y, uint32_t distance, const Vec3f *point)
 {
     if (point == nullptr) return FALSE;
 
@@ -541,7 +541,7 @@ static void HideActionSprite(FriendshipCheckerGraphics *graphics, int slot)
     PoketchAnimation_HideSprite(graphics->pokemon[slot].actionSprite, TRUE);
 }
 
-static void LimitIconSpeed(float maxSpeed, u32 slowdownRate, Vec3f *velocity)
+static void LimitIconSpeed(float maxSpeed, uint32_t slowdownRate, Vec3f *velocity)
 {
     float speed = VEC_Mag(velocity);
 
@@ -593,7 +593,7 @@ static void HandleGatherAction(FriendshipCheckerGraphics *graphics, const Friend
 {
 
     if (friendshipData->screenHeld && PointWithinDistance(graphics->touchX, graphics->touchY, 64, &graphics->pokemon[slot].position)) {
-        static const u8 speedFactor[] = {
+        static const uint8_t speedFactor[] = {
             100, 150, 175, 200
         };
 
@@ -624,7 +624,7 @@ static void HandleRunAwayAction(FriendshipCheckerGraphics *graphics, const Frien
 {
 
     if (friendshipData->screenHeld && PointWithinDistance(graphics->touchX, graphics->touchY, 64, &graphics->pokemon[slot].position)) {
-        static const u8 speedFactor[] = {
+        static const uint8_t speedFactor[] = {
             100, 150, 175, 200
         };
         Vec3f velocity;

@@ -13,13 +13,13 @@
 #include "touch_screen.h"
 
 typedef struct PoketchCalculator {
-    u8 state;
-    u8 subState;
-    u8 nextState;
-    u8 shouldExit;
-    u8 decimalActive;
-    u8 unused;
-    u16 pressedButton;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t nextState;
+    uint8_t shouldExit;
+    uint8_t decimalActive;
+    uint8_t unused;
+    uint16_t pressedButton;
     enum CalculatorGraphicsTask nextGraphicsTask;
     PoketchButtonManager *buttonManager;
     PoketchSystem *poketchSys;
@@ -41,11 +41,11 @@ enum CalculatorState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchCalculator *appData, u32 appID, BgConfig *bgConfig);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig);
 static void Free(PoketchCalculator *appData);
 static void Exit(void *appData);
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchCalculator *appData, enum CalculatorState newState);
@@ -58,7 +58,7 @@ static BOOL State_ShowValueError(PoketchCalculator *appData);
 static BOOL State_UnloadApp(PoketchCalculator *appData);
 
 static void ResetCalculatorState(PoketchCalculator *appData);
-static BOOL EvaluateResult(PoketchCalculator *appData, u32 operator);
+static BOOL EvaluateResult(PoketchCalculator *appData, uint32_t operator);
 static void PlayResultSpeciesCry(PoketchCalculator *appData, const CalculatorValue *result);
 
 static void NitroStaticInit(void)
@@ -66,7 +66,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchCalculator *calculator = Heap_Alloc(sizeof(PoketchCalculator));
 
@@ -82,7 +82,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchCalculator *appData, u32 appID, BgConfig *bgConfig)
+static BOOL Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig)
 {
 
     static const TouchScreenRect sButtonHitboxes[] = {
@@ -204,7 +204,7 @@ static void ChangeState(PoketchCalculator *appData, enum CalculatorState newStat
     appData->subState = 0;
 }
 
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchCalculator *calculator = appData;
 
@@ -593,7 +593,7 @@ static void ResetCalculatorState(PoketchCalculator *appData)
     appData->decimalActive = FALSE;
 }
 
-static BOOL EvaluateResult(PoketchCalculator *appData, u32 operator)
+static BOOL EvaluateResult(PoketchCalculator *appData, uint32_t operator)
 {
     switch (operator) {
     case CALC_BUTTON_PLUS:
@@ -632,12 +632,12 @@ static BOOL State_UnloadApp(PoketchCalculator *appData)
 
 static void PlayResultSpeciesCry(PoketchCalculator *appData, const CalculatorValue *result)
 {
-    s64 lookupValue = CalculatorValue_GetSignedInt(result);
+    int64_t lookupValue = CalculatorValue_GetSignedInt(result);
 
     if (lookupValue > 0 && lookupValue <= NATIONAL_DEX_COUNT) {
         // Works like that in-game if national dex in obtained
         // Otherwise it will use shinnou dex numbers, which require a lookup table
-        u16 species = lookupValue;
+        uint16_t species = lookupValue;
 
         // In-game also checks for Pokedex_HasSeenSpecies()
         if (species > 0 && species <= NATIONAL_DEX_COUNT) {

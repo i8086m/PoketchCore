@@ -11,16 +11,16 @@
 #define MAX_DOWSING_ITEMS 8
 
 typedef struct DowsingMachineItemPosition {
-    u16 x;
-    u16 y;
-    u16 range;
+    uint16_t x;
+    uint16_t y;
+    uint16_t range;
 } DowsingMachineItemPosition;
 
 typedef struct DowsingMachineData {
-    u32 touchX;
-    u32 touchY;
+    uint32_t touchX;
+    uint32_t touchY;
     int dowsingResult;
-    u32 itemCount;
+    uint32_t itemCount;
     DowsingMachineItemPosition itemPositions[MAX_DOWSING_ITEMS];
     BOOL unused;
 } DowsingMachineData;
@@ -28,13 +28,13 @@ typedef struct DowsingMachineData {
 typedef struct DowsingMachingGraphics {
     const DowsingMachineData *dowsingData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + DOWSING_MACHINE_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + DOWSING_MACHINE_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *radarSprite;
     PoketchAnimation_AnimatedSpriteData *itemSprites[MAX_DOWSING_ITEMS];
     PoketchAnimation_SpriteData animData;
     BOOL allowAnimations;
-    u16 palette[16];
+    uint16_t palette[16];
 } DowsingMachineGraphics;
 
 enum DowsingMachineGraphicsTask {

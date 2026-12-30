@@ -13,9 +13,9 @@
 #include "touch_screen.h"
 
 typedef struct PoketchFriendshipChecker {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     FriendshipCheckerData friendshipCheckerData;
     FriendshipCheckerGraphics *graphics;
     PoketchSystem *poketchSys;
@@ -31,11 +31,11 @@ enum FriendshipCheckerState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchFriendshipChecker *appData);
 static void Exit(void *appData);
-static u32 GetFriendshipLevel(u32 friendship);
+static uint32_t GetFriendshipLevel(uint32_t friendship);
 
 static void ChangeState(PoketchFriendshipChecker *appData, enum FriendshipCheckerState newState);
 static void Task_Main(SysTask *task, void *appData);
@@ -48,7 +48,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchFriendshipChecker *friendshipChecker = Heap_Alloc(sizeof(PoketchFriendshipChecker));
 
@@ -66,7 +66,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     if (PoketchFriendshipCheckerGraphics_New(&appData->graphics, &appData->friendshipCheckerData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
@@ -127,9 +127,9 @@ static BOOL Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, B
     return FALSE;
 }
 
-static u32 GetFriendshipLevel(u32 friendship)
+static uint32_t GetFriendshipLevel(uint32_t friendship)
 {
-    static const u8 friendshipTiers[] = {
+    static const uint8_t friendshipTiers[] = {
         1,
         35,
         70,
@@ -138,7 +138,7 @@ static u32 GetFriendshipLevel(u32 friendship)
         255,
     };
 
-    for (u32 i = 0; i < NELEMS(friendshipTiers); i++) {
+    for (uint32_t i = 0; i < NELEMS(friendshipTiers); i++) {
         if (friendship < friendshipTiers[i]) {
             return i;
         }

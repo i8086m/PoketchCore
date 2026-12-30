@@ -9,14 +9,14 @@
 #define DISPLAY_SYMBOL_TERMINATE 13
 
 typedef struct CalculatorValue {
-    u64 significand;
-    u8 decimalPlaces;
-    u8 isNegative;
-    u8 maxDigits;
-    u8 invalid;
+    uint64_t significand;
+    uint8_t decimalPlaces;
+    uint8_t isNegative;
+    uint8_t maxDigits;
+    uint8_t invalid;
 } CalculatorValue;
 
-BOOL CalculatorValue_New(CalculatorValue **dest, u32 maxDigits);
+BOOL CalculatorValue_New(CalculatorValue **dest, uint32_t maxDigits);
 void CalculatorValue_Free(CalculatorValue *value);
 void CalculatorValue_Clear(CalculatorValue *value);
 void CalculatorValue_CopyPointer(CalculatorValue *dest, const CalculatorValue *src);
@@ -24,10 +24,10 @@ void CalculatorValue_Add(const CalculatorValue *value1, const CalculatorValue *v
 void CalculatorValue_Subtract(const CalculatorValue *value1, const CalculatorValue *value2, CalculatorValue *result);
 void CalculatorValue_Multiply(const CalculatorValue *value1, const CalculatorValue *value2, CalculatorValue *result);
 void CalculatorValue_Divide(const CalculatorValue *value1, const CalculatorValue *value2, CalculatorValue *result);
-BOOL CalculatorValue_AppendDigit(CalculatorValue *value, u32 newDigit);
-BOOL CalculatorValue_AppendDecimalDigit(CalculatorValue *value, u32 newDigit);
-BOOL CalculatorValue_CanBeDisplayed(const CalculatorValue *value, u32 maxDigits);
-BOOL CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, u16 *displaySymbols);
-s64 CalculatorValue_GetSignedInt(const CalculatorValue *value);
+BOOL CalculatorValue_AppendDigit(CalculatorValue *value, uint32_t newDigit);
+BOOL CalculatorValue_AppendDecimalDigit(CalculatorValue *value, uint32_t newDigit);
+BOOL CalculatorValue_CanBeDisplayed(const CalculatorValue *value, uint32_t maxDigits);
+BOOL CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, uint16_t *displaySymbols);
+int64_t CalculatorValue_GetSignedInt(const CalculatorValue *value);
 
 #endif // POKEPLATINUM_POKETCH_CALCULATOR_VALUE_H

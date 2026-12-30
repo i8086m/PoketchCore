@@ -19,32 +19,32 @@
 #define SPRITE_MON_ICON_RIGHT 5
 
 typedef struct MatchupCheckerData {
-    u32 spriteIndices[MAX_PARTY_SIZE];
-    u16 species[MAX_PARTY_SIZE];
-    u16 forms[MAX_PARTY_SIZE];
-    u8 partySize;
-    u8 compatibility;
-    u8 leftMonIdx;
-    u8 rightMonIdx;
+    uint32_t spriteIndices[MAX_PARTY_SIZE];
+    uint16_t species[MAX_PARTY_SIZE];
+    uint16_t forms[MAX_PARTY_SIZE];
+    uint8_t partySize;
+    uint8_t compatibility;
+    uint8_t leftMonIdx;
+    uint8_t rightMonIdx;
 } MatchupCheckerData;
 
 typedef struct MatchupCheckerGraphics {
     const MatchupCheckerData *matchupData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + MATCHUP_CHECKER_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + MATCHUP_CHECKER_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprites[NUM_SPRITES];
     PoketchAnimation_SpriteData indicatorSpriteData;
     PoketchAnimation_SpriteData monIconData;
-    u32 monIconTileOffset;
+    uint32_t monIconTileOffset;
     BOOL killIndicatorTask;
     const int *animationCommands;
-    u32 commandState;
-    u32 commandIdx;
+    uint32_t commandState;
+    uint32_t commandIdx;
     float luvdiscOffset;
     float offsetStep;
     float commandEndOffset;
-    u32 commandTimer;
+    uint32_t commandTimer;
 } MatchupCheckerGraphics;
 
 enum MatchupCheckerGraphicsTask {

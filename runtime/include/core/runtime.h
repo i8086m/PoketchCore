@@ -2,14 +2,14 @@
 
 
 typedef struct {
-    u16 x;
-    u16 y;
-    u16 touch;
+    uint16_t x;
+    uint16_t y;
+    uint16_t touch;
 } TPData;
 
-void setTouchpadPosition(u16 x, u16 y);
+void setTouchpadPosition(uint16_t x, uint16_t y);
 
-void setTouchpadTouch(u16 isTouching);
+void setTouchpadTouch(uint16_t isTouching);
 
 void RuntimeInit();
 

@@ -4,13 +4,13 @@
 #include "pokemon.h"
 
 
-u32 BoxMon_GetPairDaycareCompatibilityLevel(BoxPokemon **boxMonPair) {
+uint32_t BoxMon_GetPairDaycareCompatibilityLevel(BoxPokemon **boxMonPair) {
     // Hardcoded, sorry! Too much dependencies needed for a complete implementation
     return PARENTS_MED_COMPATIBILITY;
 }
 
-u8 Daycare_CountMons(Daycare *daycare) {
-    u8 count = 0;
+uint8_t Daycare_CountMons(Daycare *daycare) {
+    uint8_t count = 0;
 
     for (int i = 0; i < 2; i++) {
         DaycareMon *daycareMon = Daycare_GetDaycareMon(daycare, i);

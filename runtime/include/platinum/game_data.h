@@ -5,9 +5,9 @@
 #include "field/field_system.h"
 
 typedef struct HiddenItemTilePosition {
-    u16 screenTileX;
-    u16 screenTileZ;
-    u8 range;
+    uint16_t screenTileX;
+    uint16_t screenTileZ;
+    uint8_t range;
 } HiddenItemTilePosition;
 
 enum HiddenLocation {
@@ -28,7 +28,7 @@ HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems(FieldSystem *fieldSyste
 
 BerryPatch *MiscSaveBlock_GetBerryPatches();
 
-u32 SpeciesData_GetFormFlipSpriteParam(int monSpecies, int monForm);
+uint32_t SpeciesData_GetFormFlipSpriteParam(int monSpecies, int monForm);
 
 BOOL CommSys_IsInitialized();
 

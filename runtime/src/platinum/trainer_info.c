@@ -6,6 +6,6 @@ static TrainerInfo sTrainerInfo = {
     .gender = GENDER_FEMALE
 };
 
-u32 TrainerInfo_Gender() {
+uint32_t TrainerInfo_Gender() {
     return sTrainerInfo.gender;
 }

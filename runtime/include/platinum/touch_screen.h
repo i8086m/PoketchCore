@@ -20,17 +20,17 @@ enum TouchScreenButtonState {
  */
 typedef union {
     struct {
-        u8 top;
-        u8 bottom;
-        u8 left;
-        u8 right;
+        uint8_t top;
+        uint8_t bottom;
+        uint8_t left;
+        uint8_t right;
     } rect;
 
     struct {
-        u8 code;
-        u8 x;
-        u8 y;
-        u8 r;
+        uint8_t code;
+        uint8_t x;
+        uint8_t y;
+        uint8_t r;
     } circle;
 } TouchScreenRect, TouchScreenHitTable;
 
@@ -47,6 +47,6 @@ BOOL TouchScreen_Touched();
  */
 BOOL TouchScreen_Tapped();
 
-BOOL TouchScreen_GetHoldState(u32 *x, u32 *y);
+BOOL TouchScreen_GetHoldState(uint32_t *x, uint32_t *y);
 
-BOOL TouchScreen_GetTapState(u32 *x, u32 *y);
+BOOL TouchScreen_GetTapState(uint32_t *x, uint32_t *y);

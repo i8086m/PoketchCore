@@ -19,11 +19,11 @@ typedef struct RocketBgState {
 
 typedef struct RocketGraphicsState {
     RocketBgState bg[4];
-    u8 bgVram[32 * 1024];
-    u8 objVram[16 * 1024];
-    u8 bgPalette[512];
-    u8 objPalette[512];
-    u8 oam[1024];
+    uint8_t bgVram[32 * 1024];
+    uint8_t objVram[16 * 1024];
+    uint8_t bgPalette[512];
+    uint8_t objPalette[512];
+    uint8_t oam[1024];
     int visiblePlanes;
     int bgMosaicH;
     int bgMosaicV;

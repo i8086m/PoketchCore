@@ -18,7 +18,7 @@
 #define UNMARKED_CELL_TILE_IDX 131
 
 static void SetupSprites(CalendarGraphics *graphics, const CalendarData *calendar);
-static void SetCurrentDayBoxPosition(PoketchAnimation_AnimatedSpriteData *sprite, u32 position);
+static void SetCurrentDayBoxPosition(PoketchAnimation_AnimatedSpriteData *sprite, uint32_t position);
 static void UnloadSprites(CalendarGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
@@ -27,10 +27,10 @@ static void Task_FreeBackground(SysTask *task, void *taskMan);
 static void Task_UpdateCalendarCell(SysTask *task, void *taskMan);
 
 static void SetMarkedCells(CalendarGraphics *graphics, const CalendarData *calendar);
-static void UpdateCalendarCellBackground(BgConfig *bgConfig, u16 tileIdx, u32 calendarCell);
+static void UpdateCalendarCellBackground(BgConfig *bgConfig, uint16_t tileIdx, uint32_t calendarCell);
 static void DrawCalendarNumbers(CalendarGraphics *graphics, const CalendarData *calendar);
-static void DrawCurrentMonthNum(BgConfig *bgConfig, u32 month);
-static void DrawCalenderCellNum(BgConfig *bgConfig, u32 date, u32 calendarCell);
+static void DrawCurrentMonthNum(BgConfig *bgConfig, uint32_t month);
+static void DrawCalenderCellNum(BgConfig *bgConfig, uint32_t date, uint32_t calendarCell);
 
 BOOL PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *calendar, BgConfig *bgConfig)
 {
@@ -76,7 +76,7 @@ static void SetupSprites(CalendarGraphics *graphics, const CalendarData *calenda
     SetCurrentDayBoxPosition(graphics->sprite, calendar->days[calendar->currentDay - 1].calendarCell);
 }
 
-static void SetCurrentDayBoxPosition(PoketchAnimation_AnimatedSpriteData *boxSprite, u32 position)
+static void SetCurrentDayBoxPosition(PoketchAnimation_AnimatedSpriteData *boxSprite, uint32_t position)
 {
     float x = ((CALENDAR_CELL_WIDTH_TILES + 1) * (position % RTC_WEEK_MAX) + 5) * TILE_WIDTH_PIXELS;
     float y = ((CALENDAR_CELL_HEIGHT_TILES + 1) * (position / RTC_WEEK_MAX) + 6) * TILE_HEIGHT_PIXELS;
@@ -182,7 +182,7 @@ static void Task_UpdateCalendarCell(SysTask *task, void *taskMan)
 {
     CalendarGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const CalendarData *calendar = PoketchTask_GetConstTaskData(taskMan);
-    u32 tileIdx = (calendar->days[calendar->updatedIndex].isMarked) ? MARKED_CELL_TILE_IDX : UNMARKED_CELL_TILE_IDX;
+    uint32_t tileIdx = (calendar->days[calendar->updatedIndex].isMarked) ? MARKED_CELL_TILE_IDX : UNMARKED_CELL_TILE_IDX;
 
     UpdateCalendarCellBackground(graphics->bgConfig, tileIdx, calendar->days[calendar->updatedIndex].calendarCell);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_3);
@@ -193,17 +193,17 @@ static void SetMarkedCells(CalendarGraphics *graphics, const CalendarData *calen
 {
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, calendar_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_3, 0, 0, TRUE);
 
-    for (u32 i = 0; i < calendar->daysInMonth; i++) {
+    for (uint32_t i = 0; i < calendar->daysInMonth; i++) {
         if (calendar->days[i].isMarked) {
             UpdateCalendarCellBackground(graphics->bgConfig, MARKED_CELL_TILE_IDX, calendar->days[i].calendarCell);
         }
     }
 }
 
-static void UpdateCalendarCellBackground(BgConfig *bgConfig, u16 tileIdx, u32 calendarCell)
+static void UpdateCalendarCellBackground(BgConfig *bgConfig, uint16_t tileIdx, uint32_t calendarCell)
 {
-    u32 x = 4 + (CALENDAR_CELL_WIDTH_TILES + 1) * (calendarCell % RTC_WEEK_MAX);
-    u32 y = 5 + (CALENDAR_CELL_HEIGHT_TILES + 1) * (calendarCell / RTC_WEEK_MAX);
+    uint32_t x = 4 + (CALENDAR_CELL_WIDTH_TILES + 1) * (calendarCell % RTC_WEEK_MAX);
+    uint32_t y = 5 + (CALENDAR_CELL_HEIGHT_TILES + 1) * (calendarCell / RTC_WEEK_MAX);
 
     Bg_FillTilemapRect(bgConfig, BG_LAYER_SUB_3, tileIdx, x, y, CALENDAR_CELL_WIDTH_TILES, CALENDAR_CELL_HEIGHT_TILES, 0);
 }
@@ -213,17 +213,17 @@ static void DrawCalendarNumbers(CalendarGraphics *graphics, const CalendarData *
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, 130, 0, 0, 32, 32, 0);
     DrawCurrentMonthNum(graphics->bgConfig, calendar->month);
 
-    for (u32 i = 0; i < calendar->daysInMonth; i++) {
+    for (uint32_t i = 0; i < calendar->daysInMonth; i++) {
         DrawCalenderCellNum(graphics->bgConfig, i + 1, calendar->days[i].calendarCell);
     }
 }
 
-static void DrawCurrentMonthNum(BgConfig *bgConfig, u32 month)
+static void DrawCurrentMonthNum(BgConfig *bgConfig, uint32_t month)
 {
-    static const u16 monthNumberTileIndices[12] = {
+    static const uint16_t monthNumberTileIndices[12] = {
         0, 4, 8, 24, 28, 32, 48, 52, 56, 72, 76, 80
     };
-    u32 tileIdx = monthNumberTileIndices[month - 1];
+    uint32_t tileIdx = monthNumberTileIndices[month - 1];
 
     for (int y = 0; y < 2; y++) {
         for (int x = 0; x < 4; x++) {
@@ -234,18 +234,18 @@ static void DrawCurrentMonthNum(BgConfig *bgConfig, u32 month)
     }
 }
 
-static void DrawCalenderCellNum(BgConfig *bgConfig, u32 date, u32 calendarCell)
+static void DrawCalenderCellNum(BgConfig *bgConfig, uint32_t date, uint32_t calendarCell)
 {
-    static const u16 tileIndices[2][10] = {
+    static const uint16_t tileIndices[2][10] = {
         { 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 },
         { 120, 121, 122, 123, 124, 125, 126, 127, 128, 129 }
     };
 
-    u32 cellX = 4 + 3 * (calendarCell % RTC_WEEK_MAX);
-    u32 cellY = 5 + 3 * (calendarCell / RTC_WEEK_MAX);
+    uint32_t cellX = 4 + 3 * (calendarCell % RTC_WEEK_MAX);
+    uint32_t cellY = 5 + 3 * (calendarCell / RTC_WEEK_MAX);
     int isSunday = calendarCell % RTC_WEEK_MAX == 0;
-    u32 tensDigit = date / 10;
-    u32 onesDigit = date % 10;
+    uint32_t tensDigit = date / 10;
+    uint32_t onesDigit = date % 10;
 
     if (tensDigit) {
         Bg_FillTilemapRect(bgConfig, BG_LAYER_SUB_2, tileIndices[isSunday][tensDigit], cellX, cellY, 1, 1, 0);

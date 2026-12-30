@@ -13,9 +13,9 @@
 #include "touch_screen.h"
 
 typedef struct PoketchPartyStatus {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     PartyStatus partyData;
     PartyStatusGraphics *graphics;
     PoketchSystem *poketchSys;
@@ -31,13 +31,13 @@ enum PartyStatusState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchPartyStatus *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchPartyStatus *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchPartyStatus *appData);
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
-static void ChangeState(PoketchPartyStatus *appData, u32 newState);
+static void ChangeState(PoketchPartyStatus *appData, uint32_t newState);
 static BOOL State_LoadApp(PoketchPartyStatus *appData);
 static BOOL State_UpdateApp(PoketchPartyStatus *appData);
 static BOOL State_UnloadApp(PoketchPartyStatus *appData);
@@ -48,7 +48,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchPartyStatus *partyStatus = Heap_Alloc(sizeof(PoketchPartyStatus));
 
@@ -65,7 +65,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchPartyStatus *partyStatus, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchPartyStatus *partyStatus, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     if (PartyStatusGraphics_New(&partyStatus->graphics, &partyStatus->partyData, bgConfig)) {
         partyStatus->state = STATE_LOAD_APP;
@@ -117,7 +117,7 @@ static void Exit(void *appData)
     ((PoketchPartyStatus *)appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchPartyStatus *appData, u32 state)
+static void ChangeState(PoketchPartyStatus *appData, uint32_t state)
 {
     if (appData->shouldExit == FALSE) {
         appData->state = state;
@@ -160,7 +160,7 @@ static BOOL State_UpdateApp(PoketchPartyStatus *appData)
             appData->partyData.screenTapped = TouchScreen_Tapped();
 
             if (appData->partyData.screenTapped) {
-                u32 slot = PoketchPartyStatusGraphics_CheckTouchingMon(appData->partyData.touchX, appData->partyData.touchY, appData->partyData.partyCount);
+                uint32_t slot = PoketchPartyStatusGraphics_CheckTouchingMon(appData->partyData.touchX, appData->partyData.touchY, appData->partyData.partyCount);
 
                 if (slot >= appData->partyData.partyCount) { // Tapped the screen but not any mon icons
                     GetPartyMonInfo(&appData->partyData, SaveData_GetParty());

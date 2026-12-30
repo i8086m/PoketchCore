@@ -12,13 +12,13 @@
 #include "touch_screen.h"
 
 typedef struct PoketchAnalogWatch {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
-    u8 unused[2];
-    u8 lastUpdateMinute;
-    u8 brightnessChangePending;
-    u32 unused2[2];
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
+    uint8_t unused[2];
+    uint8_t lastUpdateMinute;
+    uint8_t brightnessChangePending;
+    uint32_t unused2[2];
     PoketchButtonManager *buttonManager;
     AnalogWatchData watchData;
     AnalogWatchGraphics *graphics;
@@ -35,11 +35,11 @@ enum AnalogWatchState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchAnalogWatch *appData);
 static void Exit(void *appData);
-static void TouchCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *taskMan);
 static void ChangeState(PoketchAnalogWatch *appData, enum AnalogWatchState newState);
@@ -52,7 +52,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchAnalogWatch *analogWatch = Heap_Alloc(sizeof(PoketchAnalogWatch));
 
@@ -70,7 +70,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sScreenHitBox[] = {
         { .rect = { .top = POKETCH_SCREEN_MIN_Y, .bottom = POKETCH_SCREEN_MAX_Y, .left = POKETCH_SCREEN_MIN_X, .right = POKETCH_SCREEN_MAX_X } }
@@ -142,7 +142,7 @@ static void Exit(void *appData)
     ((PoketchAnalogWatch *)appData)->shouldExit = TRUE;
 }
 
-static void TouchCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchAnalogWatch *analogWatch = appData;
 

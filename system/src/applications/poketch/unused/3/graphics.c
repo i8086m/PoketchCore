@@ -48,12 +48,12 @@ static const PoketchTask sUnusedApp3Tasks[] = {
     { 0 }
 };
 
-void PoketchUnusedApp3Graphics_StartTask(UnusedApp3Graphics *graphics, u32 taskID)
+void PoketchUnusedApp3Graphics_StartTask(UnusedApp3Graphics *graphics, uint32_t taskID)
 {
     PoketchTask_Start(sUnusedApp3Tasks, taskID, graphics, graphics->data, graphics->activeTasks, 2);
 }
 
-BOOL PoketchUnusedApp3Graphics_TaskIsNotActive(UnusedApp3Graphics *graphics, u32 taskID)
+BOOL PoketchUnusedApp3Graphics_TaskIsNotActive(UnusedApp3Graphics *graphics, uint32_t taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }

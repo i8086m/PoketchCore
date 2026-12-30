@@ -4,22 +4,6 @@
 #include <assert.h>
 
 
-typedef uint8_t u8;
-typedef uint16_t u16;
-typedef uint32_t u32;
-typedef uint64_t u64;
-
-typedef int8_t s8;
-typedef int16_t s16;
-typedef int32_t s32;
-typedef int64_t s64;
-
-typedef volatile u8 vu8;
-typedef volatile u16 vu16;
-typedef volatile u32 vu32;
-typedef volatile u64 vu64;
-
-
 typedef int32_t BOOL;
 
 #define TRUE     1
@@ -41,7 +25,7 @@ typedef int32_t BOOL;
 
 #define NELEMS(a) (sizeof(a) / sizeof(*(a)))
 
-typedef u32 FSOverlayID;
+typedef uint32_t FSOverlayID;
 
 #define FS_EXTERN_OVERLAY(name)
 #define FS_OVERLAY_ID(name) name

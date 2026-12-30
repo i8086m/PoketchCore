@@ -29,7 +29,7 @@ BerryPatch *MiscSaveBlock_GetBerryPatches() {
     return berryPatch;
 }
 
-u32 SpeciesData_GetFormFlipSpriteParam(int monSpecies, int monForm) {
+uint32_t SpeciesData_GetFormFlipSpriteParam(int monSpecies, int monForm) {
     return 0; // TBD
 }
 

@@ -12,21 +12,21 @@
 #define CALENDAR_CELL_HEIGHT_TILES 2
 
 typedef struct CalendarData {
-    u32 month;
-    u32 daysInMonth;
-    u32 currentDay;
+    uint32_t month;
+    uint32_t daysInMonth;
+    uint32_t currentDay;
     struct {
-        u16 num;
-        u8 calendarCell;
-        u8 isMarked;
+        uint16_t num;
+        uint8_t calendarCell;
+        uint8_t isMarked;
     } days[31];
-    u32 updatedIndex;
+    uint32_t updatedIndex;
 } CalendarData;
 
 typedef struct CalendarGraphics {
     const CalendarData *calendar;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + CALENDAR_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + CALENDAR_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprite;
     PoketchAnimation_SpriteData spriteData;

@@ -201,12 +201,12 @@ static void Task_UpdateValue(SysTask *task, void *taskMan)
 static void UpdateDigitSprites(PedometerGraphics *graphics, const PedometerData *pedometerData)
 {
     int i;
-    u32 pedometerValue = pedometerData->steps;
-    u32 divisor = 10000;
+    uint32_t pedometerValue = pedometerData->steps;
+    uint32_t divisor = 10000;
 
     for (i = 0; i < NUM_DIGITS; i++) {
-        const u32 numer1 = pedometerValue;
-        const u32 denom1 = divisor;
+        const uint32_t numer1 = pedometerValue;
+        const uint32_t denom1 = divisor;
         pedometerValue = (numer1 / denom1);
         PoketchAnimation_UpdateAnimationIdx(graphics->digitsAnimation[i], pedometerValue);
         pedometerValue = (numer1 % denom1);

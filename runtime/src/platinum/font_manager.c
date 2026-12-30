@@ -10,7 +10,7 @@
 #include "render_text.h"
 #include "text.h"
 
-static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, u32 arcFileIdx, BOOL isMonospace);
+static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint32_t arcFileIdx, BOOL isMonospace);
 
 static void FontManager_FreeWidthsAndNARC(FontManager *fontManager);
 
@@ -30,11 +30,11 @@ static void DecompressGlyph_FromRAM(const FontManager *fontManager, charcode_t c
 
 static void DecompressGlyph_FromNARC(const FontManager *fontManager, charcode_t c, TextGlyph *outGlyph);
 
-static u8 GlyphWidthFunc_VariableWidth(const FontManager *fontManager, u32 glyphIdx);
+static uint8_t GlyphWidthFunc_VariableWidth(const FontManager *fontManager, uint32_t glyphIdx);
 
-static u8 GlyphWidthFunc_FixedWidth(const FontManager *fontManager, u32 glyphIdx);
+static uint8_t GlyphWidthFunc_FixedWidth(const FontManager *fontManager, uint32_t glyphIdx);
 
-static const u8 sGlyphShapes[][2] = {{GLYPH_SHAPE_8x8, GLYPH_SHAPE_8x16,}, {GLYPH_SHAPE_16x8, GLYPH_SHAPE_16x16,},};
+static const uint8_t sGlyphShapes[][2] = {{GLYPH_SHAPE_8x8, GLYPH_SHAPE_8x16,}, {GLYPH_SHAPE_16x8, GLYPH_SHAPE_16x16,},};
 
 static void (*const sLoadGlyphFuncs[])(FontManager *fontManager) = {
     [GLYPH_ACCESS_MODE_IMMEDIATE] = FontManager_LoadGlyphImmediate, [GLYPH_ACCESS_MODE_LAZY] = FontManager_LoadGlyphLazy,
@@ -44,7 +44,7 @@ static void (*const sFreeGlyphFuncs[])(FontManager *fontManager) = {
     [GLYPH_ACCESS_MODE_IMMEDIATE] = FontManager_FreeGlyphImmediate, [GLYPH_ACCESS_MODE_LAZY] = FontManager_FreeGlyphLazy
 };
 
-FontManager *FontManager_New(enum NarcID narcID, u32 arcFileIdx, enum GlyphAccessMode glyphAccessMode, BOOL isMonospace) {
+FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx, enum GlyphAccessMode glyphAccessMode, BOOL isMonospace) {
     FontManager *fontManager = Heap_Alloc(sizeof(FontManager));
 
     if (fontManager) {
@@ -68,7 +68,7 @@ void FontManager_SwitchGlyphAccessMode(FontManager *fontManager, enum GlyphAcces
     }
 }
 
-static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, u32 arcFileIdx, BOOL isMonospace) {
+static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint32_t arcFileIdx, BOOL isMonospace) {
     fontManager->narc = NARC_ctor(narcID);
 
     if (!fontManager->narc) {
@@ -115,7 +115,7 @@ static void FontManager_LoadGlyphs(FontManager *fontManager, enum GlyphAccessMod
 }
 
 static void FontManager_LoadGlyphImmediate(FontManager *fontManager) {
-    u32 size = fontManager->glyphSize * fontManager->header.numGlyphs;
+    uint32_t size = fontManager->glyphSize * fontManager->header.numGlyphs;
 
     fontManager->narcBuf = Heap_Alloc(size);
     fontManager->glyphBitmapFunc = DecompressGlyph_FromRAM;
@@ -150,7 +150,7 @@ void FontManager_TryLoadGlyph(const FontManager *fontManager, charcode_t c, Text
 }
 
 static void DecompressGlyph_FromRAM(const FontManager *fontManager, charcode_t c, TextGlyph *outGlyph) {
-    u8 *tiles = fontManager->narcBuf + (c * fontManager->glyphSize);
+    uint8_t *tiles = fontManager->narcBuf + (c * fontManager->glyphSize);
 
     switch (fontManager->glyphShape) {
         case GLYPH_SHAPE_8x8:
@@ -210,8 +210,8 @@ static void DecompressGlyph_FromNARC(const FontManager *fontManager, charcode_t 
     outGlyph->height = fontManager->header.maxHeight;
 }
 
-u32 FontManager_CalcStringWidth(const FontManager *fontManager, const charcode_t *str, u32 letterSpacing) {
-    u32 len = 0;
+uint32_t FontManager_CalcStringWidth(const FontManager *fontManager, const charcode_t *str, uint32_t letterSpacing) {
+    uint32_t len = 0;
 
     while (*str != CHAR_EOS) {
         len += fontManager->glyphWidthFunc(fontManager, *str - 1) + letterSpacing;
@@ -233,19 +233,19 @@ BOOL FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode
     return TRUE;
 }
 
-static u8 GlyphWidthFunc_VariableWidth(const FontManager *fontManager, u32 glyphIdx) {
+static uint8_t GlyphWidthFunc_VariableWidth(const FontManager *fontManager, uint32_t glyphIdx) {
     if (glyphIdx < fontManager->header.numGlyphs) {
         return fontManager->glyphWidths[glyphIdx];
     }
     return fontManager->glyphWidths[CHAR_QUESTION - 1];
 }
 
-static u8 GlyphWidthFunc_FixedWidth(const FontManager *fontManager, u32 glyphIdx) {
+static uint8_t GlyphWidthFunc_FixedWidth(const FontManager *fontManager, uint32_t glyphIdx) {
     return fontManager->header.maxWidth;
 }
 
-u32 FontManager_CalcMaxLineWidth(const FontManager *fontManager, const charcode_t *str, u32 letterSpacing) {
-    u32 maxLen = 0, lineLen = 0;
+uint32_t FontManager_CalcMaxLineWidth(const FontManager *fontManager, const charcode_t *str, uint32_t letterSpacing) {
+    uint32_t maxLen = 0, lineLen = 0;
 
     while (*str != CHAR_EOS) {
         if (*str == CHAR_CR) {

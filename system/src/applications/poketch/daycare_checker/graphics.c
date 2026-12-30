@@ -31,9 +31,9 @@ static void Task_ReloadDaycareState(SysTask *task, void *taskMan);
 static void Task_UpdateMosaicSize(SysTask *task, void *taskMan);
 
 static void TriggerMosaicUpdate(DaycareCheckerGraphics *graphics);
-static void LoadDaycareMonIcons(u32 offset, const DaycareStatus *daycareStatus);
+static void LoadDaycareMonIcons(uint32_t offset, const DaycareStatus *daycareStatus);
 static void DrawSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus);
-static void SetLevelSprites(PoketchAnimation_AnimatedSpriteData **digitSprites, u32 level);
+static void SetLevelSprites(PoketchAnimation_AnimatedSpriteData **digitSprites, uint32_t level);
 static void SetGenderSprites(PoketchAnimation_AnimatedSpriteData *genderSymbol, enum Gender gender);
 
 BOOL PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const DaycareStatus *daycareStatus, BgConfig *bgConfig)
@@ -161,7 +161,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
     };
-    u32 symbolTilesSize;
+    uint32_t symbolTilesSize;
 
     PoketchTask_LoadPokemonIconLuminancePalette(1);
 
@@ -343,10 +343,10 @@ static void Task_UpdateMosaicSize(SysTask *task, void *taskMan)
     }
 }
 
-static void LoadDaycareMonIcons(u32 offset, const DaycareStatus *daycareStatus)
+static void LoadDaycareMonIcons(uint32_t offset, const DaycareStatus *daycareStatus)
 {
-    u32 eggIcon;
-    u32 iconIdxList[3];
+    uint32_t eggIcon;
+    uint32_t iconIdxList[3];
 
     eggIcon = PokeIconSpriteIndex(1, TRUE, 0);
 
@@ -399,20 +399,20 @@ static void DrawSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *d
     PoketchAnimation_HideSprite(graphics->sprites[2], !daycareStatus->hasEgg);
 }
 
-static void SetLevelSprites(PoketchAnimation_AnimatedSpriteData **digitSprites, u32 level)
+static void SetLevelSprites(PoketchAnimation_AnimatedSpriteData **digitSprites, uint32_t level)
 {
-    u32 digits[3];
+    uint32_t digits[3];
 
     if (level > MAX_POKEMON_LEVEL) {
         level = MAX_POKEMON_LEVEL;
     }
 
-    const u32 numer1 = level;
-    const u32 denom1 = 100;
+    const uint32_t numer1 = level;
+    const uint32_t denom1 = 100;
     digits[0] = (numer1 / denom1);
 
-    const u32 numer2 = (numer1 % denom1);
-    const u32 denom2 = 10;
+    const uint32_t numer2 = (numer1 % denom1);
+    const uint32_t denom2 = 10;
     digits[1] = (numer2 / denom2);
     digits[2] = (numer2 % denom2);
 

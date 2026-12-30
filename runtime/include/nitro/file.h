@@ -4,7 +4,7 @@
 
 #define FS_FILE_NAME_MAX    127
 
-#define FS_DMA_NOT_USE      ((u32) ~0)
+#define FS_DMA_NOT_USE      ((uint32_t) ~0)
 
 typedef enum {
     FS_SEEK_SET,
@@ -27,14 +27,14 @@ struct FSFile;
 
 typedef struct {
     struct FSArchive *arc;
-    u16 own_id;
-    u16 index;
-    u32 pos;
+    uint16_t own_id;
+    uint16_t index;
+    uint32_t pos;
 } FSDirPos;
 
 typedef struct {
     struct FSArchive *arc;
-    u32 file_id;
+    uint32_t file_id;
 } FSFileID;
 
 typedef struct {
@@ -43,8 +43,8 @@ typedef struct {
         FSDirPos dir_id;
     };
 
-    u32 is_directory;
-    u32 name_len;
+    uint32_t is_directory;
+    uint32_t name_len;
     char name[FS_FILE_NAME_MAX + 1];
 } FSDirEntry;
 
@@ -69,10 +69,10 @@ typedef struct {
 } FSFindPathInfo;
 
 typedef struct {
-    u8 *buf;
-    u32 buf_len;
-    u16 total_len;
-    u16 dir_id;
+    uint8_t *buf;
+    uint32_t buf_len;
+    uint16_t total_len;
+    uint16_t dir_id;
 } FSGetPathInfo;
 
 typedef struct {
@@ -80,41 +80,41 @@ typedef struct {
 } FSOpenFileFastInfo;
 
 typedef struct {
-    u32 top;
-    u32 bottom;
-    u32 index;
+    uint32_t top;
+    uint32_t bottom;
+    uint32_t index;
 } FSOpenFileDirectInfo;
 
 typedef struct {
-    u32 reserved;
+    uint32_t reserved;
 } FSCloseFileInfo;
 
 typedef struct {
     void *dst;
-    u32 len_org;
-    u32 len;
+    uint32_t len_org;
+    uint32_t len;
 } FSReadFileInfo;
 
 typedef struct {
     const void *src;
-    u32 len_org;
-    u32 len;
+    uint32_t len_org;
+    uint32_t len;
 } FSWriteFileInfo;
 
 typedef struct FSFile {
-    u32 stat;
+    uint32_t stat;
 
     union {
         struct {
-            u32 own_id;
-            u32 top;
-            u32 bottom;
-            u32 pos;
+            uint32_t own_id;
+            uint32_t top;
+            uint32_t bottom;
+            uint32_t pos;
         } file;
 
         struct {
             FSDirPos pos;
-            u32 parent;
+            uint32_t parent;
         } dir;
     } prop;
 
@@ -132,16 +132,16 @@ typedef struct FSFile {
 } FSFile;
 
 
-void FS_Init(u32 default_dma_no);
+void FS_Init(uint32_t default_dma_no);
 
 void FS_InitFile(FSFile *p_file);
 
 BOOL FS_OpenFile(FSFile *p_file, const char *path);
 
-BOOL FS_SeekFile(FSFile *p_file, s32 offset, FSSeekFileMode origin);
+BOOL FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin);
 
-s32 FS_ReadFile(FSFile *p_file, void *dst, s32 len);
+int32_t FS_ReadFile(FSFile *p_file, void *dst, int32_t len);
 
 BOOL FS_CloseFile(FSFile *p_file);
 
-s32 FS_WriteFile(FSFile *p_file, const void *src, s32 len);
+int32_t FS_WriteFile(FSFile *p_file, const void *src, int32_t len);

@@ -162,7 +162,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan)
 
 static void UpdateClockHandSprites(AnalogWatchGraphics *graphics)
 {
-    u32 animIdx;
+    uint32_t animIdx;
 
 
     // Hour hand - index changes every 2 minutes, 360 possible positions

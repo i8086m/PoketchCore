@@ -211,7 +211,7 @@ static void Task_PrintWindow(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void RedrawWindowRegion(u8 *pixelsAddr, int x, int y, int width, int height)
+static void RedrawWindowRegion(uint8_t *pixelsAddr, int x, int y, int width, int height)
 {
     int startTile, tileX, tileY, tileWidth, tileHeight;
 
@@ -235,7 +235,7 @@ static void RedrawWindowRegion(u8 *pixelsAddr, int x, int y, int width, int heig
 
 static void Task_UpdateMemoContent(SysTask *task, void *taskMan)
 {
-    s32 x, y;
+    int32_t x, y;
     MemoPadGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     if (graphics->padData->pencilActive == FALSE) {
@@ -318,7 +318,7 @@ static void SetupSprites(MemoPadGraphics *graphics)
 
 static void UnloadSprites(MemoPadGraphics *graphics)
 {
-    for (u32 i = 0; i < NUM_SPRITES; i++) {
+    for (uint32_t i = 0; i < NUM_SPRITES; i++) {
         PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->sprites[i]);
     }
 

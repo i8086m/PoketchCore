@@ -19,19 +19,19 @@ struct PoketchAnimation_AnimatedSpriteData {
     Mtx22 affineTransformation;
     union {
         struct {
-            u16 priority;
-            u16 oamPriority;
+            uint16_t priority;
+            uint16_t oamPriority;
         };
-        u32 combinedPriority;
+        uint32_t combinedPriority;
     };
-    u16 cParam;
-    u8 isHidden;
-    u8 hasAffineTransform;
-    u16 charNo;
-    u8 flipH;
-    u8 flipV;
-    u16 rotZ;
-    u8 mosaic;
+    uint16_t cParam;
+    uint8_t isHidden;
+    uint8_t hasAffineTransform;
+    uint16_t charNo;
+    uint8_t flipH;
+    uint8_t flipV;
+    uint16_t rotZ;
+    uint8_t mosaic;
 };
 
 struct PoketchAnimation_AnimationManager {
@@ -39,12 +39,12 @@ struct PoketchAnimation_AnimationManager {
     PoketchAnimation_AnimatedSpriteData **animatedSpritePtrArray;
     PoketchAnimation_AnimatedSpriteData *lastAnimatedSprite;
     PoketchAnimation_AnimatedSpriteData *animatedSpritePool;
-    u16 numSlots;
-    u16 nextUnusedSlotIdx;
+    uint16_t numSlots;
+    uint16_t nextUnusedSlotIdx;
     GXOamAttr *oam;
 };
 
-static void PoketchAnimation_PopulateAnimatedSpritePtrArray(PoketchAnimation_AnimatedSpriteData **animatedSpritePtrArray, PoketchAnimation_AnimatedSpriteData *animatedSpritePool, u32 numSlots);
+static void PoketchAnimation_PopulateAnimatedSpritePtrArray(PoketchAnimation_AnimatedSpriteData **animatedSpritePtrArray, PoketchAnimation_AnimatedSpriteData *animatedSpritePool, uint32_t numSlots);
 static void PoketchAnimation_UnlinkAnimatedSprite(PoketchAnimation_AnimatedSpriteData *animatedSprite);
 static PoketchAnimation_AnimatedSpriteData *PoketchAnimation_GetNextUnusedAnimSlot(PoketchAnimation_AnimationManager *param0);
 static void PoketchAnimation_MarkAnimatedSpriteUnused(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite);
@@ -141,8 +141,8 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
     if (animMan->nextUnusedSlotIdx) {
         PoketchAnimation_AnimatedSpriteData *animatedSprite = animMan->lastAnimatedSprite;
         GXOamAttr *oam = animMan->oam;
-        s32 numSlots = animMan->numSlots;
-        u32 numSlotsUsed;
+        int32_t numSlots = animMan->numSlots;
+        uint32_t numSlotsUsed;
 
         while (animatedSprite != NULL) {
             NNS_G2dTickCellAnimation(&animatedSprite->spriteAnimation, 1.0f * 2); // Advance cell animation time
@@ -157,13 +157,13 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
                 if (animatedSprite->hasAffineTransform == FALSE) {
                     numSlotsUsed = NNS_G2dMakeCellToOams(oam, numSlots, NNS_G2dGetCellAnimationCurrentCell(&animatedSprite->spriteAnimation), NULL, &(position), 0, FALSE);
                 } else {
-                    u16 affineIdx;
+                    uint16_t affineIdx;
 
                     MTX_Identity22(animatedSprite->affineTransformationPtr); // Create 2x2 identity matrix
 
                     // Apply rotation
                     if (srtCtrl->srtData.SRT_EnableFlag & NNS_G2D_AFFINEENABLE_ROTATE) {
-                        u16 rotZ = srtCtrl->srtData.rotZ + animatedSprite->rotZ;
+                        uint16_t rotZ = srtCtrl->srtData.rotZ + animatedSprite->rotZ;
                         MTX_Rot22(animatedSprite->affineTransformationPtr, SinIdx(rotZ), CosIdx(rotZ));
                     } else if (animatedSprite->rotZ) {
                         MTX_Rot22(animatedSprite->affineTransformationPtr, SinIdx(animatedSprite->rotZ), CosIdx(animatedSprite->rotZ));
@@ -236,7 +236,7 @@ void PoketchAnimation_RemoveAnimatedSprite(PoketchAnimation_AnimationManager *an
     PoketchAnimation_MarkAnimatedSpriteUnused(animMan, animatedSprite);
 }
 
-void PoketchAnimation_UpdateAnimationIdx(PoketchAnimation_AnimatedSpriteData *animatedSprite, u32 animIdx)
+void PoketchAnimation_UpdateAnimationIdx(PoketchAnimation_AnimatedSpriteData *animatedSprite, uint32_t animIdx)
 {
     NNS_G2dInitCellAnimation(&(animatedSprite->spriteAnimation), NNS_G2dGetAnimSequenceByIdx(animatedSprite->anim, animIdx), animatedSprite->cell);
 }
@@ -270,19 +270,19 @@ void PoketchAnimation_HideSprite(PoketchAnimation_AnimatedSpriteData *animatedSp
     animatedSprite->isHidden = isHidden;
 }
 
-void PoketchAnimation_SetSpritePrority(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite, u32 priority)
+void PoketchAnimation_SetSpritePrority(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite, uint32_t priority)
 {
     PoketchAnimation_RemoveAnimatedSpriteFromList(animMan, animatedSprite);
     animatedSprite->priority = priority;
     PoketchAnimation_SortAnimIntoList(animMan, animatedSprite);
 }
 
-void PoketchAnimation_SetCParam(PoketchAnimation_AnimatedSpriteData *animatedSprite, u32 value)
+void PoketchAnimation_SetCParam(PoketchAnimation_AnimatedSpriteData *animatedSprite, uint32_t value)
 {
     animatedSprite->cParam = value;
 }
 
-void PoketchAnimation_SetSpriteCharNo(PoketchAnimation_AnimatedSpriteData *animatedSprite, u32 value)
+void PoketchAnimation_SetSpriteCharNo(PoketchAnimation_AnimatedSpriteData *animatedSprite, uint32_t value)
 {
     animatedSprite->charNo = value;
 }
@@ -292,12 +292,12 @@ void PoketchAnimation_SetMosaic(PoketchAnimation_AnimatedSpriteData *animatedSpr
     animatedSprite->mosaic = isMosaic;
 }
 
-void PoketchAnimation_SetSpriteRotation(PoketchAnimation_AnimatedSpriteData *animatedSprite, u16 rotation)
+void PoketchAnimation_SetSpriteRotation(PoketchAnimation_AnimatedSpriteData *animatedSprite, uint16_t rotation)
 {
     animatedSprite->rotZ = rotation;
 }
 
-BOOL PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, u32 spriteID, u32 animID)
+BOOL PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, uint32_t spriteID, uint32_t animID)
 {
     spriteData->compressedSprite = LoadCompressedMemberFromNARC(narcID, spriteID);
     spriteData->compressedAnim = LoadCompressedMemberFromNARC(narcID, animID);
@@ -328,7 +328,7 @@ void PoketchAnimation_FreeSpriteData(PoketchAnimation_SpriteData *spriteData)
     }
 }
 
-static void PoketchAnimation_PopulateAnimatedSpritePtrArray(PoketchAnimation_AnimatedSpriteData **animatedSpritePtrArray, PoketchAnimation_AnimatedSpriteData *animatedSpritePool, u32 numSlots)
+static void PoketchAnimation_PopulateAnimatedSpritePtrArray(PoketchAnimation_AnimatedSpriteData **animatedSpritePtrArray, PoketchAnimation_AnimatedSpriteData *animatedSpritePool, uint32_t numSlots)
 {
     while (numSlots--) {
         *animatedSpritePtrArray = animatedSpritePool;

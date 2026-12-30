@@ -19,7 +19,7 @@ typedef struct LinkResults {
 typedef struct LinkSearcherGraphics {
     const LinkResults *linkResults;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + LINK_SEARCHER_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + LINK_SEARCHER_TASK_SLOTS];
     Window window;
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprites[NUM_SPRITES];

@@ -24,10 +24,10 @@
 #define HEALTHBAR_WIDTH_TILES 8
 #define HEALTHBAR_SEGMENTS    ((HEALTHBAR_WIDTH_TILES * TILE_WIDTH_PIXELS) / 2)
 
-static void DrawHealthbars(PartyStatusGraphics *graphics, const PartyStatus *partyData, u32 offset);
+static void DrawHealthbars(PartyStatusGraphics *graphics, const PartyStatus *partyData, uint32_t offset);
 static void DrawHealthbarBorders(Window *window, PartyStatusGraphics *graphics);
-static void FillHealthbars(Window *hpBar, u32 hpBarFill);
-static u32 GetHealthbarFillAmount(u32 currentHp, u32 maxHp);
+static void FillHealthbars(Window *hpBar, uint32_t hpBarFill);
+static uint32_t GetHealthbarFillAmount(uint32_t currentHp, uint32_t maxHp);
 static void UnloadSprites(PartyStatusGraphics *graphics);
 static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData);
 static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData);
@@ -40,8 +40,8 @@ static void Task_RedrawAppScreen(SysTask *task, void *taskMan);
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 
 static const struct {
-    u16 x;
-    u16 y;
+    uint16_t x;
+    uint16_t y;
 } sMonPosition[] = {
     { 64, 36 },
     { 160, 36 },
@@ -140,7 +140,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan)
     };
     GXSDispCnt dispCnt;
     PartyStatusGraphics *graphics;
-    u32 bgTileCount;
+    uint32_t bgTileCount;
 
     graphics = PoketchTask_GetTaskData(taskMan);
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
@@ -166,11 +166,11 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void DrawHealthbars(PartyStatusGraphics *graphics, const PartyStatus *partyData, u32 offset)
+static void DrawHealthbars(PartyStatusGraphics *graphics, const PartyStatus *partyData, uint32_t offset)
 {
     static const struct {
-        u16 x;
-        u16 y;
+        uint16_t x;
+        uint16_t y;
     } hpBarCorners[] = {
         { 4, 8 },
         { 16, 8 },
@@ -206,7 +206,7 @@ static void DrawHealthbarBorders(Window *window, PartyStatusGraphics *graphics)
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, BG_TILE_FLIP_V | BG_TILE_FLIP_H | 1, window->tilemapLeft + window->width, window->tilemapTop + window->height, 1, 1, 0);
 }
 
-static void FillHealthbars(Window *hpBar, u32 hpBarFill)
+static void FillHealthbars(Window *hpBar, uint32_t hpBarFill)
 {
     Window_FillRectWithColor(hpBar, 4, 0, 0, HEALTHBAR_WIDTH_TILES * TILE_WIDTH_PIXELS, TILE_HEIGHT_PIXELS);
 
@@ -217,7 +217,7 @@ static void FillHealthbars(Window *hpBar, u32 hpBarFill)
     Window_LoadTiles(hpBar);
 }
 
-static u32 GetHealthbarFillAmount(u32 currentHp, u32 maxHp)
+static uint32_t GetHealthbarFillAmount(uint32_t currentHp, uint32_t maxHp)
 {
     if (currentHp == 0) {
         return 0;
@@ -227,7 +227,7 @@ static u32 GetHealthbarFillAmount(u32 currentHp, u32 maxHp)
         return HEALTHBAR_WIDTH_TILES * TILE_WIDTH_PIXELS;
     }
 
-    u32 width = currentHp / maxHp * HEALTHBAR_SEGMENTS;
+    uint32_t width = currentHp / maxHp * HEALTHBAR_SEGMENTS;
 
     if (width == 0) { // if HP isn't 0, add a pixel to the bar even if calculated width is 0
         width = 1;
@@ -292,7 +292,7 @@ static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus
             if ((partyData->mons[slot].currentHp == 0) || partyData->mons[slot].hasStatus) { // darken sprite if mon is incapacitated
                 PoketchAnimation_SetCParam(graphics->monSprites[slot], 1);
             } else {
-                u16 plttIdx = PokeIconPaletteIndex(partyData->mons[slot].species, partyData->mons[slot].form, partyData->mons[slot].isEgg);
+                uint16_t plttIdx = PokeIconPaletteIndex(partyData->mons[slot].species, partyData->mons[slot].form, partyData->mons[slot].isEgg);
                 PoketchAnimation_SetCParam(graphics->monSprites[slot], 2 + plttIdx);
             }
         }
@@ -318,7 +318,7 @@ static void Task_HandleMonIconBounce(SysTask *task, void *taskData)
     switch (bounces->taskState) {
     case 0:
         if (partyData->screenTapped) {
-            u32 slot = PoketchPartyStatusGraphics_CheckTouchingMon(partyData->touchX, partyData->touchY, partyData->partyCount);
+            uint32_t slot = PoketchPartyStatusGraphics_CheckTouchingMon(partyData->touchX, partyData->touchY, partyData->partyCount);
 
             if (slot < partyData->partyCount) {
                 if (partyData->mons[slot].currentHp && (partyData->mons[slot].isEgg == FALSE)) {
@@ -371,11 +371,11 @@ static void Task_HandleMonIconBounce(SysTask *task, void *taskData)
     }
 }
 
-u32 PoketchPartyStatusGraphics_CheckTouchingMon(u32 x, u32 y, u32 partyCount)
+uint32_t PoketchPartyStatusGraphics_CheckTouchingMon(uint32_t x, uint32_t y, uint32_t partyCount)
 {
-    u32 top, bottom, left, right;
+    uint32_t top, bottom, left, right;
 
-    for (u32 slot = 0; slot < partyCount; slot++) {
+    for (uint32_t slot = 0; slot < partyCount; slot++) {
         top = 8 + sMonPosition[slot].y - 16;
         bottom = 8 + sMonPosition[slot].y + 16;
         left = sMonPosition[slot].x - 16;

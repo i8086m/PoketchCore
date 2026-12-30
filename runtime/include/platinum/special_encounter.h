@@ -23,13 +23,13 @@
 
 typedef struct Roamer {
     int currentMapId;
-    u32 ivs;
-    u32 personality;
-    u16 species;
-    u16 currentHP;
-    u8 level;
-    u8 status;
-    u8 active;
+    uint32_t ivs;
+    uint32_t personality;
+    uint16_t species;
+    uint16_t currentHP;
+    uint8_t level;
+    uint8_t status;
+    uint8_t active;
 } Roamer;
 
 
@@ -43,6 +43,6 @@ RadarChainRecords *SpecialEncounter_GetRadarChainRecords(SpecialEncounter *speEn
 
 SpecialEncounter *SaveData_GetSpecialEncounters();
 
-Roamer *SpecialEncounter_GetRoamer(SpecialEncounter *speEnc, u8 slot);
+Roamer *SpecialEncounter_GetRoamer(SpecialEncounter *speEnc, uint8_t slot);
 
-u32 Roamer_GetData(const Roamer *roamer, u8 dataType);
+uint32_t Roamer_GetData(const Roamer *roamer, uint8_t dataType);

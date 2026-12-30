@@ -1,7 +1,7 @@
 #include "math_util.h"
 
 
-float CalcSineDegrees(u16 degrees) {
+float CalcSineDegrees(uint16_t degrees) {
     if (degrees >= 360) {
         return 0;
     }
@@ -9,7 +9,7 @@ float CalcSineDegrees(u16 degrees) {
     return SinIdx(CalcAngleRotationIdx(degrees));
 }
 
-float CalcCosineDegrees(u16 degrees) {
+float CalcCosineDegrees(uint16_t degrees) {
     if (degrees >= 360) {
         return 0;
     }
@@ -17,25 +17,25 @@ float CalcCosineDegrees(u16 degrees) {
     return CosIdx(CalcAngleRotationIdx(degrees));
 }
 
-float CalcSineDegrees_Wraparound(u16 degrees) {
+float CalcSineDegrees_Wraparound(uint16_t degrees) {
     degrees %= 360;
     return CalcSineDegrees(degrees);
 }
 
-float CalcCosineDegrees_Wraparound(u16 degrees) {
+float CalcCosineDegrees_Wraparound(uint16_t degrees) {
     degrees %= 360;
     return CalcCosineDegrees(degrees);
 }
 
-u16 CalcAngleRotationIdx(u16 degrees) {
+uint16_t CalcAngleRotationIdx(uint16_t degrees) {
     if (degrees >= 360) {
         return 0;
     }
 
-    return (u16) ((degrees * 65536 + 180) / 360);
+    return (uint16_t) ((degrees * 65536 + 180) / 360);
 }
 
-static u32 sLCRNGState;
+static uint32_t sLCRNGState;
 
 // Matsumoto, M. & Nishimura, T. 1998. "Mersenne Twister: A 623-Dimensionally Equidistributed Uniform Pseudo-Random Number Generator."
 #define MT19937_N 624 // degree of recurrence (number of total words)
@@ -55,19 +55,19 @@ static u32 sLCRNGState;
 #define MT19937_LMASK        (0xFFFFFFFF >> (MT19937_W - MT19937_R))
 #define MT19937_DEFAULT_SEED 5489
 
-static u32 sMTRNGState[MT19937_N];
+static uint32_t sMTRNGState[MT19937_N];
 static int sMTRNGIndex = MT19937_N + 1;
-static u32 sMTRNGXor[2] = {0, MT19937_A};
+static uint32_t sMTRNGXor[2] = {0, MT19937_A};
 
-void MTRNG_SetSeed(u32 seed) {
+void MTRNG_SetSeed(uint32_t seed) {
     sMTRNGState[0] = seed;
     for (sMTRNGIndex = 1; sMTRNGIndex < MT19937_N; sMTRNGIndex++) {
         sMTRNGState[sMTRNGIndex] = MT19937_F * (sMTRNGState[sMTRNGIndex - 1] ^ (sMTRNGState[sMTRNGIndex - 1] >> (MT19937_W - 2))) + sMTRNGIndex;
     }
 }
 
-u32 MTRNG_Next() {
-    u32 result;
+uint32_t MTRNG_Next() {
+    uint32_t result;
     if (sMTRNGIndex >= MT19937_N) {
         if (sMTRNGIndex == MT19937_N + 1) {
             MTRNG_SetSeed(MT19937_DEFAULT_SEED);
@@ -97,11 +97,11 @@ u32 MTRNG_Next() {
     return result;
 }
 
-void CreateAffineTransformationMatrix(Mtx22 *matrix, u16 degrees, float xScale, float yScale, u8 mode) {
+void CreateAffineTransformationMatrix(Mtx22 *matrix, uint16_t degrees, float xScale, float yScale, uint8_t mode) {
     if (mode == AFFINE_MODE_MAX_256) {
-        degrees = (u32) (0xFFFF * degrees) >> 8;
+        degrees = (uint32_t) (0xFFFF * degrees) >> 8;
     } else if (mode == AFFINE_MODE_MAX_360) {
-        degrees = (u32) (0xFFFF * degrees) / 360;
+        degrees = (uint32_t) (0xFFFF * degrees) / 360;
     }
 
     MTX_Rot22(matrix, SinIdx(degrees), CosIdx(degrees));

@@ -15,7 +15,7 @@
 
 #define PLACE_DIGIT(__value, __offset)                                          \
     {                                                                           \
-        u32 v2 = ((__value / 4) * 16) + ((__value & 3) * 2);                    \
+        uint32_t v2 = ((__value / 4) * 16) + ((__value & 3) * 2);                    \
         bgSrc[0] = v2;                                                          \
         bgSrc[1] = v2 + 1;                                                      \
         bgSrc[2] = v2 + 8;                                                      \
@@ -23,24 +23,24 @@
         Bg_LoadToTilemapRect(bgConfig, bgLayer, bgSrc, 9 + __offset, 11, 2, 2); \
     }
 
-static BOOL AddTaskToActiveList(u32 *activeList, u32 taskId);
-static void RemoveTaskFromActiveList(u32 *activeList, u32 taskId);
+static BOOL AddTaskToActiveList(uint32_t *activeList, uint32_t taskId);
+static void RemoveTaskFromActiveList(uint32_t *activeList, uint32_t taskId);
 
-void PoketchTask_InitActiveTaskList(u32 *activeList, u32 numTaskSlots)
+void PoketchTask_InitActiveTaskList(uint32_t *activeList, uint32_t numTaskSlots)
 {
     activeList[NUM_SLOTS_IDX] = numTaskSlots;
     activeList[VALIDATOR_IDX] = POKETCH_TASK_LIST_VALIDATOR;
 
-    for (u32 slot = 0; slot < numTaskSlots; slot++) {
+    for (uint32_t slot = 0; slot < numTaskSlots; slot++) {
         activeList[POKETCH_TASK_SLOT_BASE + slot] = POKETCH_EMPTY_TASK;
     }
 }
 
-static BOOL AddTaskToActiveList(u32 *activeList, u32 taskId)
+static BOOL AddTaskToActiveList(uint32_t *activeList, uint32_t taskId)
 {
     GF_ASSERT(activeList[VALIDATOR_IDX] == POKETCH_TASK_LIST_VALIDATOR);
 
-    for (u32 slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
+    for (uint32_t slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
         if (activeList[POKETCH_TASK_SLOT_BASE + slot] == POKETCH_EMPTY_TASK) {
             activeList[POKETCH_TASK_SLOT_BASE + slot] = taskId;
             return TRUE;
@@ -50,11 +50,11 @@ static BOOL AddTaskToActiveList(u32 *activeList, u32 taskId)
     return FALSE;
 }
 
-static void RemoveTaskFromActiveList(u32 *activeList, u32 taskId)
+static void RemoveTaskFromActiveList(uint32_t *activeList, uint32_t taskId)
 {
     GF_ASSERT(activeList[VALIDATOR_IDX] == POKETCH_TASK_LIST_VALIDATOR);
 
-    for (u32 slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
+    for (uint32_t slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
         if (activeList[POKETCH_TASK_SLOT_BASE + slot] == taskId) {
             activeList[POKETCH_TASK_SLOT_BASE + slot] = POKETCH_EMPTY_TASK;
             return;
@@ -64,9 +64,9 @@ static void RemoveTaskFromActiveList(u32 *activeList, u32 taskId)
     GF_ASSERT(FALSE);
 }
 
-BOOL PoketchTask_TaskIsNotActive(u32 *activeList, u32 taskId)
+BOOL PoketchTask_TaskIsNotActive(uint32_t *activeList, uint32_t taskId)
 {
-    for (u32 slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
+    for (uint32_t slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
         if (activeList[POKETCH_TASK_SLOT_BASE + slot] == taskId) {
             return FALSE;
         }
@@ -75,9 +75,9 @@ BOOL PoketchTask_TaskIsNotActive(u32 *activeList, u32 taskId)
     return TRUE;
 }
 
-BOOL PoketchTask_NoActiveTasks(u32 *activeList)
+BOOL PoketchTask_NoActiveTasks(uint32_t *activeList)
 {
-    for (u32 slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
+    for (uint32_t slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
         if (activeList[POKETCH_TASK_SLOT_BASE + slot] != POKETCH_EMPTY_TASK) {
             return FALSE;
         }
@@ -86,16 +86,16 @@ BOOL PoketchTask_NoActiveTasks(u32 *activeList)
     return TRUE;
 }
 
-void PoketchTask_Start(const PoketchTask *appTasks, u32 taskId, void *taskData, const void *constTaskData, u32 *activeTasks, u32 taskPriority)
+void PoketchTask_Start(const PoketchTask *appTasks, uint32_t taskId, void *taskData, const void *constTaskData, uint32_t *activeTasks, uint32_t taskPriority)
 {
-    for (u32 slot = 0; appTasks[slot].taskId != POKETCH_EMPTY_TASK; slot++) {
+    for (uint32_t slot = 0; appTasks[slot].taskId != POKETCH_EMPTY_TASK; slot++) {
         if (appTasks[slot].taskId == taskId) {
-            u32 size = sizeof(PoketchTaskManager) + appTasks[slot].extraDataSize;
+            uint32_t size = sizeof(PoketchTaskManager) + appTasks[slot].extraDataSize;
             PoketchTaskManager *poketchTaskMan = Heap_Alloc(size);
 
             if (poketchTaskMan != NULL) {
                 if (appTasks[slot].extraDataSize != 0) {
-                    poketchTaskMan->extraData = ((u8 *)poketchTaskMan) + sizeof(PoketchTaskManager);
+                    poketchTaskMan->extraData = ((uint8_t *)poketchTaskMan) + sizeof(PoketchTaskManager);
                 } else {
                     poketchTaskMan->extraData = NULL;
                 }
@@ -125,7 +125,7 @@ void PoketchTask_Start(const PoketchTask *appTasks, u32 taskId, void *taskData, 
     GF_ASSERT(FALSE);
 }
 
-void PoketchTask_EndTask(u32 *activeList, PoketchTaskManager *taskData)
+void PoketchTask_EndTask(uint32_t *activeList, PoketchTaskManager *taskData)
 {
     RemoveTaskFromActiveList(activeList, taskData->taskId);
 
@@ -148,7 +148,7 @@ void *PoketchTask_GetExtraData(PoketchTaskManager *taskMan)
     return taskMan->extraData;
 }
 
-u32 PoketchTask_GetState(PoketchTaskManager *taskMan)
+uint32_t PoketchTask_GetState(PoketchTaskManager *taskMan)
 {
     return taskMan->poketchTaskState;
 }
@@ -158,12 +158,12 @@ void PoketchTask_IncrementState(PoketchTaskManager *taskMan)
     taskMan->poketchTaskState++;
 }
 
-void PoketchTask_SetState(PoketchTaskManager *taskMan, u32 state)
+void PoketchTask_SetState(PoketchTaskManager *taskMan, uint32_t state)
 {
     taskMan->poketchTaskState = state;
 }
 
-void PoketchTask_UpdateTilemap2x2(u16 *tileBuffer, u32 x, u32 y, u32 bufferWidth, u32 tileIdx, u32 tilesetWidth, u32 palette)
+void PoketchTask_UpdateTilemap2x2(uint16_t *tileBuffer, uint32_t x, uint32_t y, uint32_t bufferWidth, uint32_t tileIdx, uint32_t tilesetWidth, uint32_t palette)
 {
     palette <<= 12;
     tileBuffer += ((bufferWidth * y) + x);
@@ -173,15 +173,15 @@ void PoketchTask_UpdateTilemap2x2(u16 *tileBuffer, u32 x, u32 y, u32 bufferWidth
     tileBuffer[bufferWidth + 1] = palette | (tileIdx + tilesetWidth + 1);
 }
 
-void PoketchTask_MapToActivePaletteFromLuminance(u16 *rawData, u32 numPaletteEntries)
+void PoketchTask_MapToActivePaletteFromLuminance(uint16_t *rawData, uint32_t numPaletteEntries)
 {
-    u16 *activePalette = Heap_Alloc(PALETTE_SIZE_BYTES);
+    uint16_t *activePalette = Heap_Alloc(PALETTE_SIZE_BYTES);
 
     if (activePalette) {
-        static const u8 paletteEntries[] = {
+        static const uint8_t paletteEntries[] = {
             1, 8, 15, 4
         };
-        u32 activePaletteEntrie, redData, blueData, greenData, luminance;
+        uint32_t activePaletteEntrie, redData, blueData, greenData, luminance;
 
         PoketchGraphics_CopyActivePalette(activePalette);
 
@@ -203,12 +203,12 @@ void PoketchTask_MapToActivePaletteFromLuminance(u16 *rawData, u32 numPaletteEnt
     }
 }
 
-void PoketchTask_FillPaletteFromActivePaletteSlot(u32 slot, u32 offset)
+void PoketchTask_FillPaletteFromActivePaletteSlot(uint32_t slot, uint32_t offset)
 {
-    u16 *activePalette = Heap_Alloc(PALETTE_SIZE_BYTES);
+    uint16_t *activePalette = Heap_Alloc(PALETTE_SIZE_BYTES);
 
     if (activePalette) {
-        u16 *newPalette = Heap_Alloc(PALETTE_SIZE_BYTES);
+        uint16_t *newPalette = Heap_Alloc(PALETTE_SIZE_BYTES);
 
         PoketchGraphics_CopyActivePalette(activePalette);
 
@@ -228,7 +228,7 @@ void PoketchTask_FillPaletteFromActivePaletteSlot(u32 slot, u32 offset)
     }
 }
 
-void PoketchTask_LoadPokemonIconLuminancePalette(u32 offset)
+void PoketchTask_LoadPokemonIconLuminancePalette(uint32_t offset)
 {
     void *nclrBuffer;
     NNSG2dPaletteData *palette;
@@ -243,11 +243,11 @@ void PoketchTask_LoadPokemonIconLuminancePalette(u32 offset)
     }
 }
 
-void PoketchTask_LoadPokemonIcons(u32 offset, const u32 *iconIdxList, u32 numIcons, BOOL isLarge)
+void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, uint32_t numIcons, BOOL isLarge)
 {
-    static const u16 iconSize[2] = { 512, 1024 };
-    static const u16 readSize[2] = { 640, 1152 };
-    u8 *ncgrFile = Heap_Alloc(readSize[isLarge]);
+    static const uint16_t iconSize[2] = { 512, 1024 };
+    static const uint16_t readSize[2] = { 640, 1152 };
+    uint8_t *ncgrFile = Heap_Alloc(readSize[isLarge]);
 
     if (ncgrFile) {
         NARC *iconNARC = NARC_ctor(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
@@ -255,7 +255,7 @@ void PoketchTask_LoadPokemonIcons(u32 offset, const u32 *iconIdxList, u32 numIco
         if (iconNARC) {
             NNSG2dCharacterData *charData;
 
-            for (u32 activeIcon = 0; activeIcon < numIcons; activeIcon++) {
+            for (uint32_t activeIcon = 0; activeIcon < numIcons; activeIcon++) {
                 NARC_ReadFromMember(iconNARC, iconIdxList[activeIcon], 0, readSize[isLarge], ncgrFile);
                 NNS_G2dGetUnpackedCharacterData(ncgrFile, &charData);
                 DC_FlushRange(charData->pRawData, iconSize[isLarge]);
@@ -269,10 +269,10 @@ void PoketchTask_LoadPokemonIcons(u32 offset, const u32 *iconIdxList, u32 numIco
     }
 }
 
-void Poketch_ShowUnusedDummyText(BgConfig *bgConfig, u32 number, u32 bgLayer)
+void Poketch_ShowUnusedDummyText(BgConfig *bgConfig, uint32_t number, uint32_t bgLayer)
 {
-    u16 bgSrc[4];
-    u32 tensDigit;
+    uint16_t bgSrc[4];
+    uint32_t tensDigit;
 
     PLACE_DIGIT(1, 0);
     PLACE_DIGIT(2, 2);

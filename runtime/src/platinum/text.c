@@ -13,7 +13,7 @@
 
 static enum RenderResult TextPrinter_Render(TextPrinter *printer);
 
-static void Text_DestroyPrinterTask(u8 printerID);
+static void Text_DestroyPrinterTask(uint8_t printerID);
 
 static void Text_ZeroPrinterIconGfx(TextPrinter *printer);
 
@@ -21,16 +21,16 @@ static void Text_FreePrinterIconGfx(TextPrinter *printer);
 
 static const FontAttributes *sFontAttributesPtr = NULL;
 
-static u8 sPausePrinter = FALSE;
+static uint8_t sPausePrinter = FALSE;
 static SysTask *sTextPrinterTasks[MAX_TEXT_PRINTERS] = {0};
-static u16 sFontHalfRowLookupTable[4 * 4 * 4 * 4];
-static u16 sBgColor, sFgColor, sShadowColor;
+static uint16_t sFontHalfRowLookupTable[4 * 4 * 4 * 4];
+static uint16_t sBgColor, sFgColor, sShadowColor;
 
 void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes) {
     sFontAttributesPtr = fontAttributes;
 }
 
-static void Text_DestroyPrinterTask(u8 printerID) {
+static void Text_DestroyPrinterTask(uint8_t printerID) {
     GF_ASSERT(printerID < MAX_TEXT_PRINTERS);
     GF_ASSERT(sTextPrinterTasks[printerID] != NULL);
 
@@ -47,7 +47,7 @@ static void Text_DestroyPrinterTask(u8 printerID) {
     }
 }
 
-static BOOL Text_IsPrinterTaskActive(u8 printerID) {
+static BOOL Text_IsPrinterTaskActive(uint8_t printerID) {
     return sTextPrinterTasks[printerID] != NULL;
 }
 
@@ -57,15 +57,15 @@ void Text_ResetAllPrinters() {
     }
 }
 
-u8 Text_IsPrinterActive(u8 printerID) {
+uint8_t Text_IsPrinterActive(uint8_t printerID) {
     return Text_IsPrinterTaskActive(printerID);
 }
 
-void Text_RemovePrinter(u8 printerID) {
+void Text_RemovePrinter(uint8_t printerID) {
     Text_DestroyPrinterTask(printerID);
 }
 
-u8 Text_AddPrinterWithParams(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextPrinterCallback callback) {
+uint8_t Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextPrinterCallback callback) {
     TextPrinterTemplate template;
 
     template.toPrint.string = string;
@@ -88,7 +88,7 @@ u8 Text_AddPrinterWithParams(Window *window, u32 fontID, const String *string, u
     return Text_AddPrinter(&template, renderDelay, callback);
 }
 
-u8 Text_AddPrinterWithParamsAndColor(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color,
+uint8_t Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
                                      TextPrinterCallback callback) {
     TextPrinterTemplate template;
 
@@ -112,8 +112,8 @@ u8 Text_AddPrinterWithParamsAndColor(Window *window, u32 fontID, const String *s
     return Text_AddPrinter(&template, renderDelay, callback);
 }
 
-u8 Text_AddPrinterWithParamsColorAndSpacing(Window *window, u32 fontID, const String *string, u32 xOffset, u32 yOffset, u32 renderDelay, TextColor color,
-                                            u32 letterSpacing, u32 lineSpacing, TextPrinterCallback callback) {
+uint8_t Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
+                                            uint32_t letterSpacing, uint32_t lineSpacing, TextPrinterCallback callback) {
     TextPrinterTemplate template;
 
     template.toPrint.string = string;
@@ -136,7 +136,7 @@ u8 Text_AddPrinterWithParamsColorAndSpacing(Window *window, u32 fontID, const St
     return Text_AddPrinter(&template, renderDelay, callback);
 }
 
-u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPrinterCallback callback) {
+uint8_t Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDelay, TextPrinterCallback callback) {
     if (sFontAttributesPtr == NULL) {
         return 0xFF;
     }
@@ -157,7 +157,7 @@ u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPri
     sPausePrinter = FALSE;
     Text_ZeroPrinterIconGfx(printer);
 
-    u32 i = 0;
+    uint32_t i = 0;
     Text_GenerateFontHalfRowLookupTable(template->fgColor, template->bgColor, template->shadowColor);
 
     while (i < 1024) {
@@ -188,8 +188,8 @@ static enum RenderResult TextPrinter_Render(TextPrinter *printer) {
     return result;
 }
 
-void Text_GenerateFontHalfRowLookupTable(u8 fgColor, u8 bgColor, u8 shadowColor) {
-    u32 colors[4];
+void Text_GenerateFontHalfRowLookupTable(uint8_t fgColor, uint8_t bgColor, uint8_t shadowColor) {
+    uint32_t colors[4];
 
     colors[0] = 0;
     colors[1] = fgColor;
@@ -200,7 +200,7 @@ void Text_GenerateFontHalfRowLookupTable(u8 fgColor, u8 bgColor, u8 shadowColor)
     sFgColor = fgColor;
     sShadowColor = shadowColor;
 
-    u32 idx = 0;
+    uint32_t idx = 0;
     for (int i = 0; i < 4; i++) {
         for (int j = 0; j < 4; j++) {
             for (int k = 0; k < 4; k++) {
@@ -212,26 +212,26 @@ void Text_GenerateFontHalfRowLookupTable(u8 fgColor, u8 bgColor, u8 shadowColor)
     }
 }
 
-void Text_DecompressGlyph(const u8 *src, u8 *dst) {
-    u16 *src16 = (u16 *) src;
-    u16 *dst16 = (u16 *) dst;
+void Text_DecompressGlyph(const uint8_t *src, uint8_t *dst) {
+    uint16_t *src16 = (uint16_t *) src;
+    uint16_t *dst16 = (uint16_t *) dst;
 
-    dst16[0] = sFontHalfRowLookupTable[(u32) src16[0] >> 8];
-    dst16[1] = sFontHalfRowLookupTable[(u32) src16[0] & 0xFF];
-    dst16[2] = sFontHalfRowLookupTable[(u32) src16[1] >> 8];
-    dst16[3] = sFontHalfRowLookupTable[(u32) src16[1] & 0xFF];
-    dst16[4] = sFontHalfRowLookupTable[(u32) src16[2] >> 8];
-    dst16[5] = sFontHalfRowLookupTable[(u32) src16[2] & 0xFF];
-    dst16[6] = sFontHalfRowLookupTable[(u32) src16[3] >> 8];
-    dst16[7] = sFontHalfRowLookupTable[(u32) src16[3] & 0xFF];
-    dst16[8] = sFontHalfRowLookupTable[(u32) src16[4] >> 8];
-    dst16[9] = sFontHalfRowLookupTable[(u32) src16[4] & 0xFF];
-    dst16[10] = sFontHalfRowLookupTable[(u32) src16[5] >> 8];
-    dst16[11] = sFontHalfRowLookupTable[(u32) src16[5] & 0xFF];
-    dst16[12] = sFontHalfRowLookupTable[(u32) src16[6] >> 8];
-    dst16[13] = sFontHalfRowLookupTable[(u32) src16[6] & 0xFF];
-    dst16[14] = sFontHalfRowLookupTable[(u32) src16[7] >> 8];
-    dst16[15] = sFontHalfRowLookupTable[(u32) src16[7] & 0xFF];
+    dst16[0] = sFontHalfRowLookupTable[(uint32_t) src16[0] >> 8];
+    dst16[1] = sFontHalfRowLookupTable[(uint32_t) src16[0] & 0xFF];
+    dst16[2] = sFontHalfRowLookupTable[(uint32_t) src16[1] >> 8];
+    dst16[3] = sFontHalfRowLookupTable[(uint32_t) src16[1] & 0xFF];
+    dst16[4] = sFontHalfRowLookupTable[(uint32_t) src16[2] >> 8];
+    dst16[5] = sFontHalfRowLookupTable[(uint32_t) src16[2] & 0xFF];
+    dst16[6] = sFontHalfRowLookupTable[(uint32_t) src16[3] >> 8];
+    dst16[7] = sFontHalfRowLookupTable[(uint32_t) src16[3] & 0xFF];
+    dst16[8] = sFontHalfRowLookupTable[(uint32_t) src16[4] >> 8];
+    dst16[9] = sFontHalfRowLookupTable[(uint32_t) src16[4] & 0xFF];
+    dst16[10] = sFontHalfRowLookupTable[(uint32_t) src16[5] >> 8];
+    dst16[11] = sFontHalfRowLookupTable[(uint32_t) src16[5] & 0xFF];
+    dst16[12] = sFontHalfRowLookupTable[(uint32_t) src16[6] >> 8];
+    dst16[13] = sFontHalfRowLookupTable[(uint32_t) src16[6] & 0xFF];
+    dst16[14] = sFontHalfRowLookupTable[(uint32_t) src16[7] >> 8];
+    dst16[15] = sFontHalfRowLookupTable[(uint32_t) src16[7] & 0xFF];
 }
 
 static void Text_ZeroPrinterIconGfx(TextPrinter *printer) {

@@ -2,23 +2,23 @@
 
 
 void MI_UncompressLZ8(const void *srcp, void *destp) {
-    const u8 *src = srcp;
-    u8 *dst = destp;
+    const uint8_t *src = srcp;
+    uint8_t *dst = destp;
 
-    const u32 decompSize = MI_GetUncompressedSize(src);
+    const uint32_t decompSize = MI_GetUncompressedSize(src);
     src += 4;
 
-    u32 dstPos = 0;
+    uint32_t dstPos = 0;
     while (dstPos < decompSize) {
-        const u8 flags = *src++;
+        const uint8_t flags = *src++;
         for (int i = 0; i < 8 && dstPos < decompSize; i++) {
             if (flags & (0x80 >> i)) {
-                const u8 b1 = *src++;
-                const u8 b2 = *src++;
-                const u32 length = ((b1 >> 4) & 0x0F) + 3;
-                const u32 disp = (((b1 & 0x0F) << 8) | b2) + 1;
+                const uint8_t b1 = *src++;
+                const uint8_t b2 = *src++;
+                const uint32_t length = ((b1 >> 4) & 0x0F) + 3;
+                const uint32_t disp = (((b1 & 0x0F) << 8) | b2) + 1;
 
-                for (u32 j = 0; j < length && dstPos < decompSize; j++) {
+                for (uint32_t j = 0; j < length && dstPos < decompSize; j++) {
                     dst[dstPos] = dst[dstPos - disp];
                     dstPos++;
                 }
@@ -29,6 +29,6 @@ void MI_UncompressLZ8(const void *srcp, void *destp) {
     }
 }
 
-u32 MI_GetUncompressedSize(const void *srcp) {
-    return *(u32 *) srcp >> 8;
+uint32_t MI_GetUncompressedSize(const void *srcp) {
+    return *(uint32_t *) srcp >> 8;
 }

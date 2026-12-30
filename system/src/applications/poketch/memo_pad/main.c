@@ -12,11 +12,11 @@
 #include "touch_screen.h"
 
 typedef struct PoketchMemoPad {
-    u8 activeTask;
-    u8 taskFuncState;
-    u8 shouldExit;
-    u8 currentlyDrawing;
-    u32 unused;
+    uint8_t activeTask;
+    uint8_t taskFuncState;
+    uint8_t shouldExit;
+    uint8_t currentlyDrawing;
+    uint32_t unused;
     MemoPadData padData;
     MemoPadGraphics *graphics;
     PoketchSystem *poketchSys;
@@ -33,28 +33,28 @@ enum MemoPadState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchMemoPad *appData);
 static void Exit(void *appData);
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
-static void ChangeState(PoketchMemoPad *appData, u32 newState);
+static void ChangeState(PoketchMemoPad *appData, uint32_t newState);
 static BOOL State_LoadApp(PoketchMemoPad *appData);
 static BOOL State_UpdateApp(PoketchMemoPad *appData);
 static BOOL State_UnloadApp(PoketchMemoPad *appData);
 
 static BOOL GetTouchStartLocation(PoketchMemoPad *appData);
 static BOOL GetTouchContinueLocation(PoketchMemoPad *appData);
-static void UpdatePixelsOnPath(PoketchMemoPad *appData, u32 x, u32 y, u32 endX, u32 endY);
+static void UpdatePixelsOnPath(PoketchMemoPad *appData, uint32_t x, uint32_t y, uint32_t endX, uint32_t endY);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchMemoPad *memoPadApp = Heap_Alloc(sizeof(PoketchMemoPad));
 
@@ -70,14 +70,14 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sHitTableMemoPad[] = {
         { .rect = { .top = 24, .bottom = 88, .left = 180, .right = 204 } },
         { .rect = { .top = 104, .bottom = 168, .left = 180, .right = 204 } }
     };
 
-    memset(appData->padData.pixels, 0, sizeof(u8) * (MEMO_PAD_WIDTH * MEMO_PAD_HEIGHT));
+    memset(appData->padData.pixels, 0, sizeof(uint8_t) * (MEMO_PAD_WIDTH * MEMO_PAD_HEIGHT));
 
     appData->padData.appID = appID;
     appData->padData.pencilActive = TRUE;
@@ -125,7 +125,7 @@ static void Task_Main(SysTask *task, void *appData)
     }
 }
 
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchMemoPad *memoPad = appData;
 
@@ -142,7 +142,7 @@ static void Exit(void *appData)
     ((PoketchMemoPad *)appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchMemoPad *appData, u32 taskID)
+static void ChangeState(PoketchMemoPad *appData, uint32_t taskID)
 {
     if (appData->shouldExit == FALSE) {
         appData->activeTask = taskID;
@@ -184,7 +184,7 @@ static BOOL State_UpdateApp(PoketchMemoPad *appData)
         }
 
         if (appData->currentlyDrawing) {
-            u32 prevX, prevY;
+            uint32_t prevX, prevY;
 
             prevX = appData->padData.x;
             prevY = appData->padData.y;
@@ -208,7 +208,7 @@ static BOOL State_UpdateApp(PoketchMemoPad *appData)
 
 static BOOL GetTouchStartLocation(PoketchMemoPad *appData)
 {
-    u32 x, y;
+    uint32_t x, y;
 
     if (PoketchSystem_GetDisplayHeldCoords(&x, &y)) {
         if (((x - POKETCH_SCREEN_MIN_X) < (2 * MEMO_PAD_WIDTH)) & ((y - POKETCH_SCREEN_MIN_Y) < (2 * MEMO_PAD_HEIGHT))) {
@@ -228,7 +228,7 @@ static BOOL GetTouchStartLocation(PoketchMemoPad *appData)
 
 static BOOL GetTouchContinueLocation(PoketchMemoPad *appData)
 {
-    u32 x, y;
+    uint32_t x, y;
 
     if (PoketchSystem_GetDisplayHeldCoords(&x, &y)) {
         if (((x - POKETCH_SCREEN_MIN_X) < (2 * MEMO_PAD_WIDTH)) & ((y - POKETCH_SCREEN_MIN_Y) < (2 * MEMO_PAD_HEIGHT))) {
@@ -245,7 +245,7 @@ static BOOL GetTouchContinueLocation(PoketchMemoPad *appData)
     return FALSE;
 }
 
-static void ErasePixelsAroundPoint(PoketchMemoPad *appData, u32 x, u32 y)
+static void ErasePixelsAroundPoint(PoketchMemoPad *appData, uint32_t x, uint32_t y)
 {
     int i, j, left, top, right, bottom;
 
@@ -276,10 +276,10 @@ static void ErasePixelsAroundPoint(PoketchMemoPad *appData, u32 x, u32 y)
     }
 }
 
-static void UpdatePixelsOnPath(PoketchMemoPad *appData, u32 x, u32 y, u32 endX, u32 endY)
+static void UpdatePixelsOnPath(PoketchMemoPad *appData, uint32_t x, uint32_t y, uint32_t endX, uint32_t endY)
 {
     int majorAxisStep;
-    u32 minorAxisRounded;
+    uint32_t minorAxisRounded;
     float minorAxis, minorAxisStep;
 
     if ((y == endY) && (x == endX)) {
@@ -303,7 +303,7 @@ static void UpdatePixelsOnPath(PoketchMemoPad *appData, u32 x, u32 y, u32 endX, 
         x += majorAxisStep;
 
         while (x != endX) {
-            minorAxisRounded = (u32)minorAxis;
+            minorAxisRounded = (uint32_t)minorAxis;
 
             if ((x < MEMO_PAD_WIDTH) && (minorAxisRounded < MEMO_PAD_HEIGHT)) {
                 if ((appData->padData.pencilActive == FALSE) || (appData->padData.pixels[x][minorAxisRounded] != appData->padData.pencilActive)) {
@@ -336,7 +336,7 @@ static void UpdatePixelsOnPath(PoketchMemoPad *appData, u32 x, u32 y, u32 endX, 
         y += majorAxisStep;
 
         while (y != endY) {
-            minorAxisRounded = (u32)minorAxis;
+            minorAxisRounded = (uint32_t)minorAxis;
 
             if ((y < MEMO_PAD_HEIGHT) && (minorAxisRounded < MEMO_PAD_WIDTH)) {
                 if ((appData->padData.pencilActive == 0) || (appData->padData.pixels[minorAxisRounded][y] != appData->padData.pencilActive)) {

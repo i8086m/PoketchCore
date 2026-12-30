@@ -32,7 +32,7 @@
 
 static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clockData);
 static void UnloadSprites(AlarmClockGraphics *graphics);
-static void UpdateDigits(AlarmClockGraphics *graphics, u32 hour, u32 minute);
+static void UpdateDigits(AlarmClockGraphics *graphics, uint32_t hour, uint32_t minute);
 
 static void EndTask(PoketchTaskManager *taskMan);
 static void Task_DrawBackground(SysTask *task, void *taskMan);
@@ -220,7 +220,7 @@ static void UnloadSprites(AlarmClockGraphics *graphics)
     PoketchAnimation_FreeSpriteData(&graphics->digitSprites);
 }
 
-static void UpdateDigits(AlarmClockGraphics *graphics, u32 hour, u32 minute)
+static void UpdateDigits(AlarmClockGraphics *graphics, uint32_t hour, uint32_t minute)
 {
 
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HOUR_TENS_DIGIT], (hour / 10));

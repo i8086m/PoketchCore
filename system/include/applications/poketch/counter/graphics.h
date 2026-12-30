@@ -16,14 +16,14 @@ enum CounterButtonPosition {
 };
 
 typedef struct CounterData {
-    u32 value;
+    uint32_t value;
     enum CounterButtonPosition buttonPosition;
 } CounterData;
 
 typedef struct CounterGraphics {
     const CounterData *counterData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + COUNTER_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + COUNTER_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *buttonAnimation;
     PoketchAnimation_AnimatedSpriteData *digitsAnimation[NUM_DIGITS];

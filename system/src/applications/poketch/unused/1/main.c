@@ -9,9 +9,9 @@
 #include "sys_task_manager.h"
 
 typedef struct PoketchUnusedApp1 {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     Unused1Data data;
     UnusedApp1Graphics *graphics;
     PoketchSystem *poketchSys;
@@ -21,13 +21,13 @@ typedef BOOL (*StateFunc)(PoketchUnusedApp1 *);
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchUnusedApp1 *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchUnusedApp1 *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchUnusedApp1 *appData);
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
-static void ChangeState(PoketchUnusedApp1 *appData, u32 newState);
+static void ChangeState(PoketchUnusedApp1 *appData, uint32_t newState);
 static BOOL State_LoadApp(PoketchUnusedApp1 *appData);
 static BOOL State_UpdateApp(PoketchUnusedApp1 *appData);
 static BOOL State_UnloadApp(PoketchUnusedApp1 *appData);
@@ -37,7 +37,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchUnusedApp1 *unusedApp = Heap_Alloc(sizeof(PoketchUnusedApp1));
 
@@ -55,7 +55,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchUnusedApp1 *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchUnusedApp1 *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     if (PoketchUnusedApp1Graphics_New(&appData->graphics, &appData->data, bgConfig)) {
         appData->state = 0;
@@ -99,7 +99,7 @@ static void Exit(void *appData)
     ((PoketchUnusedApp1 *)appData)->shouldExit = TRUE;
 }
 
-static void ChangeState(PoketchUnusedApp1 *appData, u32 newState)
+static void ChangeState(PoketchUnusedApp1 *appData, uint32_t newState)
 {
     if (appData->shouldExit == FALSE) {
         appData->state = newState;

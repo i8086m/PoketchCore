@@ -22,16 +22,16 @@
 #define BUTTON_MINUTE_DOWN 5
 
 typedef struct PoketchAlarmClock {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     AlarmClockData clockData;
     AlarmClockGraphics *graphics;
     PoketchSystem *poketchSys;
     Poketch *poketch;
     PoketchButtonManager *buttonManager;
-    u32 pressedButton;
-    u32 buttonState;
+    uint32_t pressedButton;
+    uint32_t buttonState;
     RTCTime currentTime;
     BOOL alwaysFalse;
     BOOL currentTimeLoaded;
@@ -49,11 +49,11 @@ enum AlarmClockState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchAlarmClock *appData);
 static void Exit(void *appData);
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData);
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 static void InitCurrentTime(AlarmClockData *clockData);
 
 static void Task_Main(SysTask *task, void *appData);
@@ -66,7 +66,7 @@ static BOOL State_UnloadApp(PoketchAlarmClock *appData);
 
 static BOOL AlwaysFalse(PoketchAlarmClock *appData);
 static void UpdateCurrentTime(PoketchAlarmClock *appData);
-static BOOL GetCurrentTime(PoketchAlarmClock *appData, u32 *hour, u32 *minute);
+static BOOL GetCurrentTime(PoketchAlarmClock *appData, uint32_t *hour, uint32_t *minute);
 static BOOL ActivateAlarm(AlarmClockData *clockData);
 
 static void NitroStaticInit(void)
@@ -74,7 +74,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchAlarmClock *alarmClock = Heap_Alloc(sizeof(PoketchAlarmClock));
 
@@ -92,7 +92,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sButtonHitBoxes[] = {
         [BUTTON_SET_ALARM] = { .rect = { .top = 72, .bottom = 104, .left = 176, .right = 208 } },
@@ -106,7 +106,7 @@ static BOOL Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig
     appData->poketch = PoketchSystem_GetPoketchData(poketchSys);
     appData->clockData.alarmSet = Poketch_IsAlarmSet(appData->poketch);
 
-    u32 hour, minute;
+    uint32_t hour, minute;
     Poketch_AlarmTime(appData->poketch, &hour, &minute);
 
     appData->clockData.alarmHour = hour;
@@ -162,7 +162,7 @@ static void Free(PoketchAlarmClock *appData)
     Heap_Free(appData);
 }
 
-static void ButtonCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchAlarmClock *alarmClock = appData;
 
@@ -328,7 +328,7 @@ static BOOL State_AlarmSet(PoketchAlarmClock *appData)
             UpdateCurrentTime(appData);
         }
 
-        u32 hour, minute;
+        uint32_t hour, minute;
 
         if (GetCurrentTime(appData, &hour, &minute)) {
             if (minute != appData->clockData.currentMinute) {
@@ -383,7 +383,7 @@ static BOOL State_AlarmBlaring(PoketchAlarmClock *appData)
             UpdateCurrentTime(appData);
         }
 
-        u32 hour, minute;
+        uint32_t hour, minute;
 
         if (GetCurrentTime(appData, &hour, &minute)) {
             if (minute != appData->clockData.currentMinute) {
@@ -411,7 +411,7 @@ static void UpdateCurrentTime(PoketchAlarmClock *appData)
     }
 }
 
-static BOOL GetCurrentTime(PoketchAlarmClock *appData, u32 *hour, u32 *minute)
+static BOOL GetCurrentTime(PoketchAlarmClock *appData, uint32_t *hour, uint32_t *minute)
 {
     if (appData->currentTimeLoaded) {
         *hour = appData->currentTime.hour;

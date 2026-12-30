@@ -22,7 +22,7 @@
 
 static void SetupSprites(RouletteGraphics *graphics, const RouletteData *rouletteData);
 static void UnloadSprites(RouletteGraphics *graphics);
-static void SetupWindow(RouletteGraphics *graphics, u32 baseTile);
+static void SetupWindow(RouletteGraphics *graphics, uint32_t baseTile);
 
 static void EndTask(PoketchTaskManager *taskMan);
 static void Task_DrawBackground(SysTask *task, void *taskMan);
@@ -192,7 +192,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_3, &windowBgTemplate, BG_TYPE_STATIC);
 
 
-    u32 bgTileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    uint32_t bgTileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
     bgTileCount /= TILE_SIZE_4BPP;
 
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
@@ -208,7 +208,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void SetupWindow(RouletteGraphics *graphics, u32 baseTile)
+static void SetupWindow(RouletteGraphics *graphics, uint32_t baseTile)
 {
     WindowTemplate windowTemplate = {
         .bgLayer = BG_LAYER_SUB_3,
@@ -261,10 +261,10 @@ static void Task_Unused(SysTask *task, void *taskMan)
 static void Task_UpdateDrawing(SysTask *task, void *taskMan)
 {
     RouletteGraphics *graphics = PoketchTask_GetTaskData(taskMan);
-    s32 x = graphics->rouletteData->x * 2;
-    s32 y = graphics->rouletteData->y * 2;
+    int32_t x = graphics->rouletteData->x * 2;
+    int32_t y = graphics->rouletteData->y * 2;
     // Dividing x and y by 8 (TILE_WIDTH/HEIGHT_PIXELS) here
-    s32 tileIdx = ((y >> 3) * WINDOW_WIDTH_TILES) + (x >> 3);
+    int32_t tileIdx = ((y >> 3) * WINDOW_WIDTH_TILES) + (x >> 3);
 
     Window_FillRectWithColor(&graphics->window, 1, x, y, 2, 2);
     GXS_LoadBG3Char(graphics->window.pixels + (tileIdx * TILE_SIZE_4BPP), (graphics->windowBaseTile + tileIdx) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
@@ -303,7 +303,7 @@ static void Task_RunSpinner(SysTask *task, void *taskMan)
 {
     RouletteGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const RouletteData *rouletteData = PoketchTask_GetConstTaskData(taskMan);
-    u32 spinnerState = PoketchTask_GetState(taskMan);
+    uint32_t spinnerState = PoketchTask_GetState(taskMan);
 
     if ((spinnerState != 0) && graphics->killSpinnerTask) {
         EndTask(taskMan);

@@ -21,8 +21,8 @@
 #define SLOTS_PER_PALETTE      16
 #define PALETTE_SIZE           (SLOTS_PER_PALETTE)
 #define PALETTE_SIZE_EXT       (SLOTS_PER_PALETTE * 16)
-#define PALETTE_SIZE_BYTES     (PALETTE_SIZE * sizeof(u16))
-#define PALETTE_SIZE_EXT_BYTES (PALETTE_SIZE_EXT * sizeof(u16))
+#define PALETTE_SIZE_BYTES     (PALETTE_SIZE * sizeof(uint16_t))
+#define PALETTE_SIZE_EXT_BYTES (PALETTE_SIZE_EXT * sizeof(uint16_t))
 #define PLTT_OFFSET(i)         ((i) * PALETTE_SIZE_BYTES)
 
 #define GX_RGB_R_SHIFT            (0)
@@ -217,24 +217,24 @@ typedef enum {
 } GXDispSelect;
 
 typedef union {
-    u32 raw;
+    uint32_t raw;
 
     struct {
-        u32 bgMode: 3;
-        u32 _reserve1: 1;
-        u32 objMapChar: 1;
-        u32 objMapBmp: 2;
-        u32 blankScr: 1;
-        u32 visiblePlane: 5;
-        u32 visibleWnd: 3;
-        u32 dispMode: 1;
-        u32 _reserve2: 3;
-        u32 extObjMapChar: 2;
-        u32 _reserve3: 1;
-        u32 hBlankObjProc: 1;
-        u32 _reserve4: 6;
-        u32 bgExtPltt: 1;
-        u32 objExtPltt: 1;
+        uint32_t bgMode: 3;
+        uint32_t _reserve1: 1;
+        uint32_t objMapChar: 1;
+        uint32_t objMapBmp: 2;
+        uint32_t blankScr: 1;
+        uint32_t visiblePlane: 5;
+        uint32_t visibleWnd: 3;
+        uint32_t dispMode: 1;
+        uint32_t _reserve2: 3;
+        uint32_t extObjMapChar: 2;
+        uint32_t _reserve3: 1;
+        uint32_t hBlankObjProc: 1;
+        uint32_t _reserve4: 6;
+        uint32_t bgExtPltt: 1;
+        uint32_t objExtPltt: 1;
     };
 } GXSDispCnt;
 

@@ -102,7 +102,7 @@ static const BgTemplate sMoveTesterBgTemplate = {
 
 static void SetupSprites(PoketchMoveTesterGraphics *graphics);
 static void UnloadSprites(PoketchMoveTesterGraphics *graphics);
-static void AddWindows(PoketchMoveTesterGraphics *graphics, const MoveTesterData *moveTesterData, u32 baseTile);
+static void AddWindows(PoketchMoveTesterGraphics *graphics, const MoveTesterData *moveTesterData, uint32_t baseTile);
 static void RemoveWindows(PoketchMoveTesterGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
@@ -114,8 +114,8 @@ static void Task_UpdateGraphics(SysTask *task, void *taskMan);
 
 static void UpdateGraphics(PoketchMoveTesterGraphics *graphics, const MoveTesterData *moveTesterData);
 static void AddTypeText(PoketchMoveTesterGraphics *graphics, Window *window, enum PokemonType type);
-static void AddEffectivenessText(PoketchMoveTesterGraphics *graphics, Window *window, u32 exclamCount);
-static void DisplayExclamation(PoketchMoveTesterGraphics *graphics, u32 exclamCount);
+static void AddEffectivenessText(PoketchMoveTesterGraphics *graphics, Window *window, uint32_t exclamCount);
+static void DisplayExclamation(PoketchMoveTesterGraphics *graphics, uint32_t exclamCount);
 
 BOOL PoketchMoveTesterGraphics_New(PoketchMoveTesterGraphics **dest, const MoveTesterData *moveTesterData, BgConfig *bgConfig)
 {
@@ -222,7 +222,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan)
     const MoveTesterData *moveTesterData;
     void *unused;
     NNSG2dPaletteData *paletteData;
-    u32 tileSize;
+    uint32_t tileSize;
 
     graphics = PoketchTask_GetTaskData(taskMan);
     moveTesterData = PoketchTask_GetConstTaskData(taskMan);
@@ -243,7 +243,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void AddWindows(PoketchMoveTesterGraphics *graphics, const MoveTesterData *moveTesterData, u32 baseTile)
+static void AddWindows(PoketchMoveTesterGraphics *graphics, const MoveTesterData *moveTesterData, uint32_t baseTile)
 {
     Window_Add(graphics->bgConfig, &(graphics->windowAttackType), BG_LAYER_SUB_2, 6, 15, 6, 2, 0, baseTile);
     baseTile += 12;
@@ -285,7 +285,7 @@ static void Task_ButtonPressed(SysTask *task, void *taskMan)
 {
     PoketchMoveTesterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const MoveTesterData *moveTesterData = PoketchTask_GetConstTaskData(taskMan);
-    u32 animIdx = (moveTesterData->lastButtonPressed & 1) ? 3 : 1;
+    uint32_t animIdx = (moveTesterData->lastButtonPressed & 1) ? 3 : 1;
 
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[moveTesterData->lastButtonPressed], animIdx);
     PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
@@ -296,7 +296,7 @@ static void Task_ButtonReleased(SysTask *task, void *taskMan)
 {
     PoketchMoveTesterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const MoveTesterData *moveTesterData = PoketchTask_GetConstTaskData(taskMan);
-    u32 animIdx = (moveTesterData->lastButtonPressed & 1) ? 2 : 0;
+    uint32_t animIdx = (moveTesterData->lastButtonPressed & 1) ? 2 : 0;
 
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[moveTesterData->lastButtonPressed], animIdx);
     EndTask(taskMan);
@@ -322,7 +322,7 @@ static void UpdateGraphics(PoketchMoveTesterGraphics *graphics, const MoveTester
 
 static void AddTypeText(PoketchMoveTesterGraphics *graphics, Window *window, enum PokemonType type)
 {
-    u32 stringWidth;
+    uint32_t stringWidth;
 
     Window_FillTilemap(window, 4);
 
@@ -338,7 +338,7 @@ static void AddTypeText(PoketchMoveTesterGraphics *graphics, Window *window, enu
     Window_LoadTiles(window);
 }
 
-static void AddEffectivenessText(PoketchMoveTesterGraphics *graphics, Window *window, u32 exclamCount)
+static void AddEffectivenessText(PoketchMoveTesterGraphics *graphics, Window *window, uint32_t exclamCount)
 {
     Window_FillTilemap(window, 4);
     MessageLoader_GetString(graphics->msgLoaderEffectiveness, exclamCount, graphics->string);
@@ -346,9 +346,9 @@ static void AddEffectivenessText(PoketchMoveTesterGraphics *graphics, Window *wi
     Window_LoadTiles(window);
 }
 
-static void DisplayExclamation(PoketchMoveTesterGraphics *graphics, u32 exclamCount)
+static void DisplayExclamation(PoketchMoveTesterGraphics *graphics, uint32_t exclamCount)
 {
-    u32 index;
+    uint32_t index;
 
     for (index = 0; index < exclamCount; index++) {
         PoketchAnimation_UpdateAnimationIdx(graphics->exclamSprites[index], 4);

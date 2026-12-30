@@ -8,7 +8,7 @@
 #include "res/sound/pl_sound_data.naix"
 
 
-static BOOL Sound_Impl_IsShayminSkyForm(u16 species, u8 form) {
+static BOOL Sound_Impl_IsShayminSkyForm(uint16_t species, uint8_t form) {
     if (species == SPECIES_SHAYMIN) {
         if (form == 1) {
             return TRUE;
@@ -21,12 +21,12 @@ static BOOL Sound_Impl_IsShayminSkyForm(u16 species, u8 form) {
 }
 
 
-void Sound_PlayEffect(u16 seqID) {
+void Sound_PlayEffect(uint16_t seqID) {
     Nitroblaster_PlaySequence(seqID);
 }
 
-void Sound_PlayPokemonCry(u16 species, u8 form) {
-    u16 waveID = species;
+void Sound_PlayPokemonCry(uint16_t species, uint8_t form) {
+    uint16_t waveID = species;
     if (Sound_Impl_IsShayminSkyForm(species, form) == TRUE) {
         waveID = shaymin_forms_sky_cry_swar;
     }

@@ -21,18 +21,18 @@
 
 
 typedef struct PoketchCalendar {
-    u8 state;
-    u8 subState;
-    u8 shouldExit;
+    uint8_t state;
+    uint8_t subState;
+    uint8_t shouldExit;
     CalendarData calendar;
     CalendarGraphics *graphics;
     PoketchSystem *poketchSys;
     Poketch *poketch;
     PoketchButtonManager *buttonManager;
-    u32 buttonState;
-    u32 touchedCell;
-    u32 firstDayPosition;
-    u32 lastDayPosition;
+    uint32_t buttonState;
+    uint32_t touchedCell;
+    uint32_t firstDayPosition;
+    uint32_t lastDayPosition;
 } PoketchCalendar;
 
 typedef BOOL (*StateFunc)(PoketchCalendar *);
@@ -45,11 +45,11 @@ enum CalendarState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
-static BOOL Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID);
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static BOOL Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchCalendar *appData);
 static void Exit(void *appData);
-static void TouchCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appID);
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appID);
 static void InitCalendarData(CalendarData *calendar, PoketchCalendar *appData, const RTCDate *date);
 
 static void Task_Main(SysTask *task, void *appData);
@@ -63,7 +63,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchCalendar *calendar = Heap_Alloc(sizeof(PoketchCalendar));
 
@@ -81,7 +81,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
+static BOOL Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
 
     static const TouchScreenRect sHitboxes[] = {
@@ -118,7 +118,7 @@ static BOOL Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *
 
 static void InitCalendarData(CalendarData *calendar, PoketchCalendar *appData, const RTCDate *date)
 {
-    static const u8 daysInMonth[12] = {
+    static const uint8_t daysInMonth[12] = {
         31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31
     };
 
@@ -132,13 +132,13 @@ static void InitCalendarData(CalendarData *calendar, PoketchCalendar *appData, c
         }
     }
 
-    u32 firstDayOfMonth = date->week + (RTC_WEEK_MAX - ((date->day - 1) % RTC_WEEK_MAX));
+    uint32_t firstDayOfMonth = date->week + (RTC_WEEK_MAX - ((date->day - 1) % RTC_WEEK_MAX));
 
     if (firstDayOfMonth >= RTC_WEEK_MAX) {
         firstDayOfMonth %= RTC_WEEK_MAX;
     }
 
-    for (u32 i = 0; i < calendar->daysInMonth; i++) {
+    for (uint32_t i = 0; i < calendar->daysInMonth; i++) {
         calendar->days[i].num = i + 1;
         calendar->days[i].isMarked = Poketch_CalendarMarked(appData->poketch, calendar->month, i + 1);
         calendar->days[i].calendarCell = firstDayOfMonth + i;
@@ -153,7 +153,7 @@ static void Free(PoketchCalendar *appData)
     Heap_Free(appData);
 }
 
-static void TouchCallback(u32 buttonID, u32 buttonState, u32 touchState, void *appData)
+static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData)
 {
     PoketchCalendar *calendar = appData;
 

@@ -6,8 +6,8 @@
 
 
 typedef struct MessageLoader {
-    u16 narcID;
-    u16 bankID;
+    uint16_t narcID;
+    uint16_t bankID;
 } MessageLoader;
 
 
@@ -21,7 +21,7 @@ typedef struct MessageLoader {
  * @param entryID   Index of the entry to load from the bank.
  * @return A newly-allocated String struct containing the loaded bank entry.
  */
-String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 entryID);
+String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, uint32_t bankID, uint32_t entryID);
 
 /**
  * @brief Initialize a new MessageLoader struct targeting a given archive and
@@ -31,7 +31,7 @@ String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 ent
  * @param bankID    Index of the bank we are targeting.
  * @return Initialized MessageLoader struct.
  */
-MessageLoader *MessageLoader_Init(enum NarcID narcID, u32 bankID);
+MessageLoader *MessageLoader_Init(enum NarcID narcID, uint32_t bankID);
 
 /**
  * @brief Free a MessageLoader struct back to its owning heap.
@@ -47,4 +47,4 @@ void MessageLoader_Free(MessageLoader *loader);
  * @param entryID   The entry to be loaded from the loader's target bank.
  * @param string    Destination String struct.
  */
-void MessageLoader_GetString(const MessageLoader *loader, u32 entryID, String *string);
+void MessageLoader_GetString(const MessageLoader *loader, uint32_t entryID, String *string);

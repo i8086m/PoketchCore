@@ -30,27 +30,27 @@
 #define SPRITE_SECONDS_ONES_DIGIT 16
 
 typedef struct KitchenTimerDisplay {
-    s8 minutesTensDigit;
-    s8 minutesOnesDigit;
-    s8 secondsTensDigit;
-    s8 secondsOnesDigit;
-    u8 buttonPressed[NUM_STATE_BUTTONS];
+    int8_t minutesTensDigit;
+    int8_t minutesOnesDigit;
+    int8_t secondsTensDigit;
+    int8_t secondsOnesDigit;
+    uint8_t buttonPressed[NUM_STATE_BUTTONS];
     BOOL editingActive;
-    u32 handPositions;
-    u32 beatingHandPosition;
+    uint32_t handPositions;
+    uint32_t beatingHandPosition;
 } KitchenTimerDisplay;
 
 typedef struct KitchenTimerGraphics {
     const KitchenTimerDisplay *timerData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + KITCHEN_TIMER_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + KITCHEN_TIMER_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprites[NUM_SPRITES];
     PoketchAnimation_SpriteData timerSpritesData;
     PoketchAnimation_SpriteData digitSpritesData;
     BOOL stopBeatingHands;
-    u32 beatingHandTimer;
-    u32 beatingHandPositions;
+    uint32_t beatingHandTimer;
+    uint32_t beatingHandPositions;
 } KitchenTimerGraphics;
 
 enum KitchenTimerGraphicsTask {
@@ -69,6 +69,6 @@ void PoketchKitchenTimerGraphics_Free(KitchenTimerGraphics *graphics);
 void PoketchKitchenTimerGraphics_StartTask(KitchenTimerGraphics *graphics, enum KitchenTimerGraphicsTask taskID);
 BOOL PoketchKitchenTimerGraphics_TaskIsNotActive(KitchenTimerGraphics *graphics, enum KitchenTimerGraphicsTask taskID);
 BOOL PoketchKitchenTimerGraphics_NoActiveTasks(KitchenTimerGraphics *graphics);
-u32 PoketchKitchenTimerGraphics_GetBeatingHandsPosition(KitchenTimerGraphics *graphics);
+uint32_t PoketchKitchenTimerGraphics_GetBeatingHandsPosition(KitchenTimerGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_KITCHEN_TIMER_GRAPHICS_H

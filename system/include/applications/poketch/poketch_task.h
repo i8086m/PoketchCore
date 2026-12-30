@@ -11,14 +11,14 @@
 #define POKETCH_TASK_SLOT_BASE 2
 
 typedef struct PoketchTask {
-    u32 taskId;
+    uint32_t taskId;
     SysTaskFunc taskFunc;
-    u32 extraDataSize;
+    uint32_t extraDataSize;
 } PoketchTask;
 
 typedef struct PoketchTaskManager {
-    u32 taskId;
-    u32 poketchTaskState;
+    uint32_t taskId;
+    uint32_t poketchTaskState;
     void *taskData;
     void *extraData;
     const void *constTaskData;
@@ -27,22 +27,22 @@ typedef struct PoketchTaskManager {
 
 #include "bg_window.h"
 
-void PoketchTask_InitActiveTaskList(u32 *activeList, u32 numTaskSlots);
-BOOL PoketchTask_TaskIsNotActive(u32 *activeList, u32 taskId);
-BOOL PoketchTask_NoActiveTasks(u32 *activeList);
-void PoketchTask_Start(const PoketchTask *appTasks, u32 taskId, void *taskData, const void *constTaskData, u32 *activeList, u32 taskPriority);
-void PoketchTask_EndTask(u32 *activeList, PoketchTaskManager *task);
+void PoketchTask_InitActiveTaskList(uint32_t *activeList, uint32_t numTaskSlots);
+BOOL PoketchTask_TaskIsNotActive(uint32_t *activeList, uint32_t taskId);
+BOOL PoketchTask_NoActiveTasks(uint32_t *activeList);
+void PoketchTask_Start(const PoketchTask *appTasks, uint32_t taskId, void *taskData, const void *constTaskData, uint32_t *activeList, uint32_t taskPriority);
+void PoketchTask_EndTask(uint32_t *activeList, PoketchTaskManager *task);
 void *PoketchTask_GetTaskData(PoketchTaskManager *taskMan);
 const void *PoketchTask_GetConstTaskData(PoketchTaskManager *taskMan);
 void *PoketchTask_GetExtraData(PoketchTaskManager *taskMan);
-u32 PoketchTask_GetState(PoketchTaskManager *taskMan);
+uint32_t PoketchTask_GetState(PoketchTaskManager *taskMan);
 void PoketchTask_IncrementState(PoketchTaskManager *taskMan);
-void PoketchTask_SetState(PoketchTaskManager *taskMan, u32 state);
-void PoketchTask_UpdateTilemap2x2(u16 *tileBuffer, u32 x, u32 y, u32 bufferWidth, u32 tileIdx, u32 tilesetWidth, u32 palette);
-void PoketchTask_MapToActivePaletteFromLuminance(u16 *rawData, u32 numPaletteEntries);
-void PoketchTask_FillPaletteFromActivePaletteSlot(u32 slot, u32 offset);
-void PoketchTask_LoadPokemonIconLuminancePalette(u32 offset);
-void PoketchTask_LoadPokemonIcons(u32 offset, const u32 *iconIdxList, u32 numIcons, BOOL isLarge);
-void Poketch_ShowUnusedDummyText(BgConfig *bgConfig, u32 number, u32 bgLayer);
+void PoketchTask_SetState(PoketchTaskManager *taskMan, uint32_t state);
+void PoketchTask_UpdateTilemap2x2(uint16_t *tileBuffer, uint32_t x, uint32_t y, uint32_t bufferWidth, uint32_t tileIdx, uint32_t tilesetWidth, uint32_t palette);
+void PoketchTask_MapToActivePaletteFromLuminance(uint16_t *rawData, uint32_t numPaletteEntries);
+void PoketchTask_FillPaletteFromActivePaletteSlot(uint32_t slot, uint32_t offset);
+void PoketchTask_LoadPokemonIconLuminancePalette(uint32_t offset);
+void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, uint32_t numIcons, BOOL isLarge);
+void Poketch_ShowUnusedDummyText(BgConfig *bgConfig, uint32_t number, uint32_t bgLayer);
 
 #endif // POKEPLATINUM_POKETCH_TASK_H

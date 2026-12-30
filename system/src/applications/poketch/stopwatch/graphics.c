@@ -42,9 +42,9 @@ enum ButtonTileGroup {
 };
 
 typedef struct ButtonBlinkManager {
-    u16 frameCount;
-    u8 blinkState;
-    u8 buttonTileGroup;
+    uint16_t frameCount;
+    uint8_t blinkState;
+    uint8_t buttonTileGroup;
 } ButtonBlinkManager;
 
 static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *timerState);
@@ -65,7 +65,7 @@ static void Task_BeginExplosion(SysTask *task, void *taskMan);
 static void Task_PostResetBlinkingAnimation(SysTask *task, void *taskMan);
 static void Task_FreeGraphics(SysTask *task, void *taskMan);
 
-static BOOL UpdateBlinkState(ButtonBlinkManager *blinkManager, u32 framesPerBlinkState);
+static BOOL UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPerBlinkState);
 static void UpdateButtonTiles(BgConfig *bgConfig, enum ButtonTileGroup buttonTileGroup);
 struct PoketchSystem *FieldSystem_GetPoketchSystem(void);
 
@@ -115,7 +115,7 @@ static void Task_UpdateTimer(SysTask *task, void *graphics)
 
 static void UpdateTimerDigits(PoketchStopwatchGraphics *graphics)
 {
-    u32 tens_digit, ones_digit;
+    uint32_t tens_digit, ones_digit;
 
 
     tens_digit = (graphics->timerState->hours / 10);
@@ -304,7 +304,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
     };
-    u32 i;
+    uint32_t i;
 
     for (i = 0; i <= BUTTON_SPRITES - 1; i++) {
         graphics->animSpriteData[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData[i], &graphics->digitSprites);
@@ -498,9 +498,9 @@ static void Task_PostResetBlinkingAnimation(SysTask *task, void *taskMan)
     }
 }
 
-static BOOL UpdateBlinkState(ButtonBlinkManager *blinkManager, u32 framesPerBlinkState)
+static BOOL UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPerBlinkState)
 {
-    static const u8 blinkingButtonTileGroups[] = {
+    static const uint8_t blinkingButtonTileGroups[] = {
         BUTTON_BLINKING_BRIGHT,
         BUTTON_BLINKING_NORMAL,
         BUTTON_BLINKING_DARK,
@@ -522,9 +522,9 @@ static BOOL UpdateBlinkState(ButtonBlinkManager *blinkManager, u32 framesPerBlin
 
 static void UpdateButtonTiles(BgConfig *bgConfig, enum ButtonTileGroup buttonTileGroup)
 {
-    u16 *tilemapBuffer;
-    u32 x, y;
-    u16 buttonStartTile;
+    uint16_t *tilemapBuffer;
+    uint32_t x, y;
+    uint16_t buttonStartTile;
 
     tilemapBuffer = Bg_GetTilemapBuffer(bgConfig, BG_LAYER_SUB_2);
     tilemapBuffer += (9 * 32) + 9;
@@ -545,7 +545,7 @@ static void UpdateButtonTiles(BgConfig *bgConfig, enum ButtonTileGroup buttonTil
 static void Task_FreeGraphics(SysTask *task, void *taskMan)
 {
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
-    u32 taskState = PoketchTask_GetState(taskMan);
+    uint32_t taskState = PoketchTask_GetState(taskMan);
 
     switch (taskState) {
     case 0:
@@ -564,7 +564,7 @@ static void Task_FreeGraphics(SysTask *task, void *taskMan)
 
 static void UnloadSprites(PoketchStopwatchGraphics *graphics)
 {
-    for (u32 i = 0; i < 9; i++) {
+    for (uint32_t i = 0; i < 9; i++) {
         PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->animSpriteData[i]);
     }
 }

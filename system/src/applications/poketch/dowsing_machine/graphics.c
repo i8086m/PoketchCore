@@ -108,7 +108,7 @@ void PoketchDowsingMachineGraphics_Free(DowsingMachineGraphics *graphics)
 static const PoketchTask sDowsingMachineTasks[] = {
     { DOWSING_MACHINE_GRAPHICS_INIT, Task_DrawBackground, 0 },
     { DOWSING_MACHINE_GRAPHICS_FREE, Task_FreeBackground, 0 },
-    { DOWSING_MACHINE_GRAPHICS_START_PING, Task_StartRadarPing, sizeof(u32) },
+    { DOWSING_MACHINE_GRAPHICS_START_PING, Task_StartRadarPing, sizeof(uint32_t) },
     { 0 }
 };
 
@@ -194,7 +194,7 @@ static void Task_StartRadarPing(SysTask *task, void *taskMan)
     };
     DowsingMachineGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const DowsingMachineData *dowsingData = PoketchTask_GetConstTaskData(taskMan);
-    u32 *dowsingResult = PoketchTask_GetExtraData(taskMan);
+    uint32_t *dowsingResult = PoketchTask_GetExtraData(taskMan);
 
     if (PoketchTask_GetState(taskMan) == 0) {
         graphics->allowAnimations = TRUE;
@@ -299,15 +299,15 @@ static void Task_ShowNearbyItems(SysTask *task, void *taskMan)
 
 static void SetItemSpritePositions(DowsingMachineGraphics *graphics, const DowsingMachineData *dowsingData)
 {
-    for (u32 i = 0; i < dowsingData->itemCount; i++) {
+    for (uint32_t i = 0; i < dowsingData->itemCount; i++) {
         PoketchAnimation_SetSpritePosition(graphics->itemSprites[i], dowsingData->itemPositions[i].x, dowsingData->itemPositions[i].y);
     }
 }
 
 static void ShowNearbyItems(DowsingMachineGraphics *graphics, const DowsingMachineData *dowsingData)
 {
-    for (u32 i = 0; i < dowsingData->itemCount; i++) {
-        u32 range = 1 + dowsingData->itemPositions[i].range;
+    for (uint32_t i = 0; i < dowsingData->itemCount; i++) {
+        uint32_t range = 1 + dowsingData->itemPositions[i].range;
 
         if (range >= 3) {
             range = 3;

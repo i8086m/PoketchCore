@@ -10,8 +10,8 @@ typedef struct {
 } Mtx22;
 
 typedef struct Vec2 {
-    s16 x;
-    s16 y;
+    int16_t x;
+    int16_t y;
 } Vec2;
 
 typedef struct Vec2f {

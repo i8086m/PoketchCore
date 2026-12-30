@@ -9,13 +9,13 @@
 #define BUFFER_SIZE 12288
 
 static int activeAppID = POKETCH_APPID_NONE;
-static u8 poketchMemoryBuffer[BUFFER_SIZE];
+static uint8_t poketchMemoryBuffer[BUFFER_SIZE];
 
 void PoketchMemory_ResetActiveAppID() {
     activeAppID = POKETCH_APPID_NONE;
 }
 
-void PoketchMemory_Write32(u32 appID, const void *src, u32 size) {
+void PoketchMemory_Write32(uint32_t appID, const void *src, uint32_t size) {
     if (size < BUFFER_SIZE) {
         MI_CpuCopy32(src, poketchMemoryBuffer, size);
         activeAppID = appID;
@@ -24,7 +24,7 @@ void PoketchMemory_Write32(u32 appID, const void *src, u32 size) {
     }
 }
 
-BOOL PoketchMemory_Read32(u32 appID, void *dst, u32 size) {
+BOOL PoketchMemory_Read32(uint32_t appID, void *dst, uint32_t size) {
     if (size < BUFFER_SIZE) {
         if (appID == activeAppID) {
             MI_CpuCopy32(poketchMemoryBuffer, dst, size);
@@ -37,7 +37,7 @@ BOOL PoketchMemory_Read32(u32 appID, void *dst, u32 size) {
     return FALSE;
 }
 
-void PoketchMemory_WriteFast(u32 appID, const void *src, u32 size) {
+void PoketchMemory_WriteFast(uint32_t appID, const void *src, uint32_t size) {
     if (size < BUFFER_SIZE) {
         MI_CpuCopy32(src, poketchMemoryBuffer, size);
         activeAppID = appID;
@@ -46,7 +46,7 @@ void PoketchMemory_WriteFast(u32 appID, const void *src, u32 size) {
     }
 }
 
-BOOL PoketchMemory_ReadFast(u32 appID, void *dst, u32 size) {
+BOOL PoketchMemory_ReadFast(uint32_t appID, void *dst, uint32_t size) {
     if (size < BUFFER_SIZE) {
         if (appID == activeAppID) {
             MI_CpuCopy32(poketchMemoryBuffer, dst, size);

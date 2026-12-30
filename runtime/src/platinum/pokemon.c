@@ -5,8 +5,8 @@
 #include "narc.h"
 
 
-u32 BoxPokemon_GetValue(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest) {
-    u32 result = 0;
+uint32_t BoxPokemon_GetValue(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest) {
+    uint32_t result = 0;
 
     switch (param) {
         case MON_DATA_IS_EGG:
@@ -38,8 +38,8 @@ u32 BoxPokemon_GetValue(BoxPokemon *boxMon, enum PokemonDataParam param, void *d
     return result;
 }
 
-u32 Pokemon_GetValue(Pokemon *mon, enum PokemonDataParam param, void *dest) {
-    u32 result = 0;
+uint32_t Pokemon_GetValue(Pokemon *mon, enum PokemonDataParam param, void *dest) {
+    uint32_t result = 0;
 
     switch (param) {
         case MON_DATA_STATUS:
@@ -60,12 +60,12 @@ u32 Pokemon_GetValue(Pokemon *mon, enum PokemonDataParam param, void *dest) {
 }
 
 
-u8 BoxPokemon_GetGender(BoxPokemon *boxMon) {
+uint8_t BoxPokemon_GetGender(BoxPokemon *boxMon) {
     return boxMon->gender;
 }
 
 // Only used in Calculator when national dex is not obtained
-u16 Pokemon_NationalDexNumber(u16 sinnohDexNumber) {
+uint16_t Pokemon_NationalDexNumber(uint16_t sinnohDexNumber) {
     return 0;
 }
 
@@ -73,8 +73,8 @@ BoxPokemon *Pokemon_GetBoxPokemon(Pokemon *mon) {
     return &mon->box;
 }
 
-u16 BoxPokemon_IconFormOffset(const BoxPokemon *boxMon) {
-    u32 speciesOrEgg = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_SPECIES_OR_EGG, NULL);
+uint16_t BoxPokemon_IconFormOffset(const BoxPokemon *boxMon) {
+    uint32_t speciesOrEgg = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_SPECIES_OR_EGG, NULL);
 
     switch (speciesOrEgg) {
         case SPECIES_UNOWN:

@@ -9,9 +9,9 @@
 #define COLOR_CACHE_IS_VALID(param)       (param >= COLOR_CACHE_OFFSET && param < COLOR_CACHE_MAX)
 
 typedef struct TextGlyph {
-    u8 gfx[128];
-    u8 width;
-    u8 height;
+    uint8_t gfx[128];
+    uint8_t width;
+    uint8_t height;
 } TextGlyph;
 
 union StringToPrint {
@@ -22,43 +22,43 @@ union StringToPrint {
 typedef struct TextPrinterTemplate {
     union StringToPrint toPrint;
     Window *window;
-    u8 dummy08;
-    u8 fontID;
-    u8 x;
-    u8 y;
-    u16 currX;
-    u16 currY;
-    u16 letterSpacing;
-    u16 lineSpacing;
-    u8 dummy14;
-    u8 fgColor;
-    u8 bgColor;
-    u8 shadowColor;
-    u16 glyphTable;
-    u8 dummy1A;
-    u8 cacheColor;
+    uint8_t dummy08;
+    uint8_t fontID;
+    uint8_t x;
+    uint8_t y;
+    uint16_t currX;
+    uint16_t currY;
+    uint16_t letterSpacing;
+    uint16_t lineSpacing;
+    uint8_t dummy14;
+    uint8_t fgColor;
+    uint8_t bgColor;
+    uint8_t shadowColor;
+    uint16_t glyphTable;
+    uint8_t dummy1A;
+    uint8_t cacheColor;
 } TextPrinterTemplate;
 
-typedef BOOL (*TextPrinterCallback)(TextPrinterTemplate *, u16);
+typedef BOOL (*TextPrinterCallback)(TextPrinterTemplate *, uint16_t);
 
 typedef struct TextPrinterSubstruct {
-    u8 fontID: 4;
-    u8 speedUp: 1;
-    u8 dummy: 3;
-    u8 scrollArrowDelay: 5;
-    u8 scrollArrowYPosIdx: 2;
-    u8 fontIDSet: 1;
-    u8 autoScrollDelay: 8;
+    uint8_t fontID: 4;
+    uint8_t speedUp: 1;
+    uint8_t dummy: 3;
+    uint8_t scrollArrowDelay: 5;
+    uint8_t scrollArrowYPosIdx: 2;
+    uint8_t fontIDSet: 1;
+    uint8_t autoScrollDelay: 8;
 } TextPrinterSubstruct;
 
 typedef struct TextPrinter {
     TextPrinterTemplate template;
     TextPrinterCallback callback;
-    u8 substruct[7];
-    u8 active;
-    u8 id;
-    u8 callbackResult;
-    u16 callbackParam;
+    uint8_t substruct[7];
+    uint8_t active;
+    uint8_t id;
+    uint8_t callbackResult;
+    uint16_t callbackParam;
     void *iconGfx;
 } TextPrinter;
 

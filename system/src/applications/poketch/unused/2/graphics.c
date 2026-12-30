@@ -17,7 +17,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan);
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 static void Task_PressButton(SysTask *task, void *taskMan);
 static void Task_ReleaseButton(SysTask *task, void *taskMan);
-static void UpdateButtonPosition(UnusedApp2Graphics *graphics, u32 buttonID, BOOL showIcon, BOOL isPressed);
+static void UpdateButtonPosition(UnusedApp2Graphics *graphics, uint32_t buttonID, BOOL showIcon, BOOL isPressed);
 
 BOOL PoketchUnusedApp2Graphics_New(UnusedApp2Graphics **dest, const Unused2Data *data, BgConfig *bgConfig)
 {
@@ -53,12 +53,12 @@ static const PoketchTask sUnusedApp2Tasks[] = {
     { 0 }
 };
 
-void PoketchUnusedApp2Graphics_StartTask(UnusedApp2Graphics *graphics, u32 taskID)
+void PoketchUnusedApp2Graphics_StartTask(UnusedApp2Graphics *graphics, uint32_t taskID)
 {
     PoketchTask_Start(sUnusedApp2Tasks, taskID, graphics, graphics->appData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchUnusedApp2Graphics_TaskIsNotActive(UnusedApp2Graphics *graphics, u32 taskID)
+BOOL PoketchUnusedApp2Graphics_TaskIsNotActive(UnusedApp2Graphics *graphics, uint32_t taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
@@ -139,9 +139,9 @@ static void Task_ReleaseButton(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static void UpdateButtonPosition(UnusedApp2Graphics *graphics, u32 buttonID, BOOL showIcon, BOOL isPressed)
+static void UpdateButtonPosition(UnusedApp2Graphics *graphics, uint32_t buttonID, BOOL showIcon, BOOL isPressed)
 {
-    static const u16 tilemapButtonIndex[] = {
+    static const uint16_t tilemapButtonIndex[] = {
         66,
         84,
         290,
@@ -149,7 +149,7 @@ static void UpdateButtonPosition(UnusedApp2Graphics *graphics, u32 buttonID, BOO
         514,
         532,
     };
-    u16 *tilemapBuffer;
+    uint16_t *tilemapBuffer;
     int j, i, tile;
 
     tilemapBuffer = Bg_GetTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);

@@ -31,17 +31,17 @@ enum FriendshipCheckerGraphicsTask {
 typedef struct FriendshipCheckerData {
     int monCount;
     struct {
-        u32 spriteIdx;
-        u16 species;
-        u16 unused;
-        u16 form;
-        u8 friendship;
-        u8 intensity;
+        uint32_t spriteIdx;
+        uint16_t species;
+        uint16_t unused;
+        uint16_t form;
+        uint8_t friendship;
+        uint8_t intensity;
     } party[MAX_PARTY_SIZE];
-    u16 screenHeld;
-    u16 screenTapped;
-    u32 touchX;
-    u32 touchY;
+    uint16_t screenHeld;
+    uint16_t screenTapped;
+    uint32_t touchX;
+    uint32_t touchY;
 } FriendshipCheckerData;
 
 typedef struct PokemonGraphic {
@@ -50,18 +50,18 @@ typedef struct PokemonGraphic {
     Vec3f velocity;
     Vec3f position;
     Vec3f iconOffset;
-    u8 action;
-    u8 unused[2];
-    u8 collisionCooldown;
-    u8 flipSprite;
-    u8 unused2;
-    u8 bumpedFromRest;
+    uint8_t action;
+    uint8_t unused[2];
+    uint8_t collisionCooldown;
+    uint8_t flipSprite;
+    uint8_t unused2;
+    uint8_t bumpedFromRest;
     union {
-        u32 jumpState;
+        uint32_t jumpState;
         struct {
-            u8 jumpStarted;
-            u8 jumpProgress;
-            u8 jumpPhase;
+            uint8_t jumpStarted;
+            uint8_t jumpProgress;
+            uint8_t jumpPhase;
         };
     };
 } PokemonGraphic;
@@ -69,26 +69,26 @@ typedef struct PokemonGraphic {
 typedef struct FriendshipCheckerGraphics {
     const FriendshipCheckerData *friendshipData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + FRIENDSHIP_CHECKER_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + FRIENDSHIP_CHECKER_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_SpriteData monAnimData;
     PoketchAnimation_SpriteData heartAnimData;
     Vec3f plannedPosition[MAX_PARTY_SIZE];
     Vec3f offsetPosition;
     SysTask *updateTask;
-    u32 unused[12];
+    uint32_t unused[12];
     enum TapState tapState;
-    u32 tapStateCounter;
-    u32 touchedMonIdx;
-    u32 prevTouchedMonIdx;
-    u32 unused2;
+    uint32_t tapStateCounter;
+    uint32_t touchedMonIdx;
+    uint32_t prevTouchedMonIdx;
+    uint32_t unused2;
     BOOL touchingMonIcon;
     BOOL tappedOnMonIcon;
-    u32 jumpingMons;
-    u32 unused3[12];
+    uint32_t jumpingMons;
+    uint32_t unused3[12];
     PokemonGraphic pokemon[MAX_PARTY_SIZE];
-    u32 touchX;
-    u32 touchY;
+    uint32_t touchX;
+    uint32_t touchY;
 } FriendshipCheckerGraphics;
 
 BOOL PoketchFriendshipCheckerGraphics_New(FriendshipCheckerGraphics **dest, const FriendshipCheckerData *appState, BgConfig *bgConfig);

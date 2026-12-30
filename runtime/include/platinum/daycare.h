@@ -14,16 +14,16 @@
 
 typedef struct DaycareMon {
     BoxPokemon boxMon;
-    u32 steps;
+    uint32_t steps;
 } DaycareMon;
 
 typedef struct Daycare {
     DaycareMon mons[NUM_DAYCARE_MONS];
-    u8 stepCounter;
+    uint8_t stepCounter;
 } Daycare;
 
-u8 Daycare_CountMons(Daycare *daycare);
+uint8_t Daycare_CountMons(Daycare *daycare);
 
 int DaycareMon_GiveExperience(DaycareMon *daycareMon);
 
-u32 BoxMon_GetPairDaycareCompatibilityLevel(BoxPokemon **boxMonPair);
+uint32_t BoxMon_GetPairDaycareCompatibilityLevel(BoxPokemon **boxMonPair);

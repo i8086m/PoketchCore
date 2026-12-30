@@ -15,7 +15,7 @@ static void String_Check(const String *string) {
     GF_ASSERT(string->integrity == STRING_MAGIC_NUMBER);
 }
 
-String *String_Init(u32 size) {
+String *String_Init(uint32_t size) {
     String *string = Heap_Alloc(SIZEOF_STRING_HEADER + (size * sizeof(charcode_t)));
 
     if (string) {
@@ -42,8 +42,8 @@ void String_Clear(String *string) {
     string->data[0] = CHAR_EOS;
 }
 
-void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode paddingMode) {
-    static const u32 sPowersOfTen[] = {1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000};
+void String_FormatInt(String *dst, int num, uint32_t maxDigits, enum PaddingMode paddingMode) {
+    static const uint32_t sPowersOfTen[] = {1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000};
     static const charcode_t sDigits_EN[] = {CHAR_0, CHAR_1, CHAR_2, CHAR_3, CHAR_4, CHAR_5, CHAR_6, CHAR_7, CHAR_8, CHAR_9,};
 
     String_Check(dst);
@@ -60,9 +60,9 @@ void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode padd
             dst->data[dst->size++] = CHAR_MINUS;
         }
 
-        u32 div = sPowersOfTen[maxDigits - 1];
+        uint32_t div = sPowersOfTen[maxDigits - 1];
         while (div != 0) {
-            u16 digit = num / div;
+            uint16_t digit = num / div;
             num -= div * digit;
 
             if (paddingMode == PADDING_MODE_ZEROES) {
@@ -85,7 +85,7 @@ void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode padd
     GF_ASSERT(FALSE);
 }
 
-u32 String_NumLines(const String *string) {
+uint32_t String_NumLines(const String *string) {
     String_Check(string);
 
     int i, count;
@@ -98,13 +98,13 @@ u32 String_NumLines(const String *string) {
     return count;
 }
 
-void String_CopyNumChars(String *dst, const charcode_t *src, u32 num) {
+void String_CopyNumChars(String *dst, const charcode_t *src, uint32_t num) {
     String_Check(dst);
 
     if (num <= dst->maxSize) {
         memcpy(dst->data, src, num * sizeof(charcode_t));
 
-        u32 i;
+        uint32_t i;
         for (i = 0; i < num; i++) {
             if (dst->data[i] == CHAR_EOS) {
                 break;

@@ -14,18 +14,18 @@
 
 static TPData tpData = {.x = 0, .y = 0, .touch = 0,};
 
-void setTouchpadData(const u16 x, const u16 y, const u16 isTouching) {
+void setTouchpadData(const uint16_t x, const uint16_t y, const uint16_t isTouching) {
     tpData.x = x;
     tpData.y = y;
     tpData.touch = isTouching;
 }
 
-void setTouchpadPosition(const u16 x, const u16 y) {
+void setTouchpadPosition(const uint16_t x, const uint16_t y) {
     tpData.x = x;
     tpData.y = y;
 }
 
-void setTouchpadTouch(const u16 isTouching) {
+void setTouchpadTouch(const uint16_t isTouching) {
     tpData.touch = isTouching;
 }
 

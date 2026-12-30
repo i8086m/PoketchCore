@@ -58,7 +58,7 @@ BOOL FS_OpenFile(FSFile *p_file, const char *path) {
     return TRUE;
 }
 
-BOOL FS_SeekFile(FSFile *p_file, s32 offset, FSSeekFileMode origin) {
+BOOL FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin) {
     FILE *fp = GetNativeFile(p_file);
     if (fp == NULL) {
         return FALSE;
@@ -78,14 +78,14 @@ BOOL FS_SeekFile(FSFile *p_file, s32 offset, FSSeekFileMode origin) {
     return (fseek(fp, offset, whence) == 0) ? TRUE : FALSE;
 }
 
-s32 FS_ReadFile(FSFile *p_file, void *dst, s32 len) {
+int32_t FS_ReadFile(FSFile *p_file, void *dst, int32_t len) {
     FILE *fp = GetNativeFile(p_file);
     if (fp == NULL || dst == NULL || len < 0) {
         return -1;
     }
 
     size_t bytesRead = fread(dst, 1, (size_t) len, fp);
-    return (s32) bytesRead;
+    return (int32_t) bytesRead;
 }
 
 BOOL FS_CloseFile(FSFile *p_file) {

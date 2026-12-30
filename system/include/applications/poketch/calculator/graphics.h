@@ -23,8 +23,8 @@
 #define BUTTON_SIZE_TILES_SMALL 16
 
 typedef struct CalculatorData {
-    u16 pressedButton;
-    u16 pendingOperation;
+    uint16_t pressedButton;
+    uint16_t pendingOperation;
     CalculatorValue *operand1;
     CalculatorValue *operand2;
     CalculatorValue *result;
@@ -33,9 +33,9 @@ typedef struct CalculatorData {
 typedef struct CalculatorGraphics {
     const CalculatorData *calcData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + CALCULATOR_TASK_SLOTS];
-    u16 outputRowTiles[14];
-    u16 releasedButtonTiles[NUM_BUTTONS][BUTTON_SIZE_TILES_LARGE];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + CALCULATOR_TASK_SLOTS];
+    uint16_t outputRowTiles[14];
+    uint16_t releasedButtonTiles[NUM_BUTTONS][BUTTON_SIZE_TILES_LARGE];
 } CalculatorGraphics;
 
 enum CalculatorGraphicsTask {

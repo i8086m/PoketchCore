@@ -187,7 +187,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
 
-    u32 tileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, link_searcher_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    uint32_t tileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, link_searcher_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
     tileCount /= TILE_SIZE_4BPP;
 
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, link_searcher_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
@@ -302,13 +302,13 @@ static void PrintIntroMessage(LinkSearcherGraphics *graphics)
     Window_FillTilemap(&graphics->window, 4);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Title, graphics->string);
-    u32 xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
+    uint32_t xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
     Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_TouchToBegin, graphics->string);
     xOffset = (192 - Font_CalcMaxLineWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
 
-    u32 yOffset = 64;
+    uint32_t yOffset = 64;
     yOffset -= String_NumLines(graphics->string) * 8;
     Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, yOffset, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
 
@@ -320,7 +320,7 @@ static void PrintSearchingMessage(LinkSearcherGraphics *graphics)
     Window_FillTilemap(&graphics->window, 4);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Searching, graphics->string);
-    u32 xOffset = (192 - Font_CalcMaxLineWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
+    uint32_t xOffset = (192 - Font_CalcMaxLineWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
     Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 16, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
 
     Window_LoadTiles(&graphics->window);
@@ -331,7 +331,7 @@ static void PrintUnusableError(LinkSearcherGraphics *graphics)
     Window_FillTilemap(&graphics->window, 4);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Error, graphics->string);
-    u32 xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
+    uint32_t xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
     Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Unusable, graphics->string);
@@ -345,7 +345,7 @@ static void PrintDontMoveError(LinkSearcherGraphics *graphics)
     Window_FillTilemap(&graphics->window, 4);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Error, graphics->string);
-    u32 xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
+    uint32_t xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
     Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_DontMove, graphics->string);
@@ -357,7 +357,7 @@ static void PrintDontMoveError(LinkSearcherGraphics *graphics)
 
 static void PrintSearchResults(LinkSearcherGraphics *graphics, const LinkResults *results)
 {
-    static const u8 entryIDs[] = {
+    static const uint8_t entryIDs[] = {
         LinkSearcher_Text_UnionRoom,
         LinkSearcher_Text_Underground,
         LinkSearcher_Text_Colosseum,
@@ -367,7 +367,7 @@ static void PrintSearchResults(LinkSearcherGraphics *graphics, const LinkResults
     Window_FillTilemap(&graphics->window, 4);
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Status, graphics->string);
 
-    u32 xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
+    uint32_t xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
     Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
 
     for (int i = 0; i < 4; i++) {

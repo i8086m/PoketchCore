@@ -471,7 +471,7 @@ static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, BOOL isHid
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_SECONDS_ONES_DOWN], isHidden);
 }
 
-u32 PoketchKitchenTimerGraphics_GetBeatingHandsPosition(KitchenTimerGraphics *graphics)
+uint32_t PoketchKitchenTimerGraphics_GetBeatingHandsPosition(KitchenTimerGraphics *graphics)
 {
     return graphics->beatingHandPositions;
 }

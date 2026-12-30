@@ -5,7 +5,7 @@
 // Possibly will fit in a smaller one but not by much
 #define HEAP_SIZE_POKETCH 0x18000 // 96KiB
 
-void *Heap_Alloc(u32 size) {
+void *Heap_Alloc(uint32_t size) {
     return malloc(size);
 }
 

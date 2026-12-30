@@ -20,7 +20,7 @@ typedef struct AnalogWatchData {
 typedef struct AnalogWatchGraphics {
     const AnalogWatchData *watchData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + ANALOG_WATCH_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + ANALOG_WATCH_TASK_SLOTS];
     SysTask *emptyTask;
     PoketchAnimation_SpriteData clockHandSprites;
     PoketchAnimation_AnimationManager *animMan;

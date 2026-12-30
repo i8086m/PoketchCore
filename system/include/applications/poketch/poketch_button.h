@@ -7,7 +7,7 @@
 #define BUTTON_TIMER_MAX                     0xffff
 #define BUTTON_MANAGER_NUM_TIMERS_PER_BUTTON 2
 
-typedef void (*PoketchButtonCallback)(u32, u32, u32, void *);
+typedef void (*PoketchButtonCallback)(uint32_t, uint32_t, uint32_t, void *);
 
 enum ButtonManagerState {
     BUTTON_MANAGER_STATE_NULL = 0,
@@ -37,29 +37,29 @@ enum ButtonEventState {
 };
 
 typedef struct PoketchButton {
-    u8 state;
-    u8 screenTouched;
-    u8 prevScreenTouched;
-    u8 unused;
-    u16 timer;
-    u16 doubleTapTime;
-    u16 timerDurations[BUTTON_MANAGER_NUM_TIMERS_PER_BUTTON];
-    u16 repeatTime;
+    uint8_t state;
+    uint8_t screenTouched;
+    uint8_t prevScreenTouched;
+    uint8_t unused;
+    uint16_t timer;
+    uint16_t doubleTapTime;
+    uint16_t timerDurations[BUTTON_MANAGER_NUM_TIMERS_PER_BUTTON];
+    uint16_t repeatTime;
 } PoketchButton;
 
 typedef struct PoketchButtonManager {
     const TouchScreenHitTable *hitTable;
     PoketchButtonCallback callback;
-    u32 numButtons;
+    uint32_t numButtons;
     void *buttonCallbackData;
     PoketchButton *buttons;
 } PoketchButtonManager;
 
-PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTable, u32 numButtons, PoketchButtonCallback callback, void *callbackData);
+PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTable, uint32_t numButtons, PoketchButtonCallback callback, void *callbackData);
 void PoketchButtonManager_Free(PoketchButtonManager *buttonManager);
 void PoketchButtonManager_Update(PoketchButtonManager *buttonManager);
-void PoketchButtonManager_SetButtonTimer(PoketchButtonManager *buttonManager, u32 buttonIndex, u32 timerIndex, u16 time);
-void PoketchButtonManager_SetRepeatTime(PoketchButtonManager *buttonManager, u32 index, u16 repeatTime);
-void PoketchButtonManager_ResetButtonState(PoketchButtonManager *buttonManager, u32 index);
+void PoketchButtonManager_SetButtonTimer(PoketchButtonManager *buttonManager, uint32_t buttonIndex, uint32_t timerIndex, uint16_t time);
+void PoketchButtonManager_SetRepeatTime(PoketchButtonManager *buttonManager, uint32_t index, uint16_t repeatTime);
+void PoketchButtonManager_ResetButtonState(PoketchButtonManager *buttonManager, uint32_t index);
 
 #endif // POKEPLATINUM_POKETCH_BUTTON_H

@@ -30,9 +30,9 @@ void InitKeypadAndTouchpad() {
 }
 
 
-void SetTouchpad(const u16 x, const u16 y, const u16 touch) {
+void SetTouchpad(const uint16_t x, const uint16_t y, const uint16_t touch) {
     gSystem.touchX = x;
     gSystem.touchY = y;
-    gSystem.touchPressed = (u16) (touch & (touch ^ gSystem.touchHeld));
+    gSystem.touchPressed = (uint16_t) (touch & (touch ^ gSystem.touchHeld));
     gSystem.touchHeld = touch;
 }

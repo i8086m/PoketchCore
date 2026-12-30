@@ -79,10 +79,10 @@ static void present_frame(HWND hwnd) {
 }
 
 
-static u64 read_clock() {
+static uint64_t read_clock() {
     LARGE_INTEGER counter;
     QueryPerformanceCounter(&counter);
-    return (u64)counter.QuadPart;
+    return (uint64_t)counter.QuadPart;
 }
 
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, int show_command) {

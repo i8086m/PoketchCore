@@ -65,39 +65,39 @@ enum ScrollDirection {
 };
 
 typedef struct Bitmap {
-    const u8 *pixels;
-    u16 width;
-    u16 height;
+    const uint8_t *pixels;
+    uint16_t width;
+    uint16_t height;
 } Bitmap;
 
 typedef struct BgTemplate {
-    u32 x;
-    u32 y;
-    u32 bufferSize;
-    u32 baseTile;
-    u8 screenSize;
-    u8 colorMode;
-    u8 screenBase;
-    u8 charBase;
-    u8 bgExtPltt;
-    u8 priority;
-    u8 areaOver;
+    uint32_t x;
+    uint32_t y;
+    uint32_t bufferSize;
+    uint32_t baseTile;
+    uint8_t screenSize;
+    uint8_t colorMode;
+    uint8_t screenBase;
+    uint8_t charBase;
+    uint8_t bgExtPltt;
+    uint8_t priority;
+    uint8_t areaOver;
     BOOL mosaic;
 } BgTemplate;
 
 typedef struct Background {
     void *tilemapBuffer;
-    u32 bufferSize;
-    u32 baseTile;
+    uint32_t bufferSize;
+    uint32_t baseTile;
 
     int xOffset;
     int yOffset;
 
-    u8 screenSize;
-    u8 colorMode;
-    u8 tileSize;
+    uint8_t screenSize;
+    uint8_t colorMode;
+    uint8_t tileSize;
 
-    u16 rotation;
+    uint16_t rotation;
 
     float xScale;
     float yScale;
@@ -106,75 +106,75 @@ typedef struct Background {
 } Background;
 
 typedef struct BgConfig {
-    u16 scrollScheduled;
-    u16 bufferTransferScheduled;
+    uint16_t scrollScheduled;
+    uint16_t bufferTransferScheduled;
     Background bgs[8];
 } BgConfig;
 
 typedef struct WindowTemplate {
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile;
+    uint8_t bgLayer;
+    uint8_t tilemapLeft;
+    uint8_t tilemapTop;
+    uint8_t width;
+    uint8_t height;
+    uint8_t palette;
+    uint16_t baseTile;
 } WindowTemplate;
 
 typedef struct Window {
     BgConfig *bgConfig;
-    u8 bgLayer;
-    u8 tilemapLeft;
-    u8 tilemapTop;
-    u8 width;
-    u8 height;
-    u8 palette;
-    u16 baseTile: 15;
-    u16 colorMode: 1;
+    uint8_t bgLayer;
+    uint8_t tilemapLeft;
+    uint8_t tilemapTop;
+    uint8_t width;
+    uint8_t height;
+    uint8_t palette;
+    uint16_t baseTile: 15;
+    uint16_t colorMode: 1;
     void *pixels;
 } Window;
 
 
 BgConfig *BgConfig_New();
 
-void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTemplate, u8 bgType);
+void Bg_InitFromTemplate(BgConfig *bgConfig, uint8_t bgLayer, const BgTemplate *bgTemplate, uint8_t bgType);
 
-void Bg_FreeTilemapBuffer(BgConfig *bgConfig, u8 bgLayer);
+void Bg_FreeTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer);
 
-void Bg_SetOffset(BgConfig *bgConfig, u8 bgLayer, u8 bgOffsetUpdateOp, int val);
+void Bg_SetOffset(BgConfig *bgConfig, uint8_t bgLayer, uint8_t bgOffsetUpdateOp, int val);
 
-void Bg_CopyTilemapBufferToVRAM(BgConfig *bgConfig, u8 bgLayer);
+void Bg_CopyTilemapBufferToVRAM(BgConfig *bgConfig, uint8_t bgLayer);
 
-void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 offset);
+void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size, uint32_t offset);
 
-void Bg_LoadTilemapBuffer(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size);
+void Bg_LoadTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size);
 
-void Bg_LoadTiles(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 tileStart);
+void Bg_LoadTiles(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size, uint32_t tileStart);
 
-void Bg_LoadTilesToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 offset);
+void Bg_LoadTilesToVRAM(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size, uint32_t offset);
 
-void Bg_FillTilesRange(BgConfig *bgConfig, u32 bgLayer, u32 fillVal, u32 numTiles, u32 offset);
+void Bg_FillTilesRange(BgConfig *bgConfig, uint32_t bgLayer, uint32_t fillVal, uint32_t numTiles, uint32_t offset);
 
-void Bg_LoadToTilemapRect(BgConfig *bgConfig, u8 bgLayer, const void *src, u8 destX, u8 destY, u8 destWidth, u8 destHeight);
+void Bg_LoadToTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, const void *src, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight);
 
-void Bg_CopyToTilemapRect(BgConfig *bgConfig, u8 bgLayer, u8 destX, u8 destY, u8 destWidth, u8 destHeight, const void *src, u8 srcX, u8 srcY, u8 srcWidth,
-                          u8 srcHeight);
+void Bg_CopyToTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, const void *src, uint8_t srcX, uint8_t srcY, uint8_t srcWidth,
+                          uint8_t srcHeight);
 
-void Bg_FillTilemapRect(BgConfig *bgConfig, u8 bgLayer, u16 fillVal, u8 x, u8 y, u8 width, u8 height, u8 palette);
+void Bg_FillTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal, uint8_t x, uint8_t y, uint8_t width, uint8_t height, uint8_t palette);
 
-void Bg_FillTilemap(BgConfig *bgConfig, u8 bgLayer, u16 fillVal);
+void Bg_FillTilemap(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal);
 
-void *Bg_GetTilemapBuffer(BgConfig *bgConfig, u8 bgLayer);
+void *Bg_GetTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer);
 
-void Bitmap_FillRect4bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 height, u8 fillVal);
+void Bitmap_FillRect4bpp(const Bitmap *bitmap, uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint8_t fillVal);
 
-void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 height, u8 fillVal);
+void Bitmap_FillRect8bpp(const Bitmap *bitmap, uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint8_t fillVal);
 
-Window *Window_New(u8 numWindows);
+Window *Window_New(uint8_t numWindows);
 
 void Window_Init(Window *window);
 
-void Window_Add(BgConfig *bgConfig, Window *window, u8 bgLayer, u8 tilemapLeft, u8 tilemapTop, u8 width, u8 height, u8 palette, u16 baseTile);
+void Window_Add(BgConfig *bgConfig, Window *window, uint8_t bgLayer, uint8_t tilemapLeft, uint8_t tilemapTop, uint8_t width, uint8_t height, uint8_t palette, uint16_t baseTile);
 
 void Window_AddFromTemplate(BgConfig *bgConfig, Window *window, const WindowTemplate *template);
 
@@ -186,8 +186,8 @@ void Window_PutToTilemap(Window *window);
 
 void Window_LoadTiles(Window *window);
 
-void Window_FillTilemap(Window *window, u8 val);
+void Window_FillTilemap(Window *window, uint8_t val);
 
-void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width, u16 height);
+void Window_FillRectWithColor(Window *window, uint8_t color, uint16_t x, uint16_t y, uint16_t width, uint16_t height);
 
-void Window_CopyGlyph(Window *window, const u8 *glyphPixels, u16 srcWidth, u16 srcHeight, u16 destX, u16 destY, u16 table);
+void Window_CopyGlyph(Window *window, const uint8_t *glyphPixels, uint16_t srcWidth, uint16_t srcHeight, uint16_t destX, uint16_t destY, uint16_t table);

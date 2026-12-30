@@ -18,8 +18,8 @@ typedef struct BerrySearcherData {
     int playerY;
     int berryCount;
     struct {
-        u8 x;
-        u8 y;
+        uint8_t x;
+        uint8_t y;
     } berries[MAX_MAP_BERRIES];
     BOOL unused;
     BOOL playerPosUpdated;
@@ -29,7 +29,7 @@ typedef struct BerrySearcherData {
 typedef struct BerrySearcherGraphics {
     const BerrySearcherData *mapData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + BERRY_SEARCHER_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + BERRY_SEARCHER_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *playerCursorSprite;
     PoketchAnimation_AnimatedSpriteData *berrySprites[MAX_MAP_BERRIES];

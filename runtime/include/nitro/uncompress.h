@@ -3,4 +3,4 @@
 
 void MI_UncompressLZ8(const void *srcp, void *destp);
 
-u32 MI_GetUncompressedSize(const void *srcp);
+uint32_t MI_GetUncompressedSize(const void *srcp);

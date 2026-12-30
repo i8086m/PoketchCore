@@ -16,14 +16,14 @@ enum PedometerButtonPosition {
 };
 
 typedef struct PedometerData {
-    u32 steps;
+    uint32_t steps;
     enum PedometerButtonPosition buttonPosition;
 } PedometerData;
 
 typedef struct PedometerGraphics {
     const PedometerData *pedometerData;
     BgConfig *bgConfig;
-    u32 activeTasks[POKETCH_TASK_SLOT_BASE + PEDOMETER_TASK_SLOTS];
+    uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + PEDOMETER_TASK_SLOTS];
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *buttonAnimation;
     PoketchAnimation_AnimatedSpriteData *digitsAnimation[NUM_DIGITS];
