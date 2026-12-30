@@ -1,14 +1,12 @@
 #pragma once
 
 #include "bg_window.h"
-#include "charcode.h"
 #include "string_gf.h"
 
 #define COLOR_CACHE_OFFSET                100
 #define COLOR_CACHE_RANGE                 7
 #define COLOR_CACHE_MAX                   (COLOR_CACHE_OFFSET + COLOR_CACHE_RANGE)
 #define COLOR_CACHE_IS_VALID(param)       (param >= COLOR_CACHE_OFFSET && param < COLOR_CACHE_MAX)
-#define CHAR_CONTROL_SET_COLOR_FROM_CACHE 0xFF
 
 typedef struct TextGlyph {
     u8 gfx[128];

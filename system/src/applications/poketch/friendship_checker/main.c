@@ -1,5 +1,4 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/friendship_checker/graphics.h"
 #include "applications/poketch/poketch_system.h"
@@ -9,7 +8,6 @@
 #include "party.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
-#include "savedata.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
 #include "touch_screen.h"
@@ -76,7 +74,7 @@ static BOOL Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, B
         appData->shouldExit = FALSE;
         appData->poketchSys = poketchSys;
 
-        Party *party = SaveData_GetParty(SaveData_Ptr());
+        Party *party = SaveData_GetParty();
         Pokemon *mon;
         int friendshipLevel;
         int slot;

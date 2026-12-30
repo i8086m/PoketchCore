@@ -42,7 +42,7 @@ static void UpdateOperatorGraphic(BgConfig *bgConfig, const CalculatorData *calc
 static void ClearOperatorGraphic(BgConfig *bgConfig);
 static void UpdateValueGraphic(BgConfig *bgConfig, const u16 *displayValues);
 
-// clang-format off
+
 // These are all indices of tiles in the background tile NCGR that draw the
 // button in a pressed state
 static const u16 sPressed0Tiles[BUTTON_SIZE_TILES_LARGE] = {
@@ -208,7 +208,7 @@ static const struct {
     { 16, 18, 8, 4 }, // equals
     { 16,  6, 8, 4 }, // clear
 };
-// clang-format on
+
 
 BOOL PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorData *calcState, BgConfig *bgConfig)
 {

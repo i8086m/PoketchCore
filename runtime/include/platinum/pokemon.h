@@ -1,25 +1,47 @@
 #pragma once
 
 
-#include "constants/species.h"
-#include "constants/pokemon.h"
-#include "constants/narc.h"
+#include "enums/pokemon_data_params.h"
+#include "enums/species.h"
+#include "narc.h"
 
-#include "struct_defs/pokemon.h"
+#define MAX_SPECIES        SPECIES_BAD_EGG
+#define NATIONAL_DEX_COUNT (MAX_SPECIES - 2)
 
-#include "palette.h"
+#define MAX_POKEMON_LEVEL 100
+
+#define BASE_FRIENDSHIP_VALUE 70
+#define MAX_FRIENDSHIP_VALUE  255
+#define LOW_FRIENDSHIP_LIMIT  100
+#define MED_FRIENDSHIP_LIMIT  200
+#define HIGH_FRIENDSHIP_LIMIT MAX_FRIENDSHIP_VALUE
 
 
-#define OTID_NOT_SET   0
-#define OTID_SET       1
-#define OTID_NOT_SHINY 2
 
-#define FACE_BACK  0
-#define FACE_FRONT 2
+typedef struct BoxPokemon {
+    u16 species;
+    BOOL hasItem;
+    u8 friendship;
+    u32 isEgg: 1;
+    u32 hasNickname: 1;
+    u8 gender: 2;
+    u8 form: 5;
+    u8 level;
+} BoxPokemon;
 
-#define INIT_IVS_RANDOM 32
+typedef struct PartyPokemon {
+    u32 status;
+    u16 hp;
+    u16 maxHP;
+} PartyPokemon;
 
-#define BATTLE_FRONTIER_BANLIST_SIZE 18
+typedef struct Pokemon {
+    BoxPokemon box;
+    PartyPokemon party;
+} Pokemon;
+
+
+
 
 enum FriendshipEvents {
     FRIENDSHIP_EVENT_LEVEL_UP,
@@ -71,5 +93,3 @@ BOOL Pokemon_ExitDecryptionContext(Pokemon *boxMon, BOOL reencrypt);
 u8 Pokemon_GetGender(Pokemon *mon);
 
 u8 BoxPokemon_GetGender(BoxPokemon *boxMon);
-
-u32 SpeciesData_GetFormValue(int monSpecies, int monForm, enum SpeciesDataParam param);

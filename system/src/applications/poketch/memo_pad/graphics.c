@@ -2,7 +2,6 @@
 
 #include <nitro.h>
 
-#include "constants/graphics.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_graphics.h"
@@ -307,7 +306,7 @@ static void SetupSprites(MemoPadGraphics *graphics)
         },
     };
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_NCGR_lz, 0, 0, TRUE);
 
     if (PoketchAnimation_LoadSpriteFromNARC(&graphics->animData, NARC_INDEX_GRAPHIC__POKETCH, memo_pad_cell_NCER_lz, memo_pad_anim_NANR_lz)) {
 

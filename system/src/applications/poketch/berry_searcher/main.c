@@ -1,18 +1,14 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/berry_searcher/graphics.h"
 #include "applications/poketch/poketch_system.h"
 
 #include "berry_patches.h"
 #include "bg_window.h"
+#include "game_data.h"
 #include "heap.h"
-#include "inlines.h"
-#include "savedata_misc.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
-#include "system_vars.h"
-#include "vars_flags.h"
 
 static const struct {
     u8 x;
@@ -316,7 +312,7 @@ static BOOL State_UnloadApp(PoketchBerrySearcher *appData)
 
 static int GetReadyBerryPatches(PoketchBerrySearcher *appData)
 {
-    BerryPatch *patches = MiscSaveBlock_GetBerryPatches(PoketchSystem_GetSaveData(appData->poketchSys));
+    BerryPatch *patches = MiscSaveBlock_GetBerryPatches();
     int i, readyPatches;
 
     for (i = 0, readyPatches = 0; i < NELEMS(sBerryPositions); i++) {
@@ -358,9 +354,7 @@ static BOOL CheckPlayerPositionUpdated(PoketchBerrySearcher *appData)
 
 static void LoadHiddenLocationsState(PoketchBerrySearcher *appData, PoketchSystem *poketchSys)
 {
-    VarsFlags *varsFlags = SaveData_GetVarsFlags(PoketchSystem_GetSaveData(poketchSys));
-
     for (int i = 0; i < HIDDEN_LOCATION_MAX; i++) {
-        appData->mapData.showHiddenLocations[i] = SystemVars_CheckHiddenLocation(varsFlags, i);
+        appData->mapData.showHiddenLocations[i] = SystemVars_CheckHiddenLocation(i);
     }
 }

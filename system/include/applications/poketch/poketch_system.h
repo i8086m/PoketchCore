@@ -1,16 +1,14 @@
 #ifndef POKEPLATINUM_POKETCH_SYSTEM_H
 #define POKEPLATINUM_POKETCH_SYSTEM_H
 
-#include <nnsys.h>
-
 #include "applications/poketch/poketch_button.h"
 #include "field/field_system_decl.h"
 
 #include "bg_window.h"
 #include "poketch.h"
 #include "poketch_graphics_task_structs.h"
-#include "savedata.h"
 #include "sys_task_manager.h"
+#include "g2d/g2d_OAM.h"
 
 #define POKETCH_PEDOMETER_MAX 99999
 
@@ -110,13 +108,12 @@ struct PoketchSystem {
     BgConfig *bgl;
     NNSG2dOamManagerInstance *oamManager;
 
-    SaveData *saveData;
     Poketch *poketch;
     FieldSystem *fieldSystem;
     enum ButtonDir buttonDir;
 };
 
-void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, SaveData *saveData, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager);
+void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager);
 void PoketchSystem_StartShutdown(PoketchSystem *poketchSys);
 BOOL PoketchSystem_IsSystemShutdown(PoketchSystem *poketchSys);
 void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID eventID, u32);
@@ -137,7 +134,6 @@ BOOL PoketchSystem_IsPlayerMoving(const PoketchSystem *poketchSys);
 BOOL PoketchSystem_PedometerUpdated(const PoketchSystem *poketchSys);
 FieldSystem *PoketchSystem_GetFieldSystem(const PoketchSystem *poketchSys);
 Poketch *PoketchSystem_GetPoketchData(const PoketchSystem *poketchSys);
-SaveData *PoketchSystem_GetSaveData(const PoketchSystem *poketchSys);
 int PoketchSystem_GetBorderColor(const PoketchSystem *poketchSys);
 
 #endif // POKEPLATINUM_POKETCH_SYSTEM_H

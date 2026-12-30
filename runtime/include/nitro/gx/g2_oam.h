@@ -17,6 +17,8 @@
 #define GX_OAM_ATTR01_Y_SIZE                              8
 #define GX_OAM_ATTR01_Y_MASK                              0x000000ff
 
+#include "fx.h"
+
 
 typedef enum {
     GX_OAM_MODE_NORMAL = 0,

@@ -1,6 +1,5 @@
 #pragma once
 
-#include "generated/text_banks.h"
 
 #include "narc.h"
 #include "string_gf.h"

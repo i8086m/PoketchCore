@@ -6,11 +6,8 @@
 #include "field_system.h"
 #include "font.h"
 #include "nitro/types.h"
-#include "heap.h"
 #include "field/field_system.h"
-#include "pokeradar.h"
 #include "system.h"
-#include "vars_flags.h"
 #include "applications/poketch/unavailable/graphics.h"
 #include "core/rocket/rocket.h"
 
@@ -43,15 +40,12 @@ static void PoketchScreenOam_Init(int subOamStart, int subOamCount, int subAffin
 
 
 void createPoketch(FieldSystem *fieldSystem) {
-    Poketch *poketch = SaveData_GetPoketch(fieldSystem->saveData);
-    VarsFlags *varsFlags = SaveData_GetVarsFlags(fieldSystem->saveData);
+    Poketch *poketch = SaveData_GetPoketch();
 
     if (Poketch_IsEnabled(poketch)) {
-        //Overlay_LoadByID(FS_OVERLAY_ID(poketch), 2);
-        PoketchSystem_Create(fieldSystem, &fieldSystem->poketchSystem, fieldSystem->saveData, fieldSystem->bgConfig, &sPoketchScreenOam);
+        PoketchSystem_Create(fieldSystem, &fieldSystem->poketchSystem, fieldSystem->bgConfig, &sPoketchScreenOam);
     } else {
         // The Pokétch is difficult to obtain!?
-        //Overlay_LoadByID(FS_OVERLAY_ID(poketch_unavailable), 2);
         PoketchUnavailableScreen_Init(fieldSystem->bgConfig);
     }
 }

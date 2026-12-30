@@ -1,5 +1,5 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
+#include <string.h>
 
 #include "applications/poketch/dot_artist/graphics.h"
 #include "applications/poketch/poketch_system.h"
@@ -10,6 +10,7 @@
 #include "sys_task.h"
 #include "sys_task_manager.h"
 #include "touch_screen.h"
+#include "memory.h"
 
 #define PACKED_SIZE ((CANVAS_WIDTH * CANVAS_HEIGHT) / 4)
 
@@ -136,7 +137,7 @@ static void SaveDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt, Poketch *p
 {
     int x, y, index;
 
-    MI_CpuClear8(appData->packedData, PACKED_SIZE);
+    memset(appData->packedData, 0, PACKED_SIZE);
 
     index = 0;
 

@@ -1,9 +1,11 @@
 #ifndef POKEPLATINUM_POKETCH_ANIMATION_H
 #define POKEPLATINUM_POKETCH_ANIMATION_H
 
-#include <nnsys.h>
 
-#include "constants/narc.h"
+#include "fx.h"
+#include "narc.h"
+#include "g2d/g2d_Data.h"
+#include "g2d/g2d_OAM.h"
 
 typedef struct PoketchAnimation_AnimationManager PoketchAnimation_AnimationManager;
 typedef struct PoketchAnimation_AnimatedSpriteData PoketchAnimation_AnimatedSpriteData;

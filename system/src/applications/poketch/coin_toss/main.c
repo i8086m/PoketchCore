@@ -1,5 +1,4 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/coin_toss/graphics.h"
 #include "applications/poketch/poketch_system.h"

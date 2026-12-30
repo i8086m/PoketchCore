@@ -1,5 +1,4 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/calculator/graphics.h"
 #include "applications/poketch/calculator/value.h"
@@ -8,7 +7,6 @@
 
 #include "bg_window.h"
 #include "heap.h"
-#include "pokedex.h"
 #include "pokemon.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
@@ -86,7 +84,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
 
 static BOOL Init(PoketchCalculator *appData, u32 appID, BgConfig *bgConfig)
 {
-    // clang-format off
+
     static const TouchScreenRect sButtonHitboxes[] = {
         { .rect = { .top = 144, .bottom = 175, .left =  32, .right =  95 } }, // 0
         { .rect = { .top = 112, .bottom = 143, .left =  32, .right =  63 } }, // 1
@@ -106,7 +104,7 @@ static BOOL Init(PoketchCalculator *appData, u32 appID, BgConfig *bgConfig)
         { .rect = { .top = 144, .bottom = 175, .left = 128, .right = 191 } }, // equals
         { .rect = { .top =  48, .bottom =  79, .left = 128, .right = 191 } }, // clear
     };
-    // clang-format on
+
 
     if (PoketchCalculatorGraphics_New(&appData->graphics, &appData->calcData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
@@ -637,18 +635,12 @@ static void PlayResultSpeciesCry(PoketchCalculator *appData, const CalculatorVal
     s64 lookupValue = CalculatorValue_GetSignedInt(result);
 
     if (lookupValue > 0 && lookupValue <= NATIONAL_DEX_COUNT) {
-        Pokedex *pokedex;
-        u16 species;
+        // Works like that in-game if national dex in obtained
+        // Otherwise it will use shinnou dex numbers, which require a lookup table
+        u16 species = lookupValue;
 
-        pokedex = SaveData_GetPokedex(PoketchSystem_GetSaveData(appData->poketchSys));
-
-        if (Pokedex_IsNationalDexObtained(pokedex)) {
-            species = lookupValue;
-        } else {
-            species = Pokemon_NationalDexNumber(lookupValue);
-        }
-
-        if (species > 0 && species <= NATIONAL_DEX_COUNT && Pokedex_HasSeenSpecies(pokedex, species)) {
+        // In-game also checks for Pokedex_HasSeenSpecies()
+        if (species > 0 && species <= NATIONAL_DEX_COUNT) {
             PoketchSystem_PlayCry(species, 0);
         }
     }

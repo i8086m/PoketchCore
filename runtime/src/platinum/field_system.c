@@ -15,21 +15,15 @@ FieldSystem *InitFieldSystem() {
     BgConfig *bgConfig = BgConfig_New();
 
     Location *location = Heap_Alloc(sizeof(Location));
-    location->mapHeaderID = 0;
     location->x = 0;
     location->z = 0;
-
-    RadarChain *chain = Heap_Alloc(sizeof(RadarChain));
-    chain->dummy = 0xDEADBEEF; // Dummy value, this struct is reduntant
 
     FieldSystem *fieldSystem = Heap_Alloc(sizeof(FieldSystem));
 
     memset(fieldSystem, 0, sizeof(FieldSystem));
 
-    fieldSystem->saveData = (SaveData *) 0xDEADBEEF; // Well it just has to exist because system wants it
-    fieldSystem->chain = chain; // Ditto
     fieldSystem->location = location;
-    fieldSystem->bgConfig = bgConfig; // TODO Might get away with null to, gotta check
+    fieldSystem->bgConfig = bgConfig;
 
     sFieldSystem = fieldSystem;
 

@@ -1,5 +1,4 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/calendar/graphics.h"
 #include "applications/poketch/poketch_button.h"
@@ -13,13 +12,13 @@
 #include "sys_task_manager.h"
 #include "touch_screen.h"
 
-// clang-format off
+
 #define DAY_HITBOX(x, y) { .rect = { \
     .top =    ((5 + (CALENDAR_CELL_WIDTH_TILES  + 1) * x) * TILE_WIDTH_PIXELS), \
     .bottom = ((5 + (CALENDAR_CELL_WIDTH_TILES  + 1) * x + CALENDAR_CELL_WIDTH_TILES) * TILE_WIDTH_PIXELS), \
     .left =   ((4 + (CALENDAR_CELL_HEIGHT_TILES + 1) * y) * TILE_HEIGHT_PIXELS), \
     .right =  ((4 + (CALENDAR_CELL_HEIGHT_TILES + 1) * y + CALENDAR_CELL_HEIGHT_TILES) * TILE_HEIGHT_PIXELS) } }
-// clang-format on
+
 
 typedef struct PoketchCalendar {
     u8 state;
@@ -84,7 +83,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
 
 static BOOL Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    // clang-format off
+
     static const TouchScreenRect sHitboxes[] = {
         DAY_HITBOX(0, 0), DAY_HITBOX(0, 1), DAY_HITBOX(0, 2), DAY_HITBOX(0, 3), DAY_HITBOX(0, 4), DAY_HITBOX(0, 5), DAY_HITBOX(0, 6),
         DAY_HITBOX(1, 0), DAY_HITBOX(1, 1), DAY_HITBOX(1, 2), DAY_HITBOX(1, 3), DAY_HITBOX(1, 4), DAY_HITBOX(1, 5), DAY_HITBOX(1, 6),
@@ -93,7 +92,7 @@ static BOOL Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *
         DAY_HITBOX(4, 0), DAY_HITBOX(4, 1), DAY_HITBOX(4, 2), DAY_HITBOX(4, 3), DAY_HITBOX(4, 4), DAY_HITBOX(4, 5), DAY_HITBOX(4, 6),
         DAY_HITBOX(5, 0), DAY_HITBOX(5, 1),
     };
-    // clang-format on
+
     RTCDate todaysDate;
 
     GetCurrentDate(&todaysDate);

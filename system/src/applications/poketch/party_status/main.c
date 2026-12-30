@@ -1,5 +1,4 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/party_status/graphics.h"
 #include "applications/poketch/poketch_system.h"
@@ -73,7 +72,7 @@ static BOOL Init(PoketchPartyStatus *partyStatus, PoketchSystem *poketchSys, BgC
         partyStatus->subState = 0;
         partyStatus->shouldExit = FALSE;
 
-        GetPartyMonInfo(&partyStatus->partyData, SaveData_GetParty(PoketchSystem_GetSaveData(poketchSys)));
+        GetPartyMonInfo(&partyStatus->partyData, SaveData_GetParty());
 
         partyStatus->partyData.screenTouched = FALSE;
         partyStatus->partyData.screenTapped = FALSE;
@@ -164,7 +163,7 @@ static BOOL State_UpdateApp(PoketchPartyStatus *appData)
                 u32 slot = PoketchPartyStatusGraphics_CheckTouchingMon(appData->partyData.touchX, appData->partyData.touchY, appData->partyData.partyCount);
 
                 if (slot >= appData->partyData.partyCount) { // Tapped the screen but not any mon icons
-                    GetPartyMonInfo(&appData->partyData, SaveData_GetParty(PoketchSystem_GetSaveData(appData->poketchSys)));
+                    GetPartyMonInfo(&appData->partyData, SaveData_GetParty());
                     PartyStatusGraphics_StartTask(appData->graphics, PARTY_STATUS_GRAPHICS_REFRESH);
                 }
             }
@@ -212,7 +211,7 @@ static void GetPartyMonInfo(PartyStatus *data, Party *party)
         data->mons[i].species = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
         data->mons[i].currentHp = Pokemon_GetValue(mon, MON_DATA_HP, NULL);
         data->mons[i].maxHp = Pokemon_GetValue(mon, MON_DATA_MAX_HP, NULL);
-        data->mons[i].heldItem = Pokemon_GetValue(mon, MON_DATA_HELD_ITEM, NULL);
+        data->mons[i].hasItem = Pokemon_GetValue(mon, MON_DATA_HAS_ITEM, NULL);
         data->mons[i].hasStatus = Pokemon_GetValue(mon, MON_DATA_STATUS, NULL) != 0;
         data->mons[i].isEgg = Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL);
         data->mons[i].form = Pokemon_GetValue(mon, MON_DATA_FORM, NULL);

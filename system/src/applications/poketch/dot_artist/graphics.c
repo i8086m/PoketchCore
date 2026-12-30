@@ -2,7 +2,6 @@
 
 #include <nitro.h>
 
-#include "constants/graphics.h"
 
 #include "applications/poketch/poketch_graphics.h"
 #include "applications/poketch/poketch_task.h"
@@ -10,6 +9,7 @@
 #include "bg_window.h"
 #include "heap.h"
 #include "sys_task_manager.h"
+#include "memory.h"
 
 static void EndTask(PoketchTaskManager *taskMan);
 static void Task_DrawBackground(SysTask *task, void *taskMan);
@@ -114,7 +114,7 @@ static void GenerateDotTiles(BgConfig *bgConfig)
 
         for (int i = 0; i < PALETTE_SIZE; i++) {
             tileFillValue = (i << 28) | (i << 24) | (i << 20) | (i << 16) | (i << 12) | (i << 8) | (i << 4) | i;
-            MI_CpuFillFast(tiles + i * TILE_SIZE_4BPP, tileFillValue, TILE_SIZE_4BPP);
+            MI_CpuFill32(tiles + i * TILE_SIZE_4BPP, tileFillValue, TILE_SIZE_4BPP);
         }
 
         Bg_LoadTiles(bgConfig, BG_LAYER_SUB_2, tiles, TILE_SIZE_4BPP * PALETTE_SIZE, 0);

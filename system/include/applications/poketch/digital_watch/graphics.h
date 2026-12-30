@@ -4,6 +4,7 @@
 #include "applications/poketch/poketch_task.h"
 
 #include "bg_window.h"
+#include "rtc.h"
 
 #define DIGITAL_WATCH_TASK_SLOTS 8
 

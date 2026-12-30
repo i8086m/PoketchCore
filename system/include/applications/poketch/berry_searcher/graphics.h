@@ -1,12 +1,12 @@
 #ifndef POKEPLATINUM_POKETCH_BERRY_SEARCHER_GRAPHICS_H
 #define POKEPLATINUM_POKETCH_BERRY_SEARCHER_GRAPHICS_H
 
-#include "generated/hidden_locations.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_task.h"
 
 #include "bg_window.h"
+#include "game_data.h"
 #include "sys_task_manager.h"
 
 #define BERRY_SEARCHER_TASK_SLOTS 4

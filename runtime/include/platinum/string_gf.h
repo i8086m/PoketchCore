@@ -1,8 +1,7 @@
 #pragma once
 
 
-#include "charcode.h"
-
+typedef u16 charcode_t;
 
 // Control codes for how to pad numeric strings.
 enum PaddingMode {
@@ -32,17 +31,6 @@ typedef struct String {
     /// definition method would be as `data[]`.
     charcode_t data[1];
 } String;
-
-/**
- * Control codes for which charset to use when formatting a string.
- */
-enum CharsetMode {
-    /// Use the Japanese character set (i.e., full-width characters).
-    CHARSET_MODE_JP,
-
-    /// Use the English character set (i.e., half-width characters).
-    CHARSET_MODE_EN,
-};
 
 /**
  * @brief Init routine. Allocates memory for a new String, initializes it
@@ -79,9 +67,8 @@ void String_Clear(String *string);
  * @param num Number to be formatted.
  * @param maxDigits Maximum number of digits to format, right-justified.
  * @param paddingMode Padding mode to use when formatting the number.
- * @param charsetMode Charset mode to use when formatting the number.
  */
-void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode paddingMode, enum CharsetMode charsetMode);
+void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode paddingMode);
 
 /**
  * @brief Counts the number of lines in a string.

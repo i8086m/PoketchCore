@@ -3,7 +3,7 @@
 
 #include "heap.h"
 #include "sys_task_manager.h"
-#include "nitro/fs/file.h"
+#include "nitro/file.h"
 
 #define MAIN_TASK_MAX        160
 #define VBLANK_TASK_MAX      32

@@ -1,5 +1,4 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/kitchen_timer/graphics.h"
 #include "applications/poketch/poketch_button.h"

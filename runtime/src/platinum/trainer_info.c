@@ -1,11 +1,11 @@
 #include "trainer_info.h"
-#include "genders.h"
+#include "enums/genders.h"
 
-TrainerInfo *SaveData_GetTrainerInfo(SaveData *saveData) {
-    static TrainerInfo trainerInfo = {.gender = GENDER_FEMALE};
-    return &trainerInfo;
-}
 
-u32 TrainerInfo_Gender(const TrainerInfo *info) {
-    return info->gender;
+static TrainerInfo sTrainerInfo = {
+    .gender = GENDER_FEMALE
+};
+
+u32 TrainerInfo_Gender() {
+    return sTrainerInfo.gender;
 }

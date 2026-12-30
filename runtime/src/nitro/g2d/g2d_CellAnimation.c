@@ -1,7 +1,7 @@
 #include <math.h>
 #include <nitro/g2d/g2d_CellAnimation.h>
 
-#include "mi/memory.h"
+#include "memory.h"
 
 
 const u16 NNSi_objSizeWTbl[3][4] = {{8, 16, 32, 64}, {16, 32, 32, 64}, {8, 8, 16, 32}};

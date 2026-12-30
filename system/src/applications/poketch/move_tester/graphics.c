@@ -1,11 +1,10 @@
 #include "applications/poketch/move_tester/graphics.h"
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx.h"
 #include <nitro.h>
 
-#include "constants/graphics.h"
-#include "constants/narc.h"
-#include "generated/pokemon_types.h"
+#include "narc.h"
+#include "enums/pokemon_types.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_graphics.h"
@@ -17,10 +16,10 @@
 #include "graphics.h"
 #include "heap.h"
 #include "message.h"
-#include "palette.h"
 #include "string_gf.h"
 #include "sys_task_manager.h"
 #include "text.h"
+#include "enums/text_banks.h"
 
 #include "res/graphics/poketch/poketch.naix"
 #include "res/sound/pl_sound_data.naix"
@@ -143,7 +142,7 @@ static void SetupSprites(PoketchMoveTesterGraphics *graphics)
 {
     int index;
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, move_tester_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, move_tester_NCGR_lz, 0, 0, TRUE);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->spriteData, NARC_INDEX_GRAPHIC__POKETCH, move_tester_cell_NCER_lz, move_tester_anim_NANR_lz);
 
     for (index = 0; index < 6; index++) {

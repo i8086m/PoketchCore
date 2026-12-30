@@ -1,6 +1,6 @@
 #pragma once
 
-#include <nitro/fx/fx.h>
+#include <nitro/fx.h>
 
 
 #define LCRNG_MULTIPLIER 1103515245L

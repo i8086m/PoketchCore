@@ -3,7 +3,7 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "generated/genders.h"
+#include "enums/genders.h"
 
 #include "applications/poketch/poketch_button.h"
 #include "applications/poketch/poketch_graphics.h"
@@ -11,18 +11,13 @@
 #include "field/field_system_decl.h"
 
 #include "bg_window.h"
-#include "enums.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "game_overlay.h"
 #include "heap.h"
-#include "inlines.h"
 #include "poketch_memory.h"
-#include "save_player.h"
-#include "savedata.h"
 #include "sound_playback.h"
 #include "sys_task.h"
-#include "touch_pad.h"
 #include "touch_screen.h"
 #include "trainer_info.h"
 
@@ -116,7 +111,7 @@ static PoketchSystem *PoketchSystem_GetFromFieldSystem(void)
     return FieldSystem_GetPoketchSystem();
 }
 
-void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, SaveData *saveData, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager)
+void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager)
 {
     PoketchSystem *new_system = Heap_Alloc(sizeof(PoketchSystem));
 
@@ -124,14 +119,11 @@ void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, 
         *poketchSys = new_system;
 
         new_system->fieldSystem = fieldSystem;
-        new_system->saveData = saveData;
-        new_system->poketch = SaveData_GetPoketch(saveData);
+        new_system->poketch = SaveData_GetPoketch();
         new_system->bgl = bgl;
         new_system->oamManager = oamManager;
 
         if (PoketchSystem_InitInternal(new_system)) {
-            EnableTouchPad();
-            InitializeTouchPad(4);
 
             new_system->poketchSysPtr = poketchSys;
             new_system->postRenderTask = SysTask_Start(PoketchSystem_PostRender, new_system, 4);
@@ -443,7 +435,6 @@ static void PoketchEvent_OnShutdown(PoketchSystem *poketchSys)
     case 3:
         if (PoketchGraphics_NoActiveTasks(poketchSys->taskData)) {
             PoketchSystem_UnloadApp(poketchSys);
-            DisableTouchPad();
             PoketchSystem_SetState(poketchSys, POKETCH_SYSTEM_UNLOAD);
         }
         break;
@@ -738,16 +729,9 @@ Poketch *PoketchSystem_GetPoketchData(const PoketchSystem *poketchSys)
     return poketchSys->poketch;
 }
 
-SaveData *PoketchSystem_GetSaveData(const PoketchSystem *poketchSys)
-{
-    return poketchSys->saveData;
-}
-
 int PoketchSystem_GetBorderColor(const PoketchSystem *poketchSys)
 {
-    TrainerInfo *trainerInfo = SaveData_GetTrainerInfo(poketchSys->saveData);
-
-    if (TrainerInfo_Gender(trainerInfo) == GENDER_FEMALE) {
+    if (TrainerInfo_Gender() == GENDER_FEMALE) {
         return POKETCH_BORDER_PINK;
     } else {
         return POKETCH_BORDER_BLUE;

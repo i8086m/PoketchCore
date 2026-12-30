@@ -3,8 +3,8 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "generated/poketch_apps.h"
-#include "nitro/mi/memory.h"
+#include "enums/poketch_apps.h"
+#include "nitro/memory.h"
 
 #define BUFFER_SIZE 12288
 
@@ -39,7 +39,7 @@ BOOL PoketchMemory_Read32(u32 appID, void *dst, u32 size) {
 
 void PoketchMemory_WriteFast(u32 appID, const void *src, u32 size) {
     if (size < BUFFER_SIZE) {
-        MI_CpuCopyFast(src, poketchMemoryBuffer, size);
+        MI_CpuCopy32(src, poketchMemoryBuffer, size);
         activeAppID = appID;
     } else {
         GF_ASSERT(FALSE);
@@ -49,7 +49,7 @@ void PoketchMemory_WriteFast(u32 appID, const void *src, u32 size) {
 BOOL PoketchMemory_ReadFast(u32 appID, void *dst, u32 size) {
     if (size < BUFFER_SIZE) {
         if (appID == activeAppID) {
-            MI_CpuCopyFast(poketchMemoryBuffer, dst, size);
+            MI_CpuCopy32(poketchMemoryBuffer, dst, size);
             return TRUE;
         }
     } else {

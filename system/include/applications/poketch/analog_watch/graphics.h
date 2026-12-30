@@ -5,6 +5,7 @@
 #include "applications/poketch/poketch_task.h"
 
 #include "bg_window.h"
+#include "rtc.h"
 #include "sys_task_manager.h"
 
 #define ANALOG_WATCH_TASK_SLOTS 8

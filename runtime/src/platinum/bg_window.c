@@ -3,15 +3,14 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "constants/graphics.h"
 
 #include "gx_layers.h"
 #include "heap.h"
 #include "math_util.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
-#include "nitro/mi/memory.h"
-#include "nitro/mi/uncompress.h"
+#include "nitro/memory.h"
+#include "nitro/uncompress.h"
 
 static u8 ConvertToGxBgScreenSize(u8 bgScreenSize, u8 bgType);
 
@@ -94,7 +93,7 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
     if (bgTemplate->bufferSize) {
         bgConfig->bgs[bgLayer].tilemapBuffer = Heap_Alloc(bgTemplate->bufferSize);
 
-        MI_CpuClear16(bgConfig->bgs[bgLayer].tilemapBuffer, bgTemplate->bufferSize);
+        MI_CpuFill16(bgConfig->bgs[bgLayer].tilemapBuffer, 0, bgTemplate->bufferSize);
 
         bgConfig->bgs[bgLayer].bufferSize = bgTemplate->bufferSize;
         bgConfig->bgs[bgLayer].baseTile = bgTemplate->baseTile;
@@ -352,7 +351,7 @@ void Bg_FillTilesRange(BgConfig *bgConfig, u32 bgLayer, u32 fillVal, u32 numTile
         fillVal = (fillVal << 24) | (fillVal << 16) | (fillVal << 8) | fillVal;
     }
 
-    MI_CpuFillFast(buf, fillVal, size);
+    MI_CpuFill32(buf, fillVal, size);
     LoadBgVRAMChar(bgLayer, buf, offset * bgConfig->bgs[bgLayer].tileSize, size);
     Heap_Free(buf);
 }
@@ -742,7 +741,7 @@ void Window_FillTilemap(Window *window, u8 val) {
     u32 fill = (val << 24) | (val << 16) | (val << 8) | val;
     u32 size = window->bgConfig->bgs[window->bgLayer].tileSize * window->width * window->height;
 
-    MI_CpuFillFast(window->pixels, fill, size);
+    MI_CpuFill32(window->pixels, fill, size);
 }
 
 void Window_FillRectWithColor(Window *window, u8 color, u16 x, u16 y, u16 width, u16 height) {

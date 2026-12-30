@@ -8,7 +8,6 @@
 #include "graphics.h"
 #include "heap.h"
 #include "narc.h"
-#include "palette.h"
 #include "pokemon_icon.h"
 #include "sys_task.h"
 

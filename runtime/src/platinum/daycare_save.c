@@ -1,17 +1,15 @@
 #include "daycare_save.h"
 
 
-#include "genders.h"
-#include "item.h"
+#include "enums/genders.h"
 #include "pokemon.h"
-#include "savedata.h"
 
 
 static Daycare sDaycare = {
     .mons[0] = {
         .boxMon = {
             .species = SPECIES_BULBASAUR,
-            .heldItem = ITEM_NONE,
+            .hasItem = FALSE,
             .friendship = BASE_FRIENDSHIP_VALUE,
             .isEgg = FALSE,
             .form = 0,
@@ -23,7 +21,7 @@ static Daycare sDaycare = {
     .mons[1] = {
         .boxMon = {
             .species = SPECIES_CHARMANDER,
-            .heldItem = ITEM_NONE,
+            .hasItem = FALSE,
             .friendship = BASE_FRIENDSHIP_VALUE,
             .isEgg = FALSE,
             .form = 0,
@@ -49,6 +47,6 @@ BOOL Daycare_HasEgg(const Daycare *daycare) {
     return FALSE;
 }
 
-Daycare *SaveData_GetDaycare(SaveData *saveData) {
+Daycare *SaveData_GetDaycare() {
     return &sDaycare;
 }

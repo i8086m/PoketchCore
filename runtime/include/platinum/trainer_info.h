@@ -1,5 +1,4 @@
 #pragma once
-#include "savedata.h"
 
 
 typedef struct TrainerInfo {
@@ -7,6 +6,4 @@ typedef struct TrainerInfo {
 } TrainerInfo;
 
 
-TrainerInfo *SaveData_GetTrainerInfo(SaveData *saveData);
-
-u32 TrainerInfo_Gender(const TrainerInfo *info);
+u32 TrainerInfo_Gender();

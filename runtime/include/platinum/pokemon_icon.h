@@ -6,7 +6,7 @@
 /**
  * @brief Get the index of the sprite-tiles file used for a given BoxPokemon.
  *
- * @param mon
+ * @param boxMon
  * @return Index of the sprite-tiles file for this Pokemon in pl_poke_icon.narc
  */
 u32 BoxPokemon_IconSpriteIndex(const BoxPokemon *boxMon);
@@ -36,7 +36,7 @@ u32 PokeIconSpriteIndex(u32 species, u32 isEgg, u32 form);
  * In essence, this is just a nice wrapper around BoxPokemon_GetForm for species
  * known to have alternate forms (visual or mechanical).
  *
- * @param mon
+ * @param boxMon
  * @return Form offset
  */
 u16 BoxPokemon_IconFormOffset(const BoxPokemon *boxMon);
@@ -55,7 +55,7 @@ u8 PokeIconPaletteIndex(u32 species, u32 form, u32 isEgg);
 /**
  * @brief Get the index of the palette used by a given BoxPokemon.
  *
- * @param mon
+ * @param boxMon
  * @return Index in the shared palette file for all Pokemon icons.
  */
 u8 BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon);

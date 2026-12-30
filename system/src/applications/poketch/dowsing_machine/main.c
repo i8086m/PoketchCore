@@ -1,12 +1,11 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/dowsing_machine/graphics.h"
 #include "applications/poketch/poketch_system.h"
 
 #include "bg_window.h"
+#include "game_data.h"
 #include "heap.h"
-#include "script_manager.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
 #include "touch_screen.h"

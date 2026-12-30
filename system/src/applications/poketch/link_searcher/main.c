@@ -1,15 +1,12 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/link_searcher/graphics.h"
 #include "applications/poketch/poketch_system.h"
 #include "field/field_system.h"
 
 #include "bg_window.h"
-#include "comm_manager.h"
-#include "communication_system.h"
+#include "game_data.h"
 #include "heap.h"
-#include "map_header.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
 #include "touch_screen.h"
@@ -187,7 +184,7 @@ static BOOL State_OnIntroScreen(PoketchLinkSearcher *appData)
 
             PoketchLinkSearcherGraphics_StartTask(appData->graphics, LINK_SEARCHER_GRAPHICS_SEARCHING);
 
-            if (MapHeader_IsPokemonCenter2(fieldSystem->location->mapHeaderID)) {
+            if (MapHeader_IsAtPokemonCenter()) {
                 ChangeState(appData, STATE_UNUSABLE_ERROR);
             } else {
                 ChangeState(appData, STATE_SHOW_RESULTS);
@@ -423,7 +420,7 @@ static void UpdateCommState(PoketchLinkSearcher *appData)
 static void StartLinkSearch(PoketchLinkSearcher *appData)
 {
     if (appData->commState == COMM_STATE_IDLE) {
-        CommManager_InitializePoketchLinkSearch(PoketchSystem_GetSaveData(appData->poketchSys));
+        CommManager_InitializePoketchLinkSearch();
         appData->commState = COMM_STATE_SEARCHING;
     }
 }

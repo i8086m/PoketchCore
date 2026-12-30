@@ -1,9 +1,8 @@
 #pragma once
 
-#include "generated/poketch_apps.h"
+#include "enums/poketch_apps.h"
 
 #include "pokemon.h"
-#include "savedata.h"
 
 #define POKETCH_MAPMARKER_COUNT    6
 #define POKETCH_POKEMONHISTORY_MAX 12
@@ -168,4 +167,4 @@ void Poketch_PokemonHistorySpeciesAndIcon(const Poketch *poketch, int index, int
  */
 u32 Poketch_PokemonHistoryForm(const Poketch *poketch, int index);
 
-Poketch *SaveData_GetPoketch(SaveData *saveData);
+Poketch *SaveData_GetPoketch();

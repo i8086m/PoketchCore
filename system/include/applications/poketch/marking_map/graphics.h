@@ -1,14 +1,14 @@
 #ifndef POKEPLATINUM_POKETCH_MARKING_MAP_GRAPHICS_H
 #define POKEPLATINUM_POKETCH_MARKING_MAP_GRAPHICS_H
 
-#include "constants/fieldmap.h"
-#include "generated/hidden_locations.h"
-#include "generated/roaming_slots.h"
+#include "enums/fieldmap.h"
+#include "enums/roaming_slots.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_task.h"
 
 #include "bg_window.h"
+#include "game_data.h"
 #include "sys_task_manager.h"
 
 #define MARKING_MAP_TASK_SLOTS 4

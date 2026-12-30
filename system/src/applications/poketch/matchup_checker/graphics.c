@@ -9,6 +9,8 @@
 
 #include "bg_window.h"
 #include "graphics.h"
+
+#include "game_data.h"
 #include "heap.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
@@ -123,7 +125,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
 
     PoketchTask_LoadPokemonIconLuminancePalette(1);
 
-    u32 indicatorsTileCount = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, matchup_checker_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    u32 indicatorsTileCount = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, matchup_checker_NCGR_lz, 0, 0, TRUE);
     indicatorsTileCount /= 20;
     graphics->monIconTileOffset = indicatorsTileCount;
 
@@ -296,7 +298,7 @@ static void UpdateMonIcon(MatchupCheckerGraphics *graphics, u32 spriteIdx, u32 p
     if (spriteIdx == SPRITE_MON_ICON_RIGHT) {
         animIdx = 4;
     } else {
-        if (SpeciesData_GetFormValue(species, form, SPECIES_DATA_FLIP_SPRITE)) {
+        if (SpeciesData_GetFormFlipSpriteParam(species, form)) {
             animIdx = 4;
         } else {
             animIdx = 5;
@@ -343,7 +345,7 @@ static void Task_RunMatchupAnimation(SysTask *task, void *taskMan)
     }
 }
 
-// clang-format off
+
 static const int sCommandsIncompatible[] = {
     ANIM_COMMAND_MOVE_FORWARD, 16, 16,
     ANIM_COMMAND_WAIT, 16,
@@ -382,7 +384,7 @@ static const int sCommandsMaxCompatibility[] = {
     ANIM_COMMAND_WAIT, 16,
     ANIM_COMMAND_END
 };
-// clang-format on
+
 
 static void InitAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData)
 {

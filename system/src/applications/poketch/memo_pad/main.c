@@ -1,5 +1,4 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 #include <string.h>
 
 #include "applications/poketch/memo_pad/graphics.h"

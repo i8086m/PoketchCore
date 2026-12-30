@@ -2,8 +2,7 @@
 
 #include <nitro.h>
 
-#include "generated/hidden_locations.h"
-#include "generated/roaming_slots.h"
+#include "enums/roaming_slots.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_graphics.h"
@@ -61,7 +60,7 @@ void PoketchMarkingMapGraphics_Free(MarkingMapGraphics *graphics)
 
 static void SetupSprites(MarkingMapGraphics *graphics, const MarkingMapData *mapData)
 {
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, map_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, map_NCGR_lz, 0, 0, TRUE);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->animData, NARC_INDEX_GRAPHIC__POKETCH, map_cell_NCER_lz, map_anim_NANR_lz);
 
     PoketchAnimation_AnimationData animData;

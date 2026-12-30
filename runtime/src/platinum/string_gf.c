@@ -3,7 +3,7 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "constants/charcode.h"
+#include "enums/charcode.h"
 
 #include "heap.h"
 
@@ -42,11 +42,8 @@ void String_Clear(String *string) {
     string->data[0] = CHAR_EOS;
 }
 
-void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode paddingMode, enum CharsetMode charsetMode) {
+void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode paddingMode) {
     static const u32 sPowersOfTen[] = {1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000};
-    static const charcode_t sDigits_JP[] = {
-        CHAR_WIDE_0, CHAR_WIDE_1, CHAR_WIDE_2, CHAR_WIDE_3, CHAR_WIDE_4, CHAR_WIDE_5, CHAR_WIDE_6, CHAR_WIDE_7, CHAR_WIDE_8, CHAR_WIDE_9,
-    };
     static const charcode_t sDigits_EN[] = {CHAR_0, CHAR_1, CHAR_2, CHAR_3, CHAR_4, CHAR_5, CHAR_6, CHAR_7, CHAR_8, CHAR_9,};
 
     String_Check(dst);
@@ -54,13 +51,13 @@ void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode padd
     BOOL negative = (num < 0);
 
     if (dst->maxSize > (maxDigits + negative)) {
-        const charcode_t *digitSet = (charsetMode == CHARSET_MODE_JP) ? sDigits_JP : sDigits_EN;
+        const charcode_t *digitSet = sDigits_EN;
 
         String_Clear(dst);
 
         if (negative) {
             num *= -1;
-            dst->data[dst->size++] = (charsetMode == CHARSET_MODE_JP) ? CHAR_WIDE_MINUS : CHAR_MINUS;
+            dst->data[dst->size++] = CHAR_MINUS;
         }
 
         u32 div = sPowersOfTen[maxDigits - 1];
@@ -69,13 +66,13 @@ void String_FormatInt(String *dst, int num, u32 maxDigits, enum PaddingMode padd
             num -= div * digit;
 
             if (paddingMode == PADDING_MODE_ZEROES) {
-                dst->data[dst->size++] = (digit < 10) ? digitSet[digit] : CHAR_WIDE_QUESTION;
+                dst->data[dst->size++] = (digit < 10) ? digitSet[digit] : CHAR_QUESTION;
                 // If we hit a non-zero digit, flip the padding mode off
             } else if (digit != 0 || div == 1) {
                 paddingMode = PADDING_MODE_ZEROES;
-                dst->data[dst->size++] = (digit < 10) ? digitSet[digit] : CHAR_WIDE_QUESTION;
+                dst->data[dst->size++] = (digit < 10) ? digitSet[digit] : CHAR_QUESTION;
             } else if (paddingMode == PADDING_MODE_SPACES) {
-                dst->data[dst->size++] = (charsetMode == CHARSET_MODE_JP) ? CHAR_WIDE_SPACE : CHAR_NUM_SPACE;
+                dst->data[dst->size++] = CHAR_NUM_SPACE;
             }
 
             div /= 10;
@@ -130,6 +127,3 @@ const charcode_t *String_GetData(const String *string) {
 
     return string->data;
 }
-
-#define COMPRESSED_MASK (0x01FF)
-#define COMPRESSED_EOS  (0x01FF) // 0xFFFF & 0x01FF

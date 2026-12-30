@@ -1,5 +1,4 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/color_changer/graphics.h"
 #include "applications/poketch/poketch_system.h"

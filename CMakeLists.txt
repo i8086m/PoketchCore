@@ -49,9 +49,6 @@ set(OVERLAY_SOURCES
 
 set(PLATINUM_SOURCES
         runtime/src/platinum/bg_window.c
-        runtime/src/platinum/charcode.c
-        runtime/src/platinum/comm_manager.c
-        runtime/src/platinum/communication_system.c
         runtime/src/platinum/daycare_save.c
         runtime/src/platinum/field_system.c
         runtime/src/platinum/font.c
@@ -59,40 +56,32 @@ set(PLATINUM_SOURCES
         runtime/src/platinum/graphics.c
         runtime/src/platinum/gx_layers.c
         runtime/src/platinum/heap.c
-        runtime/src/platinum/map_header.c
         runtime/src/platinum/math_util.c
         runtime/src/platinum/message.c
         runtime/src/platinum/narc.c
         runtime/src/platinum/party.c
-        runtime/src/platinum/pokedex.c
         runtime/src/platinum/pokemon_icon.c
-        runtime/src/platinum/pokeradar.c
         runtime/src/platinum/poketch.c
         runtime/src/platinum/poketch_memory.c
         runtime/src/platinum/render_text.c
         runtime/src/platinum/rtc.c
-        runtime/src/platinum/savedata_misc.c
-        runtime/src/platinum/script_manager.c
         runtime/src/platinum/sound_playback.c
         runtime/src/platinum/special_encounter.c
         runtime/src/platinum/string_gf.c
         runtime/src/platinum/sys_task.c
         runtime/src/platinum/sys_task_manager.c
         runtime/src/platinum/system.c
-        runtime/src/platinum/system_vars.c
         runtime/src/platinum/text.c
         runtime/src/platinum/timer.c
-        runtime/src/platinum/touch_pad.c
         runtime/src/platinum/touch_screen.c
         runtime/src/platinum/unk_02033200.c
-        runtime/src/platinum/vars_flags.c
         runtime/src/platinum/berry_patches.c
         runtime/src/platinum/pokemon.c
         runtime/src/platinum/trainer_info.c
-        runtime/src/platinum/overlay005/daycare.c
-        runtime/src/platinum/inlines.c
+        runtime/src/platinum/daycare.c
         runtime/src/platinum/game_overlay.c
-        runtime/src/platinum/overlay006/radar_chain_records.c
+        runtime/src/platinum/radar_chain_records.c
+        runtime/src/platinum/game_data.c
 )
 
 
@@ -121,13 +110,12 @@ target_include_directories(poketchcore PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include
         ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/nitro
         ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/platinum
-        ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/generated
         ${CMAKE_CURRENT_SOURCE_DIR}/system/include
         ${CMAKE_CURRENT_SOURCE_DIR}/system
 )
 
 target_compile_options(poketchcore PRIVATE
-        -include ${CMAKE_SOURCE_DIR}/runtime/include/platinum/global.h
+        -include ${CMAKE_SOURCE_DIR}/runtime/include/nitro/types.h
         -Wno-int-conversion
         -Wno-multichar
         -m32

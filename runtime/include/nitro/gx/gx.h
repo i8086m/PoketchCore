@@ -2,10 +2,28 @@
 
 
 #include <nitro/types.h>
-#include <nitro/fx/fx.h>
 
-#include "nitro/g2d/fmt/g2d_Data.h"
+#include "g2d/g2d_Data.h"
 
+
+#define TILE_HEIGHT_PIXELS 8
+#define TILE_WIDTH_PIXELS  8
+#define TILE_WIDTH_4BPP    (TILE_WIDTH_PIXELS / 2)
+#define TILE_WIDTH_1BPP    (TILE_WIDTH_PIXELS / 8)
+
+#define TILE_SIZE_1BPP (TILE_HEIGHT_PIXELS * TILE_WIDTH_1BPP)
+#define TILE_SIZE_4BPP (TILE_HEIGHT_PIXELS * TILE_WIDTH_4BPP)
+#define TILE_SIZE_8BPP (TILE_HEIGHT_PIXELS * TILE_WIDTH_PIXELS)
+
+#define BG_TILE_FLIP_H (1 << 10)
+#define BG_TILE_FLIP_V (1 << 11)
+
+#define SLOTS_PER_PALETTE      16
+#define PALETTE_SIZE           (SLOTS_PER_PALETTE)
+#define PALETTE_SIZE_EXT       (SLOTS_PER_PALETTE * 16)
+#define PALETTE_SIZE_BYTES     (PALETTE_SIZE * sizeof(u16))
+#define PALETTE_SIZE_EXT_BYTES (PALETTE_SIZE_EXT * sizeof(u16))
+#define PLTT_OFFSET(i)         ((i) * PALETTE_SIZE_BYTES)
 
 #define GX_RGB_R_SHIFT            (0)
 #define GX_RGB_R_MASK             (0x001f)
@@ -13,10 +31,6 @@
 #define GX_RGB_G_MASK             (0x03e0)
 #define GX_RGB_B_SHIFT            (10)
 #define GX_RGB_B_MASK             (0x7c00)
-#define GX_RGB(r, g, b)           ((GXRgb)(((r) << GX_RGB_R_SHIFT) | \
-	                                       ((g) << GX_RGB_G_SHIFT) | \
-	                                       ((b) << GX_RGB_B_SHIFT)))
-
 
 typedef enum {
     GX_VRAM_SUB_BG_32_H = 0x0001,

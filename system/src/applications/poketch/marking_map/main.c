@@ -1,20 +1,14 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
-
-#include "struct_defs/special_encounter.h"
 
 #include "applications/poketch/marking_map/graphics.h"
 #include "applications/poketch/poketch_system.h"
 
 #include "bg_window.h"
 #include "heap.h"
-#include "inlines.h"
 #include "poketch.h"
 #include "special_encounter.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
-#include "system_vars.h"
-#include "vars_flags.h"
 
 typedef struct {
     u8 state;
@@ -100,13 +94,11 @@ static BOOL Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig
     appData->mapData.markerMoving = FALSE;
     appData->mapData.positionsUpdated = FALSE;
 
-    VarsFlags *varsFlags = SaveData_GetVarsFlags(PoketchSystem_GetSaveData(poketchSys));
-
     for (i = 0; i < HIDDEN_LOCATION_MAX; i++) {
-        appData->mapData.showHiddenLocation[i] = SystemVars_CheckHiddenLocation(varsFlags, i);
+        appData->mapData.showHiddenLocation[i] = SystemVars_CheckHiddenLocation(i);
     }
 
-    SpecialEncounter *speEnc = SaveData_GetSpecialEncounters(PoketchSystem_GetSaveData(poketchSys));
+    SpecialEncounter *speEnc = SaveData_GetSpecialEncounters();
 
     for (i = 0; i < ROAMING_SLOT_MAX; i++) {
         appData->roamers[i] = SpecialEncounter_GetRoamer(speEnc, i);

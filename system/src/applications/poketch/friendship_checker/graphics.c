@@ -9,6 +9,8 @@
 
 #include "bg_window.h"
 #include "graphics.h"
+
+#include "game_data.h"
 #include "heap.h"
 #include "math_util.h"
 #include "narc.h"
@@ -46,8 +48,6 @@ enum IconActions {
     ACTION_SHOW_DISLIKE,
     ACTION_JUMP,
 };
-
-static void PrintDebugLog(const char *text, ...);
 
 static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData);
 static void SetupIconMovement(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData);
@@ -220,7 +220,7 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
     NARC *pokeIconNarc;
 
     PoketchTask_LoadPokemonIconLuminancePalette(1);
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, friendship_checker_NCGR_lz, DS_SCREEN_SUB, POKE_ICON_SIZE * MAX_PARTY_SIZE * TILE_SIZE_4BPP, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, friendship_checker_NCGR_lz, POKE_ICON_SIZE * MAX_PARTY_SIZE * TILE_SIZE_4BPP, 0, TRUE);
 
     pokeIconNarc = NARC_ctor(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
 
@@ -261,7 +261,7 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
                 GF_ASSERT(FALSE);
             }
 
-            graphics->pokemon[slot].flipSprite = SpeciesData_GetFormValue(friendshipData->party[slot].species, friendshipData->party[slot].form, SPECIES_DATA_FLIP_SPRITE);
+            graphics->pokemon[slot].flipSprite = SpeciesData_GetFormFlipSpriteParam(friendshipData->party[slot].species, friendshipData->party[slot].form);
             graphics->pokemon[slot].unused2 = 0;
             graphics->pokemon[slot].bumpedFromRest = FALSE;
 
@@ -473,15 +473,6 @@ static void TapStateDoubleTap(FriendshipCheckerGraphics *graphics, const Friends
     }
 }
 
-static void PrintDebugLog(const char *text, ...)
-{
-    if (gSystem.heldKeys & PAD_BUTTON_B) {
-        va_list args;
-        va_start(args, text);
-        va_end(args);
-    }
-}
-
 static void RunIconActions(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData)
 {
     static void (*const actionHandlers[])(FriendshipCheckerGraphics *, const FriendshipCheckerData *, int) = {
@@ -496,13 +487,10 @@ static void RunIconActions(FriendshipCheckerGraphics *graphics, const Friendship
     for (int slot = 0; slot < friendshipData->monCount; slot++) {
         if (graphics->pokemon[slot].collisionCooldown) {
             graphics->pokemon[slot].collisionCooldown--;
-            PrintDebugLog("icon[%d] REF[%d]\n", slot, graphics->pokemon[slot].collisionCooldown);
         } else {
             actionHandlers[graphics->pokemon[slot].action](graphics, friendshipData, slot);
         }
     }
-
-    PrintDebugLog("------------\n");
 }
 
 static void UpdateIconAction(FriendshipCheckerGraphics *graphics, int slot, enum IconActions newAction)
@@ -583,7 +571,6 @@ static BOOL VectorIsZero(const VecFx32 *vec)
 
 static void HandleWanderAction(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData, int slot)
 {
-    PrintDebugLog(" icon[%d] Default\n", slot);
 
     if (friendshipData->screenHeld == FALSE) {
         LimitIconSpeed(768, 96, &graphics->pokemon[slot].velocity);
@@ -612,7 +599,6 @@ static void HandleWanderAction(FriendshipCheckerGraphics *graphics, const Friend
 
 static void HandleGatherAction(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData, int slot)
 {
-    PrintDebugLog(" icon[%d] ReaLike\n", slot);
 
     if (friendshipData->screenHeld && PointWithinDistance(graphics->touchX, graphics->touchY, 64, &graphics->pokemon[slot].position)) {
         static const u8 speedFactor[] = {
@@ -644,7 +630,6 @@ static void HandleGatherAction(FriendshipCheckerGraphics *graphics, const Friend
 
 static void HandleRunAwayAction(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData, int slot)
 {
-    PrintDebugLog(" icon[%d] ReaHate\n", slot);
 
     if (friendshipData->screenHeld && PointWithinDistance(graphics->touchX, graphics->touchY, 64, &graphics->pokemon[slot].position)) {
         static const u8 speedFactor[] = {
@@ -668,7 +653,6 @@ static void HandleRunAwayAction(FriendshipCheckerGraphics *graphics, const Frien
 
 static void HandleShowLikeAction(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData, int slot)
 {
-    PrintDebugLog(" icon[%d] TcgLike\n", slot);
 
     if (friendshipData->screenHeld) {
         VecFx32 velocity;
@@ -699,7 +683,6 @@ static void HandleShowLikeAction(FriendshipCheckerGraphics *graphics, const Frie
 
 static void HandleShowDislikeAction(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData, int slot)
 {
-    PrintDebugLog(" icon[%d] TchHate\n", slot);
 
     if (friendshipData->screenHeld) {
         VecFx32 unused;
@@ -724,8 +707,6 @@ static void HandleShowDislikeAction(FriendshipCheckerGraphics *graphics, const F
 static void HandleJumpAction(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData, int slot)
 {
     PokemonGraphic *monSprite = &graphics->pokemon[slot];
-
-    PrintDebugLog(" icon[%d] Reset!!\n", slot);
 
     switch (monSprite->jumpStarted) {
     case 0:

@@ -1,9 +1,8 @@
 #pragma once
 
-#include "struct_defs/radar_chain_records.h"
-#include "struct_defs/special_encounter.h"
+#include "radar_chain_records.h"
+#include "enums/roaming_slots.h"
 
-#include "savedata.h"
 
 // for SpecialEncounter_GetDailyMon
 #define DAILY_MARSH 1
@@ -22,9 +21,27 @@
 #define ROAMER_DATA_STATUS      7
 #define ROAMER_DATA_ACTIVE      8
 
+typedef struct Roamer {
+    int currentMapId;
+    u32 ivs;
+    u32 personality;
+    u16 species;
+    u16 currentHP;
+    u8 level;
+    u8 status;
+    u8 active;
+} Roamer;
+
+
+typedef struct SpecialEncounter {
+    RadarChainRecords chainRecords;
+    Roamer roamers[ROAMING_SLOT_MAX];
+} SpecialEncounter;
+
+
 RadarChainRecords *SpecialEncounter_GetRadarChainRecords(SpecialEncounter *speEnc);
 
-SpecialEncounter *SaveData_GetSpecialEncounters(SaveData *saveData);
+SpecialEncounter *SaveData_GetSpecialEncounters();
 
 Roamer *SpecialEncounter_GetRoamer(SpecialEncounter *speEnc, u8 slot);
 

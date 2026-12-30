@@ -1,7 +1,6 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
-#include "generated/pokemon_types.h"
+#include "enums/pokemon_types.h"
 
 #include "applications/poketch/move_tester/graphics.h"
 #include "applications/poketch/poketch_button.h"
@@ -44,7 +43,7 @@ enum MoveTesterMatchup {
     MT_0_0_X = -10, // Not effective        0.0x
 };
 
-// clang-format off
+
 static const s8 sMoveTesterTypeChart[NUM_POKEMON_TYPES][NUM_POKEMON_TYPES] = 
 { //                                                                                Defending Type
                     //  Normal Fighting Flying  Poison  Ground  Rock    Bug    Ghost    Steel   Mystery Fire    Water   Grass  Electric Psychic Ice     Dragon  Dark
@@ -68,7 +67,7 @@ static const s8 sMoveTesterTypeChart[NUM_POKEMON_TYPES][NUM_POKEMON_TYPES] =
     [TYPE_DRAGON]   = { ______, ______, ______, ______, ______, ______, ______, ______, X(0_5), ______, ______, ______, ______, ______, ______, ______, X(2_0), ______ },
     [TYPE_DARK]     = { ______, X(0_5), ______, ______, ______, ______, ______, X(2_0), X(0_5), ______, ______, ______, ______, ______, X(2_0), ______, ______, X(0_5) }
 };
-// clang-format on
+
 
 #undef X
 #undef ______

@@ -1,6 +1,5 @@
 #pragma once
 
-#include "charcode.h"
 #include "narc.h"
 #include "render_text.h"
 
@@ -62,5 +61,3 @@ u32 FontManager_CalcStringWidth(const FontManager *fontManager, const charcode_t
 BOOL FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode_t *str);
 
 u32 FontManager_CalcMaxLineWidth(const FontManager *fontManager, const charcode_t *str, u32 letterSpacing);
-
-u32 FontManager_CalcStringWidthWithCursorControl(const FontManager *fontManager, const charcode_t *str);

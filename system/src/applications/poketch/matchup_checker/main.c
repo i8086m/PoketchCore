@@ -1,12 +1,10 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
-#include "constants/pokemon.h"
 
 #include "applications/poketch/matchup_checker/graphics.h"
 #include "applications/poketch/poketch_button.h"
 #include "applications/poketch/poketch_system.h"
-#include "overlay005/daycare.h"
+#include "daycare.h"
 
 #include "bg_window.h"
 #include "heap.h"
@@ -87,7 +85,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
 
 static BOOL Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    Party *party = SaveData_GetParty(PoketchSystem_GetSaveData(poketchSys));
+    Party *party = SaveData_GetParty();
     int nonEggMon = 0;
 
     appData->matchupData.partySize = Party_GetCurrentCount(party);

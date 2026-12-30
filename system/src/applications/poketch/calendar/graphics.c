@@ -9,6 +9,7 @@
 #include "bg_window.h"
 #include "graphics.h"
 #include "heap.h"
+#include "rtc.h"
 #include "sys_task_manager.h"
 
 #include "res/graphics/poketch/poketch.naix"
@@ -68,7 +69,7 @@ static void SetupSprites(CalendarGraphics *graphics, const CalendarData *calenda
         .hasAffineTransform = FALSE,
     };
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, calendar_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, calendar_NCGR_lz, 0, 0, TRUE);
 
     PoketchAnimation_LoadSpriteFromNARC(&graphics->spriteData, NARC_INDEX_GRAPHIC__POKETCH, calendar_cell_NCER_lz, calendar_anim_NANR_lz);
     graphics->sprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->spriteData);

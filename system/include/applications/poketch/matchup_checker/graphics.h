@@ -1,12 +1,12 @@
 #ifndef POKEPLATINUM_POKETCH_MATCHUP_CHECKER_GRAPHICS_H
 #define POKEPLATINUM_POKETCH_MATCHUP_CHECKER_GRAPHICS_H
 
-#include "constants/pokemon.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_task.h"
 
 #include "bg_window.h"
+#include "party.h"
 
 #define MATCHUP_CHECKER_TASK_SLOTS 4
 

@@ -1,9 +1,7 @@
 #pragma once
 
-#include <nitro/fx/fx.h>
+#include <nitro/fx.h>
 #include "nitro/gx/gx.h"
-
-#include "constants/graphics.h"
 
 
 #define TILEMAP_COPY_SRC_FLAT 0 // source dimensions are equal to dest dimensions

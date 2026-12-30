@@ -1,9 +1,5 @@
 #include "applications/poketch/trainer_counter/graphics.h"
 
-#include <nitro.h>
-
-#include "struct_defs/radar_chain_records.h"
-
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_graphics.h"
 #include "applications/poketch/poketch_system.h"
@@ -312,7 +308,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
     PoketchAnimation_LoadSpriteFromNARC(&graphics->monData, NARC_INDEX_GRAPHIC__POKETCH, poke_icon_cell_NCER_lz, poke_icon_anim_NANR_lz);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->digitData, NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_cell_NCER_lz, trainer_counter_anim_NANR_lz);
 
-    u32 digitTileCount = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    u32 digitTileCount = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_NCGR_lz, 0, 0, TRUE);
     digitTileCount /= TILE_SIZE_4BPP;
     graphics->monIconTileOffset = digitTileCount;
 

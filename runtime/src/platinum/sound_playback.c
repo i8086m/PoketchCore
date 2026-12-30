@@ -2,8 +2,9 @@
 
 #include <stdio.h>
 
-#include "constants/species.h"
+#include "pokemon.h"
 #include "core/nitroblaster/nitroblaster.h"
+#include "enums/species.h"
 #include "res/sound/pl_sound_data.naix"
 
 

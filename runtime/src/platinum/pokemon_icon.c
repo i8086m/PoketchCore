@@ -3,9 +3,6 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "constants/pokemon.h"
-#include "constants/species.h"
-
 #include "pokemon.h"
 
 #include "res/pokemon/pl_poke_icon.naix"

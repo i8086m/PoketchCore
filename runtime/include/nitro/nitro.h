@@ -3,11 +3,9 @@
 
 #include <nitro/types.h>
 #include <nitro/types.h>
-#include "nitro/spi/pm.h"
+#include "nitro/pm.h"
 
-#include <nitro/fx/fx.h>
-#include <nitro/fx/fx_vec.h>
-#include "nitro/fx/fx_mtx22.h"
+#include <nitro/fx.h>
 
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"

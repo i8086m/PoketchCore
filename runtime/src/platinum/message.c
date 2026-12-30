@@ -4,9 +4,10 @@
 
 #include "heap.h"
 #include "narc.h"
-#include "pokemon_types.h"
+#include "enums/pokemon_types.h"
 #include "string_gf.h"
-#include "constants/charcode.h"
+#include "enums/charcode.h"
+#include "enums/text_banks.h"
 #include "res/text/bank/poketch_link_searcher.h"
 #include "res/text/bank/poketch_move_tester.h"
 

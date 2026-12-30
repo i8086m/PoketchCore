@@ -2,7 +2,7 @@
 
 #include <nitro.h>
 
-#include "constants/fieldmap.h"
+#include "enums/fieldmap.h"
 
 static const u16 mapPositionsX[] = {
     26,

@@ -1,11 +1,9 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
-#include "struct_defs/daycare.h"
 
 #include "applications/poketch/daycare_checker/graphics.h"
 #include "applications/poketch/poketch_system.h"
-#include "overlay005/daycare.h"
+#include "daycare.h"
 
 #include "bg_window.h"
 #include "daycare_save.h"
@@ -71,7 +69,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
 
 static BOOL Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    appData->daycareSaveData = SaveData_GetDaycare(PoketchSystem_GetSaveData(poketchSys));
+    appData->daycareSaveData = SaveData_GetDaycare();
 
     LoadDaycareSummary(&appData->daycareStatus, appData->daycareSaveData);
 

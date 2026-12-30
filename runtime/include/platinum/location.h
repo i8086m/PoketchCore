@@ -1,7 +1,7 @@
 #pragma once
 
-#include "map_header.h"
-#include "savedata.h"
+
+#include "enums/fieldmap.h"
 
 enum FaceDirection {
     FACE_NONE = -1,
@@ -12,7 +12,6 @@ enum FaceDirection {
 };
 
 typedef struct Location {
-    MapHeaderID mapHeaderID;
     int x;
     int z;
 } Location;

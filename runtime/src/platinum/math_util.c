@@ -1,9 +1,6 @@
 #include "math_util.h"
 
 
-#include "heap.h"
-#include "nitro/fx/fx_mtx22.h"
-
 fx32 CalcSineDegrees(u16 degrees) {
     if (degrees >= 360) {
         return 0;

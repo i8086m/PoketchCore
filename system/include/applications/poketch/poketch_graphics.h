@@ -1,8 +1,6 @@
 #ifndef POKEPLATINUM_POKETCH_GRAPHICS_H
 #define POKEPLATINUM_POKETCH_GRAPHICS_H
 
-#include <nnsys.h>
-
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_system.h"
 

@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "core/rocket/rocket_state.h"
+#include "fx.h"
 
 void G2_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam) {
     if (GX_OAM_EFFECT_AFFINE != effect && GX_OAM_EFFECT_AFFINE_DOUBLE != effect) {

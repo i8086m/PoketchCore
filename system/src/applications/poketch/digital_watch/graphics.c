@@ -9,6 +9,7 @@
 #include "graphics.h"
 #include "heap.h"
 #include "sys_task_manager.h"
+#include "memory.h"
 
 #include "res/graphics/poketch/poketch.naix"
 

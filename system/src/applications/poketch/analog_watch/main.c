@@ -1,5 +1,4 @@
 #include <nitro.h>
-#include <nitro/sinit.h>
 
 #include "applications/poketch/analog_watch/graphics.h"
 #include "applications/poketch/poketch_button.h"

@@ -1,13 +1,14 @@
 #ifndef POKEPLATINUM_POKETCH_DAYCARE_CHECKER_GRAPHICS_H
 #define POKEPLATINUM_POKETCH_DAYCARE_CHECKER_GRAPHICS_H
 
-#include "constants/daycare.h"
-#include "generated/genders.h"
+
+#include "enums/genders.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_task.h"
 
 #include "bg_window.h"
+#include "daycare.h"
 #include "sys_task_manager.h"
 
 #define DAYCARE_CHECKER_TASK_SLOTS 4

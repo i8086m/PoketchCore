@@ -3,19 +3,13 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "constants/narc.h"
-
 #include "bg_window.h"
 #include "font.h"
-#include "graphics.h"
 #include "heap.h"
 #include "render_text.h"
 #include "string_gf.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
-#include "nitro/mi/memory.h"
-
-#include "res/fonts/pl_font.naix"
 
 static enum RenderResult TextPrinter_Render(TextPrinter *printer);
 

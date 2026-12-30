@@ -1,6 +1,6 @@
 #include "applications/poketch/color_changer/graphics.h"
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx.h"
 #include <nitro.h>
 
 #include "applications/poketch/poketch_animation.h"
@@ -52,7 +52,7 @@ static void SetupSprites(ColorChangerGraphics *graphics, const ColorChangerData 
         .hasAffineTransform = FALSE
     };
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, color_changer_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, color_changer_NCGR_lz, 0, 0, TRUE);
 
     PoketchAnimation_LoadSpriteFromNARC(&graphics->spriteData, NARC_INDEX_GRAPHIC__POKETCH, color_changer_cell_NCER_lz, color_changer_anim_NANR_lz);
     graphics->sprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->spriteData);

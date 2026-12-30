@@ -1,7 +1,6 @@
 #pragma once
 
-#include "charcode.h"
-#include "graphics.h"
+
 #include "render_text.h"
 #include "string_gf.h"
 

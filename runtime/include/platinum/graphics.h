@@ -1,12 +1,10 @@
 #pragma once
 
 
-#include "constants/graphics.h"
-
 #include "bg_window.h"
 #include "narc.h"
 
-#include "nitro/g2d/fmt/g2d_Data.h"
+#include "g2d/g2d_Data.h"
 
 
 enum PaletteLoadLocation {
@@ -33,7 +31,7 @@ void Graphics_LoadPalette(enum NarcID narcID, u32 narcMemberIdx, enum PaletteLoa
 
 void Graphics_LoadPaletteWithSrcOffset(enum NarcID narcID, u32 narcMemberIdx, enum PaletteLoadLocation loadLocation, u32 srcOffset, u32 palOffset, u32 size);
 
-u32 Graphics_LoadObjectTiles(enum NarcID narcID, u32 narcMemberIdx, enum DSScreen display, u32 offset, u32 size, BOOL compressed);
+u32 Graphics_LoadObjectTiles(enum NarcID narcID, u32 narcMemberIdx, u32 offset, u32 size, BOOL compressed);
 
 
 void *Graphics_GetScrnData(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed, NNSG2dScreenData **outScreenData);

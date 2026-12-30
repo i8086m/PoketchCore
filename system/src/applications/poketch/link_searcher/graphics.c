@@ -15,6 +15,7 @@
 #include "string_gf.h"
 #include "sys_task_manager.h"
 #include "text.h"
+#include "enums/text_banks.h"
 
 #include "res/graphics/poketch/poketch.naix"
 #include "res/sound/pl_sound_data.naix"
@@ -110,7 +111,7 @@ static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *resu
             .hasAffineTransform = FALSE,
         },
     };
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, link_searcher_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, link_searcher_NCGR_lz, 0, 0, TRUE);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->spriteData, NARC_INDEX_GRAPHIC__POKETCH, link_searcher_cell_NCER_lz, link_searcher_anim_NANR_lz);
 
     for (int i = 0; i < NUM_SPRITES; i++) {
@@ -372,7 +373,7 @@ static void PrintSearchResults(LinkSearcherGraphics *graphics, const LinkResults
     for (int i = 0; i < 4; i++) {
         MessageLoader_GetString(graphics->msgLoader, entryIDs[i], graphics->string);
         Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 8, 32 + 16 * i, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
-        String_FormatInt(graphics->string, results->results[i], 2, PADDING_MODE_ZEROES, CHARSET_MODE_EN);
+        String_FormatInt(graphics->string, results->results[i], 2, PADDING_MODE_ZEROES);
         Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 160, 32 + 16 * i, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
     }
 

@@ -2,8 +2,6 @@
 
 #include <nitro.h>
 
-#include "constants/graphics.h"
-#include "generated/items.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_graphics.h"
@@ -12,7 +10,6 @@
 
 #include "graphics.h"
 #include "heap.h"
-#include "item.h"
 #include "narc.h"
 #include "pokemon_icon.h"
 #include "sys_task.h"
@@ -247,7 +244,7 @@ static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *p
 {
     PoketchAnimation_AnimationData animData;
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, party_status_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, party_status_NCGR_lz, 0, 0, TRUE);
 
     animData.flip = NNS_G2D_RENDERERFLIP_NONE;
     animData.oamPriority = 2;
@@ -255,8 +252,8 @@ static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *p
     animData.hasAffineTransform = FALSE;
 
     for (int i = 0; i < partyData->partyCount; i++) {
-        if (partyData->mons[i].heldItem != ITEM_NONE) {
-            animData.animIdx = Item_IsMail(partyData->mons[i].heldItem) ? 1 : 0;
+        if (partyData->mons[i].hasItem != FALSE) {
+            animData.animIdx = 0; // Can be 1 if the item is mail
             animData.translation.x = (sMonPosition[i].x + 28) << FX32_SHIFT;
             animData.translation.y = (sMonPosition[i].y + 21) << FX32_SHIFT;
 

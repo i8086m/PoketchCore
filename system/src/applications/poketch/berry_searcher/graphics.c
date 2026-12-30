@@ -18,6 +18,7 @@
 #include "text.h"
 
 #include "res/graphics/poketch/poketch.naix"
+#include "enums/text_banks.h"
 
 #define ANIM_INDEX_CURSOR          0
 #define ANIM_INDEX_BERRY           7
@@ -210,7 +211,7 @@ static void SetupSprites(BerrySearcherGraphics *graphics)
 {
     const BerrySearcherData *mapData = graphics->mapData;
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, map_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, map_NCGR_lz, 0, 0, TRUE);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->animData, NARC_INDEX_GRAPHIC__POKETCH, map_cell_NCER_lz, map_anim_NANR_lz);
 
     PoketchAnimation_AnimationData animData;

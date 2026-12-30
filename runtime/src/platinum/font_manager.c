@@ -3,9 +3,8 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "constants/charcode.h"
+#include "enums/charcode.h"
 
-#include "charcode.h"
 #include "heap.h"
 #include "narc.h"
 #include "render_text.h"
@@ -215,13 +214,6 @@ u32 FontManager_CalcStringWidth(const FontManager *fontManager, const charcode_t
     u32 len = 0;
 
     while (*str != CHAR_EOS) {
-        if (*str == CHAR_FORMAT_ARG) {
-            str = CharCode_SkipFormatArg(str);
-            if (*str == CHAR_EOS) {
-                break;
-            }
-        }
-
         len += fontManager->glyphWidthFunc(fontManager, *str - 1) + letterSpacing;
         str++;
     }
@@ -231,13 +223,6 @@ u32 FontManager_CalcStringWidth(const FontManager *fontManager, const charcode_t
 
 BOOL FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode_t *str) {
     while (*str != CHAR_EOS) {
-        if (*str == CHAR_FORMAT_ARG) {
-            str = CharCode_SkipFormatArg(str);
-            if (*str == CHAR_EOS) {
-                return TRUE;
-            }
-        }
-
         if (*str - 1 >= fontManager->header.numGlyphs) {
             return FALSE;
         }
@@ -263,9 +248,7 @@ u32 FontManager_CalcMaxLineWidth(const FontManager *fontManager, const charcode_
     u32 maxLen = 0, lineLen = 0;
 
     while (*str != CHAR_EOS) {
-        if (*str == CHAR_FORMAT_ARG) {
-            str = CharCode_SkipFormatArg(str);
-        } else if (*str == CHAR_CR) {
+        if (*str == CHAR_CR) {
             if (maxLen < lineLen - letterSpacing) {
                 maxLen = lineLen - letterSpacing;
             }
@@ -283,23 +266,4 @@ u32 FontManager_CalcMaxLineWidth(const FontManager *fontManager, const charcode_
     }
 
     return maxLen;
-}
-
-u32 FontManager_CalcStringWidthWithCursorControl(const FontManager *fontManager, const charcode_t *str) {
-    u32 len = 0;
-
-    while (*str != CHAR_EOS) {
-        if (*str == CHAR_FORMAT_ARG) {
-            if (CharCode_FormatArgType(str) == CHAR_CONTROL_CURSOR_X) {
-                len = CharCode_FormatArgParam(str, 0) - 12;
-            }
-
-            str = CharCode_SkipFormatArg(str);
-        } else {
-            len += fontManager->glyphWidthFunc(fontManager, *str - 1);
-            str++;
-        }
-    }
-
-    return len;
 }

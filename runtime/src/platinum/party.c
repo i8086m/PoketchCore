@@ -1,9 +1,7 @@
 #include "party.h"
 
-#include "genders.h"
-#include "item.h"
+#include "enums/genders.h"
 #include "pokemon.h"
-#include "savedata.h"
 
 
 
@@ -19,7 +17,7 @@ static Party sParty = {
     .pokemon[0] = {
         .box = {
             .species = SPECIES_PACHIRISU,
-            .heldItem = ITEM_NONE,
+            .hasItem = FALSE,
             .friendship = MAX_FRIENDSHIP_VALUE,
             .isEgg = FALSE,
             .form = 0,
@@ -42,6 +40,6 @@ Pokemon *Party_GetPokemonBySlotIndex(const Party *party, int slot) {
     return (Pokemon *) &party->pokemon[slot];
 }
 
-Party *SaveData_GetParty(SaveData *saveData) {
+Party *SaveData_GetParty() {
     return &sParty;
 }

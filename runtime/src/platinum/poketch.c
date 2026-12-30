@@ -6,8 +6,7 @@
 
 #include "pokemon.h"
 #include "pokemon_icon.h"
-#include "savedata.h"
-#include "nitro/mi/memory.h"
+#include "nitro/memory.h"
 
 int Poketch_SaveSize() {
     return sizeof(Poketch);
@@ -292,14 +291,14 @@ u32 Poketch_PokemonHistoryForm(const Poketch *poketch, int index) {
     return poketch->pokemonHistoryQueue[index].form;
 }
 
-Poketch *SaveData_GetPoketch(SaveData *saveData) {
-    // TODO this is stupid
-    static Poketch poketch = {0};
-    static BOOL initialized = FALSE;
+static Poketch sPoketch = {0};
 
-    if (!initialized) {
-        Poketch_Init(&poketch);
+Poketch *SaveData_GetPoketch() {
+    static BOOL poketchInitialized = false;
+
+    if (!poketchInitialized) {
+        Poketch_Init(&sPoketch);
     }
 
-    return &poketch;
+    return &sPoketch;
 }

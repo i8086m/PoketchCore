@@ -1,14 +1,13 @@
 #ifndef POKEPLATINUM_POKETCH_TRAINER_COUNTER_GRAPHICS_H
 #define POKEPLATINUM_POKETCH_TRAINER_COUNTER_GRAPHICS_H
 
-#include "generated/species.h"
-
-#include "struct_defs/radar_chain_records.h"
+#include "enums/species.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_task.h"
 
 #include "bg_window.h"
+#include "radar_chain_records.h"
 
 #define TRAINER_COUNTER_TASK_SLOTS 4
 

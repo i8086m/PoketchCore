@@ -3,13 +3,10 @@
 #include <nitro.h>
 #include <string.h>
 
-#include "constants/narc.h"
+#include "narc.h"
 
-#include "charcode.h"
 #include "font_manager.h"
-#include "graphics.h"
 #include "heap.h"
-#include "palette.h"
 #include "render_text.h"
 #include "string_gf.h"
 #include "text.h"

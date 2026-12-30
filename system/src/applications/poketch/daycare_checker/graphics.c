@@ -2,7 +2,6 @@
 
 #include <nitro.h>
 
-#include "constants/graphics.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_graphics.h"
@@ -11,6 +10,8 @@
 
 #include "bg_window.h"
 #include "graphics.h"
+
+#include "game_data.h"
 #include "heap.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
@@ -164,7 +165,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
 
     PoketchTask_LoadPokemonIconLuminancePalette(1);
 
-    symbolTilesSize = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, daycare_checker_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+    symbolTilesSize = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, daycare_checker_NCGR_lz, 0, 0, TRUE);
     symbolTilesSize /= 20;
 
     graphics->monIconOffset = symbolTilesSize;
@@ -367,7 +368,7 @@ static void DrawSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *d
     PoketchAnimation_SetCParam(graphics->sprites[2], 1 + PokeIconPaletteIndex(1, 0, TRUE));
 
     if (daycareStatus->numMons > 0) {
-        if (SpeciesData_GetFormValue(daycareStatus->species[0], daycareStatus->forms[0], SPECIES_DATA_FLIP_SPRITE)) {
+        if (SpeciesData_GetFormFlipSpriteParam(daycareStatus->species[0], daycareStatus->forms[0])) {
             PoketchAnimation_UpdateAnimationIdx(graphics->sprites[0], 6);
         } else {
             PoketchAnimation_UpdateAnimationIdx(graphics->sprites[0], 7);

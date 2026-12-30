@@ -34,14 +34,6 @@ typedef union {
     } circle;
 } TouchScreenRect, TouchScreenHitTable;
 
-int TouchScreen_CheckRectangleHeld(const TouchScreenRect rects[]);
-
-int TouchScreen_CheckRectanglePressed(const TouchScreenRect rects[]);
-
-int TouchScreen_CheckHeldHitTableID(const TouchScreenHitTable *hitTable);
-
-int TouchScreen_CheckPressedHitTableID(const TouchScreenHitTable *hitTable);
-
 BOOL TouchScreen_LocationHeld(const TouchScreenHitTable *hitTable);
 
 BOOL TouchScreen_LocationPressed(const TouchScreenHitTable *hitTable);
@@ -58,7 +50,3 @@ BOOL TouchScreen_Tapped();
 BOOL TouchScreen_GetHoldState(u32 *x, u32 *y);
 
 BOOL TouchScreen_GetTapState(u32 *x, u32 *y);
-
-int TouchScreen_CheckTouchedHitTableID(const TouchScreenHitTable *hitTable, u32 touchX, u32 touchY);
-
-BOOL TouchScreen_IsTouchInHitTable(const TouchScreenHitTable *hitTable, u32 touchX, u32 touchY);

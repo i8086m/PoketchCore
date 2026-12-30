@@ -11,11 +11,11 @@
 #include "graphics.h"
 #include "gx_layers.h"
 #include "heap.h"
-#include "palette.h"
 #include "poketch.h"
 #include "sound_playback.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
+#include "memory.h"
 
 #include "res/graphics/poketch/poketch.naix"
 
@@ -245,7 +245,7 @@ static void PoketchGraphics_GeneratePoketchButtonSprite(u16 *dst, u32 param1, in
     }
 }
 
-// clang-format off
+
 static const PoketchTask poketchTasks[] = {
     { TASK_SETUP_BACKGROUND,   PoketchGraphics_SetupBackgroundTask,        NULL },
     { TASK_REVEAL_SCREEN_1,    PoketchGraphics_screenRevealAnimationTask,  sizeof(PoketchGraphics_ExtraTaskData) },
@@ -267,7 +267,7 @@ static const PoketchTask poketchTasks[] = {
     { TASK_FREE_TILEMAP,       PoketchGraphics_FreeTilemapBufferTask,      NULL },
     { POKETCH_EMPTY_TASK,      NULL,                                       NULL }
 };
-// clang-format on
+
 
 void PoketchGraphics_StartTask(PoketchGraphics_TaskData *taskData, u32 taskId)
 {
@@ -578,7 +578,7 @@ static void PoketchGraphics_LoadAppCounter(PoketchGraphics_TaskData *taskData, P
             .hasAffineTransform = FALSE
         };
 
-        Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, DS_SCREEN_SUB, 0, 0, TRUE);
+        Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, TRUE);
         Graphics_LoadPalette(NARC_INDEX_GRAPHIC__POKETCH, generic_bg_tiles_NCLR, PAL_LOAD_SUB_OBJ, 0, 0x60);
 
         PoketchGraphics_LoadAppCounterPalette(taskData, 15);

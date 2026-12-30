@@ -7,7 +7,7 @@
 #include "bg_window.h"
 #include "heap.h"
 #include "narc.h"
-#include "nitro/mi/uncompress.h"
+#include "nitro/uncompress.h"
 #include "nitro/gx/gx_load.h"
 
 
@@ -15,7 +15,7 @@ static u32 LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, u32 bgLayer,
 
 static void LoadTilemapToBgLayer(void *nscrBuffer, BgConfig *bgConfig, u32 bgLayer, u32 offset, u32 size);
 
-static u32 LoadObjectTiles(void *ncgrBuffer, enum DSScreen display, u32 offset, u32 size);
+static u32 LoadObjectTiles(void *ncgrBuffer, u32 offset, u32 size);
 
 static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, u32 srcOffset, u32 offset, u32 size);
 
@@ -38,9 +38,9 @@ void Graphics_LoadPaletteWithSrcOffset(enum NarcID narcID, u32 narcMemberIdx, en
     LoadPaletteWithSrcOffset(nclrBuffer, loadLocation, srcOffset, palOffset, size);
 }
 
-u32 Graphics_LoadObjectTiles(enum NarcID narcID, u32 narcMemberIdx, enum DSScreen display, u32 offset, u32 size, BOOL compressed) {
+u32 Graphics_LoadObjectTiles(enum NarcID narcID, u32 narcMemberIdx, u32 offset, u32 size, BOOL compressed) {
     void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, TRUE);
-    return LoadObjectTiles(ncgrBuffer, display, offset, size);
+    return LoadObjectTiles(ncgrBuffer, offset, size);
 }
 
 
@@ -199,9 +199,7 @@ static void LoadTilemapToBgLayer(void *nscrBuffer, BgConfig *bgConfig, u32 bgLay
 }
 
 
-static u32 LoadObjectTiles(void *ncgrBuffer, enum DSScreen display, u32 offset, u32 size) {
-    RUNTIME_ASSERTMSG(display == DS_SCREEN_SUB, "LoadObjectTiles called for main display. Why?");
-
+static u32 LoadObjectTiles(void *ncgrBuffer, u32 offset, u32 size) {
     if (ncgrBuffer != NULL) {
         NNSG2dCharacterData *v1;
 

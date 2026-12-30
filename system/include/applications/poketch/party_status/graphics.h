@@ -1,12 +1,12 @@
 #ifndef POKEPLATINUM_POKETCH_PARTY_STATUS_GRAPHICS_H
 #define POKEPLATINUM_POKETCH_PARTY_STATUS_GRAPHICS_H
 
-#include "constants/pokemon.h"
 
 #include "applications/poketch/poketch_animation.h"
 #include "applications/poketch/poketch_task.h"
 
 #include "bg_window.h"
+#include "party.h"
 #include "sys_task_manager.h"
 
 #define PARTY_STATUS_TASK_SLOTS 8
@@ -18,7 +18,7 @@ typedef struct PartyStatus {
         u16 species;
         u16 currentHp;
         u16 maxHp;
-        u16 heldItem;
+        u16 hasItem;
         u16 hasStatus;
         u8 isEgg;
         u8 form;

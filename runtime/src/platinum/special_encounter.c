@@ -1,21 +1,16 @@
 #include "special_encounter.h"
 
 #include <nitro.h>
-#include <string.h>
 
-#include "struct_defs/radar_chain_records.h"
-#include "struct_defs/special_encounter.h"
-
-#include "math_util.h"
-#include "roaming_pokemon.h"
-#include "savedata.h"
+#include "enums/species.h"
+#include "enums/fieldmap.h"
 
 
 RadarChainRecords *SpecialEncounter_GetRadarChainRecords(SpecialEncounter *speEnc) {
     return &(speEnc->chainRecords);
 }
 
-SpecialEncounter *SaveData_GetSpecialEncounters(SaveData *saveData) {
+SpecialEncounter *SaveData_GetSpecialEncounters() {
     static SpecialEncounter enc = {
         .chainRecords = {},
         .roamers = {{.currentMapId = MAP_345, .species = SPECIES_MESPRIT, .currentHP = 155, .level = 50, .status = 0, .active = 1,}, {}, {}, {}, {}, {},},

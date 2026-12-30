@@ -14,6 +14,7 @@
 #include "string_gf.h"
 #include "sys_task_manager.h"
 #include "text.h"
+#include "enums/text_banks.h"
 
 #include "res/graphics/poketch/poketch.naix"
 

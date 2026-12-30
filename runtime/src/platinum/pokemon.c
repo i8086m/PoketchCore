@@ -3,7 +3,6 @@
 #include <stdio.h>
 
 #include "narc.h"
-#include "struct_defs/daycare.h"
 
 
 u32 BoxPokemon_GetValue(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest) {
@@ -28,8 +27,8 @@ u32 BoxPokemon_GetValue(BoxPokemon *boxMon, enum PokemonDataParam param, void *d
         case MON_DATA_FRIENDSHIP:
             result = boxMon->friendship;
             break;
-        case MON_DATA_HELD_ITEM:
-            result = boxMon->heldItem;
+        case MON_DATA_HAS_ITEM:
+            result = boxMon->hasItem;
             break;
         default:
             printf("What?\n");
