@@ -42,18 +42,18 @@ bool PoketchAnalogWatch_New(AnalogWatchGraphics **dest, const AnalogWatchData *w
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
         graphics->animMan = PoketchGraphics_GetAnimationManager();
 
-        if (SetupSprites(graphics) == FALSE) {
+        if (SetupSprites(graphics) == false) {
             Heap_Free(graphics);
-            return FALSE;
+            return false;
         }
 
         graphics->emptyTask = SysTask_Start(Task_Empty, graphics, 3);
         *dest = graphics;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchAnalogWatchGraphics_Free(AnalogWatchGraphics *graphics) {
@@ -110,14 +110,14 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     GXSDispCnt dispCnt;
     AnalogWatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, watch_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, analog_watch_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, watch_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, analog_watch_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
 
     PoketchGraphics_LoadActivePalette(0, 0);
     UpdateClockHandSprites(graphics);
@@ -177,7 +177,7 @@ static bool SetupSprites(AnalogWatchGraphics *graphics) {
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = TRUE,
+            .hasAffineTransform = true,
         },
         {
             .translation = {116, 100},
@@ -185,21 +185,21 @@ static bool SetupSprites(AnalogWatchGraphics *graphics) {
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = TRUE,
+            .hasAffineTransform = true,
         },
     };
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, analog_watch_NCGR_lz, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, analog_watch_NCGR_lz, 0, 0, true);
 
     if (PoketchAnimation_LoadSpriteFromNARC(&graphics->clockHandSprites, NARC_INDEX_GRAPHIC__POKETCH, analog_watch_cell_NCER_lz, analog_watch_anim_NANR_lz)) {
         for (int i = 0; i < NUM_SPRITES; i++) {
             graphics->animSpriteData[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData[i], &graphics->clockHandSprites);
         }
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void UnloadSprites(AnalogWatchGraphics *graphics) {

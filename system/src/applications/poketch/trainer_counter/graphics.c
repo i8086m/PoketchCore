@@ -40,10 +40,10 @@ bool PoketchTrainerCounterGraphics_New(TrainerCounterGraphics **dest, const Trai
         graphics->animMan = PoketchGraphics_GetAnimationManager();
         *dest = graphics;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchTrainerCounterGraphics_Free(TrainerCounterGraphics *graphics) {
@@ -90,14 +90,14 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 3,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     TrainerCounterGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const TrainerCounterData *chainData = PoketchTask_GetConstTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
 
     PoketchGraphics_LoadActivePalette(0, 0);
     SetupSprites(graphics, chainData);
@@ -120,16 +120,16 @@ static void Task_RefreshActiveChain(SysTask *task, void *taskMan) {
     const TrainerCounterData *chainData = PoketchTask_GetConstTaskData(taskMan);
 
     if (chainData->activeSpecies) {
-        uint32_t spriteIdx = PokeIconSpriteIndex(chainData->activeSpecies, FALSE, 0);
+        uint32_t spriteIdx = PokeIconSpriteIndex(chainData->activeSpecies, false, 0);
 
-        PoketchTask_LoadPokemonIcons(graphics->monIconTileOffset, &spriteIdx, 1, TRUE);
-        PoketchAnimation_SetCParam(graphics->sprites[0], 1 + PokeIconPaletteIndex(chainData->activeSpecies, 0, FALSE));
+        PoketchTask_LoadPokemonIcons(graphics->monIconTileOffset, &spriteIdx, 1, true);
+        PoketchAnimation_SetCParam(graphics->sprites[0], 1 + PokeIconPaletteIndex(chainData->activeSpecies, 0, false));
         UpdateChainCountDigits(&graphics->sprites[NUM_POKE_ICONS], chainData->activeChain);
     } else {
-        PoketchAnimation_HideSprite(graphics->sprites[0], TRUE);
+        PoketchAnimation_HideSprite(graphics->sprites[0], true);
 
         for (int i = 0; i < DIGITS_PER_CHAIN; i++) {
-            PoketchAnimation_HideSprite(graphics->sprites[NUM_POKE_ICONS + i], TRUE);
+            PoketchAnimation_HideSprite(graphics->sprites[NUM_POKE_ICONS + i], true);
         }
     }
 
@@ -175,7 +175,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 10,
-            .hasAffineTransform = TRUE,
+            .hasAffineTransform = true,
         },
         {
             .translation = {112, 80},
@@ -183,7 +183,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = TRUE,
+            .hasAffineTransform = true,
         },
         {
             .translation = {176, 96},
@@ -191,7 +191,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 1,
-            .hasAffineTransform = TRUE,
+            .hasAffineTransform = true,
         },
         {
             .translation = {48, 104},
@@ -199,7 +199,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 2,
-            .hasAffineTransform = TRUE,
+            .hasAffineTransform = true,
         },
         {
             .translation = {144, 40},
@@ -207,7 +207,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {144 + 8, 40},
@@ -215,7 +215,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {144 + 8 * 2, 40},
@@ -223,7 +223,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {100, 144},
@@ -231,7 +231,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {100 + 8, 144},
@@ -239,7 +239,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {100 + 8 * 2, 144},
@@ -247,7 +247,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {164, 160},
@@ -255,7 +255,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {164 + 8, 160},
@@ -263,7 +263,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {164 + 8 * 2, 160},
@@ -271,7 +271,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {36, 168},
@@ -279,7 +279,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {36 + 8, 168},
@@ -287,7 +287,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {36 + 8 * 2, 168},
@@ -295,14 +295,14 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 3,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
     };
 
     PoketchAnimation_LoadSpriteFromNARC(&graphics->monData, NARC_INDEX_GRAPHIC__POKETCH, poke_icon_cell_NCER_lz, poke_icon_anim_NANR_lz);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->digitData, NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_cell_NCER_lz, trainer_counter_anim_NANR_lz);
 
-    uint32_t digitTileCount = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_NCGR_lz, 0, 0, TRUE);
+    uint32_t digitTileCount = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, trainer_counter_NCGR_lz, 0, 0, true);
     digitTileCount /= TILE_SIZE_4BPP;
     graphics->monIconTileOffset = digitTileCount;
 
@@ -315,10 +315,10 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
     }
 
     for (i = 0; i < NUM_POKE_ICONS; i++) {
-        graphics->spriteIndices[i] = PokeIconSpriteIndex(chainMons[i] ? chainMons[i] : 1, FALSE, 0);
+        graphics->spriteIndices[i] = PokeIconSpriteIndex(chainMons[i] ? chainMons[i] : 1, false, 0);
     }
 
-    PoketchTask_LoadPokemonIcons(digitTileCount, graphics->spriteIndices, NELEMS(graphics->spriteIndices), TRUE);
+    PoketchTask_LoadPokemonIcons(digitTileCount, graphics->spriteIndices, NELEMS(graphics->spriteIndices), true);
     PoketchTask_LoadPokemonIconLuminancePalette(1);
 
     for (i = 0; i < NUM_SPRITES; i++) {
@@ -335,14 +335,14 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
         }
 
         if (chainMons[i] == SPECIES_NONE) {
-            PoketchAnimation_HideSprite(graphics->sprites[i], TRUE);
+            PoketchAnimation_HideSprite(graphics->sprites[i], true);
 
             for (digit = 0; digit < DIGITS_PER_CHAIN; digit++) {
                 index = NUM_POKE_ICONS + i * DIGITS_PER_CHAIN + digit;
-                PoketchAnimation_HideSprite(graphics->sprites[index], TRUE);
+                PoketchAnimation_HideSprite(graphics->sprites[index], true);
             }
         } else {
-            PoketchAnimation_SetCParam(graphics->sprites[i], 1 + PokeIconPaletteIndex(chainMons[i], 0, FALSE));
+            PoketchAnimation_SetCParam(graphics->sprites[i], 1 + PokeIconPaletteIndex(chainMons[i], 0, false));
             UpdateChainCountDigits(&graphics->sprites[NUM_POKE_ICONS + i * DIGITS_PER_CHAIN], (i == 0) ? chainData->activeChain : chainData->bestChains[i - 1]);
         }
     }
@@ -362,7 +362,7 @@ static void UnloadSprites(TrainerCounterGraphics *graphics) {
 
 static void UpdateChainCountDigits(PoketchAnimation_AnimatedSpriteData **sprites, uint32_t chainLength) {
     int digit;
-    bool numberStarted = FALSE;
+    bool numberStarted = false;
 
     if (chainLength > 999) {
         chainLength = 999;
@@ -371,11 +371,11 @@ static void UpdateChainCountDigits(PoketchAnimation_AnimatedSpriteData **sprites
     for (int i = 0, divisor = 100; i < DIGITS_PER_CHAIN; i++, divisor /= 10) {
         digit = chainLength / divisor;
 
-        if (numberStarted == TRUE || digit != 0 || i == 2) {
+        if (numberStarted == true || digit != 0 || i == 2) {
             PoketchAnimation_UpdateAnimationIdx(*sprites, digit);
-            numberStarted = TRUE;
+            numberStarted = true;
         } else {
-            PoketchAnimation_HideSprite(*sprites, TRUE);
+            PoketchAnimation_HideSprite(*sprites, true);
         }
 
         chainLength -= (digit * divisor);

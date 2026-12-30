@@ -56,10 +56,10 @@ bool MemoPadGraphics_New(MemoPadGraphics **dest, const MemoPadData *padState, Bg
         graphics->animMan = PoketchGraphics_GetAnimationManager();
 
         *dest = graphics;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool SetupWindow(MemoPadGraphics *graphics) {
@@ -78,14 +78,14 @@ static bool SetupWindow(MemoPadGraphics *graphics) {
     if (graphics->window) {
         Window_AddFromTemplate(graphics->bgConfig, graphics->window, &windowTemplate);
 
-        if (PoketchMemory_ReadFast(graphics->padData->appID, graphics->window->pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP) == FALSE) {
+        if (PoketchMemory_ReadFast(graphics->padData->appID, graphics->window->pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP) == false) {
             Window_FillTilemap(graphics->window, 0x4);
         }
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void MemoPadGraphics_Free(MemoPadGraphics *graphics) {
@@ -140,7 +140,7 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     static const BgTemplate windowBgTemplate = {
         .x = 0,
@@ -154,7 +154,7 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 3,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     GXSDispCnt dispCnt;
     MemoPadGraphics *graphics;
@@ -166,8 +166,8 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_3, &windowBgTemplate, BG_TYPE_STATIC);
 
 
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     PoketchGraphics_LoadActivePalette(0, 0);
 
 
@@ -188,7 +188,7 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
 static void Task_ChangeActiveDrawingTool(SysTask *task, void *taskMan) {
     MemoPadGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
-    if (graphics->padData->pencilActive == TRUE) {
+    if (graphics->padData->pencilActive == true) {
         PoketchAnimation_UpdateAnimationIdx(graphics->sprites[0], ERASER_UNPRESSED);
         PoketchAnimation_UpdateAnimationIdx(graphics->sprites[1], PENCIL_PRESSED);
     } else {
@@ -231,7 +231,7 @@ static void Task_UpdateMemoContent(SysTask *task, void *taskMan) {
     int32_t x, y;
     MemoPadGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
-    if (graphics->padData->pencilActive == FALSE) {
+    if (graphics->padData->pencilActive == false) {
         int width, height;
 
         width = height = ERASER_SIZE * 2;
@@ -284,7 +284,7 @@ static void SetupSprites(MemoPadGraphics *graphics) {
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {192, 136},
@@ -292,11 +292,11 @@ static void SetupSprites(MemoPadGraphics *graphics) {
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
     };
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_NCGR_lz, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_NCGR_lz, 0, 0, true);
 
     if (PoketchAnimation_LoadSpriteFromNARC(&graphics->animData, NARC_INDEX_GRAPHIC__POKETCH, memo_pad_cell_NCER_lz, memo_pad_anim_NANR_lz)) {
         for (int i = 0; i < NUM_SPRITES; i++) {

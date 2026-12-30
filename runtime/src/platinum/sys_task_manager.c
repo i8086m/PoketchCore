@@ -44,7 +44,7 @@ static SysTask *SysTaskManager_AllocTask(SysTaskManager *sysTaskMgr) {
 
 static bool SysTaskManager_FreeTask(SysTaskManager *sysTaskMgr, SysTask *task) {
     if (sysTaskMgr->stackPointer == 0) {
-        return FALSE;
+        return false;
     }
 
     task->manager = sysTaskMgr;
@@ -56,7 +56,7 @@ static bool SysTaskManager_FreeTask(SysTaskManager *sysTaskMgr, SysTask *task) {
     sysTaskMgr->stackPointer--;
     sysTaskMgr->taskStack[sysTaskMgr->stackPointer] = task;
 
-    return TRUE;
+    return true;
 }
 
 uint32_t SysTaskManager_GetRequiredSize(uint32_t maxTasks) {
@@ -71,7 +71,7 @@ SysTaskManager *SysTaskManager_Init(uint32_t maxTasks, void *memory) {
     sysTaskMgr->tasks = (SysTask *) ((uint8_t *) (sysTaskMgr->taskStack) + sizeof(SysTask *) * maxTasks);
     sysTaskMgr->maxTasks = maxTasks;
     sysTaskMgr->stackPointer = 0;
-    sysTaskMgr->locked = FALSE;
+    sysTaskMgr->locked = false;
 
     SysTaskManager_InternalInit(sysTaskMgr);
     return sysTaskMgr;
@@ -114,9 +114,9 @@ void SysTaskManager_ExecuteTasks(SysTaskManager *sysTaskMgr) {
 }
 
 SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority) {
-    sysTaskMgr->locked = TRUE;
+    sysTaskMgr->locked = true;
     SysTask *task = SysTaskManager_InternalAddTask(sysTaskMgr, callback, param, priority);
-    sysTaskMgr->locked = FALSE;
+    sysTaskMgr->locked = false;
 
     return task;
 }

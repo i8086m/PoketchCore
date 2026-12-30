@@ -64,14 +64,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(pedometer, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, pedometer, 1) != NULL) {
                 *appData = pedometer;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(pedometer);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchPedometer *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -87,14 +87,14 @@ static bool Init(PoketchPedometer *appData, PoketchSystem *poketchSys, BgConfig 
     if (PoketchPedometerGraphics_New(&appData->graphics, &appData->pedometerData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->buttonManager = PoketchButtonManager_New(buttonHitBox, NELEMS(buttonHitBox), ButtonCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
@@ -133,11 +133,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchPedometer *) appData)->shouldExit = TRUE;
+    ((PoketchPedometer *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchPedometer *appData, enum PedometerState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -160,7 +160,7 @@ static bool State_LoadApp(PoketchPedometer *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchPedometer *appData) {
@@ -168,7 +168,7 @@ static bool State_UpdateApp(PoketchPedometer *appData) {
 
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -214,7 +214,7 @@ static bool State_UpdateApp(PoketchPedometer *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchPedometer *appData) {
@@ -225,10 +225,10 @@ static bool State_UnloadApp(PoketchPedometer *appData) {
             break;
         case 1:
             if (PoketchPedometerGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

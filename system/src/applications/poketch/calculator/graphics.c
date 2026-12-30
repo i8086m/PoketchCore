@@ -232,10 +232,10 @@ bool PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorDa
         PoketchTask_InitActiveTaskList(graphics->activeTasks, CALCULATOR_TASK_SLOTS);
         *dest = graphics;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchCalculatorGraphics_Free(CalculatorGraphics *graphics) {
@@ -289,15 +289,15 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     GXSDispCnt dispCnt;
     const CalculatorData *calcState = PoketchTask_GetConstTaskData(taskMan);
     CalculatorGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, calculator_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, calculator_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, calculator_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, calculator_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
 
     SaveReleasedButtonTiles(graphics);
     PoketchGraphics_LoadActivePalette(0, 0);

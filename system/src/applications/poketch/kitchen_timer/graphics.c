@@ -69,11 +69,11 @@ bool PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenT
 
         if (graphics->bgConfig != NULL) {
             *dest = graphics;
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchKitchenTimerGraphics_Free(KitchenTimerGraphics *graphics) {
@@ -91,7 +91,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 1,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_HAND_RIGHT] = {
             .translation = {176, 56},
@@ -99,7 +99,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 1,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_START_BUTTON] = {
             .translation = {48, 160},
@@ -107,7 +107,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_STOP_BUTTON] = {
             .translation = {112, 160},
@@ -115,7 +115,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_RESET_BUTTON] = {
             .translation = {176, 160},
@@ -123,7 +123,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_MINUTES_TENS_UP] = {
             .translation = {80, 88},
@@ -131,7 +131,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_MINUTES_ONES_UP] = {
             .translation = {96, 88},
@@ -139,7 +139,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_SECONDS_TENS_UP] = {
             .translation = {128, 88},
@@ -147,7 +147,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_SECONDS_ONES_UP] = {
             .translation = {144, 88},
@@ -155,7 +155,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_MINUTES_TENS_DOWN] = {
             .translation = {80, 136},
@@ -163,7 +163,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_MINUTES_ONES_DOWN] = {
             .translation = {96, 136},
@@ -171,7 +171,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_SECONDS_TENS_DOWN] = {
             .translation = {128, 136},
@@ -179,7 +179,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_SECONDS_ONES_DOWN] = {
             .translation = {144, 136},
@@ -187,7 +187,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_MINUTES_TENS_DIGIT] = {
             .translation = {80, 112},
@@ -195,7 +195,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_MINUTES_ONES_DIGIT] = {
             .translation = {96, 112},
@@ -203,7 +203,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_SECONDS_TENS_DIGIT] = {
             .translation = {128, 112},
@@ -211,7 +211,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         [SPRITE_SECONDS_ONES_DIGIT] = {
             .translation = {144, 112},
@@ -219,12 +219,12 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
     };
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, TRUE);
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, kitchen_timer_NCGR_lz, POKETCH_DIGITS_NCGR_NUM_TILES * TILE_SIZE_4BPP, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, true);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, kitchen_timer_NCGR_lz, POKETCH_DIGITS_NCGR_NUM_TILES * TILE_SIZE_4BPP, 0, true);
 
     PoketchAnimation_LoadSpriteFromNARC(&graphics->timerSpritesData, NARC_INDEX_GRAPHIC__POKETCH, kitchen_timer_cell_NCER_lz, kitchen_timer_anim_NANR_lz);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->digitSpritesData, NARC_INDEX_GRAPHIC__POKETCH, digits_cell_NCER_lz, digits_anim_NANR_lz);
@@ -298,13 +298,13 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, kitchen_timer_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, kitchen_timer_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, kitchen_timer_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, kitchen_timer_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
 
     PoketchGraphics_LoadActivePalette(0, 0);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
@@ -341,7 +341,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan) {
 
     switch (PoketchTask_GetState(taskMan)) {
         case 0:
-            graphics->stopBeatingHands = TRUE;
+            graphics->stopBeatingHands = true;
             PoketchTask_IncrementState(taskMan);
         case 1:
             if (PoketchKitchenTimerGraphics_TaskIsNotActive(graphics, KITCHEN_TIMER_GRAPHICS_BEAT_HANDS)) {
@@ -355,7 +355,7 @@ static void Task_ResetTimer(SysTask *task, void *taskMan) {
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const KitchenTimerDisplay *timerData = PoketchTask_GetConstTaskData(taskMan);
 
-    HideTimeAdjustmentButtons(graphics, FALSE);
+    HideTimeAdjustmentButtons(graphics, false);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_UP);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_UP);
     EndTask(taskMan);
@@ -365,7 +365,7 @@ static void Task_StartTimer(SysTask *task, void *taskMan) {
     KitchenTimerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const KitchenTimerDisplay *timerData = PoketchTask_GetConstTaskData(taskMan);
 
-    HideTimeAdjustmentButtons(graphics, TRUE);
+    HideTimeAdjustmentButtons(graphics, true);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_DOWN);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_DOWN);
     EndTask(taskMan);
@@ -396,7 +396,7 @@ static void Task_BeatSnorlaxHands(SysTask *task, void *taskMan) {
             PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_LEFT], ANIM_HAND_LEFT_UP);
             PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HAND_RIGHT], ANIM_HAND_RIGHT_UP);
             graphics->beatingHandTimer = 0;
-            graphics->stopBeatingHands = FALSE;
+            graphics->stopBeatingHands = false;
             PoketchTask_IncrementState(taskMan);
         case 1:
             if (graphics->stopBeatingHands) {
@@ -428,7 +428,7 @@ static void Task_StopBeatingHands(SysTask *task, void *taskMan) {
 
     switch (PoketchTask_GetState(taskMan)) {
         case 0:
-            graphics->stopBeatingHands = TRUE;
+            graphics->stopBeatingHands = true;
             PoketchTask_IncrementState(taskMan);
         case 1:
             if (PoketchKitchenTimerGraphics_TaskIsNotActive(graphics, KITCHEN_TIMER_GRAPHICS_BEAT_HANDS)) {

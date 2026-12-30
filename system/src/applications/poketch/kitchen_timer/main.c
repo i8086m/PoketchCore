@@ -132,35 +132,35 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(kitchenTimer, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, kitchenTimer, 1) != NULL) {
                 *appData = kitchenTimer;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(kitchenTimer);
     }
 
-    return FALSE;
+    return false;
 }
 
 static void ResetButtonPositions(PoketchKitchenTimer *appData) {
     for (int i = 0; i < NUM_STATE_BUTTONS; i++) {
-        appData->timer.buttonUnpressed[i] = TRUE;
+        appData->timer.buttonUnpressed[i] = true;
         appData->timer.display.buttonPressed[i] = BUTTON_UP;
     }
 
-    appData->buttonUpdatePending = TRUE;
+    appData->buttonUpdatePending = true;
 }
 
 static void UpdateButtonPosition(PoketchKitchenTimer *appData, uint32_t buttonID, bool isUp) {
     appData->timer.buttonUnpressed[buttonID] = isUp;
     appData->timer.display.buttonPressed[buttonID] = isUp ? BUTTON_UP : BUTTON_DOWN;
-    appData->buttonUpdatePending = TRUE;
+    appData->buttonUpdatePending = true;
 }
 
 static void UpdateButtonDir(PoketchKitchenTimer *appData, uint32_t buttonID, enum ButtonDir buttonDir) {
     if (appData->timer.buttonUnpressed[buttonID]) {
         appData->timer.display.buttonPressed[buttonID] = buttonDir;
-        appData->buttonUpdatePending = TRUE;
+        appData->buttonUpdatePending = true;
     }
 }
 
@@ -176,7 +176,7 @@ static void LoadTimerData(PoketchKitchenTimer *appData) {
 
             if (CheckTimerNotTickingDown(appData)) {
                 appData->timer.savedState = STATE_TIMER_SOUNDING;
-                appData->timer.display.editingActive = FALSE;
+                appData->timer.display.editingActive = false;
                 appData->timer.display.handPositions = 2;
             }
         }
@@ -191,12 +191,12 @@ static void InitTimerData(PoketchKitchenTimer *appData) {
     appData->timer.display.minutesOnesDigit = 0;
     appData->timer.display.secondsTensDigit = 0;
     appData->timer.display.secondsOnesDigit = 0;
-    appData->timer.display.editingActive = TRUE;
+    appData->timer.display.editingActive = true;
     appData->timer.display.handPositions = 0;
     appData->timer.display.beatingHandPosition = 0;
 
     ResetButtonPositions(appData);
-    UpdateButtonPosition(appData, BUTTON_STOP, FALSE);
+    UpdateButtonPosition(appData, BUTTON_STOP, false);
 }
 
 static bool Init(PoketchKitchenTimer *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -220,7 +220,7 @@ static bool Init(PoketchKitchenTimer *appData, PoketchSystem *poketchSys, BgConf
     if (PoketchKitchenTimerGraphics_New(&appData->graphics, &appData->timer.display, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->buttonManager = PoketchButtonManager_New(sButtonHitboxes, NELEMS(sButtonHitboxes), ButtonCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
 
@@ -234,10 +234,10 @@ static bool Init(PoketchKitchenTimer *appData, PoketchSystem *poketchSys, BgConf
         PoketchButtonManager_SetRepeatTime(appData->buttonManager, BUTTON_SECONDS_ONES_DOWN, 4);
 
         appData->poketchSys = poketchSys;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchKitchenTimer *appData) {
@@ -281,7 +281,7 @@ static void Task_Main(SysTask *task, void *appData) {
 
         if (kitchenTimer->buttonUpdatePending) {
             PoketchKitchenTimerGraphics_StartTask(kitchenTimer->graphics, KITCHEN_TIMER_GRAPHICS_UPDATE_BUTTONS);
-            kitchenTimer->buttonUpdatePending = FALSE;
+            kitchenTimer->buttonUpdatePending = false;
         }
 
         if (stateFuncs[kitchenTimer->state](kitchenTimer)) {
@@ -294,7 +294,7 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchKitchenTimer *) appData)->shouldExit = TRUE;
+    ((PoketchKitchenTimer *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchKitchenTimer *appData, enum KitchenTimerState newState) {
@@ -312,23 +312,23 @@ static void ChangeState(PoketchKitchenTimer *appData, enum KitchenTimerState new
 
     switch (newState) {
         case STATE_EDIT_TIMER:
-            appData->timer.display.editingActive = TRUE;
+            appData->timer.display.editingActive = true;
             appData->timer.display.handPositions = 0;
             break;
         case STATE_TIMER_RUNNING:
-            appData->timer.display.editingActive = FALSE;
+            appData->timer.display.editingActive = false;
             appData->timer.display.handPositions = 1;
             break;
         case STATE_TIMER_PAUSED:
-            appData->timer.display.editingActive = FALSE;
+            appData->timer.display.editingActive = false;
             appData->timer.display.handPositions = 1;
             break;
         case STATE_TIMER_SOUNDING:
-            appData->timer.display.editingActive = FALSE;
+            appData->timer.display.editingActive = false;
             appData->timer.display.handPositions = 2;
             break;
         case STATE_SOUNDING_PAUSED:
-            appData->timer.display.editingActive = FALSE;
+            appData->timer.display.editingActive = false;
             appData->timer.display.handPositions = 3;
             break;
         case STATE_SHUTDOWN:
@@ -353,17 +353,17 @@ static bool State_LoadApp(PoketchKitchenTimer *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_EditTimer(PoketchKitchenTimer *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (!PoketchKitchenTimerGraphics_NoActiveTasks(appData->graphics)) {
-        return FALSE;
+        return false;
     }
 
     if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH && appData->pressedButton <= BUTTON_RESET) {
@@ -379,8 +379,8 @@ static bool State_EditTimer(PoketchKitchenTimer *appData) {
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
 
                 if (StartTimer(appData)) {
-                    UpdateButtonPosition(appData, BUTTON_START, FALSE);
-                    UpdateButtonPosition(appData, BUTTON_STOP, TRUE);
+                    UpdateButtonPosition(appData, BUTTON_START, false);
+                    UpdateButtonPosition(appData, BUTTON_STOP, true);
                     PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_START_TIMER);
                     ChangeState(appData, STATE_TIMER_RUNNING);
                 }
@@ -390,7 +390,7 @@ static bool State_EditTimer(PoketchKitchenTimer *appData) {
                 break;
         }
 
-        return FALSE;
+        return false;
     }
 
     if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH || appData->buttonState == BUTTON_MANAGER_STATE_REPEAT) {
@@ -443,23 +443,23 @@ static bool State_EditTimer(PoketchKitchenTimer *appData) {
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_TimerRunning(PoketchKitchenTimer *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (UpdateElapsedTime(appData)) {
         PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_UPDATE_DIGITS);
 
         if (CheckTimerNotTickingDown(appData)) {
-            UpdateButtonPosition(appData, BUTTON_START, FALSE);
+            UpdateButtonPosition(appData, BUTTON_START, false);
             PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_BEAT_HANDS);
             ChangeState(appData, STATE_TIMER_SOUNDING);
-            return FALSE;
+            return false;
         }
     }
 
@@ -472,16 +472,16 @@ static bool State_TimerRunning(PoketchKitchenTimer *appData) {
                 break;
             case BUTTON_STOP:
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
-                UpdateButtonPosition(appData, BUTTON_STOP, FALSE);
-                UpdateButtonPosition(appData, BUTTON_START, TRUE);
+                UpdateButtonPosition(appData, BUTTON_STOP, false);
+                UpdateButtonPosition(appData, BUTTON_START, true);
                 PauseTimer(appData);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_UPDATE_BUTTONS);
                 ChangeState(appData, STATE_TIMER_PAUSED);
                 break;
             case BUTTON_RESET:
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
-                UpdateButtonPosition(appData, BUTTON_START, TRUE);
-                UpdateButtonPosition(appData, BUTTON_STOP, FALSE);
+                UpdateButtonPosition(appData, BUTTON_START, true);
+                UpdateButtonPosition(appData, BUTTON_STOP, false);
                 ResetTimer(appData);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_UPDATE_BUTTONS);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_UPDATE_DIGITS);
@@ -491,13 +491,13 @@ static bool State_TimerRunning(PoketchKitchenTimer *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_TimerPaused(PoketchKitchenTimer *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
@@ -506,8 +506,8 @@ static bool State_TimerPaused(PoketchKitchenTimer *appData) {
         switch (appData->pressedButton) {
             case BUTTON_START:
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
-                UpdateButtonPosition(appData, BUTTON_STOP, TRUE);
-                UpdateButtonPosition(appData, BUTTON_START, FALSE);
+                UpdateButtonPosition(appData, BUTTON_STOP, true);
+                UpdateButtonPosition(appData, BUTTON_START, false);
                 ResumeTimer(appData);
                 ChangeState(appData, STATE_TIMER_RUNNING);
                 break;
@@ -516,8 +516,8 @@ static bool State_TimerPaused(PoketchKitchenTimer *appData) {
                 break;
             case BUTTON_RESET:
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
-                UpdateButtonPosition(appData, BUTTON_START, TRUE);
-                UpdateButtonPosition(appData, BUTTON_STOP, FALSE);
+                UpdateButtonPosition(appData, BUTTON_START, true);
+                UpdateButtonPosition(appData, BUTTON_STOP, false);
                 ResetTimer(appData);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_UPDATE_BUTTONS);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_UPDATE_DIGITS);
@@ -527,13 +527,13 @@ static bool State_TimerPaused(PoketchKitchenTimer *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_TimerSounding(PoketchKitchenTimer *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
@@ -545,16 +545,16 @@ static bool State_TimerSounding(PoketchKitchenTimer *appData) {
                 break;
             case BUTTON_STOP:
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
-                UpdateButtonPosition(appData, BUTTON_START, TRUE);
-                UpdateButtonPosition(appData, BUTTON_STOP, FALSE);
+                UpdateButtonPosition(appData, BUTTON_START, true);
+                UpdateButtonPosition(appData, BUTTON_STOP, false);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_STOP_HANDS);
                 ChangeState(appData, STATE_SOUNDING_PAUSED);
                 appData->subState++;
                 break;
             case BUTTON_RESET:
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
-                UpdateButtonPosition(appData, BUTTON_START, TRUE);
-                UpdateButtonPosition(appData, BUTTON_STOP, FALSE);
+                UpdateButtonPosition(appData, BUTTON_START, true);
+                UpdateButtonPosition(appData, BUTTON_STOP, false);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_STOP_HANDS);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_RESET_TIMER);
                 ChangeState(appData, STATE_EDIT_TIMER);
@@ -562,13 +562,13 @@ static bool State_TimerSounding(PoketchKitchenTimer *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_SoundingPaused(PoketchKitchenTimer *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
@@ -577,8 +577,8 @@ static bool State_SoundingPaused(PoketchKitchenTimer *appData) {
         switch (appData->pressedButton) {
             case BUTTON_START:
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
-                UpdateButtonPosition(appData, BUTTON_START, FALSE);
-                UpdateButtonPosition(appData, BUTTON_STOP, TRUE);
+                UpdateButtonPosition(appData, BUTTON_START, false);
+                UpdateButtonPosition(appData, BUTTON_STOP, true);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_BEAT_HANDS);
                 ChangeState(appData, STATE_TIMER_SOUNDING);
                 break;
@@ -587,8 +587,8 @@ static bool State_SoundingPaused(PoketchKitchenTimer *appData) {
                 break;
             case BUTTON_RESET:
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
-                UpdateButtonPosition(appData, BUTTON_START, TRUE);
-                UpdateButtonPosition(appData, BUTTON_STOP, FALSE);
+                UpdateButtonPosition(appData, BUTTON_START, true);
+                UpdateButtonPosition(appData, BUTTON_STOP, false);
                 ResetTimer(appData);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_STOP_HANDS);
                 PoketchKitchenTimerGraphics_StartTask(appData->graphics, KITCHEN_TIMER_GRAPHICS_UPDATE_BUTTONS);
@@ -599,7 +599,7 @@ static bool State_SoundingPaused(PoketchKitchenTimer *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchKitchenTimer *appData) {
@@ -610,12 +610,12 @@ static bool State_UnloadApp(PoketchKitchenTimer *appData) {
             break;
         case 1:
             if (PoketchKitchenTimerGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static uint64_t StartTimer(PoketchKitchenTimer *appData) {
@@ -623,7 +623,7 @@ static uint64_t StartTimer(PoketchKitchenTimer *appData) {
 
     appData->timer.startTimestamp = Timer_GetCurrentTimestamp();
     appData->timer.pauseTimestamp = 0;
-    appData->timer.isTickingDown = TRUE;
+    appData->timer.isTickingDown = true;
     appData->timer.elapsedTime = 0;
     appData->timer.setSeconds = (display->minutesTensDigit * 10 + display->minutesOnesDigit) * 60 + (
                                     display->secondsTensDigit * 10 + display->secondsOnesDigit);
@@ -634,13 +634,13 @@ static uint64_t StartTimer(PoketchKitchenTimer *appData) {
 }
 
 static void PauseTimer(PoketchKitchenTimer *appData) {
-    appData->timer.isTickingDown = FALSE;
+    appData->timer.isTickingDown = false;
     appData->timer.pauseTimestamp = Timer_GetCurrentTimestamp();
 }
 
 static void ResumeTimer(PoketchKitchenTimer *appData) {
     appData->timer.startTimestamp += Timer_GetCurrentTimestamp() - appData->timer.pauseTimestamp;
-    appData->timer.isTickingDown = TRUE;
+    appData->timer.isTickingDown = true;
 }
 
 static bool CheckTimerNotTickingDown(PoketchKitchenTimer *appData) {
@@ -653,21 +653,21 @@ static bool UpdateElapsedTime(PoketchKitchenTimer *appData) {
 
         if (elapsedTime >= appData->timer.setSeconds) {
             ResetTimer(appData);
-            return TRUE;
+            return true;
         } else if (elapsedTime != appData->timer.elapsedTime) {
             UpdateDisplayDigits(appData, appData->timer.setSeconds - elapsedTime);
             appData->timer.elapsedTime = elapsedTime;
-            return TRUE;
+            return true;
         }
 
-        return FALSE;
+        return false;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void ResetTimer(PoketchKitchenTimer *appData) {
-    appData->timer.isTickingDown = FALSE;
+    appData->timer.isTickingDown = false;
     appData->timer.display.minutesTensDigit = 0;
     appData->timer.display.minutesOnesDigit = 0;
     appData->timer.display.secondsTensDigit = 0;

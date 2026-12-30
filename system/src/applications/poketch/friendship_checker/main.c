@@ -62,21 +62,21 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(friendshipChecker, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, friendshipChecker, 1) != NULL) {
                 *appData = friendshipChecker;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(friendshipChecker);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     if (PoketchFriendshipCheckerGraphics_New(&appData->graphics, &appData->friendshipCheckerData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->poketchSys = poketchSys;
 
         Party *party = SaveData_GetParty();
@@ -121,15 +121,15 @@ static bool Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, B
         }
 
         appData->friendshipCheckerData.monCount = slot;
-        appData->friendshipCheckerData.screenHeld = FALSE;
-        appData->friendshipCheckerData.screenTapped = FALSE;
+        appData->friendshipCheckerData.screenHeld = false;
+        appData->friendshipCheckerData.screenTapped = false;
         appData->friendshipCheckerData.touchX = 0;
         appData->friendshipCheckerData.touchY = 0;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static uint32_t GetFriendshipLevel(uint32_t friendship) {
@@ -176,11 +176,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchFriendshipChecker *) appData)->shouldExit = TRUE;
+    ((PoketchFriendshipChecker *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchFriendshipChecker *appData, enum FriendshipCheckerState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -203,13 +203,13 @@ static bool State_LoadApp(PoketchFriendshipChecker *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchFriendshipChecker *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     appData->friendshipCheckerData.screenHeld = PoketchSystem_GetDisplayHeldCoords(&appData->friendshipCheckerData.touchX,
@@ -218,17 +218,17 @@ static bool State_UpdateApp(PoketchFriendshipChecker *appData) {
     if (appData->friendshipCheckerData.screenHeld) {
         if (INSIDE_POKETCH_SCREEN(appData->friendshipCheckerData.touchX, appData->friendshipCheckerData.touchY)) {
             appData->friendshipCheckerData.screenTapped = TouchScreen_Tapped();
-            return FALSE;
+            return false;
         }
 
-        appData->friendshipCheckerData.screenHeld = FALSE;
+        appData->friendshipCheckerData.screenHeld = false;
     }
 
     appData->friendshipCheckerData.touchX = 0;
     appData->friendshipCheckerData.touchY = 0;
-    appData->friendshipCheckerData.screenTapped = FALSE;
+    appData->friendshipCheckerData.screenTapped = false;
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchFriendshipChecker *appData) {
@@ -240,10 +240,10 @@ static bool State_UnloadApp(PoketchFriendshipChecker *appData) {
 
         case 1:
             if (PoketchFriendshipCheckerGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

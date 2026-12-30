@@ -92,7 +92,7 @@ void RuntimeUpdate() {
 
     SysTaskManager_ExecuteTasks(gSystem.printTaskMgr);
 
-    //OS_WaitIrq(TRUE, OS_IE_V_BLANK);
+    //OS_WaitIrq(true, OS_IE_V_BLANK);
 
     // On IRq:
     SysTaskManager_ExecuteTasks(gSystem.vBlankTaskMgr);

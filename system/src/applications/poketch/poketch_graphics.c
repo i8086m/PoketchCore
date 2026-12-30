@@ -141,7 +141,7 @@ bool PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchG
         if (newTaskData->animMan == NULL) {
             Heap_Free(*taskDataPtr);
             *taskDataPtr = NULL;
-            return FALSE;
+            return false;
         }
 
         newTaskData->constTaskData = constTaskData;
@@ -162,10 +162,10 @@ bool PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchG
 
         newTaskData->task = SysTask_ExecuteAfterVBlank(PoketchGraphics_TaskCallback, newTaskData, 0);
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void PoketchGraphics_TaskCallback(SysTask *task, void *data) {
@@ -316,7 +316,7 @@ static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 0,
         .areaOver = 0,
-        .mosaic = FALSE
+        .mosaic = false
     };
 
     static const BgTemplate bgTemplateLayer5 = {
@@ -331,7 +331,7 @@ static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 1,
         .areaOver = 0,
-        .mosaic = FALSE
+        .mosaic = false
     };
 
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
@@ -342,12 +342,12 @@ static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan) {
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
 
     GXLayers_DisableEngineBLayers();
-    GXLayers_EngineBToggleLayers(GX_PLANEMASK_OBJ, TRUE);
+    GXLayers_EngineBToggleLayers(GX_PLANEMASK_OBJ, true);
     Bg_InitFromTemplate(taskData->bgConfig, BG_LAYER_SUB_0, &bgTemplateLayer4, BG_TYPE_STATIC);
     Bg_InitFromTemplate(taskData->bgConfig, BG_LAYER_SUB_1, &bgTemplateLayer5, BG_TYPE_STATIC);
 
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, poketch_border_NCGR_lz, taskData->bgConfig, BG_LAYER_SUB_0, 64, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, poketch_border_NSCR_lz, taskData->bgConfig, BG_LAYER_SUB_0, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, poketch_border_NCGR_lz, taskData->bgConfig, BG_LAYER_SUB_0, 64, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, poketch_border_NSCR_lz, taskData->bgConfig, BG_LAYER_SUB_0, 0, 0, true);
     Graphics_LoadPaletteWithSrcOffset(NARC_INDEX_GRAPHIC__POKETCH, poketch_border_NCLR, PAL_LOAD_SUB_BG,
                                       PLTT_OFFSET(PoketchSystem_GetBorderColor(taskData->poketchSys)), PLTT_OFFSET(15), PALETTE_SIZE_BYTES);
 
@@ -560,7 +560,7 @@ static void PoketchGraphics_UnloadAppCounterAnimTask(SysTask *task, void *taskMa
 }
 
 static void PoketchGraphics_SetupAppCounterData(PoketchGraphics_AppCounterAnimationData *appCounterAnim, PoketchAnimation_AnimationManager *animMan) {
-    appCounterAnim->animationLoaded = FALSE;
+    appCounterAnim->animationLoaded = false;
     appCounterAnim->animMan = animMan;
 }
 
@@ -572,10 +572,10 @@ static void PoketchGraphics_LoadAppCounter(PoketchGraphics_TaskData *taskData, P
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 0,
             .priority = 0,
-            .hasAffineTransform = FALSE
+            .hasAffineTransform = false
         };
 
-        Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, TRUE);
+        Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, true);
         Graphics_LoadPalette(NARC_INDEX_GRAPHIC__POKETCH, generic_bg_tiles_NCLR, PAL_LOAD_SUB_OBJ, 0, 0x60);
 
         PoketchGraphics_LoadAppCounterPalette(taskData, 15);
@@ -599,7 +599,7 @@ static void PoketchGraphics_LoadAppCounter(PoketchGraphics_TaskData *taskData, P
         PoketchAnimation_SetCParam(appCounterAnim->animatedDigits[TENS_DIGIT_IDX], 15);
         PoketchAnimation_SetCParam(appCounterAnim->animatedDigits[ONES_DIGIT_IDX], 15);
 
-        appCounterAnim->animationLoaded = TRUE;
+        appCounterAnim->animationLoaded = true;
     }
 }
 
@@ -644,7 +644,7 @@ static void PoketchGraphics_UnloadAppCounterAnim(PoketchGraphics_AppCounterAnima
         PoketchAnimation_RemoveAnimatedSprite(appCounterAnim->animMan, appCounterAnim->animatedDigits[ONES_DIGIT_IDX]);
         PoketchAnimation_FreeSpriteData(&appCounterAnim->spriteData);
 
-        appCounterAnim->animationLoaded = FALSE;
+        appCounterAnim->animationLoaded = false;
     }
 }
 

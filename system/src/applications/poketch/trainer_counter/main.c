@@ -65,14 +65,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(trainerCounter, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, trainerCounter, 1) != NULL) {
                 *appData = trainerCounter;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(trainerCounter);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -101,16 +101,16 @@ static bool Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgCo
     if (PoketchTrainerCounterGraphics_New(&appData->graphics, &appData->chainData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->buttonManager = PoketchButtonManager_New(sMonHitboxes, NELEMS(sMonHitboxes), TouchCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
         appData->pressedIcon = 0;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchTrainerCounter *appData) {
@@ -142,7 +142,7 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchTrainerCounter *) appData)->shouldExit = TRUE;
+    ((PoketchTrainerCounter *) appData)->shouldExit = true;
 }
 
 static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
@@ -153,7 +153,7 @@ static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touc
 }
 
 static void ChangeState(PoketchTrainerCounter *appData, enum TrainerCounterState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -176,13 +176,13 @@ static bool State_LoadApp(PoketchTrainerCounter *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchTrainerCounter *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     enum Species activeSpecies;
@@ -199,7 +199,7 @@ static bool State_UpdateApp(PoketchTrainerCounter *appData) {
     if (activeSpecies != appData->chainData.activeSpecies) {
         appData->chainData.activeSpecies = activeSpecies;
         PoketchTrainerCounterGraphics_StartTask(appData->graphics, TRAINER_COUNTER_GRAPHICS_REFRESH);
-        return FALSE;
+        return false;
     }
 
     if (PoketchTrainerCounterGraphics_TaskIsNotActive(appData->graphics, TRAINER_COUNTER_GRAPHICS_PLAY_CRY)) {
@@ -217,7 +217,7 @@ static bool State_UpdateApp(PoketchTrainerCounter *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchTrainerCounter *appData) {
@@ -228,10 +228,10 @@ static bool State_UnloadApp(PoketchTrainerCounter *appData) {
             break;
         case 1:
             if (PoketchTrainerCounterGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

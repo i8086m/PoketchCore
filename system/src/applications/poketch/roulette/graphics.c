@@ -61,11 +61,11 @@ bool PoketchRouletteGraphics_New(RouletteGraphics **dest, const RouletteData *ro
 
         if (graphics->bgConfig != NULL) {
             *dest = graphics;
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchRouletteGraphics_Free(RouletteGraphics *graphics) {
@@ -83,7 +83,7 @@ static void SetupSprites(RouletteGraphics *graphics, const RouletteData *roulett
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = TRUE,
+            .hasAffineTransform = true,
         },
         {
             .translation = {187, 50},
@@ -91,7 +91,7 @@ static void SetupSprites(RouletteGraphics *graphics, const RouletteData *roulett
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {187, 96},
@@ -99,7 +99,7 @@ static void SetupSprites(RouletteGraphics *graphics, const RouletteData *roulett
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {187, 142},
@@ -107,11 +107,11 @@ static void SetupSprites(RouletteGraphics *graphics, const RouletteData *roulett
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
     };
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, roulette_NCGR_lz, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, roulette_NCGR_lz, 0, 0, true);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->animData, NARC_INDEX_GRAPHIC__POKETCH, roulette_cell_NCER_lz, roulette_anim_NANR_lz);
 
     for (int i = 0; i < NUM_SPRITES; i++) {
@@ -171,7 +171,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     static const BgTemplate windowBgTemplate = {
         .x = 0,
@@ -185,7 +185,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 3,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
 
     RouletteGraphics *graphics = PoketchTask_GetTaskData(taskMan);
@@ -194,10 +194,10 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_3, &windowBgTemplate, BG_TYPE_STATIC);
 
 
-    uint32_t bgTileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    uint32_t bgTileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     bgTileCount /= TILE_SIZE_4BPP;
 
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     PoketchGraphics_LoadActivePalette(0, 0);
 
 
@@ -226,7 +226,7 @@ static void SetupWindow(RouletteGraphics *graphics, uint32_t baseTile) {
 
     Window_AddFromTemplate(graphics->bgConfig, &graphics->window, &windowTemplate);
 
-    if (PoketchMemory_ReadFast(graphics->rouletteData->appID, graphics->window.pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP) == FALSE) {
+    if (PoketchMemory_ReadFast(graphics->rouletteData->appID, graphics->window.pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP) == false) {
         Window_FillTilemap(&graphics->window, 4);
     }
 
@@ -239,7 +239,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan) {
 
     switch (PoketchTask_GetState(taskMan)) {
         case 0:
-            graphics->killSpinnerTask = TRUE;
+            graphics->killSpinnerTask = true;
             PoketchTask_IncrementState(taskMan);
             break;
         case 1:
@@ -309,9 +309,9 @@ static void Task_RunSpinner(SysTask *task, void *taskMan) {
             graphics->spinnerAngle += 336;
             graphics->rotationSpeed = 336;
             PoketchAnimation_SetSpriteRotation(graphics->sprites[0], graphics->spinnerAngle);
-            graphics->spinnerUpToSpeed = FALSE;
-            graphics->stopSpinner = FALSE;
-            graphics->killSpinnerTask = FALSE;
+            graphics->spinnerUpToSpeed = false;
+            graphics->stopSpinner = false;
+            graphics->killSpinnerTask = false;
             PoketchTask_IncrementState(taskMan);
             break;
         case 1:
@@ -321,7 +321,7 @@ static void Task_RunSpinner(SysTask *task, void *taskMan) {
 
             if (graphics->rotationSpeed >= 12288) {
                 graphics->rotationSpeed = 12288;
-                graphics->spinnerUpToSpeed = TRUE;
+                graphics->spinnerUpToSpeed = true;
                 PoketchTask_IncrementState(taskMan);
             }
             break;
@@ -368,7 +368,7 @@ static void Task_StopSpinner(SysTask *task, void *taskMan) {
 
     switch (PoketchTask_GetState(taskMan)) {
         case 0:
-            graphics->stopSpinner = TRUE;
+            graphics->stopSpinner = true;
             PoketchTask_IncrementState(taskMan);
             break;
         case 1:

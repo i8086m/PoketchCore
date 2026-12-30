@@ -48,7 +48,7 @@ static const int8_t sMoveTesterTypeChart[NUM_POKEMON_TYPES][NUM_POKEMON_TYPES] =
 {
     //                                                                                Defending Type
     //  Normal Fighting Flying  Poison  Ground  Rock    Bug    Ghost    Steel   Mystery Fire    Water   Grass  Electric Psychic Ice     Dragon  Dark
-    // Attacking Type  
+    // Attacking Type
     [TYPE_NORMAL] = {
         ______, ______, ______, ______, ______, X(0_5), ______, X(0_0), X(0_5), ______, ______, ______, ______, ______, ______, ______, ______, ______
     },
@@ -169,14 +169,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(moveTester, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, moveTester, 1) != NULL) {
                 *appData = moveTester;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(moveTester);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -191,22 +191,22 @@ static bool Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig
 
     appData->appID = appID;
 
-    if (PoketchMemory_Read32(appID, &appData->moveTesterData, sizeof(appData->moveTesterData)) == FALSE) {
+    if (PoketchMemory_Read32(appID, &appData->moveTesterData, sizeof(appData->moveTesterData)) == false) {
         InitData(&appData->moveTesterData);
     }
 
     if (PoketchMoveTesterGraphics_New(&(appData->graphics), &(appData->moveTesterData), bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->buttonManager = PoketchButtonManager_New(sHitTableMoveTester, NELEMS(sHitTableMoveTester), ButtonChanged, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void InitData(MoveTesterData *moveTesterData) {
@@ -254,11 +254,11 @@ static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touc
 
 static void Exit(void *appData) {
     PoketchMoveTester *moveTester = appData;
-    moveTester->shouldExit = TRUE;
+    moveTester->shouldExit = true;
 }
 
 static void ChangeState(PoketchMoveTester *appData, enum MoveTesterState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -281,7 +281,7 @@ static bool State_LoadApp(PoketchMoveTester *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchMoveTester *appData) {
@@ -290,7 +290,7 @@ static bool State_UpdateApp(PoketchMoveTester *appData) {
             ChangeState(appData, STATE_SHUTDOWN);
         }
 
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -310,22 +310,22 @@ static bool State_UpdateApp(PoketchMoveTester *appData) {
             if (appData->buttonState == BUTTON_MANAGER_STATE_TAP) {
                 switch (appData->moveTesterData.lastButtonPressed) {
                     case 0:
-                        appData->moveTesterData.attackType = GetTypeAfterShift(appData->moveTesterData.attackType, -1, FALSE);
+                        appData->moveTesterData.attackType = GetTypeAfterShift(appData->moveTesterData.attackType, -1, false);
                         break;
                     case 1:
-                        appData->moveTesterData.attackType = GetTypeAfterShift(appData->moveTesterData.attackType, 1, FALSE);
+                        appData->moveTesterData.attackType = GetTypeAfterShift(appData->moveTesterData.attackType, 1, false);
                         break;
                     case 2:
-                        appData->moveTesterData.defenderType1 = GetTypeAfterShift(appData->moveTesterData.defenderType1, -1, FALSE);
+                        appData->moveTesterData.defenderType1 = GetTypeAfterShift(appData->moveTesterData.defenderType1, -1, false);
                         break;
                     case 3:
-                        appData->moveTesterData.defenderType1 = GetTypeAfterShift(appData->moveTesterData.defenderType1, 1, FALSE);
+                        appData->moveTesterData.defenderType1 = GetTypeAfterShift(appData->moveTesterData.defenderType1, 1, false);
                         break;
                     case 4:
-                        appData->moveTesterData.defenderType2 = GetTypeAfterShift(appData->moveTesterData.defenderType2, -1, TRUE);
+                        appData->moveTesterData.defenderType2 = GetTypeAfterShift(appData->moveTesterData.defenderType2, -1, true);
                         break;
                     case 5:
-                        appData->moveTesterData.defenderType2 = GetTypeAfterShift(appData->moveTesterData.defenderType2, 1, TRUE);
+                        appData->moveTesterData.defenderType2 = GetTypeAfterShift(appData->moveTesterData.defenderType2, 1, true);
                         break;
                 }
 
@@ -344,7 +344,7 @@ static bool State_UpdateApp(PoketchMoveTester *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchMoveTester *appData) {
@@ -355,12 +355,12 @@ static bool State_UnloadApp(PoketchMoveTester *appData) {
             break;
         case 1:
             if (PoketchMoveTesterGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static uint32_t GetExclamationCount(uint32_t attackType, uint32_t defenderType1, uint32_t defenderType2) {

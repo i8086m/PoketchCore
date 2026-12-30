@@ -60,10 +60,10 @@ bool PoketchAlarmClockGraphics_New(AlarmClockGraphics **dest, const AlarmClockDa
         graphics->animMan = PoketchGraphics_GetAnimationManager();
         SetupSprites(graphics, clockData);
         *dest = graphics;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchAlarmClockGraphics_Free(AlarmClockGraphics *graphics) {
@@ -81,7 +81,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {48, 48},
@@ -89,7 +89,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {144, 48},
@@ -97,7 +97,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_H,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {56, 80},
@@ -105,7 +105,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {136, 80},
@@ -113,7 +113,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_H,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {72, 120},
@@ -121,7 +121,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {72, 164},
@@ -129,7 +129,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {120, 120},
@@ -137,7 +137,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {120, 164},
@@ -145,7 +145,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {64, 144},
@@ -153,7 +153,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {80, 144},
@@ -161,7 +161,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {112, 144},
@@ -169,7 +169,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {128, 144},
@@ -177,12 +177,12 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
     };
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, TRUE);
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, alarm_clock_NCGR_lz, POKETCH_DIGITS_NCGR_NUM_TILES * TILE_SIZE_4BPP, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, true);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, alarm_clock_NCGR_lz, POKETCH_DIGITS_NCGR_NUM_TILES * TILE_SIZE_4BPP, 0, true);
 
     PoketchAnimation_LoadSpriteFromNARC(&graphics->alarmSprites, NARC_INDEX_GRAPHIC__POKETCH, alarm_clock_cell_NCER_lz, alarm_clock_anim_NANR_lz);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->digitSprites, NARC_INDEX_GRAPHIC__POKETCH, digits_cell_NCER_lz, digits_anim_NANR_lz);
@@ -200,10 +200,10 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
         PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_ALARM_SET_BUTTON], 3);
         PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EYE_LEFT], 5);
         PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EYE_RIGHT], 5);
-        PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_UP_BUTTON], TRUE);
-        PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_DOWN_BUTTON], TRUE);
-        PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_UP_BUTTON], TRUE);
-        PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_DOWN_BUTTON], TRUE);
+        PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_UP_BUTTON], true);
+        PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_DOWN_BUTTON], true);
+        PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_UP_BUTTON], true);
+        PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_DOWN_BUTTON], true);
         UpdateDigits(graphics, clockData->currentHour, clockData->currentMinute);
     } else {
         PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_ALARM_SET_BUTTON], 2);
@@ -273,13 +273,13 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     AlarmClockGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, alarm_clock_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, alarm_clock_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, alarm_clock_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, alarm_clock_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
 
     PoketchGraphics_LoadActivePalette(0, 0);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
@@ -318,10 +318,10 @@ static void Task_ShowCurrentTime(SysTask *task, void *taskMan) {
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EYE_RIGHT], 5);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EAR_LEFT], 0);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EAR_RIGHT], 0);
-    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_UP_BUTTON], TRUE);
-    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_DOWN_BUTTON], TRUE);
-    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_UP_BUTTON], TRUE);
-    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_DOWN_BUTTON], TRUE);
+    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_UP_BUTTON], true);
+    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_DOWN_BUTTON], true);
+    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_UP_BUTTON], true);
+    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_DOWN_BUTTON], true);
     UpdateDigits(graphics, clockData->currentHour, clockData->currentMinute);
 
     EndTask(taskMan);
@@ -338,10 +338,10 @@ static void Task_EnterEditMode(SysTask *task, void *taskMan) {
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EYE_RIGHT], 4);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EAR_LEFT], 0);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EAR_RIGHT], 0);
-    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_UP_BUTTON], FALSE);
-    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_DOWN_BUTTON], FALSE);
-    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_UP_BUTTON], FALSE);
-    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_DOWN_BUTTON], FALSE);
+    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_UP_BUTTON], false);
+    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_DOWN_BUTTON], false);
+    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_UP_BUTTON], false);
+    PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_DOWN_BUTTON], false);
     UpdateDigits(graphics, clockData->alarmHour, clockData->alarmMinute);
 
     EndTask(taskMan);
@@ -366,7 +366,7 @@ static void Task_SoundAlarm(SysTask *task, void *taskMan) {
 
     switch (PoketchTask_GetState(taskMan)) {
         case 0:
-            graphics->stopAlarm = FALSE;
+            graphics->stopAlarm = false;
             PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EYE_LEFT], 4);
             PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EYE_RIGHT], 4);
             PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_EAR_LEFT], 1);
@@ -374,15 +374,15 @@ static void Task_SoundAlarm(SysTask *task, void *taskMan) {
             PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
             PoketchSystem_PlayCry(SPECIES_LOUDRED, 0);
             graphics->digitBlinkTimer = 0;
-            graphics->showDigits = FALSE;
+            graphics->showDigits = false;
             PoketchTask_IncrementState(taskMan);
             break;
         case 1:
             if (graphics->stopAlarm) {
-                PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_TENS_DIGIT], FALSE);
-                PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_ONES_DIGIT], FALSE);
-                PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_TENS_DIGIT], FALSE);
-                PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_ONES_DIGIT], FALSE);
+                PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_TENS_DIGIT], false);
+                PoketchAnimation_HideSprite(graphics->sprites[SPRITE_HOUR_ONES_DIGIT], false);
+                PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_TENS_DIGIT], false);
+                PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTE_ONES_DIGIT], false);
                 EndTask(taskMan);
                 return;
             }
@@ -405,5 +405,5 @@ static void Task_SoundAlarm(SysTask *task, void *taskMan) {
 }
 
 void StopSoundingAlarm(AlarmClockGraphics *graphics) {
-    graphics->stopAlarm = TRUE;
+    graphics->stopAlarm = true;
 }

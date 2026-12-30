@@ -147,9 +147,9 @@ bool PoketchMap_GetPositionFromMapID(enum MapFileID mapID, float *x, float *y) {
         if (positions[i].mapID == mapID) {
             *x = positions[i].x;
             *y = positions[i].y;
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }

@@ -78,14 +78,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(calendar, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, calendar, 1) != NULL) {
                 *appData = calendar;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(calendar);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -110,15 +110,15 @@ static bool Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *
     if (PoketchCalendarGraphics_New(&appData->graphics, &appData->calendar, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->buttonManager = PoketchButtonManager_New(sHitboxes, NELEMS(sHitboxes), TouchCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void InitCalendarData(CalendarData *calendar, PoketchCalendar *appData, const RTCDate *date) {
@@ -185,7 +185,7 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchCalendar *) appData)->shouldExit = TRUE;
+    ((PoketchCalendar *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchCalendar *appData, enum CalendarState newState) {
@@ -212,13 +212,13 @@ static bool State_LoadApp(PoketchCalendar *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchCalendar *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -249,7 +249,7 @@ static bool State_UpdateApp(PoketchCalendar *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchCalendar *appData) {
@@ -260,10 +260,10 @@ static bool State_UnloadApp(PoketchCalendar *appData) {
             break;
         case 1:
             if (PoketchCalendarGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

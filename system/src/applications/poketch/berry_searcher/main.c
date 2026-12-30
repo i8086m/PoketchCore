@@ -188,14 +188,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(berrySearcher, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, berrySearcher, 1) != NULL) {
                 *appData = berrySearcher;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(berrySearcher);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -209,11 +209,11 @@ static bool Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgCon
     if (PoketchBerrySearcherGraphics_New(&appData->graphics, &appData->mapData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
-        return TRUE;
+        appData->shouldExit = false;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchBerrySearcher *appData) {
@@ -241,7 +241,7 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchBerrySearcher *) appData)->shouldExit = TRUE;
+    ((PoketchBerrySearcher *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchBerrySearcher *appData, enum BerrySearcherState newState) {
@@ -268,13 +268,13 @@ static bool State_LoadApp(PoketchBerrySearcher *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchBerrySearcher *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     appData->mapData.playerPosUpdated = CheckPlayerPositionUpdated(appData);
@@ -290,7 +290,7 @@ static bool State_UpdateApp(PoketchBerrySearcher *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchBerrySearcher *appData) {
@@ -301,12 +301,12 @@ static bool State_UnloadApp(PoketchBerrySearcher *appData) {
             break;
         case 1:
             if (PoketchBerrySearcherGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static int GetReadyBerryPatches(PoketchBerrySearcher *appData) {
@@ -314,7 +314,7 @@ static int GetReadyBerryPatches(PoketchBerrySearcher *appData) {
     int i, readyPatches;
 
     for (i = 0, readyPatches = 0; i < NELEMS(sBerryPositions); i++) {
-        if (BerryPatches_IsPatchGrowing(patches, i) == TRUE && BerryPatches_GetPatchGrowthStage(patches, i) == BERRY_GROWTH_STAGE_FRUIT) {
+        if (BerryPatches_IsPatchGrowing(patches, i) == true && BerryPatches_GetPatchGrowthStage(patches, i) == BERRY_GROWTH_STAGE_FRUIT) {
             appData->mapData.berries[readyPatches].x = sBerryPositions[i].x;
             appData->mapData.berries[readyPatches].y = sBerryPositions[i].y;
 
@@ -333,7 +333,7 @@ static int GetReadyBerryPatches(PoketchBerrySearcher *appData) {
 }
 
 static bool CheckPlayerPositionUpdated(PoketchBerrySearcher *appData) {
-    bool updated = FALSE;
+    bool updated = false;
 
     if (PoketchSystem_IsPlayerMoving(appData->poketchSys)) {
         int x, y;
@@ -343,7 +343,7 @@ static bool CheckPlayerPositionUpdated(PoketchBerrySearcher *appData) {
         if (x != appData->mapData.playerX || y != appData->mapData.playerY) {
             appData->mapData.playerX = x;
             appData->mapData.playerY = y;
-            updated = TRUE;
+            updated = true;
         }
     }
 

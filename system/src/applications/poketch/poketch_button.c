@@ -87,11 +87,11 @@ void PoketchButtonManager_Update(PoketchButtonManager *buttonManager) {
         }
         // Didn't touch the screen--just update the button states
     } else {
-        tapped = FALSE;
+        tapped = false;
 
         for (i = 0; i < buttonManager->numButtons; i++) {
             buttonManager->buttons[i].prevScreenTouched = buttonManager->buttons[i].screenTouched;
-            buttonManager->buttons[i].screenTouched = FALSE;
+            buttonManager->buttons[i].screenTouched = false;
         }
     }
 
@@ -133,8 +133,8 @@ void PoketchButtonManager_ResetButtonState(PoketchButtonManager *buttonManager, 
 
 static void PoketchButton_Init(PoketchButton *button) {
     button->state = BUTTON_STATE_IDLE;
-    button->screenTouched = FALSE;
-    button->prevScreenTouched = FALSE;
+    button->screenTouched = false;
+    button->prevScreenTouched = false;
     button->timer = 0;
     button->doubleTapTime = 0;
 
@@ -241,7 +241,7 @@ static uint32_t Button_OnDoubleTap(PoketchButton *button, bool touched, bool tap
 }
 
 static uint32_t Button_OnReset(PoketchButton *button, bool touched, bool tapped) {
-    if (button->screenTouched == FALSE) {
+    if (button->screenTouched == false) {
         PoketchButton_ChangeState(button, BUTTON_STATE_IDLE);
     }
 

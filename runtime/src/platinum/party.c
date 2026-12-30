@@ -17,15 +17,15 @@ static Party sParty = {
     .pokemon[0] = {
         .box = {
             .species = SPECIES_PACHIRISU,
-            .hasItem = FALSE,
+            .hasItem = false,
             .friendship = MAX_FRIENDSHIP_VALUE,
-            .isEgg = FALSE,
+            .isEgg = false,
             .form = 0,
             .level = 50,
             .gender = GENDER_MALE,
         },
         .party = {
-            .status = FALSE,
+            .status = false,
             .hp = 100,
             .maxHP = 100,
         }

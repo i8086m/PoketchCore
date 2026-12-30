@@ -54,18 +54,18 @@ bool PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const Dayc
         graphics->dayCareSummary = daycareStatus;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
         graphics->animMan = PoketchGraphics_GetAnimationManager();
-        graphics->updateMosaic = FALSE;
+        graphics->updateMosaic = false;
         graphics->mosaicTask = SysTask_ExecuteAfterVBlank(Task_UpdateMosaicSize, graphics, 0);
 
         SetupSprites(graphics, daycareStatus);
 
         if (graphics->bgConfig != NULL) {
             *dest = graphics;
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchDaycareCheckerGraphics_Free(DaycareCheckerGraphics *graphics) {
@@ -84,7 +84,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = TRUE,
+            .hasAffineTransform = true,
         },
         {
             .translation = {168, 128},
@@ -92,7 +92,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = TRUE,
+            .hasAffineTransform = true,
         },
         {
             .translation = {112, 136},
@@ -100,7 +100,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = TRUE,
+            .hasAffineTransform = true,
         },
         {
             .translation = {48, 40},
@@ -108,7 +108,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {64, 40},
@@ -116,7 +116,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {80, 40},
@@ -124,7 +124,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {152, 40},
@@ -132,7 +132,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {168, 40},
@@ -140,7 +140,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {184, 40},
@@ -148,7 +148,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {96, 40},
@@ -156,7 +156,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {200, 40},
@@ -164,14 +164,14 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
     };
     uint32_t symbolTilesSize;
 
     PoketchTask_LoadPokemonIconLuminancePalette(1);
 
-    symbolTilesSize = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, daycare_checker_NCGR_lz, 0, 0, TRUE);
+    symbolTilesSize = Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, daycare_checker_NCGR_lz, 0, 0, true);
     symbolTilesSize /= 20;
 
     graphics->monIconOffset = symbolTilesSize;
@@ -188,7 +188,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             graphics->sprites[index] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animationData[index], &graphics->symbolAnimData);
         }
 
-        PoketchAnimation_SetMosaic(graphics->sprites[index], TRUE);
+        PoketchAnimation_SetMosaic(graphics->sprites[index], true);
     }
 
     DrawSprites(graphics, daycareStatus);
@@ -242,14 +242,14 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = TRUE,
+        .mosaic = true,
     };
     GXSDispCnt dispCnt;
     DaycareCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, daycare_checker_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, daycare_checker_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, daycare_checker_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, daycare_checker_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
 
     PoketchGraphics_LoadActivePalette(0, 0);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
@@ -268,7 +268,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan) {
 
     switch (PoketchTask_GetState(taskMan)) {
         case 0:
-            graphics->clearMosaicSize = TRUE;
+            graphics->clearMosaicSize = true;
             PoketchTask_IncrementState(taskMan);
             break;
         case 1:
@@ -288,7 +288,7 @@ static void Task_ReloadDaycareState(SysTask *task, void *taskMan) {
 
     switch (PoketchTask_GetState(taskMan)) {
         case 0:
-            graphics->clearMosaicSize = FALSE;
+            graphics->clearMosaicSize = false;
             graphics->mosaicProgress = 0;
             graphics->mosaicSize = 10;
             TriggerMosaicUpdate(graphics);
@@ -326,7 +326,7 @@ static void Task_ReloadDaycareState(SysTask *task, void *taskMan) {
 }
 
 static void TriggerMosaicUpdate(DaycareCheckerGraphics *graphics) {
-    graphics->updateMosaic = TRUE;
+    graphics->updateMosaic = true;
 }
 
 static void Task_UpdateMosaicSize(SysTask *task, void *taskMan) {
@@ -335,7 +335,7 @@ static void Task_UpdateMosaicSize(SysTask *task, void *taskMan) {
     if (graphics->updateMosaic) {
         G2S_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
         G2S_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
-        graphics->updateMosaic = FALSE;
+        graphics->updateMosaic = false;
     }
 }
 
@@ -343,23 +343,23 @@ static void LoadDaycareMonIcons(uint32_t offset, const DaycareStatus *daycareSta
     uint32_t eggIcon;
     uint32_t iconIdxList[3];
 
-    eggIcon = PokeIconSpriteIndex(1, TRUE, 0);
+    eggIcon = PokeIconSpriteIndex(1, true, 0);
 
     iconIdxList[0] = (daycareStatus->numMons > 0) ? daycareStatus->iconSpriteIndices[0] : eggIcon;
     iconIdxList[1] = (daycareStatus->numMons > 1) ? daycareStatus->iconSpriteIndices[1] : eggIcon;
     iconIdxList[2] = eggIcon;
 
-    PoketchTask_LoadPokemonIcons(offset, iconIdxList, NELEMS(iconIdxList), TRUE);
+    PoketchTask_LoadPokemonIcons(offset, iconIdxList, NELEMS(iconIdxList), true);
 }
 
 static void DrawSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus) {
     bool hideSprite;
 
     for (int index = 0; index < daycareStatus->numMons; index++) {
-        PoketchAnimation_SetCParam(graphics->sprites[index], 1 + PokeIconPaletteIndex(daycareStatus->species[index], daycareStatus->forms[index], FALSE));
+        PoketchAnimation_SetCParam(graphics->sprites[index], 1 + PokeIconPaletteIndex(daycareStatus->species[index], daycareStatus->forms[index], false));
     }
 
-    PoketchAnimation_SetCParam(graphics->sprites[2], 1 + PokeIconPaletteIndex(1, 0, TRUE));
+    PoketchAnimation_SetCParam(graphics->sprites[2], 1 + PokeIconPaletteIndex(1, 0, true));
 
     if (daycareStatus->numMons > 0) {
         if (SpeciesData_GetFormFlipSpriteParam(daycareStatus->species[0], daycareStatus->forms[0])) {

@@ -34,11 +34,11 @@ bool PoketchDotArtistGraphics_New(DotArtistGraphics **dest, const DotArt *dotArt
 
         if (graphics->bgConfig != NULL) {
             *dest = graphics;
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchDotArtistGraphics_Free(DotArtistGraphics *graphics) {
@@ -84,7 +84,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     GXSDispCnt dispCnt;
     DotArtistGraphics *graphics = PoketchTask_GetTaskData(taskMan);

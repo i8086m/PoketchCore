@@ -43,7 +43,7 @@ bool TouchScreen_Touched();
 /**
  * @brief Check if the touch screen is tapped.
  *
- * @return TRUE if the touch screen is tapped, FALSE otherwise.
+ * @return true if the touch screen is tapped, false otherwise.
  */
 bool TouchScreen_Tapped();
 

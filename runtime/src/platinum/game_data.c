@@ -3,7 +3,7 @@
 
 
 bool SystemVars_CheckHiddenLocation(enum HiddenLocation hiddenLocation) {
-    return FALSE;
+    return false;
 }
 
 void PoketchMap_GetPlayerLocation(FieldSystem *fieldSystem, int *x, int *z) {
@@ -15,7 +15,7 @@ void PoketchMap_GetPlayerLocation(FieldSystem *fieldSystem, int *x, int *z) {
 }
 
 bool MapHeader_IsAtPokemonCenter() {
-    return TRUE;
+    return true;
 }
 
 HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems(FieldSystem *fieldSystem) {
@@ -34,7 +34,7 @@ uint32_t SpeciesData_GetFormFlipSpriteParam(int monSpecies, int monForm) {
 }
 
 bool CommSys_IsInitialized() {
-    return FALSE; // TBD
+    return false; // TBD
 }
 
 void CommManager_InitializePoketchLinkSearch() {
@@ -46,5 +46,5 @@ void CommManager_EndPoketchLinkSearch() {
 }
 
 bool CommManager_IsPoketchSearching() {
-    return FALSE;
+    return false;
 }

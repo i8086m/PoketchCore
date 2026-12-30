@@ -104,7 +104,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
 
     RECT rect = {0, 0, ROCKET_DISPLAY_WIDTH, ROCKET_DISPLAY_HEIGHT};
 
-    AdjustWindowRect(&rect, WS_OVERLAPPEDWINDOW, FALSE);
+    AdjustWindowRect(&rect, WS_OVERLAPPEDWINDOW, false);
 
     HWND hwnd = CreateWindowExW(0, CLASS_NAME, CLASS_NAME, WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, rect.right - rect.left, rect.bottom - rect.top,
                                 NULL, NULL, instance, NULL);
@@ -114,8 +114,6 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
         WinAudio_Shutdown();
         return 1;
     }
-
-    printf("%d", sizeof(bool));
 
     ShowWindow(hwnd, show_command);
 

@@ -52,10 +52,10 @@ bool PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *ca
         SetupSprites(graphics, calendar);
         *dest = graphics;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchCalendarGraphics_Free(CalendarGraphics *graphics) {
@@ -72,10 +72,10 @@ static void SetupSprites(CalendarGraphics *graphics, const CalendarData *calenda
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
         .priority = 0,
-        .hasAffineTransform = FALSE,
+        .hasAffineTransform = false,
     };
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, calendar_NCGR_lz, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, calendar_NCGR_lz, 0, 0, true);
 
     PoketchAnimation_LoadSpriteFromNARC(&graphics->spriteData, NARC_INDEX_GRAPHIC__POKETCH, calendar_cell_NCER_lz, calendar_anim_NANR_lz);
     graphics->sprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->spriteData);
@@ -131,7 +131,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     static const BgTemplate layer3BgTemplate = {
         .x = 0,
@@ -145,7 +145,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 3,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     CalendarGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const CalendarData *calendar = PoketchTask_GetConstTaskData(taskMan);
@@ -156,7 +156,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
     SetMarkedCells(graphics, calendar);
     DrawCalendarNumbers(graphics, calendar);
 
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, calendar_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_3, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, calendar_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_3, 0, 0, true);
     PoketchGraphics_LoadActivePalette(0, 0);
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
@@ -187,7 +187,7 @@ static void Task_UpdateCalendarCell(SysTask *task, void *taskMan) {
 }
 
 static void SetMarkedCells(CalendarGraphics *graphics, const CalendarData *calendar) {
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, calendar_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_3, 0, 0, TRUE);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, calendar_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_3, 0, 0, true);
 
     for (uint32_t i = 0; i < calendar->daysInMonth; i++) {
         if (calendar->days[i].isMarked) {

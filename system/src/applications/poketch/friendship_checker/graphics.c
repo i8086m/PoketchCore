@@ -139,10 +139,10 @@ bool PoketchFriendshipCheckerGraphics_New(FriendshipCheckerGraphics **dest, cons
         PoketchAnimation_LoadSpriteFromNARC(&graphics->heartAnimData, NARC_INDEX_GRAPHIC__POKETCH, friendship_checker_cell_NCER_lz,
                                             friendship_checker_anim_NANR_lz);
         *dest = graphics;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchFriendshipCheckerGraphics_Free(FriendshipCheckerGraphics *graphics) {
@@ -204,13 +204,13 @@ static void Task_InitGraphics(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     GXSDispCnt dispCnt;
     FriendshipCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, generic_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, generic_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, 0, POKETCH_WIDTH_TILES, POKETCH_HEIGHT_TILES, 0);
 
     PoketchGraphics_LoadActivePalette(0, 0);
@@ -239,7 +239,7 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
     NARC *pokeIconNarc;
 
     PoketchTask_LoadPokemonIconLuminancePalette(1);
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, friendship_checker_NCGR_lz, POKE_ICON_SIZE * MAX_PARTY_SIZE * TILE_SIZE_4BPP, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, friendship_checker_NCGR_lz, POKE_ICON_SIZE * MAX_PARTY_SIZE * TILE_SIZE_4BPP, 0, true);
 
     pokeIconNarc = NARC_ctor(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
 
@@ -251,7 +251,7 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
         animData.animIdx = 0;
         animData.flip = NNS_G2D_RENDERERFLIP_NONE;
         animData.oamPriority = 2;
-        animData.hasAffineTransform = TRUE;
+        animData.hasAffineTransform = true;
 
         for (int slot = 0; slot < friendshipData->monCount; slot++) {
             ncgrFile = NARC_AllocAndReadWholeMember(pokeIconNarc, friendshipData->party[slot].spriteIdx);
@@ -268,22 +268,22 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
 
             PoketchAnimation_SetSpriteCharNo(graphics->pokemon[slot].iconSprite, POKE_ICON_SIZE * slot);
             PoketchAnimation_SetCParam(graphics->pokemon[slot].iconSprite,
-                                       1 + PokeIconPaletteIndex(friendshipData->party[slot].species, friendshipData->party[slot].form, FALSE));
+                                       1 + PokeIconPaletteIndex(friendshipData->party[slot].species, friendshipData->party[slot].form, false));
 
             animData.priority = 0;
             graphics->pokemon[slot].actionSprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->heartAnimData);
 
             if (graphics->pokemon[slot].actionSprite) {
-                PoketchAnimation_HideSprite(graphics->pokemon[slot].actionSprite, TRUE);
+                PoketchAnimation_HideSprite(graphics->pokemon[slot].actionSprite, true);
                 PoketchAnimation_SetSpriteCharNo(graphics->pokemon[slot].actionSprite, POKE_ICON_SIZE * MAX_PARTY_SIZE);
                 PoketchAnimation_SetCParam(graphics->pokemon[slot].actionSprite, 0);
             } else {
-                GF_ASSERT(FALSE);
+                GF_ASSERT(false);
             }
 
             graphics->pokemon[slot].flipSprite = SpeciesData_GetFormFlipSpriteParam(friendshipData->party[slot].species, friendshipData->party[slot].form);
             graphics->pokemon[slot].unused2 = 0;
-            graphics->pokemon[slot].bumpedFromRest = FALSE;
+            graphics->pokemon[slot].bumpedFromRest = false;
 
             VEC_Set(&graphics->pokemon[slot].position, animData.translation.x, animData.translation.y, 0);
             VEC_Set(&graphics->pokemon[slot].iconOffset, 0, 0, 0);
@@ -372,7 +372,7 @@ static void Task_UpdateGraphics(SysTask *task, void *taskData) {
 
         graphics->prevTouchedMonIdx = graphics->touchedMonIdx;
     } else {
-        graphics->touchingMonIcon = FALSE;
+        graphics->touchingMonIcon = false;
         graphics->prevTouchedMonIdx = friendshipData->monCount;
     }
 
@@ -403,7 +403,7 @@ static uint32_t CheckIfTouchingMon(FriendshipCheckerGraphics *graphics) {
 }
 
 static bool PointWithinDistance(uint32_t x, uint32_t y, uint32_t distance, const Vec3f *point) {
-    if (point == nullptr) return FALSE;
+    if (point == nullptr) return false;
 
     const float deltaX = (float) x - point->x;
     const float deltaY = (float) y - point->y;
@@ -438,13 +438,13 @@ static void TapStateFirstTap(FriendshipCheckerGraphics *graphics, const Friendsh
 }
 
 static void TapStateHeldTooLong(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData) {
-    if (friendshipData->screenHeld == FALSE) {
+    if (friendshipData->screenHeld == false) {
         UpdateTapState(graphics, TAP_STATE_IDLE);
     }
 }
 
 static void TapStateReleasedFirst(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData) {
-    if (friendshipData->screenTapped == FALSE) {
+    if (friendshipData->screenTapped == false) {
         graphics->tapStateCounter++;
 
         if (graphics->tapStateCounter > 6) {
@@ -452,7 +452,7 @@ static void TapStateReleasedFirst(FriendshipCheckerGraphics *graphics, const Fri
         }
     } else {
         if (graphics->touchingMonIcon) {
-            graphics->tappedOnMonIcon = TRUE;
+            graphics->tappedOnMonIcon = true;
             UpdateTapState(graphics, TAP_STATE_FIRST_TAP);
         } else {
             UpdateTapState(graphics, TAP_STATE_DOUBLE_TAP);
@@ -526,18 +526,18 @@ static void ShowHeartSprite(FriendshipCheckerGraphics *graphics, int slot) {
     if (graphics->friendshipData->party[slot].friendship == FRIENDSHIP_LIKE) {
         PoketchAnimation_SetSpritePrority(graphics->animMan, graphics->pokemon[slot].actionSprite, 0);
         PoketchAnimation_UpdateAnimationIdx(graphics->pokemon[slot].actionSprite, graphics->friendshipData->party[slot].intensity - 1);
-        PoketchAnimation_HideSprite(graphics->pokemon[slot].actionSprite, FALSE);
+        PoketchAnimation_HideSprite(graphics->pokemon[slot].actionSprite, false);
     }
 }
 
 static void ShowShadowSprite(FriendshipCheckerGraphics *graphics, int slot) {
     PoketchAnimation_SetSpritePrority(graphics->animMan, graphics->pokemon[slot].actionSprite, 2);
     PoketchAnimation_UpdateAnimationIdx(graphics->pokemon[slot].actionSprite, 3);
-    PoketchAnimation_HideSprite(graphics->pokemon[slot].actionSprite, FALSE);
+    PoketchAnimation_HideSprite(graphics->pokemon[slot].actionSprite, false);
 }
 
 static void HideActionSprite(FriendshipCheckerGraphics *graphics, int slot) {
-    PoketchAnimation_HideSprite(graphics->pokemon[slot].actionSprite, TRUE);
+    PoketchAnimation_HideSprite(graphics->pokemon[slot].actionSprite, true);
 }
 
 static void LimitIconSpeed(float maxSpeed, uint32_t slowdownRate, Vec3f *velocity) {
@@ -559,10 +559,10 @@ static bool VectorIsZero(const Vec3f *vec) {
 }
 
 static void HandleWanderAction(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData, int slot) {
-    if (friendshipData->screenHeld == FALSE) {
+    if (friendshipData->screenHeld == false) {
         LimitIconSpeed(768, 96, &graphics->pokemon[slot].velocity);
     } else {
-        if (graphics->touchingMonIcon == FALSE) {
+        if (graphics->touchingMonIcon == false) {
             if (PointWithinDistance(graphics->touchX, graphics->touchY, 48, &graphics->pokemon[slot].position)) {
                 if (friendshipData->party[slot].friendship != FRIENDSHIP_HATE) {
                     UpdateIconAction(graphics, slot, ACTION_GATHER);
@@ -590,7 +590,7 @@ static void HandleGatherAction(FriendshipCheckerGraphics *graphics, const Friend
             100, 150, 175, 200
         };
 
-        if ((graphics->touchingMonIcon == FALSE) || (graphics->touchedMonIdx == slot)) {
+        if ((graphics->touchingMonIcon == false) || (graphics->touchedMonIdx == slot)) {
             if (PointWithinDistance(graphics->touchX, graphics->touchY, 8, &graphics->pokemon[slot].position)) {
                 UpdateIconAction(graphics, slot, ACTION_SHOW_LIKE);
             } else {
@@ -826,7 +826,7 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
                         velocity->x = collisionAngle.x * 0.1f;
                         velocity->y = collisionAngle.y * 0.1f;
 
-                        graphics->pokemon[collidedIcon2].bumpedFromRest = TRUE;
+                        graphics->pokemon[collidedIcon2].bumpedFromRest = true;
 
                         if (((collidedIcon1 == 1) && (collidedIcon2 == 2)) || ((collidedIcon2 == 1) && (collidedIcon1 == 2))) {
                             (void) 0;
@@ -849,7 +849,7 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
                         velocity->x = collisionAngle.x * 0.1f;
                         velocity->y = collisionAngle.y * 0.1f;
 
-                        graphics->pokemon[collidedIcon1].bumpedFromRest = TRUE;
+                        graphics->pokemon[collidedIcon1].bumpedFromRest = true;
 
                         if (((collidedIcon1 == 1) && (collidedIcon2 == 2)) || ((collidedIcon2 == 1) && (collidedIcon1 == 2))) {
                             (void) 0;
@@ -878,8 +878,8 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
 
                     graphics->pokemon[collidedIcon1].collisionCooldown = 20;
                     graphics->pokemon[collidedIcon2].collisionCooldown = 20;
-                    graphics->pokemon[collidedIcon1].bumpedFromRest = FALSE;
-                    graphics->pokemon[collidedIcon2].bumpedFromRest = FALSE;
+                    graphics->pokemon[collidedIcon1].bumpedFromRest = false;
+                    graphics->pokemon[collidedIcon2].bumpedFromRest = false;
 
                     if (((collidedIcon1 == 1) && (collidedIcon2 == 2)) || ((collidedIcon2 == 1) && (collidedIcon1 == 2))) {
                         (void) 0;
@@ -890,12 +890,12 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
             case LEFT_EDGE_COLLISION:
             case RIGHT_EDGE_COLLISION:
                 graphics->pokemon[collidedIcon1].velocity.x *= -1;
-                graphics->pokemon[collidedIcon1].bumpedFromRest = FALSE;
+                graphics->pokemon[collidedIcon1].bumpedFromRest = false;
                 break;
             case TOP_EDGE_COLLISION:
             case BOTTOM_EDGE_COLLISION:
                 graphics->pokemon[collidedIcon1].velocity.y *= -1;
-                graphics->pokemon[collidedIcon1].bumpedFromRest = FALSE;
+                graphics->pokemon[collidedIcon1].bumpedFromRest = false;
                 break;
         }
 

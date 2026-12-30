@@ -32,7 +32,7 @@ void FS_InitFile(FSFile *p_file) {
 
 bool FS_OpenFile(FSFile *p_file, const char *path) {
     if (p_file == NULL || path == NULL) {
-        return FALSE;
+        return false;
     }
 
     char fullPath[512];
@@ -51,17 +51,17 @@ bool FS_OpenFile(FSFile *p_file, const char *path) {
     FILE *fp = fopen(fullPath, "rb");
     if (fp == NULL) {
         printf("[FS_OpenFile] Failed to open: %s\n", fullPath);
-        return FALSE;
+        return false;
     }
 
     SetNativeFile(p_file, fp);
-    return TRUE;
+    return true;
 }
 
 bool FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin) {
     FILE *fp = GetNativeFile(p_file);
     if (fp == NULL) {
-        return FALSE;
+        return false;
     }
 
     int whence = SEEK_SET;
@@ -72,10 +72,10 @@ bool FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin) {
             break;
         case FS_SEEK_END: whence = SEEK_END;
             break;
-        default: return FALSE;
+        default: return false;
     }
 
-    return (fseek(fp, offset, whence) == 0) ? TRUE : FALSE;
+    return (fseek(fp, offset, whence) == 0) ? true : false;
 }
 
 int32_t FS_ReadFile(FSFile *p_file, void *dst, int32_t len) {
@@ -91,10 +91,10 @@ int32_t FS_ReadFile(FSFile *p_file, void *dst, int32_t len) {
 bool FS_CloseFile(FSFile *p_file) {
     FILE *fp = GetNativeFile(p_file);
     if (fp == NULL) {
-        return FALSE;
+        return false;
     }
 
     int res = fclose(fp);
     SetNativeFile(p_file, NULL);
-    return (res == 0) ? TRUE : FALSE;
+    return (res == 0) ? true : false;
 }

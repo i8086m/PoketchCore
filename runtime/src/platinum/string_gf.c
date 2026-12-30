@@ -82,7 +82,7 @@ void String_FormatInt(String *dst, int num, uint32_t maxDigits, enum PaddingMode
         return;
     }
 
-    GF_ASSERT(FALSE);
+    GF_ASSERT(false);
 }
 
 uint32_t String_NumLines(const String *string) {
@@ -119,7 +119,7 @@ void String_CopyNumChars(String *dst, const charcode_t *src, uint32_t num) {
         return;
     }
 
-    GF_ASSERT(FALSE);
+    GF_ASSERT(false);
 }
 
 const charcode_t *String_GetData(const String *string) {

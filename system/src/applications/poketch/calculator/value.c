@@ -34,10 +34,10 @@ bool CalculatorValue_New(CalculatorValue **dest, uint32_t maxDigits) {
     if (*dest) {
         (*dest)->maxDigits = maxDigits;
         CalculatorValue_Clear(*dest);
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void CalculatorValue_Free(CalculatorValue *value) {
@@ -46,9 +46,9 @@ void CalculatorValue_Free(CalculatorValue *value) {
 
 void CalculatorValue_Clear(CalculatorValue *value) {
     value->significand = 0;
-    value->isNegative = FALSE;
+    value->isNegative = false;
     value->decimalPlaces = 0;
-    value->invalid = FALSE;
+    value->invalid = false;
 }
 
 void CalculatorValue_CopyPointer(CalculatorValue *dest, const CalculatorValue *src) {
@@ -56,18 +56,18 @@ void CalculatorValue_CopyPointer(CalculatorValue *dest, const CalculatorValue *s
 }
 
 void CalculatorValue_Add(const CalculatorValue *value1, const CalculatorValue *value2, CalculatorValue *result) {
-    if ((value1->isNegative == FALSE) && (value2->isNegative == TRUE)) {
+    if ((value1->isNegative == false) && (value2->isNegative == true)) {
         CalculatorValue negatedValue = *value2;
 
-        negatedValue.isNegative = FALSE;
+        negatedValue.isNegative = false;
         CalculatorValue_Subtract(value1, &negatedValue, result);
         return;
     }
 
-    if ((value1->isNegative == TRUE) && (value2->isNegative == FALSE)) {
+    if ((value1->isNegative == true) && (value2->isNegative == false)) {
         CalculatorValue negatedValue = *value1;
 
-        negatedValue.isNegative = FALSE;
+        negatedValue.isNegative = false;
         CalculatorValue_Subtract(value2, &negatedValue, result);
         return;
     }
@@ -84,7 +84,7 @@ void CalculatorValue_Add(const CalculatorValue *value1, const CalculatorValue *v
 }
 
 void CalculatorValue_Subtract(const CalculatorValue *value1, const CalculatorValue *value2, CalculatorValue *result) {
-    if (((value1->isNegative == FALSE) && (value2->isNegative == TRUE)) || ((value1->isNegative == TRUE) && (value2->isNegative == FALSE))) {
+    if (((value1->isNegative == false) && (value2->isNegative == true)) || ((value1->isNegative == true) && (value2->isNegative == false))) {
         CalculatorValue negatedValue = *value2;
 
         negatedValue.isNegative ^= 1;
@@ -133,7 +133,7 @@ void CalculatorValue_Divide(const CalculatorValue *value1, const CalculatorValue
     uint32_t resultLength;
 
     if (value2->significand == 0) {
-        result->invalid = TRUE;
+        result->invalid = true;
         return;
     }
 
@@ -172,7 +172,7 @@ void CalculatorValue_Divide(const CalculatorValue *value1, const CalculatorValue
 
 bool CalculatorValue_AppendDigit(CalculatorValue *value, uint32_t newDigit) {
     if (GetLength(value) >= value->maxDigits) {
-        return FALSE;
+        return false;
     }
 
     if (value->decimalPlaces == 0) {
@@ -180,44 +180,44 @@ bool CalculatorValue_AppendDigit(CalculatorValue *value, uint32_t newDigit) {
         value->significand += newDigit;
     }
 
-    return TRUE;
+    return true;
 }
 
 bool CalculatorValue_AppendDecimalDigit(CalculatorValue *value, uint32_t newDigit) {
     if (GetLength(value) >= value->maxDigits) {
-        return FALSE;
+        return false;
     }
 
     value->significand *= 10;
     value->significand += newDigit;
     value->decimalPlaces++;
 
-    return TRUE;
+    return true;
 }
 
 static bool IsEqual(const CalculatorValue *value, const CalculatorValue *value2) {
     if (value->significand != value2->significand) {
-        return FALSE;
+        return false;
     }
 
     if (value->decimalPlaces != value2->decimalPlaces) {
-        return FALSE;
+        return false;
     }
 
     if (value->isNegative != value2->isNegative) {
         if (value->significand != 0) {
-            return FALSE;
+            return false;
         }
     }
 
-    return TRUE;
+    return true;
 }
 
 bool CalculatorValue_CanBeDisplayed(const CalculatorValue *value, uint32_t maxDigits) {
     uint32_t length;
 
     if (value->invalid) {
-        return FALSE;
+        return false;
     }
 
     length = GetLengthLeftOfDecimal(value);
@@ -227,10 +227,10 @@ bool CalculatorValue_CanBeDisplayed(const CalculatorValue *value, uint32_t maxDi
     }
 
     if (length > maxDigits) {
-        return FALSE;
+        return false;
     }
 
-    return TRUE;
+    return true;
 }
 
 bool CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, uint16_t *displaySymbols) {
@@ -240,7 +240,7 @@ bool CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, uint16_t *d
     uint16_t *displayIdx;
 
     if (value->invalid) {
-        return FALSE;
+        return false;
     }
 
     if (value->significand == 0) {
@@ -255,7 +255,7 @@ bool CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, uint16_t *d
         }
 
         *displaySymbols = DISPLAY_SYMBOL_TERMINATE;
-        return TRUE;
+        return true;
     }
 
     significand = value->significand;
@@ -275,7 +275,7 @@ bool CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, uint16_t *d
     }
 
     if (totalSymbols + value->isNegative > value->maxDigits) {
-        return FALSE;
+        return false;
     }
 
     if (value->isNegative == 1) {
@@ -319,7 +319,7 @@ bool CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, uint16_t *d
 
     *displayIdx = DISPLAY_SYMBOL_TERMINATE;
 
-    return TRUE;
+    return true;
 }
 
 int64_t CalculatorValue_GetSignedInt(const CalculatorValue *value) {

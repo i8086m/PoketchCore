@@ -74,14 +74,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(pokemonHistory, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, pokemonHistory, 1) != NULL) {
                 *appData = pokemonHistory;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(pokemonHistory);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchPokemonHistory *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -111,16 +111,16 @@ static bool Init(PoketchPokemonHistory *appData, PoketchSystem *poketchSys, BgCo
     if (PoketchPokemonHistoryGraphics_New(&appData->graphics, &appData->history, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->buttonManager = PoketchButtonManager_New(sHitboxes, NELEMS(sHitboxes), TouchCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
         appData->pressedIdx = 0;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchPokemonHistory *appData) {
@@ -152,7 +152,7 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchPokemonHistory *) appData)->shouldExit = TRUE;
+    ((PoketchPokemonHistory *) appData)->shouldExit = true;
 }
 
 static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
@@ -186,13 +186,13 @@ static bool State_LoadApp(PoketchPokemonHistory *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchPokemonHistory *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
@@ -205,7 +205,7 @@ static bool State_UpdateApp(PoketchPokemonHistory *appData) {
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchPokemonHistory *appData) {
@@ -216,10 +216,10 @@ static bool State_UnloadApp(PoketchPokemonHistory *appData) {
             break;
         case 1:
             if (PoketchPokemonHistoryGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

@@ -21,7 +21,7 @@ static void Text_FreePrinterIconGfx(TextPrinter *printer);
 
 static const FontAttributes *sFontAttributesPtr = NULL;
 
-static uint8_t sPausePrinter = FALSE;
+static uint8_t sPausePrinter = false;
 static SysTask *sTextPrinterTasks[MAX_TEXT_PRINTERS] = {0};
 static uint16_t sFontHalfRowLookupTable[4 * 4 * 4 * 4];
 static uint16_t sBgColor, sFgColor, sShadowColor;
@@ -143,7 +143,7 @@ uint8_t Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDela
 
     TextPrinter *printer = Heap_Alloc(sizeof(TextPrinter));
 
-    printer->active = TRUE;
+    printer->active = true;
     printer->callbackResult = 0;
 
     for (int i = 0; i < 7; i++) {
@@ -154,7 +154,7 @@ uint8_t Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDela
     printer->template.toPrint.raw = String_GetData(printer->template.toPrint.string);
     printer->callback = callback;
 
-    sPausePrinter = FALSE;
+    sPausePrinter = false;
     Text_ZeroPrinterIconGfx(printer);
 
     uint32_t i = 0;

@@ -80,14 +80,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(matchupChecker, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, matchupChecker, 1) != NULL) {
                 *appData = matchupChecker;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(matchupChecker);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -123,15 +123,15 @@ static bool Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgCo
 
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->buttonManager = PoketchButtonManager_New(sHitboxes, NELEMS(sHitboxes), ButtonCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchMatchupChecker *appData) {
@@ -169,11 +169,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchMatchupChecker *) appData)->shouldExit = TRUE;
+    ((PoketchMatchupChecker *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchMatchupChecker *appData, enum MatchupCheckerState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -196,13 +196,13 @@ static bool State_LoadApp(PoketchMatchupChecker *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchMatchupChecker *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -261,7 +261,7 @@ static bool State_UpdateApp(PoketchMatchupChecker *appData) {
             }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool UpdateLeftMon(PoketchMatchupChecker *appData) {
@@ -272,10 +272,10 @@ static bool UpdateLeftMon(PoketchMatchupChecker *appData) {
             }
         } while (appData->matchupData.leftMonIdx == appData->matchupData.rightMonIdx);
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool UpdateRightMon(PoketchMatchupChecker *appData) {
@@ -286,10 +286,10 @@ static bool UpdateRightMon(PoketchMatchupChecker *appData) {
             }
         } while (appData->matchupData.rightMonIdx == appData->matchupData.leftMonIdx);
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchMatchupChecker *appData) {
@@ -300,10 +300,10 @@ static bool State_UnloadApp(PoketchMatchupChecker *appData) {
             break;
         case 1:
             if (PoketchMatchupCheckerGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

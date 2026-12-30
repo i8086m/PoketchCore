@@ -83,10 +83,10 @@ bool PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *part
         PoketchAnimation_LoadSpriteFromNARC(&graphics->monAnimData, NARC_INDEX_GRAPHIC__POKETCH, poke_icon_cell_NCER_lz, poke_icon_anim_NANR_lz);
         PoketchAnimation_LoadSpriteFromNARC(&graphics->itemSpriteData, NARC_INDEX_GRAPHIC__POKETCH, party_status_cell_NCER_lz, party_status_anim_NANR_lz);
         *dest = graphics;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void PartyStatusGraphics_Free(PartyStatusGraphics *graphics) {
@@ -140,7 +140,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     GXSDispCnt dispCnt;
     PartyStatusGraphics *graphics;
@@ -149,7 +149,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
     graphics = PoketchTask_GetTaskData(taskMan);
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
 
-    bgTileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, party_status_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    bgTileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, party_status_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     bgTileCount /= TILE_SIZE_4BPP;
 
     Bg_FillTilemapRect(graphics->bgConfig, BG_LAYER_SUB_2, 5, 0, 0, POKETCH_WIDTH_TILES, POKETCH_HEIGHT_TILES, 0);
@@ -245,15 +245,15 @@ static uint32_t GetHealthbarFillAmount(uint32_t currentHp, uint32_t maxHp) {
 static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData) {
     PoketchAnimation_AnimationData animData;
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, party_status_NCGR_lz, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, party_status_NCGR_lz, 0, 0, true);
 
     animData.flip = NNS_G2D_RENDERERFLIP_NONE;
     animData.oamPriority = 2;
     animData.priority = 0;
-    animData.hasAffineTransform = FALSE;
+    animData.hasAffineTransform = false;
 
     for (int i = 0; i < partyData->partyCount; i++) {
-        if (partyData->mons[i].hasItem != FALSE) {
+        if (partyData->mons[i].hasItem != false) {
             animData.animIdx = 0; // Can be 1 if the item is mail
             animData.translation.x = (float) (sMonPosition[i].x + 28);
             animData.translation.y = (float) (sMonPosition[i].y + 21);
@@ -274,7 +274,7 @@ static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus
         animData.flip = NNS_G2D_RENDERERFLIP_NONE;
         animData.oamPriority = 2;
         animData.priority = 1;
-        animData.hasAffineTransform = TRUE;
+        animData.hasAffineTransform = true;
 
         for (int slot = 0; slot < partyData->partyCount; slot++) {
             NARC_ReadFromMember(narc, partyData->mons[slot].iconSpriteIndex, 0, 640, graphics->iconSpriteBuffer);
@@ -322,13 +322,13 @@ static void Task_HandleMonIconBounce(SysTask *task, void *taskData) {
                 uint32_t slot = PoketchPartyStatusGraphics_CheckTouchingMon(partyData->touchX, partyData->touchY, partyData->partyCount);
 
                 if (slot < partyData->partyCount) {
-                    if (partyData->mons[slot].currentHp && (partyData->mons[slot].isEgg == FALSE)) {
+                    if (partyData->mons[slot].currentHp && (partyData->mons[slot].isEgg == false)) {
                         bounces->timer = 0;
                         bounces->numCompleted = 0;
                         bounces->monSlot = slot;
                         bounces->spriteOffset = 2;
 
-                        if (partyData->mons[slot].hasStatus == FALSE) {
+                        if (partyData->mons[slot].hasStatus == false) {
                             bounces->bounceWait = 1;
                             bounces->minBounces = 8;
                         } else {

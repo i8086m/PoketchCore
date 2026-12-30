@@ -11,19 +11,19 @@ static bool IsTouchInCircle(const TouchScreenHitTable *hitTable, uint32_t touchX
     touchY = (hitTable->circle.y - touchY) * (hitTable->circle.y - touchY);
 
     if (touchX + touchY < (hitTable->circle.r * hitTable->circle.r)) {
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool IsTouchInRectangle(const TouchScreenHitTable *hitTable, uint32_t touchX, uint32_t touchY) {
     if ((touchX - hitTable->rect.left < hitTable->rect.right - hitTable->rect.left) & (
             touchY - hitTable->rect.top < hitTable->rect.bottom - hitTable->rect.top)) {
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 bool TouchScreen_LocationHeld(const TouchScreenHitTable *hitTable) {
@@ -34,7 +34,7 @@ bool TouchScreen_LocationHeld(const TouchScreenHitTable *hitTable) {
         return IsTouchInRectangle(hitTable, gSystem.touchX, gSystem.touchY);
     }
 
-    return FALSE;
+    return false;
 }
 
 bool TouchScreen_LocationPressed(const TouchScreenHitTable *hitTable) {
@@ -45,7 +45,7 @@ bool TouchScreen_LocationPressed(const TouchScreenHitTable *hitTable) {
         return IsTouchInRectangle(hitTable, gSystem.touchX, gSystem.touchY);
     }
 
-    return FALSE;
+    return false;
 }
 
 bool TouchScreen_Touched() {
@@ -60,18 +60,18 @@ bool TouchScreen_GetHoldState(uint32_t *x, uint32_t *y) {
     if (gSystem.touchHeld) {
         *x = gSystem.touchX;
         *y = gSystem.touchY;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 bool TouchScreen_GetTapState(uint32_t *x, uint32_t *y) {
     if (gSystem.touchPressed) {
         *x = gSystem.touchX;
         *y = gSystem.touchY;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }

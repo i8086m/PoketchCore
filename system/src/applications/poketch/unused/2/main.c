@@ -59,14 +59,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(unusedApp, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, unusedApp, 1) != NULL) {
                 *appData = unusedApp;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(unusedApp);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchUnusedApp2 *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -82,19 +82,19 @@ static bool Init(PoketchUnusedApp2 *appData, PoketchSystem *poketchSys, BgConfig
 
         appData->state = 0;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->poketchSys = poketchSys;
         appData->buttonManager = PoketchButtonManager_New(sHitboxes, NELEMS(sHitboxes), ButtonCallback, appData);
         appData->buttonState = 0;
 
         for (int i = 0; i < NUM_BUTTONS; i++) {
-            appData->data.buttonUnlocked[i] = TRUE;
+            appData->data.buttonUnlocked[i] = true;
         }
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchUnusedApp2 *appData) {
@@ -134,11 +134,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchUnusedApp2 *) appData)->shouldExit = TRUE;
+    ((PoketchUnusedApp2 *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchUnusedApp2 *appData, uint32_t newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = 2;
@@ -161,7 +161,7 @@ static bool State_LoadApp(PoketchUnusedApp2 *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchUnusedApp2 *appData) {
@@ -198,7 +198,7 @@ static bool State_UpdateApp(PoketchUnusedApp2 *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchUnusedApp2 *appData) {
@@ -209,10 +209,10 @@ static bool State_UnloadApp(PoketchUnusedApp2 *appData) {
             break;
         case 1:
             if (PoketchUnusedApp2Graphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

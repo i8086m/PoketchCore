@@ -21,7 +21,7 @@ void PoketchUnavailableScreen_Init(BgConfig *bgConfig) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 0,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
 
     GXS_SetGraphicsMode(GX_BGMODE_0);
@@ -33,8 +33,8 @@ void PoketchUnavailableScreen_Init(BgConfig *bgConfig) {
 
     NARC *narc = NARC_ctor(NARC_INDEX_GRAPHIC__POKETCH);
 
-    Graphics_LoadTilesToBgLayerFromOpenNARC(narc, unavailable_bg_tiles_NCGR_lz, bgConfig, BG_LAYER_SUB_0, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayerFromOpenNARC(narc, unavailable_NSCR_lz, bgConfig, BG_LAYER_SUB_0, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayerFromOpenNARC(narc, unavailable_bg_tiles_NCGR_lz, bgConfig, BG_LAYER_SUB_0, 0, 0, true);
+    Graphics_LoadTilemapToBgLayerFromOpenNARC(narc, unavailable_NSCR_lz, bgConfig, BG_LAYER_SUB_0, 0, 0, true);
     Graphics_LoadPaletteFromOpenNARC(narc, unavailable_bg_tiles_NCLR, PAL_LOAD_SUB_BG, 0, 0x20);
     NARC_dtor(narc);
 
@@ -47,5 +47,5 @@ void PoketchUnavailableScreen_Exit(BgConfig *bgConfig) {
 }
 
 bool PoketchUnavailableScreen_IsDone(BgConfig *bgConfig) {
-    return TRUE;
+    return true;
 }

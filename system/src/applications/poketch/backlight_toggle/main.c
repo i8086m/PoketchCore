@@ -66,14 +66,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(backlightToggle, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, backlightToggle, 1) != NULL) {
                 *appData = backlightToggle;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(backlightToggle);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchBacklightToggle *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -89,15 +89,15 @@ static bool Init(PoketchBacklightToggle *appData, PoketchSystem *poketchSys, BgC
     if (PoketchBacklightToggleGraphics_New(&appData->graphics, &appData->backlight, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->buttonManager = PoketchButtonManager_New(sButtonHitBoxes, NELEMS(sButtonHitBoxes), ButtonCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchBacklightToggle *appData) {
@@ -135,11 +135,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchBacklightToggle *) appData)->shouldExit = TRUE;
+    ((PoketchBacklightToggle *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchBacklightToggle *appData, enum BacklightToggleState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -162,7 +162,7 @@ static bool State_LoadApp(PoketchBacklightToggle *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchBacklightToggle *appData) {
@@ -170,14 +170,14 @@ static bool State_UpdateApp(PoketchBacklightToggle *appData) {
 
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
         case 0:
             if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
-                if ((appData->pressedButton == BACKLIGHT_BUTTON_ON && appData->backlight.isOn == FALSE) || (
-                        appData->pressedButton == BACKLIGHT_BUTTON_OFF && appData->backlight.isOn == TRUE)) {
+                if ((appData->pressedButton == BACKLIGHT_BUTTON_ON && appData->backlight.isOn == false) || (
+                        appData->pressedButton == BACKLIGHT_BUTTON_OFF && appData->backlight.isOn == true)) {
                     appData->backlight.isOn ^= 1;
                     PoketchBacklightToggleGraphics_StartTask(appData->graphics, BACKLIGHT_TOGGLE_GRAPHICS_UPDATE_SWITCH);
                 }
@@ -193,7 +193,7 @@ static bool State_UpdateApp(PoketchBacklightToggle *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchBacklightToggle *appData) {
@@ -204,10 +204,10 @@ static bool State_UnloadApp(PoketchBacklightToggle *appData) {
             break;
         case 1:
             if (PoketchBacklightToggle_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

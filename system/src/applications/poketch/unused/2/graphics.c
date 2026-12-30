@@ -35,11 +35,11 @@ bool PoketchUnusedApp2Graphics_New(UnusedApp2Graphics **dest, const Unused2Data 
 
         if (graphics->bgConfig != NULL) {
             *dest = graphics;
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchUnusedApp2Graphics_Free(UnusedApp2Graphics *graphics) {
@@ -86,19 +86,19 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     UnusedApp2Graphics *graphics = PoketchTask_GetTaskData(taskMan);
     const Unused2Data *appData = PoketchTask_GetConstTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, unused_menu_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, unused_menu_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, unused_menu_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, unused_menu_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
 
     PoketchGraphics_LoadActivePalette(0, 0);
 
     for (int i = 0; i < NUM_BUTTONS; i++) {
-        UpdateButtonPosition(graphics, i, appData->buttonUnlocked[i], FALSE);
+        UpdateButtonPosition(graphics, i, appData->buttonUnlocked[i], false);
     }
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
@@ -120,7 +120,7 @@ static void Task_PressButton(SysTask *task, void *taskMan) {
     UnusedApp2Graphics *graphics = PoketchTask_GetTaskData(taskMan);
     const Unused2Data *data = PoketchTask_GetConstTaskData(taskMan);
 
-    UpdateButtonPosition(graphics, data->pressedButtonID, data->buttonUnlocked[data->pressedButtonID], TRUE);
+    UpdateButtonPosition(graphics, data->pressedButtonID, data->buttonUnlocked[data->pressedButtonID], true);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }
@@ -129,7 +129,7 @@ static void Task_ReleaseButton(SysTask *task, void *taskMan) {
     UnusedApp2Graphics *graphics = PoketchTask_GetTaskData(taskMan);
     const Unused2Data *data = PoketchTask_GetConstTaskData(taskMan);
 
-    UpdateButtonPosition(graphics, data->pressedButtonID, data->buttonUnlocked[data->pressedButtonID], FALSE);
+    UpdateButtonPosition(graphics, data->pressedButtonID, data->buttonUnlocked[data->pressedButtonID], false);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
 }

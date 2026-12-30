@@ -62,7 +62,7 @@ static void PoketchAnimation_RemoveAnimatedSpriteFromList(PoketchAnimation_Anima
 
 PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2dOamManagerInstance *oamMan) {
     PoketchAnimation_AnimationManager *animMan;
-    bool success = FALSE;
+    bool success = false;
 
     do {
         animMan = Heap_Alloc(sizeof(PoketchAnimation_AnimationManager));
@@ -99,10 +99,10 @@ PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2d
         animMan->nextUnusedSlotIdx = 0;
         animMan->lastAnimatedSprite = NULL;
 
-        success = TRUE;
-    } while (FALSE);
+        success = true;
+    } while (false);
 
-    if (success == FALSE) {
+    if (success == false) {
         if (animMan != NULL) {
             if (animMan->oam != NULL) {
                 Heap_Free(animMan->oam);
@@ -153,16 +153,16 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
         while (animatedSprite != NULL) {
             NNS_G2dTickCellAnimation(&animatedSprite->spriteAnimation, 1.0f * 2); // Advance cell animation time
 
-            if (animatedSprite->isHidden == FALSE) {
+            if (animatedSprite->isHidden == false) {
                 const NNSG2dSRTControl *srtCtrl = &(animatedSprite->spriteAnimation.srtCtrl);
                 Vec2f position;
 
                 position.x = animatedSprite->position.x + (float) (srtCtrl->srtData.trans.x);
                 position.y = animatedSprite->position.y + (float) (srtCtrl->srtData.trans.y);
 
-                if (animatedSprite->hasAffineTransform == FALSE) {
+                if (animatedSprite->hasAffineTransform == false) {
                     numSlotsUsed = NNS_G2dMakeCellToOams(oam, numSlots, NNS_G2dGetCellAnimationCurrentCell(&animatedSprite->spriteAnimation), NULL, &(position),
-                                                         0, FALSE);
+                                                         0, false);
                 } else {
                     uint16_t affineIdx;
 
@@ -184,7 +184,7 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
 
                     affineIdx = NNS_G2dEntryOamManagerAffine(animMan->oamMan, animatedSprite->affineTransformationPtr);
                     numSlotsUsed = NNS_G2dMakeCellToOams(oam, numSlots, NNS_G2dGetCellAnimationCurrentCell(&animatedSprite->spriteAnimation),
-                                                         animatedSprite->affineTransformationPtr, &(position), affineIdx, TRUE);
+                                                         animatedSprite->affineTransformationPtr, &(position), affineIdx, true);
                 }
 
                 numSlots -= numSlotsUsed;
@@ -231,11 +231,11 @@ PoketchAnimation_AnimatedSpriteData *PoketchAnimation_SetupNewAnimatedSprite(Pok
         animatedSprite->charNo = 0;
         animatedSprite->flipH = ((animData->flip & NNS_G2D_RENDERERFLIP_H) != NNS_G2D_RENDERERFLIP_NONE);
         animatedSprite->flipV = ((animData->flip & NNS_G2D_RENDERERFLIP_V) != NNS_G2D_RENDERERFLIP_NONE);
-        animatedSprite->mosaic = FALSE;
+        animatedSprite->mosaic = false;
         animatedSprite->rotZ = 0;
         animatedSprite->affineTransformationPtr = &(animatedSprite->affineTransformation);
         animatedSprite->hasAffineTransform = animData->hasAffineTransform;
-        animatedSprite->isHidden = FALSE;
+        animatedSprite->isHidden = false;
     }
 
     return animatedSprite;
@@ -252,7 +252,7 @@ void PoketchAnimation_UpdateAnimationIdx(PoketchAnimation_AnimatedSpriteData *an
 
 bool PoketchAnimation_AnimationInactive(PoketchAnimation_AnimatedSpriteData *animatedSprite) {
     NNSG2dAnimController *animCtrl = NNS_G2dGetCellAnimationAnimCtrl(&(animatedSprite->spriteAnimation));
-    return NNS_G2dIsAnimCtrlActive(animCtrl) == FALSE;
+    return NNS_G2dIsAnimCtrlActive(animCtrl) == false;
 }
 
 void PoketchAnimation_TranslateSprite(PoketchAnimation_AnimatedSpriteData *animatedSprite, float x, float y) {
@@ -302,15 +302,15 @@ bool PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData
 
     if ((spriteData->compressedSprite != NULL) && (spriteData->compressedAnim != NULL)) {
         if (!NNS_G2dGetUnpackedCellBank(spriteData->compressedSprite, &(spriteData->cell))) {
-            return FALSE;
+            return false;
         }
 
         if (!NNS_G2dGetUnpackedMCAnimBank(spriteData->compressedAnim, &(spriteData->anim))) {
-            return FALSE;
+            return false;
         }
     }
 
-    return TRUE;
+    return true;
 }
 
 void PoketchAnimation_FreeSpriteData(PoketchAnimation_SpriteData *spriteData) {
@@ -367,7 +367,7 @@ static void PoketchAnimation_SortAnimIntoList(PoketchAnimation_AnimationManager 
     } else {
         PoketchAnimation_AnimatedSpriteData *prevAnimSlot = animMan->lastAnimatedSprite;
 
-        while (TRUE) {
+        while (true) {
             if (animatedSprite->combinedPriority < prevAnimSlot->combinedPriority) {
                 if (prevAnimSlot == animMan->lastAnimatedSprite) {
                     animMan->lastAnimatedSprite = animatedSprite;

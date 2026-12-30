@@ -45,7 +45,7 @@ bool PoketchDowsingMachineGraphics_New(DowsingMachineGraphics **dest, const Dows
 
         graphics->dowsingData = dowsingData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
-        graphics->allowAnimations = FALSE;
+        graphics->allowAnimations = false;
         graphics->animMan = PoketchGraphics_GetAnimationManager();
         graphics->radarSprite = NULL;
 
@@ -54,10 +54,10 @@ bool PoketchDowsingMachineGraphics_New(DowsingMachineGraphics **dest, const Dows
         }
 
         *dest = graphics;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool SetupSprites(DowsingMachineGraphics *graphics) {
@@ -67,7 +67,7 @@ static bool SetupSprites(DowsingMachineGraphics *graphics) {
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
         .priority = 0,
-        .hasAffineTransform = TRUE,
+        .hasAffineTransform = true,
     };
     static const PoketchAnimation_AnimationData itemAnimData = {
         .translation = {0},
@@ -75,23 +75,23 @@ static bool SetupSprites(DowsingMachineGraphics *graphics) {
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
         .priority = 1,
-        .hasAffineTransform = FALSE,
+        .hasAffineTransform = false,
     };
 
     if (PoketchAnimation_LoadSpriteFromNARC(&graphics->animData, NARC_INDEX_GRAPHIC__POKETCH, dowsing_machine_cell_NCER_lz, dowsing_machine_anim_NANR_lz)) {
-        Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, dowsing_machine_NCGR_lz, 0, 0, TRUE);
+        Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, dowsing_machine_NCGR_lz, 0, 0, true);
         graphics->radarSprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &radarAnimData, &graphics->animData);
-        PoketchAnimation_HideSprite(graphics->radarSprite, TRUE);
+        PoketchAnimation_HideSprite(graphics->radarSprite, true);
 
         for (int i = 0; i < MAX_DOWSING_ITEMS; i++) {
             graphics->itemSprites[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &itemAnimData, &graphics->animData);
-            PoketchAnimation_HideSprite(graphics->itemSprites[i], TRUE);
+            PoketchAnimation_HideSprite(graphics->itemSprites[i], true);
         }
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchDowsingMachineGraphics_Free(DowsingMachineGraphics *graphics) {
@@ -148,14 +148,14 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     GXSDispCnt dispCnt;
     DowsingMachineGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, dowsing_machine_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, dowsing_machine_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, dowsing_machine_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, dowsing_machine_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
 
     PoketchGraphics_LoadActivePalette(0, 0);
 
@@ -196,7 +196,7 @@ static void Task_StartRadarPing(SysTask *task, void *taskMan) {
     uint32_t *dowsingResult = PoketchTask_GetExtraData(taskMan);
 
     if (PoketchTask_GetState(taskMan) == 0) {
-        graphics->allowAnimations = TRUE;
+        graphics->allowAnimations = true;
         *dowsingResult = dowsingData->dowsingResult;
     }
 
@@ -210,12 +210,12 @@ static void Task_ShowRadarPing(SysTask *task, void *taskMan) {
     switch (PoketchTask_GetState(taskMan)) {
         case 0:
             PoketchAnimation_SetSpritePosition(graphics->radarSprite, (float) dowsingData->touchX, (float) dowsingData->touchY);
-            PoketchAnimation_HideSprite(graphics->radarSprite, FALSE);
+            PoketchAnimation_HideSprite(graphics->radarSprite, false);
             PoketchAnimation_UpdateAnimationIdx(graphics->radarSprite, 0);
             PoketchTask_IncrementState(taskMan);
             break;
         case 1:
-            if (graphics->allowAnimations == FALSE) {
+            if (graphics->allowAnimations == false) {
                 HideAllSprites(graphics);
                 EndTask(taskMan);
                 break;
@@ -237,11 +237,11 @@ static void Task_ShowRadarPingRepeat(SysTask *task, void *taskMan) {
         case 0:
             PoketchAnimation_SetSpritePosition(graphics->radarSprite, (float) dowsingData->touchX, (float) dowsingData->touchY);
             PoketchAnimation_UpdateAnimationIdx(graphics->radarSprite, 0);
-            PoketchAnimation_HideSprite(graphics->radarSprite, FALSE);
+            PoketchAnimation_HideSprite(graphics->radarSprite, false);
             PoketchTask_IncrementState(taskMan);
             break;
         case 1:
-            if (graphics->allowAnimations == FALSE) {
+            if (graphics->allowAnimations == false) {
                 HideAllSprites(graphics);
                 EndTask(taskMan);
                 break;
@@ -263,11 +263,11 @@ static void Task_ShowNearbyItems(SysTask *task, void *taskMan) {
             SetItemSpritePositions(graphics, dowsingData);
             PoketchAnimation_SetSpritePosition(graphics->radarSprite, (float) dowsingData->touchX, (float) dowsingData->touchY);
             PoketchAnimation_UpdateAnimationIdx(graphics->radarSprite, 0);
-            PoketchAnimation_HideSprite(graphics->radarSprite, FALSE);
+            PoketchAnimation_HideSprite(graphics->radarSprite, false);
             PoketchTask_IncrementState(taskMan);
             break;
         case 1:
-            if (graphics->allowAnimations == FALSE) {
+            if (graphics->allowAnimations == false) {
                 HideAllSprites(graphics);
                 EndTask(taskMan);
                 return;
@@ -279,7 +279,7 @@ static void Task_ShowNearbyItems(SysTask *task, void *taskMan) {
             }
             break;
         case 2:
-            if (graphics->allowAnimations == FALSE) {
+            if (graphics->allowAnimations == false) {
                 HideAllSprites(graphics);
                 EndTask(taskMan);
                 return;
@@ -307,7 +307,7 @@ static void ShowNearbyItems(DowsingMachineGraphics *graphics, const DowsingMachi
             range = 3;
         }
 
-        PoketchAnimation_HideSprite(graphics->itemSprites[i], FALSE);
+        PoketchAnimation_HideSprite(graphics->itemSprites[i], false);
         PoketchAnimation_UpdateAnimationIdx(graphics->itemSprites[i], range);
     }
 }
@@ -317,14 +317,14 @@ static bool CheckItemAnimationComplete(DowsingMachineGraphics *graphics) {
 }
 
 static void HideAllSprites(DowsingMachineGraphics *graphics) {
-    PoketchAnimation_HideSprite(graphics->radarSprite, TRUE);
+    PoketchAnimation_HideSprite(graphics->radarSprite, true);
 
     for (int i = 0; i < MAX_DOWSING_ITEMS; i++) {
-        PoketchAnimation_HideSprite(graphics->itemSprites[i], TRUE);
+        PoketchAnimation_HideSprite(graphics->itemSprites[i], true);
     }
 }
 
 void PoketchDowsingMachineGraphics_StopAllAnimations(DowsingMachineGraphics *graphics) {
     HideAllSprites(graphics);
-    graphics->allowAnimations = FALSE;
+    graphics->allowAnimations = false;
 }

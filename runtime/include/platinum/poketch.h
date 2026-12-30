@@ -30,7 +30,7 @@ typedef struct Poketch {
     uint8_t poketchEnabled: 1;
     uint8_t pedometerEnabled: 1; //!< Whether or not the pedometer is registered and will take step count updates.
     uint8_t dotArtModifiedByPlayer: 1;
-    //!< Whether or not the dot art data has ever been modified by the user. This flag can never be set to FALSE.
+    //!< Whether or not the dot art data has ever been modified by the user. This flag can never be set to false.
     uint8_t screenColor: 3; //!< Screen palette color (see PoketchScreenColor enum above)
     // uint8_t padding : 2;
 
@@ -140,7 +140,7 @@ void Poketch_MapMarkerPos(const Poketch *poketch, int index, uint8_t *x, uint8_t
 
 /**
  * Checks whether or not the Dot Art data has been modified at any point.
- * This will return FALSE until Poketch_ModifyDotArtData is called, at which point it will always return TRUE.
+ * This will return false until Poketch_ModifyDotArtData is called, at which point it will always return true.
  */
 bool Poketch_DotArtModified(const Poketch *poketch);
 

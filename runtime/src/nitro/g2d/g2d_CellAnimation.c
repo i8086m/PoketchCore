@@ -119,7 +119,7 @@ static const NNSG2dAnimFrame *GetFrameLoopBegin_(const NNSG2dAnimSequence *pSequ
 
 
 static bool IsAnimCtrlMovingForward_(const NNSG2dAnimController *pAnimCtrl) {
-    return (pAnimCtrl->speed > 0) ^ (pAnimCtrl->bReverse) ? TRUE : FALSE;
+    return (pAnimCtrl->speed > 0) ^ (pAnimCtrl->bReverse) ? true : false;
 }
 
 static const NNSG2dAnimFrame *GetFrameEnd_(const NNSG2dAnimSequence *pSequence) {
@@ -128,10 +128,10 @@ static const NNSG2dAnimFrame *GetFrameEnd_(const NNSG2dAnimSequence *pSequence) 
 
 static bool ShouldAnmCtrlMoveNext_(NNSG2dAnimController *pAnimCtrl) {
     if (pAnimCtrl->bActive && (pAnimCtrl->currentTime >= 1.0f * (int) pAnimCtrl->pCurrent->frames)) {
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 
@@ -144,7 +144,7 @@ static void MoveNext_(NNSG2dAnimController *pAnimCtrl) {
 }
 
 static bool IsReachStartEdge_(const NNSG2dAnimController *pAnimCtrl, const NNSG2dAnimFrame *pFrame) {
-    return (pFrame <= (GetFrameLoopBegin_(pAnimCtrl->pAnimSequence) - 1)) ? TRUE : FALSE;
+    return (pFrame <= (GetFrameLoopBegin_(pAnimCtrl->pAnimSequence) - 1)) ? true : false;
 }
 
 
@@ -158,7 +158,7 @@ static NNSG2dAnimationPlayMode GetAnimationPlayMode_(const NNSG2dAnimController 
 
 static bool IsReachEdge_(const NNSG2dAnimController *pAnimCtrl, const NNSG2dAnimFrame *pFrame) {
     if (IsAnimCtrlMovingForward_(pAnimCtrl)) {
-        return (pFrame >= GetFrameEnd_(pAnimCtrl->pAnimSequence)) ? TRUE : FALSE;
+        return (pFrame >= GetFrameEnd_(pAnimCtrl->pAnimSequence)) ? true : false;
     }
     return IsReachStartEdge_(pAnimCtrl, pFrame);
 }
@@ -167,7 +167,7 @@ static bool IsReversePlayAnim_(const NNSG2dAnimController *pAnimCtrl) {
     {
         const NNSG2dAnimationPlayMode playMode = GetAnimationPlayMode_(pAnimCtrl);
 
-        return (playMode == NNS_G2D_ANIMATIONPLAYMODE_REVERSE || playMode == NNS_G2D_ANIMATIONPLAYMODE_REVERSE_LOOP) ? TRUE : FALSE;
+        return (playMode == NNS_G2D_ANIMATIONPLAYMODE_REVERSE || playMode == NNS_G2D_ANIMATIONPLAYMODE_REVERSE_LOOP) ? true : false;
     }
 }
 
@@ -175,12 +175,12 @@ static bool IsLoopAnimSequence_(const NNSG2dAnimController *pAnimCtrl) {
     {
         const NNSG2dAnimationPlayMode playMode = GetAnimationPlayMode_(pAnimCtrl);
 
-        return (playMode == NNS_G2D_ANIMATIONPLAYMODE_FORWARD_LOOP || playMode == NNS_G2D_ANIMATIONPLAYMODE_REVERSE_LOOP) ? TRUE : FALSE;
+        return (playMode == NNS_G2D_ANIMATIONPLAYMODE_FORWARD_LOOP || playMode == NNS_G2D_ANIMATIONPLAYMODE_REVERSE_LOOP) ? true : false;
     }
 }
 
 static void NNS_G2dStopAnimCtrl(NNSG2dAnimController *pAnimCtrl) {
-    pAnimCtrl->bActive = FALSE;
+    pAnimCtrl->bActive = false;
 }
 
 
@@ -212,7 +212,7 @@ static void SequenceEdgeHandleCommon_(NNSG2dAnimController *pAnimCtrl) {
 
 
 static void SequenceEdgeHandleReverse_(NNSG2dAnimController *pAnimCtrl) {
-    pAnimCtrl->bReverse = pAnimCtrl->bReverse ^ TRUE;
+    pAnimCtrl->bReverse = pAnimCtrl->bReverse ^ true;
 
     if (IsReachStartEdge_(pAnimCtrl, pAnimCtrl->pCurrent)) {
         SequenceEdgeHandleCommon_(pAnimCtrl);
@@ -246,16 +246,16 @@ static void SequenceEdgeHandle_(NNSG2dAnimController *pAnimCtrl) {
 
 
 static bool NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames) {
-    bool bChangeFrame = FALSE;
+    bool bChangeFrame = false;
 
-    if (pAnimCtrl->bActive != TRUE) {
-        return FALSE;
+    if (pAnimCtrl->bActive != true) {
+        return false;
     }
 
     pAnimCtrl->currentTime += fabsf(pAnimCtrl->speed * frames);
 
     while (ShouldAnmCtrlMoveNext_(pAnimCtrl)) {
-        bChangeFrame = TRUE;
+        bChangeFrame = true;
 
         pAnimCtrl->currentTime -= 1.0f * (float) pAnimCtrl->pCurrent->frames;
         MoveNext_(pAnimCtrl);
@@ -417,8 +417,8 @@ static void NNS_G2dInitAnimCtrl(NNSG2dAnimController *pAnimCtrl) {
     pAnimCtrl->pCurrent = NULL;
     pAnimCtrl->pActiveCurrent = NULL;
 
-    pAnimCtrl->bReverse = FALSE;
-    pAnimCtrl->bActive = TRUE;
+    pAnimCtrl->bReverse = false;
+    pAnimCtrl->bActive = true;
 
     pAnimCtrl->currentTime = 0;
     pAnimCtrl->speed = 1.0f;

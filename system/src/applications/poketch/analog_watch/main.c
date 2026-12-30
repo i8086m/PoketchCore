@@ -66,14 +66,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(analogWatch, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, analogWatch, 1) != NULL) {
                 *appData = analogWatch;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(analogWatch);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -84,10 +84,10 @@ static bool Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfi
     if (PoketchAnalogWatch_New(&appData->graphics, &appData->watchData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->unused[0] = 1;
-        appData->brightnessChangePending = FALSE;
-        appData->watchData.isBright = FALSE;
+        appData->brightnessChangePending = false;
+        appData->watchData.isBright = false;
 
         RTC_GetCurrentTime(&appData->watchData.time);
 
@@ -103,14 +103,14 @@ static bool Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfi
         appData->buttonManager = PoketchButtonManager_New(sScreenHitBox, NELEMS(sScreenHitBox), TouchCallback, appData);
 
         if (appData->buttonManager == NULL) {
-            return FALSE;
+            return false;
         }
 
         appData->poketchSys = poketchSys;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchAnalogWatch *appData) {
@@ -141,7 +141,7 @@ static void Task_Main(SysTask *task, void *taskMan) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchAnalogWatch *) appData)->shouldExit = TRUE;
+    ((PoketchAnalogWatch *) appData)->shouldExit = true;
 }
 
 static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData) {
@@ -149,18 +149,18 @@ static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touc
 
     switch (touchState) {
         case BUTTON_TOUCH_PRESSED:
-            analogWatch->watchData.isBright = TRUE;
-            analogWatch->brightnessChangePending = TRUE;
+            analogWatch->watchData.isBright = true;
+            analogWatch->brightnessChangePending = true;
             break;
         case BUTTON_TOUCH_RELEASED:
-            analogWatch->watchData.isBright = FALSE;
-            analogWatch->brightnessChangePending = TRUE;
+            analogWatch->watchData.isBright = false;
+            analogWatch->brightnessChangePending = true;
             break;
     }
 }
 
 static void ChangeState(PoketchAnalogWatch *appData, enum AnalogWatchState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -183,17 +183,17 @@ static bool State_LoadApp(PoketchAnalogWatch *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchAnalogWatch *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (appData->brightnessChangePending) {
-        appData->brightnessChangePending = FALSE;
+        appData->brightnessChangePending = false;
         PoketchAnalogWatchGraphics_StartTask(appData->graphics, ANALOG_WATCH_GRAPHICS_BRIGHTNESS);
     }
 
@@ -206,7 +206,7 @@ static bool State_UpdateApp(PoketchAnalogWatch *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchAnalogWatch *appData) {
@@ -217,11 +217,11 @@ static bool State_UnloadApp(PoketchAnalogWatch *appData) {
             break;
         case 1:
             if (PoketchAnalogWatchGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
 
             break;
     }
 
-    return FALSE;
+    return false;
 }

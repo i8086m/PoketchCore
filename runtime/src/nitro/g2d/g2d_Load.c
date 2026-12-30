@@ -41,11 +41,11 @@ typedef struct NNSG2dCharacterDataBlock {
 
 
 static bool CheckAnimSequenceValidity_(const NNSG2dAnimSequenceData *pSeq) {
-    bool bHasEffectiveFrame = FALSE;
+    bool bHasEffectiveFrame = false;
 
     for (int i = 0; i < pSeq->numFrames; i++) {
         if (pSeq->pAnmFrameArray[i].frames != 0) {
-            bHasEffectiveFrame = TRUE;
+            bHasEffectiveFrame = true;
         }
     }
 
@@ -132,10 +132,10 @@ static bool NNSi_G2dCellBankHasBR(const NNSG2dCellDataBank *pCellBank) {
 static bool NNSi_G2dIsBinFileSignatureValid(const NNSG2dBinaryFileHeader *pBinFile, const uint32_t binFileSig) {
     if (pBinFile != NULL) {
         if ((pBinFile->signature == binFileSig)) {
-            return TRUE;
+            return true;
         }
     }
-    return FALSE;
+    return false;
 }
 
 static void *GetPtrOamArrayHead_(const NNSG2dCellDataBank *pCellBank) {
@@ -214,10 +214,10 @@ static void NNS_G2dUnpackNCE(NNSG2dCellDataBank *pCellData) {
 static bool NNSi_G2dIsBinFileVersionValid(const NNSG2dBinaryFileHeader *pBinFile, const uint16_t version) {
     if (pBinFile != NULL) {
         if (pBinFile->version >= version) {
-            return TRUE;
+            return true;
         }
     }
-    return FALSE;
+    return false;
 }
 
 static NNSG2dBinaryBlockHeader *NNS_G2dFindBinaryBlock(NNSG2dBinaryFileHeader *pBinFileHeader, const uint32_t signature) {
@@ -247,11 +247,11 @@ static bool GetUnpackedAnimBankImpl_(void *pNanrFile, NNSG2dAnimBankData **ppAni
     if (pAnimBankBlk) {
         NNS_G2dUnpackNAN(&pAnimBankBlk->animBankData);
         *ppAnimBank = &pAnimBankBlk->animBankData;
-        return TRUE;
+        return true;
     }
 
     *ppAnimBank = nullptr;
-    return FALSE;
+    return false;
 }
 
 
@@ -274,7 +274,7 @@ static bool NNS_G2dIsBinFileValid(const NNSG2dBinaryFileHeader *pBinFile, const 
     if (pBinFile != NULL) {
         return NNSi_G2dIsBinFileSignatureValid(pBinFile, binFileSig) && NNSi_G2dIsBinFileVersionValid(pBinFile, version);
     }
-    return FALSE;
+    return false;
 }
 
 static void NNS_G2dUnpackNCL(NNSG2dPaletteData *pPlttData) {
@@ -317,10 +317,10 @@ bool NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCh
     if (pBinBlk) {
         NNS_G2dUnpackNCG(&pBinBlk->characterData);
         *ppCharData = &pBinBlk->characterData;
-        return TRUE;
+        return true;
     }
     *ppCharData = nullptr;
-    return FALSE;
+    return false;
 }
 
 // NCG_BG (Nintendo Character Graphic for BGs) 8x8 but for backgrounds I guess
@@ -339,10 +339,10 @@ bool NNS_G2dGetUnpackedBGCharacterData(void *pNcgrFile, NNSG2dCharacterData **pp
     if (pBinBlk) {
         NNS_G2dUnpackBGNCG(&pBinBlk->characterData);
         *ppCharData = &pBinBlk->characterData;
-        return TRUE;
+        return true;
     }
     *ppCharData = nullptr;
-    return FALSE;
+    return false;
 }
 
 // NCE (Nintendo CEll). Cells
@@ -360,10 +360,10 @@ bool NNS_G2dGetUnpackedCellBank(void *pNcerFile, NNSG2dCellDataBank **ppCellBank
     if (pBinBlk) {
         NNS_G2dUnpackNCE(&pBinBlk->cellDataBank);
         *ppCellBank = &pBinBlk->cellDataBank;
-        return TRUE;
+        return true;
     }
     *ppCellBank = nullptr;
-    return FALSE;
+    return false;
 }
 
 // NAN (Nintendo ANimation). Gets either a cell or a multiCell animation bank
@@ -399,10 +399,10 @@ bool NNS_G2dGetUnpackedPaletteData(void *pNclrFile, NNSG2dPaletteData **ppPltDat
     if (pBinBlk) {
         NNS_G2dUnpackNCL(&pBinBlk->paletteData);
         *ppPltData = &pBinBlk->paletteData;
-        return TRUE;
+        return true;
     }
     *ppPltData = nullptr;
-    return FALSE;
+    return false;
 }
 
 typedef enum NNSG2dColorMode {
@@ -441,8 +441,8 @@ bool NNS_G2dGetUnpackedScreenData(void *pNscrFile, NNSG2dScreenData **ppScrData)
         RUNTIME_ASSERT(((*ppScrData)->screenFormat != NNS_G2D_SCREENFORMAT_AFFINE) || ((*ppScrData)->colorMode == NNS_G2D_SCREENCOLORMODE_256x1));
         RUNTIME_ASSERT(((*ppScrData)->screenFormat != NNS_G2D_SCREENFORMAT_AFFINEEXT) || ((*ppScrData)->colorMode == NNS_G2D_SCREENCOLORMODE_256x16));
 
-        return TRUE;
+        return true;
     }
     *ppScrData = nullptr;
-    return FALSE;
+    return false;
 }

@@ -23,8 +23,8 @@ static const struct {
     uint16_t arcFileIdx;
     uint16_t isMonospace;
 } sFontArchiveData[FONT_MAX] = {
-    [FONT_SYSTEM] = {.arcFileIdx = font_system_NFGR, .isMonospace = FALSE,}, [FONT_MESSAGE] = {.arcFileIdx = font_message_NFGR, .isMonospace = FALSE,},
-    [FONT_SUBSCREEN] = {.arcFileIdx = font_subscreen_NFGR, .isMonospace = FALSE,}, [FONT_UNOWN] = {.arcFileIdx = font_unown_NFGR, .isMonospace = FALSE,},
+    [FONT_SYSTEM] = {.arcFileIdx = font_system_NFGR, .isMonospace = false,}, [FONT_MESSAGE] = {.arcFileIdx = font_message_NFGR, .isMonospace = false,},
+    [FONT_SUBSCREEN] = {.arcFileIdx = font_subscreen_NFGR, .isMonospace = false,}, [FONT_UNOWN] = {.arcFileIdx = font_unown_NFGR, .isMonospace = false,},
 };
 
 static const FontAttributes sFontAttributes[FONT_MAX + 1] = {
@@ -87,7 +87,7 @@ enum RenderResult Font_RenderText(enum Font font, TextPrinter *printer) {
 
     if (!substruct->fontIDSet) {
         substruct->fontID = font;
-        substruct->fontIDSet = TRUE;
+        substruct->fontIDSet = true;
     }
 
     return RenderText(printer);

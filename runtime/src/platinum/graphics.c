@@ -20,12 +20,12 @@ static uint32_t LoadObjectTiles(void *ncgrBuffer, uint32_t offset, uint32_t size
 static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, uint32_t srcOffset, uint32_t offset, uint32_t size);
 
 uint32_t Graphics_LoadTilesToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed) {
-    void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, FALSE);
+    void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, false);
     return LoadTilesToBgLayer(ncgrBuffer, bgConfig, bgLayer, offset, size);
 }
 
 void Graphics_LoadTilemapToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed) {
-    void *nscrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, TRUE);
+    void *nscrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, true);
     LoadTilemapToBgLayer(nscrBuffer, bgConfig, bgLayer, offset, size);
 }
 
@@ -34,18 +34,18 @@ void Graphics_LoadPalette(enum NarcID narcID, uint32_t narcMemberIdx, enum Palet
 }
 
 void Graphics_LoadPaletteWithSrcOffset(enum NarcID narcID, uint32_t narcMemberIdx, enum PaletteLoadLocation loadLocation, uint32_t srcOffset, uint32_t palOffset, uint32_t size) {
-    void *nclrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, FALSE, TRUE);
+    void *nclrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, false, true);
     LoadPaletteWithSrcOffset(nclrBuffer, loadLocation, srcOffset, palOffset, size);
 }
 
 uint32_t Graphics_LoadObjectTiles(enum NarcID narcID, uint32_t narcMemberIdx, uint32_t offset, uint32_t size, bool compressed) {
-    void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, TRUE);
+    void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, true);
     return LoadObjectTiles(ncgrBuffer, offset, size);
 }
 
 
 void *Graphics_GetScrnData(enum NarcID narcID, uint32_t narcMemberIdx, bool compressed, NNSG2dScreenData **outScreenData) {
-    void *nscrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, FALSE);
+    void *nscrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, false);
 
     if (nscrBuffer != NULL) {
         if (NNS_G2dGetUnpackedScreenData(nscrBuffer, outScreenData) == 0) {
@@ -58,7 +58,7 @@ void *Graphics_GetScrnData(enum NarcID narcID, uint32_t narcMemberIdx, bool comp
 }
 
 void *Graphics_GetPlttData(enum NarcID narcID, uint32_t narcMemberIdx, NNSG2dPaletteData **outPaletteData) {
-    void *nclrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, FALSE, FALSE);
+    void *nclrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, false, false);
 
     if (nclrBuffer != NULL) {
         if (NNS_G2dGetUnpackedPaletteData(nclrBuffer, outPaletteData) == 0) {
@@ -71,14 +71,14 @@ void *Graphics_GetPlttData(enum NarcID narcID, uint32_t narcMemberIdx, NNSG2dPal
 }
 
 void *LoadCompressedMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx) {
-    return LoadMemberFromNARC(narcID, narcMemberIdx, TRUE, FALSE);
+    return LoadMemberFromNARC(narcID, narcMemberIdx, true, false);
 }
 
 
 void *LoadMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx, bool compressed, bool allocAtEnd) {
     void *data;
 
-    if (compressed || allocAtEnd == TRUE) {
+    if (compressed || allocAtEnd == true) {
         data = Heap_Alloc(NARC_GetMemberSizeByIndexPair(narcID, narcMemberIdx));
     } else {
         data = Heap_Alloc(NARC_GetMemberSizeByIndexPair(narcID, narcMemberIdx));
@@ -90,7 +90,7 @@ void *LoadMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx, bool compre
         if (compressed) {
             void *uncompBuf;
 
-            if (allocAtEnd == FALSE) {
+            if (allocAtEnd == false) {
                 uncompBuf = Heap_Alloc(MI_GetUncompressedSize(data));
             } else {
                 uncompBuf = Heap_Alloc(MI_GetUncompressedSize(data));
@@ -110,25 +110,25 @@ void *LoadMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx, bool compre
 
 
 uint32_t Graphics_LoadTilesToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed) {
-    void *ncgrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, FALSE);
+    void *ncgrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, false);
     return LoadTilesToBgLayer(ncgrBuffer, bgConfig, bgLayer, offset, size);
 }
 
 void Graphics_LoadTilemapToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed) {
-    void *nscrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, TRUE);
+    void *nscrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, true);
     LoadTilemapToBgLayer(nscrBuffer, bgConfig, bgLayer, offset, size);
 }
 
 void Graphics_LoadPaletteFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, enum PaletteLoadLocation loadLocation, uint32_t offset, uint32_t size) {
-    void *nclrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, FALSE, TRUE);
-    LoadPaletteWithSrcOffset(nclrBuffer, loadLocation, FALSE, offset, size);
+    void *nclrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, false, true);
+    LoadPaletteWithSrcOffset(nclrBuffer, loadLocation, false, offset, size);
 }
 
 void *LoadMemberFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, bool compressed, bool allocAtEnd) {
     void *data;
     uint32_t fileSize = NARC_GetMemberSize(narc, narcMemberIdx);
 
-    if (compressed || allocAtEnd == TRUE) {
+    if (compressed || allocAtEnd == true) {
         data = Heap_Alloc(fileSize);
     } else {
         data = Heap_Alloc(fileSize);
@@ -141,7 +141,7 @@ void *LoadMemberFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, bool compressed
             fileSize = MI_GetUncompressedSize(data);
 
             void *uncompBuf;
-            if (allocAtEnd == FALSE) {
+            if (allocAtEnd == false) {
                 uncompBuf = Heap_Alloc(fileSize);
             } else {
                 uncompBuf = Heap_Alloc(fileSize);

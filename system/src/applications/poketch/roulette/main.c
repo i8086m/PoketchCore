@@ -78,14 +78,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(roulette, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, roulette, 1) != NULL) {
                 *appData = roulette;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(roulette);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -96,15 +96,15 @@ static bool Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *
     };
 
     appData->rouletteData.appID = appID;
-    appData->rouletteData.playButtonPressed = FALSE;
-    appData->rouletteData.stopButtonPressed = TRUE;
-    appData->rouletteData.clearButtonPressed = FALSE;
+    appData->rouletteData.playButtonPressed = false;
+    appData->rouletteData.stopButtonPressed = true;
+    appData->rouletteData.clearButtonPressed = false;
 
     if (PoketchRouletteGraphics_New(&appData->graphics, &appData->rouletteData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
-        appData->currentlyDrawing = FALSE;
+        appData->shouldExit = false;
+        appData->currentlyDrawing = false;
 
         ClearPixelArray(&appData->rouletteData);
 
@@ -112,10 +112,10 @@ static bool Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchRoulette *appData) {
@@ -153,11 +153,11 @@ static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t tou
 }
 
 static void Exit(void *appData) {
-    ((PoketchRoulette *) appData)->shouldExit = TRUE;
+    ((PoketchRoulette *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchRoulette *appData, enum RouletteState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -180,7 +180,7 @@ static bool State_LoadApp(PoketchRoulette *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchRoulette *appData) {
@@ -197,9 +197,9 @@ static bool State_UpdateApp(PoketchRoulette *appData) {
             if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH) {
                 switch (appData->button) {
                     case ROULETTE_BUTTON_START:
-                        appData->rouletteData.playButtonPressed = TRUE;
-                        appData->rouletteData.stopButtonPressed = FALSE;
-                        appData->rouletteData.clearButtonPressed = TRUE;
+                        appData->rouletteData.playButtonPressed = true;
+                        appData->rouletteData.stopButtonPressed = false;
+                        appData->rouletteData.clearButtonPressed = true;
                         PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_BUTTONS);
                         PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_RUN_SPINNER);
                         PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
@@ -209,7 +209,7 @@ static bool State_UpdateApp(PoketchRoulette *appData) {
                         PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
                         break;
                     case ROULETTE_BUTTON_CLEAR:
-                        appData->rouletteData.clearButtonPressed = TRUE;
+                        appData->rouletteData.clearButtonPressed = true;
                         PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_BUTTONS);
                         PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
                         appData->subState = 3;
@@ -227,11 +227,11 @@ static bool State_UpdateApp(PoketchRoulette *appData) {
                 if (GetTouchContinuePosition(appData)) {
                     UpdatePixelsOnPath(appData, prevX, prevY, appData->rouletteData.x, appData->rouletteData.y);
                 } else {
-                    appData->currentlyDrawing = FALSE;
+                    appData->currentlyDrawing = false;
                 }
             } else if (GetTouchStartPosition(appData)) {
                 PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_DRAWING);
-                appData->currentlyDrawing = TRUE;
+                appData->currentlyDrawing = true;
             }
             break;
         case 1:
@@ -242,9 +242,9 @@ static bool State_UpdateApp(PoketchRoulette *appData) {
                         PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
                         break;
                     case ROULETTE_BUTTON_STOP:
-                        appData->rouletteData.playButtonPressed = TRUE;
-                        appData->rouletteData.stopButtonPressed = TRUE;
-                        appData->rouletteData.clearButtonPressed = TRUE;
+                        appData->rouletteData.playButtonPressed = true;
+                        appData->rouletteData.stopButtonPressed = true;
+                        appData->rouletteData.clearButtonPressed = true;
                         PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_BUTTONS);
                         PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_STOP_SPINNER);
                         PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
@@ -258,23 +258,23 @@ static bool State_UpdateApp(PoketchRoulette *appData) {
             break;
         case 2:
             if (PoketchRouletteGraphics_TaskIsNotActive(appData->graphics, ROULETTE_GRAPHICS_STOP_SPINNER)) {
-                appData->rouletteData.playButtonPressed = FALSE;
-                appData->rouletteData.stopButtonPressed = TRUE;
-                appData->rouletteData.clearButtonPressed = FALSE;
+                appData->rouletteData.playButtonPressed = false;
+                appData->rouletteData.stopButtonPressed = true;
+                appData->rouletteData.clearButtonPressed = false;
                 PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_BUTTONS);
                 appData->subState = 0;
             }
             break;
         case 3:
             if (appData->buttonState == BUTTON_MANAGER_STATE_DRAGGING) {
-                appData->rouletteData.clearButtonPressed = FALSE;
+                appData->rouletteData.clearButtonPressed = false;
                 PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_BUTTONS);
                 appData->subState = 0;
                 break;
             }
 
             if (appData->buttonState == BUTTON_MANAGER_STATE_TAP) {
-                appData->rouletteData.clearButtonPressed = FALSE;
+                appData->rouletteData.clearButtonPressed = false;
                 ClearPixelArray(&appData->rouletteData);
                 PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_BUTTONS);
                 PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_CLEAR_DRAWING);
@@ -284,7 +284,7 @@ static bool State_UpdateApp(PoketchRoulette *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool GetTouchStartPosition(PoketchRoulette *appData) {
@@ -299,11 +299,11 @@ static bool GetTouchStartPosition(PoketchRoulette *appData) {
                 appData->rouletteData.pixels[x][y] = 1;
                 appData->rouletteData.x = x;
                 appData->rouletteData.y = y;
-                return TRUE;
+                return true;
             }
         }
     }
-    return FALSE;
+    return false;
 }
 
 static bool GetTouchContinuePosition(PoketchRoulette *appData) {
@@ -317,10 +317,10 @@ static bool GetTouchContinuePosition(PoketchRoulette *appData) {
             appData->rouletteData.x = x;
             appData->rouletteData.y = y;
 
-            return TRUE;
+            return true;
         }
     }
-    return FALSE;
+    return false;
 }
 
 static void UpdatePixelsOnPath(PoketchRoulette *appData, uint32_t x, uint32_t y, uint32_t endX, uint32_t endY) {
@@ -406,12 +406,12 @@ static bool State_UnloadApp(PoketchRoulette *appData) {
             break;
         case 1:
             if (PoketchRouletteGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void ClearPixelArray(RouletteData *rouletteData) {

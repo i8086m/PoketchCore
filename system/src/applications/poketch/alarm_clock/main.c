@@ -94,14 +94,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(alarmClock, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, alarmClock, 1) != NULL) {
                 *appData = alarmClock;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(alarmClock);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -128,7 +128,7 @@ static bool Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig
     if (PoketchAlarmClockGraphics_New(&appData->graphics, &appData->clockData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->buttonManager = PoketchButtonManager_New(sButtonHitBoxes, NELEMS(sButtonHitBoxes), ButtonCallback, appData);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
 
@@ -137,14 +137,14 @@ static bool Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig
         PoketchButtonManager_SetRepeatTime(appData->buttonManager, 4, 4);
         PoketchButtonManager_SetRepeatTime(appData->buttonManager, 5, 4);
 
-        appData->alwaysFalse = FALSE;
-        appData->currentTimeLoaded = FALSE;
+        appData->alwaysFalse = false;
+        appData->currentTimeLoaded = false;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void InitCurrentTime(AlarmClockData *clockData) {
@@ -202,11 +202,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchAlarmClock *) appData)->shouldExit = TRUE;
+    ((PoketchAlarmClock *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchAlarmClock *appData, enum AlarmClockState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -234,21 +234,21 @@ static bool State_LoadApp(PoketchAlarmClock *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_EditingAlarm(PoketchAlarmClock *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
         case 0:
             if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH && appData->pressedButton == BUTTON_SET_ALARM) {
-                appData->clockData.alarmSet = TRUE;
+                appData->clockData.alarmSet = true;
                 InitCurrentTime(&appData->clockData);
-                Poketch_SetAlarm(appData->poketch, TRUE, appData->clockData.alarmHour, appData->clockData.alarmMinute);
+                Poketch_SetAlarm(appData->poketch, true, appData->clockData.alarmHour, appData->clockData.alarmMinute);
                 PoketchAlarmClockGraphics_StartTask(appData->graphics, ALARM_CLOCK_GRAPHICS_SHOW_CURRENT_TIME);
                 appData->buttonState = BUTTON_MANAGER_STATE_NULL;
                 appData->subState++;
@@ -297,24 +297,24 @@ static bool State_EditingAlarm(PoketchAlarmClock *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_AlarmSet(PoketchAlarmClock *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
         case 0:
             if (ActivateAlarm(&appData->clockData)) {
                 ChangeState(appData, STATE_ALARM_BLARING);
-                return FALSE;
+                return false;
             }
 
             if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH && appData->pressedButton == BUTTON_EDIT_ALARM) {
-                appData->clockData.alarmSet = FALSE;
+                appData->clockData.alarmSet = false;
                 PoketchAlarmClockGraphics_StartTask(appData->graphics, ALARM_CLOCK_GRAPHICS_ENTER_EDIT_MODE);
                 appData->buttonState = BUTTON_MANAGER_STATE_NULL;
                 ChangeState(appData, STATE_EDITING_ALARM);
@@ -326,7 +326,7 @@ static bool State_AlarmSet(PoketchAlarmClock *appData) {
                 break;
             }
 
-            if (AlwaysFalse(appData) == FALSE) {
+            if (AlwaysFalse(appData) == false) {
                 UpdateCurrentTime(appData);
             }
 
@@ -349,13 +349,13 @@ static bool State_AlarmSet(PoketchAlarmClock *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_AlarmBlaring(PoketchAlarmClock *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -364,23 +364,23 @@ static bool State_AlarmBlaring(PoketchAlarmClock *appData) {
             appData->subState++;
             break;
         case 1:
-            if (ActivateAlarm(&appData->clockData) == FALSE) {
+            if (ActivateAlarm(&appData->clockData) == false) {
                 StopSoundingAlarm(appData->graphics);
                 PoketchAlarmClockGraphics_StartTask(appData->graphics, ALARM_CLOCK_GRAPHICS_SHOW_CURRENT_TIME);
                 ChangeState(appData, STATE_ALARM_SET);
-                return FALSE;
+                return false;
             }
 
             if (appData->buttonState == BUTTON_MANAGER_STATE_TOUCH && appData->pressedButton == BUTTON_EDIT_ALARM) {
-                appData->clockData.alarmSet = FALSE;
+                appData->clockData.alarmSet = false;
                 StopSoundingAlarm(appData->graphics);
                 PoketchAlarmClockGraphics_StartTask(appData->graphics, ALARM_CLOCK_GRAPHICS_ENTER_EDIT_MODE);
                 appData->buttonState = BUTTON_MANAGER_STATE_NULL;
                 ChangeState(appData, STATE_EDITING_ALARM);
-                return FALSE;
+                return false;
             }
 
-            if (AlwaysFalse(appData) == FALSE) {
+            if (AlwaysFalse(appData) == false) {
                 UpdateCurrentTime(appData);
             }
 
@@ -396,7 +396,7 @@ static bool State_AlarmBlaring(PoketchAlarmClock *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool AlwaysFalse(PoketchAlarmClock *appData) {
@@ -404,9 +404,9 @@ static bool AlwaysFalse(PoketchAlarmClock *appData) {
 }
 
 static void UpdateCurrentTime(PoketchAlarmClock *appData) {
-    if (appData->alwaysFalse == FALSE) {
+    if (appData->alwaysFalse == false) {
         RTC_GetCurrentTime(&appData->currentTime);
-        appData->currentTimeLoaded = TRUE;
+        appData->currentTimeLoaded = true;
     }
 }
 
@@ -414,10 +414,10 @@ static bool GetCurrentTime(PoketchAlarmClock *appData, uint32_t *hour, uint32_t 
     if (appData->currentTimeLoaded) {
         *hour = appData->currentTime.hour;
         *minute = appData->currentTime.minute;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchAlarmClock *appData) {
@@ -428,12 +428,12 @@ static bool State_UnloadApp(PoketchAlarmClock *appData) {
             break;
         case 1:
             if (PoketchAlarmClockGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool ActivateAlarm(AlarmClockData *clockData) {

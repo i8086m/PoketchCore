@@ -88,10 +88,10 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
             SysTask_Start(Task_Main, calculator, 1);
             *appData = calculator;
 
-            return TRUE;
+            return true;
         }
     }
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig) {
@@ -119,9 +119,9 @@ static bool Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig)
     if (PoketchCalculatorGraphics_New(&appData->graphics, &appData->calcData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->nextState = 0;
-        appData->decimalActive = FALSE;
+        appData->decimalActive = false;
         appData->pressedButton = CALC_BUTTON_NULL;
         appData->nextGraphicsTask = -1;
 
@@ -130,17 +130,17 @@ static bool Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig)
         CalculatorValue_New(&appData->calcData.result, CALCULATOR_MAX_DIGITS);
 
         if ((appData->calcData.operand1 == NULL) || (appData->calcData.operand2 == NULL) || (appData->calcData.result == NULL)) {
-            return FALSE;
+            return false;
         }
 
         appData->buttonManager = PoketchButtonManager_New(sButtonHitboxes, NUM_BUTTONS, ButtonCallback, appData);
 
         if (appData->buttonManager == NULL) {
-            return FALSE;
+            return false;
         }
     }
 
-    return TRUE;
+    return true;
 }
 
 static void Free(PoketchCalculator *appData) {
@@ -178,7 +178,7 @@ static void Task_Main(SysTask *task, void *appData) {
 
     if (calculator->shouldExit) {
         ChangeState(calculator, STATE_SHUTDOWN);
-        calculator->shouldExit = FALSE;
+        calculator->shouldExit = false;
     }
 
     if (calculator->state < NELEMS(stateFuncs)) {
@@ -196,11 +196,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchCalculator *) appData)->shouldExit = TRUE;
+    ((PoketchCalculator *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchCalculator *appData, enum CalculatorState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -243,7 +243,7 @@ static bool State_LoadApp(PoketchCalculator *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_EnterOperand1(PoketchCalculator *appData) {
@@ -259,14 +259,14 @@ static bool State_EnterOperand1(PoketchCalculator *appData) {
                     appData->nextGraphicsTask = CALCULATOR_GRAPHICS_CLEAR_OUTPUT;
                     break;
                 case CALC_BUTTON_DECIMAL:
-                    appData->decimalActive = TRUE;
+                    appData->decimalActive = true;
                     break;
                 case CALC_BUTTON_PLUS:
                 case CALC_BUTTON_MINUS:
                 case CALC_BUTTON_DIVIDE:
                 case CALC_BUTTON_TIMES:
                     appData->calcData.pendingOperation = appData->pressedButton;
-                    appData->decimalActive = FALSE;
+                    appData->decimalActive = false;
                     appData->nextGraphicsTask = CALCULATOR_GRAPHICS_UDPATE_OP;
                     appData->nextState = STATE_ENTER_OPERATOR;
                     break;
@@ -304,7 +304,7 @@ static bool State_EnterOperand1(PoketchCalculator *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_EnterOperator(PoketchCalculator *appData) {
@@ -323,7 +323,7 @@ static bool State_EnterOperator(PoketchCalculator *appData) {
                 case CALC_BUTTON_DECIMAL:
                     CalculatorValue_Clear(appData->calcData.operand2);
                     appData->nextGraphicsTask = CALCULATOR_GRAPHICS_OPERAND_2;
-                    appData->decimalActive = TRUE;
+                    appData->decimalActive = true;
                     appData->nextState = STATE_ENTER_OPERAND_2;
                     break;
                 case CALC_BUTTON_PLUS:
@@ -373,7 +373,7 @@ static bool State_EnterOperator(PoketchCalculator *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_EnterOperand2(PoketchCalculator *appData) {
@@ -390,7 +390,7 @@ static bool State_EnterOperand2(PoketchCalculator *appData) {
                     appData->nextState = STATE_ENTER_OPERAND_1;
                     break;
                 case CALC_BUTTON_DECIMAL:
-                    appData->decimalActive = TRUE;
+                    appData->decimalActive = true;
                     break;
                 case CALC_BUTTON_PLUS:
                 case CALC_BUTTON_MINUS:
@@ -398,7 +398,7 @@ static bool State_EnterOperand2(PoketchCalculator *appData) {
                 case CALC_BUTTON_TIMES:
                     if (EvaluateResult(appData, appData->calcData.pendingOperation)) {
                         appData->calcData.pendingOperation = appData->pressedButton;
-                        appData->decimalActive = FALSE;
+                        appData->decimalActive = false;
                         CalculatorValue_CopyPointer(appData->calcData.operand1, appData->calcData.result);
                         appData->nextGraphicsTask = CALCULATOR_GRAPHICS_RESULT_AND_OP;
                         appData->nextState = STATE_ENTER_OPERATOR;
@@ -411,7 +411,7 @@ static bool State_EnterOperand2(PoketchCalculator *appData) {
                     if (EvaluateResult(appData, appData->calcData.pendingOperation)) {
                         PlayResultSpeciesCry(appData, appData->calcData.result);
                         appData->nextGraphicsTask = CALCULATOR_GRAPHICS_RESULT;
-                        appData->decimalActive = FALSE;
+                        appData->decimalActive = false;
                         appData->nextState = STATE_SHOW_RESULT;
                     } else {
                         appData->nextGraphicsTask = CALCULATOR_GRAPHICS_INVALID_VALUE;
@@ -449,7 +449,7 @@ static bool State_EnterOperand2(PoketchCalculator *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_ShowResult(PoketchCalculator *appData) {
@@ -468,7 +468,7 @@ static bool State_ShowResult(PoketchCalculator *appData) {
                 case CALC_BUTTON_DECIMAL:
                     ResetCalculatorState(appData);
                     appData->nextGraphicsTask = CALCULATOR_GRAPHICS_OPERAND_1;
-                    appData->decimalActive = TRUE;
+                    appData->decimalActive = true;
                     appData->nextState = STATE_ENTER_OPERAND_1;
                     break;
                 case CALC_BUTTON_PLUS:
@@ -477,7 +477,7 @@ static bool State_ShowResult(PoketchCalculator *appData) {
                 case CALC_BUTTON_TIMES:
                     appData->calcData.pendingOperation = appData->pressedButton;
                     appData->nextGraphicsTask = CALCULATOR_GRAPHICS_UDPATE_OP;
-                    appData->decimalActive = FALSE;
+                    appData->decimalActive = false;
                     CalculatorValue_CopyPointer(appData->calcData.operand1, appData->calcData.result);
                     appData->nextState = STATE_ENTER_OPERATOR;
                     break;
@@ -487,7 +487,7 @@ static bool State_ShowResult(PoketchCalculator *appData) {
                     if (EvaluateResult(appData, appData->calcData.pendingOperation)) {
                         PlayResultSpeciesCry(appData, appData->calcData.result);
                         appData->nextGraphicsTask = CALCULATOR_GRAPHICS_RESULT;
-                        appData->decimalActive = FALSE;
+                        appData->decimalActive = false;
                     } else {
                         appData->nextGraphicsTask = CALCULATOR_GRAPHICS_INVALID_VALUE;
                         appData->nextState = STATE_VALUE_ERROR;
@@ -522,7 +522,7 @@ static bool State_ShowResult(PoketchCalculator *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_ShowValueError(PoketchCalculator *appData) {
@@ -541,7 +541,7 @@ static bool State_ShowValueError(PoketchCalculator *appData) {
                 case CALC_BUTTON_DECIMAL:
                     ResetCalculatorState(appData);
                     appData->nextGraphicsTask = CALCULATOR_GRAPHICS_OPERAND_1;
-                    appData->decimalActive = TRUE;
+                    appData->decimalActive = true;
                     appData->nextState = STATE_ENTER_OPERAND_1;
                     break;
                 case CALC_BUTTON_PLUS:
@@ -579,7 +579,7 @@ static bool State_ShowValueError(PoketchCalculator *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void ResetCalculatorState(PoketchCalculator *appData) {
@@ -588,7 +588,7 @@ static void ResetCalculatorState(PoketchCalculator *appData) {
     CalculatorValue_Clear(appData->calcData.result);
 
     appData->calcData.pendingOperation = CALC_BUTTON_NULL;
-    appData->decimalActive = FALSE;
+    appData->decimalActive = false;
 }
 
 static bool EvaluateResult(PoketchCalculator *appData, uint32_t operator) {
@@ -618,12 +618,12 @@ static bool State_UnloadApp(PoketchCalculator *appData) {
             break;
         case 1:
             if (PoketchCalculatorGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void PlayResultSpeciesCry(PoketchCalculator *appData, const CalculatorValue *result) {

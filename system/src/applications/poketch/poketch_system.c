@@ -166,7 +166,7 @@ void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID even
         case POKETCH_EVENT_SLEEP:
             break;
         case POKETCH_EVENT_PLAYER_MOVED:
-            poketchSys->playerMoving = TRUE;
+            poketchSys->playerMoving = true;
             break;
         case POKETCH_EVENT_PEDOMETER: {
             uint32_t step_count = Poketch_StepCount(poketchSys->poketch);
@@ -176,7 +176,7 @@ void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID even
             }
 
             Poketch_SetStepCount(poketchSys->poketch, step_count);
-            poketchSys->pedometerUpdated = TRUE;
+            poketchSys->pedometerUpdated = true;
         }
         break;
         case POKETCH_EVENT_SAVE:
@@ -199,22 +199,22 @@ static bool PoketchSystem_InitInternal(PoketchSystem *poketchSys) {
     if (PoketchGraphics_Main(&(poketchSys->taskData), &(poketchSys->constTaskData), poketchSys->oamManager, poketchSys)) {
         poketchSys->systemState = POKETCH_SYSTEM_INIT;
         poketchSys->subState = 0;
-        poketchSys->touchingScreen = FALSE;
-        poketchSys->playerMoving = FALSE;
-        poketchSys->pedometerUpdated = FALSE;
-        poketchSys->appChanging = FALSE;
-        poketchSys->appStarting = FALSE;
+        poketchSys->touchingScreen = false;
+        poketchSys->playerMoving = false;
+        poketchSys->pedometerUpdated = false;
+        poketchSys->appChanging = false;
+        poketchSys->appStarting = false;
         poketchSys->loadedAppID = POKETCH_APPID_NONE;
         poketchSys->appState = POKETCH_APP_STATE_NONE;
         poketchSys->buttonState = BUTTON_MANAGER_STATE_NULL;
         poketchSys->buttonDir = BUTTON_UP;
 
         if (PoketchSystem_ButtonInit(poketchSys)) {
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static void PoketchSystem_Shutdown(PoketchSystem *poketchSys) {
@@ -256,8 +256,8 @@ static void PoketchSystem_MainTask(SysTask *task, void *system) {
 static void PoketchSystem_PostRender(SysTask *, void *system) {
     PoketchSystem *poketchSys = system;
 
-    poketchSys->playerMoving = FALSE;
-    poketchSys->pedometerUpdated = FALSE;
+    poketchSys->playerMoving = false;
+    poketchSys->pedometerUpdated = false;
 }
 
 static void PoketchSystem_SetState(PoketchSystem *poketchSys, uint32_t state) {
@@ -282,7 +282,7 @@ static void PoketchEvent_InitApp(PoketchSystem *poketchSys) {
             }
             break;
         case 2:
-            if (PoketchSystem_IsAppInitialized(poketchSys) == FALSE) {
+            if (PoketchSystem_IsAppInitialized(poketchSys) == false) {
                 break;
             }
 
@@ -305,8 +305,8 @@ static void PoketchEvent_UpdateApp(PoketchSystem *poketchSys) {
             switch (poketchSys->buttonState) {
                 case BUTTON_MANAGER_STATE_TAP:
                 case BUTTON_MANAGER_STATE_TIMER0:
-                    poketchSys->skipApp = FALSE;
-                    poketchSys->appChanging = TRUE;
+                    poketchSys->skipApp = false;
+                    poketchSys->appChanging = true;
                     PoketchGraphics_StartTask(poketchSys->taskData, TASK_CONCEAL_SCREEN);
                     poketchSys->subState++;
                     break;
@@ -314,7 +314,7 @@ static void PoketchEvent_UpdateApp(PoketchSystem *poketchSys) {
             break;
         case 1:
             if (poketchSys->buttonState == BUTTON_MANAGER_STATE_TAP || poketchSys->buttonState == BUTTON_MANAGER_STATE_TIMER0) {
-                poketchSys->skipApp = TRUE;
+                poketchSys->skipApp = true;
             }
 
             if (PoketchGraphics_NoActiveTasks(poketchSys->taskData)) {
@@ -327,7 +327,7 @@ static void PoketchEvent_UpdateApp(PoketchSystem *poketchSys) {
                 if (poketchSys->skipApp) {
                     PoketchGraphics_StartTask(poketchSys->taskData, TASK_LOAD_APP_COUNTER);
                     poketchSys->appSkipTimer = 30;
-                    poketchSys->skipApp = FALSE;
+                    poketchSys->skipApp = false;
                     poketchSys->subState = 4;
                 } else {
                     poketchSys->appSkipTimer = 3;
@@ -339,7 +339,7 @@ static void PoketchEvent_UpdateApp(PoketchSystem *poketchSys) {
             if (poketchSys->buttonState == BUTTON_MANAGER_STATE_TAP || poketchSys->buttonState == BUTTON_MANAGER_STATE_TIMER0) {
                 PoketchGraphics_StartTask(poketchSys->taskData, TASK_LOAD_APP_COUNTER);
                 poketchSys->appSkipTimer = 30;
-                poketchSys->skipApp = FALSE;
+                poketchSys->skipApp = false;
                 poketchSys->subState = 4;
                 break;
             }
@@ -385,7 +385,7 @@ static void PoketchEvent_UpdateApp(PoketchSystem *poketchSys) {
 static void PoketchEvent_OnAppChange(PoketchSystem *poketchSys) {
     switch (poketchSys->subState) {
         case 0: {
-            poketchSys->appStarting = TRUE;
+            poketchSys->appStarting = true;
             enum PoketchAppID appID = Poketch_CurrentAppID(poketchSys->poketch);
 
             PoketchSystem_LoadApp(poketchSys, appID);
@@ -402,8 +402,8 @@ static void PoketchEvent_OnAppChange(PoketchSystem *poketchSys) {
             break;
         case 2:
             if (PoketchGraphics_TaskIsNotActive(poketchSys->taskData, TASK_REVEAL_SCREEN_2)) {
-                poketchSys->appChanging = FALSE;
-                poketchSys->appStarting = FALSE;
+                poketchSys->appChanging = false;
+                poketchSys->appStarting = false;
                 PoketchSystem_SetState(poketchSys, POKETCH_SYSTEM_UPDATE);
             }
             break;
@@ -531,10 +531,10 @@ static bool PoketchSystem_ButtonInit(PoketchSystem *poketchSys) {
         PoketchButtonManager_SetButtonTimer(poketchSys->buttonManager, POKETCH_SYSTEM_MAIN_BUTTON_UP, 0, 7);
         poketchSys->nextBtnTask = POKETCH_EMPTY_TASK;
         poketchSys->lastBtnReleaseTask = POKETCH_EMPTY_TASK;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void PoketchSystem_ButtonShutdown(PoketchSystem *poketchSys) {
@@ -549,17 +549,17 @@ static void PoketchSystem_ButtonUpdate(PoketchSystem *poketchSys) {
 static void PoketchSystem_OnButtonEvent(uint32_t buttonID, uint32_t buttonEvent, uint32_t touchEvent, void *system) {
     PoketchSystem *poketchSys = (PoketchSystem *) system;
 
-    if (PoketechSystem_IsRunningTask(poketchSys) == FALSE) {
+    if (PoketechSystem_IsRunningTask(poketchSys) == false) {
         switch (touchEvent) {
             case BUTTON_TOUCH_PRESSED:
-                poketchSys->touchingScreen = TRUE;
+                poketchSys->touchingScreen = true;
                 break;
             case BUTTON_TOUCH_RELEASED:
-                poketchSys->touchingScreen = FALSE;
+                poketchSys->touchingScreen = false;
                 break;
         }
     } else {
-        poketchSys->touchingScreen = FALSE;
+        poketchSys->touchingScreen = false;
     }
 
     if (buttonID == POKETCH_SYSTEM_MAIN_BUTTON_SCREEN) {
@@ -621,13 +621,13 @@ static void PoketchSystem_OnButtonEvent(uint32_t buttonID, uint32_t buttonEvent,
 
 static bool PoketchSystem_StartTaskIfNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId) {
     for (uint32_t i = 0; i < 6; i++) {
-        if (PoketchGraphics_TaskIsNotActive(taskData, taskId) == FALSE) {
-            return FALSE;
+        if (PoketchGraphics_TaskIsNotActive(taskData, taskId) == false) {
+            return false;
         }
     }
 
     PoketchGraphics_StartTask(taskData, taskId);
-    return TRUE;
+    return true;
 }
 
 PoketchGraphics_TaskData *PoketchSystem_GetTaskData(void) {
@@ -638,7 +638,7 @@ PoketchGraphics_TaskData *PoketchSystem_GetTaskData(void) {
 void PoketchSystem_PlaySoundEffect(uint32_t soundID) {
     PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
 
-    if ((poketchSys->appChanging == FALSE) && (PoketechSystem_IsRunningTask(poketchSys) == FALSE)) {
+    if ((poketchSys->appChanging == false) && (PoketechSystem_IsRunningTask(poketchSys) == false)) {
         Sound_PlayEffect(soundID);
     }
 }
@@ -646,7 +646,7 @@ void PoketchSystem_PlaySoundEffect(uint32_t soundID) {
 void PoketchSystem_PlayCry(uint32_t species, uint32_t form) {
     PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
 
-    if (poketchSys->appChanging == FALSE && PoketechSystem_IsRunningTask(poketchSys) == FALSE) {
+    if (poketchSys->appChanging == false && PoketechSystem_IsRunningTask(poketchSys) == false) {
         Sound_PlayPokemonCry(species, form);
     }
 }
@@ -654,10 +654,10 @@ void PoketchSystem_PlayCry(uint32_t species, uint32_t form) {
 static inline bool PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y) {
     if ((uint32_t) (x - POKETCH_SCREEN_MIN_X) < (uint32_t) (POKETCH_SCREEN_MAX_X - POKETCH_SCREEN_MIN_X) & (uint32_t) (y - POKETCH_SCREEN_MIN_Y) < (uint32_t) (
             POKETCH_SCREEN_MAX_Y - POKETCH_SCREEN_MIN_Y)) {
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 bool PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y) {
@@ -669,7 +669,7 @@ bool PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y) {
         return PoketchSystem_InsideScreenBounds(*x, *y);
     }
 
-    return FALSE;
+    return false;
 }
 
 bool PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y) {
@@ -681,7 +681,7 @@ bool PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y) {
         return PoketchSystem_InsideScreenBounds(*x, *y);
     }
 
-    return FALSE;
+    return false;
 }
 
 bool PoketechSystem_IsRunningTask(const PoketchSystem *poketchSys) {
@@ -689,7 +689,7 @@ bool PoketechSystem_IsRunningTask(const PoketchSystem *poketchSys) {
 }
 
 void PoketechSystem_UpdateButtonManager(const PoketchSystem *poketchSys, PoketchButtonManager *buttonManager) {
-    if (PoketechSystem_IsRunningTask(poketchSys) == FALSE && poketchSys->appChanging == FALSE) {
+    if (PoketechSystem_IsRunningTask(poketchSys) == false && poketchSys->appChanging == false) {
         PoketchButtonManager_Update(buttonManager);
     }
 }

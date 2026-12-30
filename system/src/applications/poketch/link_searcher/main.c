@@ -95,29 +95,29 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(linkSearcher, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, linkSearcher, 1) != NULL) {
                 *appData = linkSearcher;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(linkSearcher);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchLinkSearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     if (PoketchLinkSearcherGraphics_New(&appData->graphics, &appData->results, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->commState = COMM_STATE_IDLE;
-        appData->killCommSys = FALSE;
+        appData->killCommSys = false;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchLinkSearcher *appData) {
@@ -150,7 +150,7 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchLinkSearcher *) appData)->shouldExit = TRUE;
+    ((PoketchLinkSearcher *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchLinkSearcher *appData, enum LinkSearcherState newState) {
@@ -177,13 +177,13 @@ static bool State_LoadApp(PoketchLinkSearcher *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_OnIntroScreen(PoketchLinkSearcher *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (appData->subState == 0 && ScreenIsPressed(appData)) {
@@ -202,13 +202,13 @@ static bool State_OnIntroScreen(PoketchLinkSearcher *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_ShowResults(PoketchLinkSearcher *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -220,7 +220,7 @@ static bool State_ShowResults(PoketchLinkSearcher *appData) {
         case 1:
             if (CheckPlayerMoving(appData)) {
                 ChangeState(appData, STATE_DONT_MOVE_ERROR);
-                return FALSE;
+                return false;
             }
 
             if (appData->subStateTimer < 60) {
@@ -239,7 +239,7 @@ static bool State_ShowResults(PoketchLinkSearcher *appData) {
                 StopLinkSearch(appData);
                 PoketchLinkSearcherGraphics_StartTask(appData->graphics, LINK_SEARCHER_GRAPHICS_INTRO);
                 ChangeState(appData, STATE_INTRO_SCREEN);
-                return FALSE;
+                return false;
             }
 
             if (++appData->subStateTimer >= 30) {
@@ -252,25 +252,25 @@ static bool State_ShowResults(PoketchLinkSearcher *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool CheckPlayerMoving(PoketchLinkSearcher *appData) {
     if (PoketechSystem_IsRunningTask(appData->poketchSys)) {
-        return TRUE;
+        return true;
     }
 
     if (PoketchSystem_IsPlayerMoving(appData->poketchSys)) {
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnusableError(PoketchLinkSearcher *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -291,13 +291,13 @@ static bool State_UnusableError(PoketchLinkSearcher *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_DontMoveError(PoketchLinkSearcher *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -314,7 +314,7 @@ static bool State_DontMoveError(PoketchLinkSearcher *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchLinkSearcher *appData) {
@@ -330,12 +330,12 @@ static bool State_UnloadApp(PoketchLinkSearcher *appData) {
             break;
         case 2:
             if (PoketchLinkSearcherGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool ScreenIsPressed(PoketchLinkSearcher *appData) {
@@ -344,12 +344,12 @@ static bool ScreenIsPressed(PoketchLinkSearcher *appData) {
 
         if (TouchScreen_GetTapState(&x, &y)) {
             if (INSIDE_POKETCH_SCREEN(x, y)) {
-                return TRUE;
+                return true;
             }
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool UpdateLinkSearchResults(PoketchLinkSearcher *appData) {
@@ -375,7 +375,7 @@ static bool UpdateLinkSearchResults(PoketchLinkSearcher *appData) {
         {sOtherLinksLinkIDs, NELEMS(sOtherLinksLinkIDs)}
     };
     int i;
-    bool updated = FALSE;
+    bool updated = false;
 
     for (i = 0; i < NELEMS(linkTypes); i++) {
         int j, hits;
@@ -386,7 +386,7 @@ static bool UpdateLinkSearchResults(PoketchLinkSearcher *appData) {
 
         if (hits != appData->results.results[i]) {
             appData->results.results[i] = hits;
-            updated = TRUE;
+            updated = true;
         }
     }
 
@@ -405,7 +405,7 @@ static void UpdateCommState(PoketchLinkSearcher *appData) {
         case COMM_STATE_CONNECTED:
             if (appData->killCommSys) {
                 CommManager_EndPoketchLinkSearch();
-                appData->killCommSys = FALSE;
+                appData->killCommSys = false;
                 appData->commState = COMM_STATE_CLOSE;
             }
             break;
@@ -429,7 +429,7 @@ static bool LinkResultsReady(PoketchLinkSearcher *appData) {
 }
 
 static void StopLinkSearch(PoketchLinkSearcher *appData) {
-    appData->killCommSys = TRUE;
+    appData->killCommSys = true;
 }
 
 static bool CommStateIdle(PoketchLinkSearcher *appData) {

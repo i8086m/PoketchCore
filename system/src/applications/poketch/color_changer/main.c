@@ -62,14 +62,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(colorChanger, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, colorChanger, 1) != NULL) {
                 *appData = colorChanger;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(colorChanger);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -80,12 +80,12 @@ static bool Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConf
     if (PoketchColorChangerGraphics_New(&appData->graphics, &appData->colorData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->poketchSys = poketchSys;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchColorChanger *appData) {
@@ -113,11 +113,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchColorChanger *) appData)->shouldExit = TRUE;
+    ((PoketchColorChanger *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchColorChanger *appData, enum ColorChangerState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -140,13 +140,13 @@ static bool State_LoadApp(PoketchColorChanger *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchColorChanger *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -163,7 +163,7 @@ static bool State_UpdateApp(PoketchColorChanger *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool CheckColorChanged(PoketchColorChanger *appData) {
@@ -182,13 +182,13 @@ static bool CheckColorChanged(PoketchColorChanger *appData) {
                     appData->colorData.color = newColor;
                     appData->currentColor = newColor;
                     Poketch_SetScreenColor(appData->poketch, newColor);
-                    return TRUE;
+                    return true;
                 }
             }
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchColorChanger *appData) {
@@ -199,10 +199,10 @@ static bool State_UnloadApp(PoketchColorChanger *appData) {
             break;
         case 1:
             if (PoketchColorChangerGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

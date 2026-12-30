@@ -62,33 +62,33 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(partyStatus, poketchSys, bgConfig, appID)
             && SysTask_Start(Task_Main, partyStatus, 1) != NULL) {
             *appData = partyStatus;
-            return TRUE;
+            return true;
         }
 
         Heap_Free(partyStatus);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchPartyStatus *partyStatus, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     if (PartyStatusGraphics_New(&partyStatus->graphics, &partyStatus->partyData, bgConfig)) {
         partyStatus->state = STATE_LOAD_APP;
         partyStatus->subState = 0;
-        partyStatus->shouldExit = FALSE;
+        partyStatus->shouldExit = false;
 
         GetPartyMonInfo(&partyStatus->partyData, SaveData_GetParty());
 
-        partyStatus->partyData.screenTouched = FALSE;
-        partyStatus->partyData.screenTapped = FALSE;
+        partyStatus->partyData.screenTouched = false;
+        partyStatus->partyData.screenTapped = false;
         partyStatus->partyData.touchX = 0;
         partyStatus->partyData.touchY = 0;
         partyStatus->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchPartyStatus *appData) {
@@ -116,11 +116,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchPartyStatus *) appData)->shouldExit = TRUE;
+    ((PoketchPartyStatus *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchPartyStatus *appData, uint32_t state) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = state;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -143,13 +143,13 @@ static bool State_LoadApp(PoketchPartyStatus *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchPartyStatus *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (PartyStatusGraphics_TaskIsNotActive(appData->graphics, 2)) {
@@ -169,15 +169,15 @@ static bool State_UpdateApp(PoketchPartyStatus *appData) {
                 }
             }
 
-            return FALSE;
+            return false;
         }
     }
 
     appData->partyData.touchX = 0;
     appData->partyData.touchY = 0;
-    appData->partyData.screenTapped = FALSE;
+    appData->partyData.screenTapped = false;
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchPartyStatus *appData) {
@@ -188,12 +188,12 @@ static bool State_UnloadApp(PoketchPartyStatus *appData) {
             break;
         case 1:
             if (PartyStatusGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void GetPartyMonInfo(PartyStatus *data, Party *party) {

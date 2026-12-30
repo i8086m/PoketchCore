@@ -97,11 +97,11 @@ static bool IsOamNotUsed_(uint16_t *pResvTblHead, uint16_t from, uint16_t to) {
 
     while (pCursor <= pEnd) {
         if (*pCursor != OAM_NOT_USED) {
-            return FALSE;
+            return false;
         }
         pCursor++;
     }
-    return TRUE;
+    return true;
 }
 
 static uint16_t *GetOamReservationTblPtr_(NNSG2dOamType type) {
@@ -138,7 +138,7 @@ bool NNS_G2dGetNewOamManagerInstance(NNSG2dOamManagerInstance *pMan, uint16_t fr
         DoReserveArea_(pReserveTbl, fromOBJ, toOBJ, pMan->GUID);
     } else {
         printf("Failure in NNS_G2dGetNewManagerInstance().\n The manageArea that you specified has been used by someone.");
-        return FALSE;
+        return false;
     }
 
     pReserveTbl = GetAffineReservationTblPtr_(type);
@@ -158,14 +158,14 @@ bool NNS_G2dGetNewOamManagerInstance(NNSG2dOamManagerInstance *pMan, uint16_t fr
             DoReserveArea_(pReserveTbl, fromAffine, toAffine, pMan->GUID);
         } else {
             printf("Failure in NNS_G2dGetNewManagerInstanceNew().\n The manageArea that you specified has been used by someone.");
-            return FALSE;
+            return false;
         }
     }
 
-    pMan->bFastTransferEnable = FALSE;
+    pMan->bFastTransferEnable = false;
     pMan->type = type;
 
-    return TRUE;
+    return true;
 }
 
 static bool HasEnoughCapacity_(const NNSG2dOAMManageArea *pArea, uint16_t num) {
@@ -220,10 +220,10 @@ bool NNS_G2dEntryOamManagerOam(NNSG2dOamManagerInstance *pMan, const GXOamAttr *
             pOam++;
         }
 
-        return TRUE;
+        return true;
     }
     printf("The OamBuffer has no capacity enough to store new Oam.");
-    return FALSE;
+    return false;
 }
 
 typedef void (OBJLoadFunction)(const void *pSrc, uint32_t offset, uint32_t szByte);
@@ -255,7 +255,7 @@ static void LoadOamAndAffineFast_(NNSG2dOamType type, uint16_t fromIdx, uint16_t
         case NNS_G2D_OAMTYPE_SUB:
             GXS_LoadOAM(pFrom, offset, szByte);
             break;
-        default: RUNTIME_ASSERT(FALSE);
+        default: RUNTIME_ASSERT(false);
             break;
     }
 }

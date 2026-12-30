@@ -80,14 +80,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
             if (SysTask_Start(Task_Main, dotArtist, 1) != NULL) {
                 *appData = dotArtist;
                 PoketchSystem_SetSaveFunction(SaveCallback, dotArtist);
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(dotArtist);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -97,14 +97,14 @@ static bool Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig 
     if (PoketchDotArtistGraphics_New(&appData->graphics, &appData->dotArt, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->x = CANVAS_WIDTH + 1;
         appData->y = CANVAS_HEIGHT + 1;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void SetupDotArtGrid(PoketchDotArtist *appData, DotArt *dotArt) {
@@ -219,11 +219,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchDotArtist *) appData)->shouldExit = TRUE;
+    ((PoketchDotArtist *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchDotArtist *appData, enum DotArtistState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -246,13 +246,13 @@ static bool State_LoadApp(PoketchDotArtist *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchDotArtist *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (PoketchDotArtistGraphics_TaskIsNotActive(appData->graphics, DOT_ARTIST_GRAPHICS_UPDATE)) {
@@ -264,7 +264,7 @@ static bool State_UpdateApp(PoketchDotArtist *appData) {
                 y = (y - POKETCH_SCREEN_MIN_Y) / TILE_WIDTH_PIXELS;
 
                 if ((x < CANVAS_WIDTH) && (y < CANVAS_HEIGHT)) {
-                    if (((appData->x != x) || (appData->y != y)) || (TouchScreen_Tapped() == TRUE)) {
+                    if (((appData->x != x) || (appData->y != y)) || (TouchScreen_Tapped() == true)) {
                         appData->dotArt.dots[y][x]++;
                         if (appData->dotArt.dots[y][x] > 4) {
                             appData->dotArt.dots[y][x] = 1;
@@ -280,7 +280,7 @@ static bool State_UpdateApp(PoketchDotArtist *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchDotArtist *appData) {
@@ -291,10 +291,10 @@ static bool State_UnloadApp(PoketchDotArtist *appData) {
             break;
         case 1:
             if (PoketchDotArtistGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

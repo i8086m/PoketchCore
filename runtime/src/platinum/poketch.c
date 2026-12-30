@@ -21,12 +21,12 @@ void Poketch_Init(Poketch *poketch) {
     int i;
 
     for (i = 0; i < POKETCH_REGISTRY_SIZE; i++) {
-        poketch->appRegistry[i] = FALSE; // Init app registy
+        poketch->appRegistry[i] = false; // Init app registy
     }
 
     poketch->appCount = 0;
     poketch->appIndex = 0;
-    poketch->poketchEnabled = TRUE;
+    poketch->poketchEnabled = true;
     poketch->screenColor = 0;
     poketch->pedometerEnabled = 0;
     poketch->stepCount = 0;
@@ -88,7 +88,7 @@ bool Poketch_IsAppRegistered(Poketch *poketch, enum PoketchAppID appID) {
 }
 
 bool Poketch_RegisterApp(Poketch *poketch, enum PoketchAppID appID) {
-    bool appRegistered = FALSE;
+    bool appRegistered = false;
 
     GF_ASSERT(appID >= 0 && appID < POKETCH_APPID_MAX);
 
@@ -100,7 +100,7 @@ bool Poketch_RegisterApp(Poketch *poketch, enum PoketchAppID appID) {
             poketch->pedometerEnabled = 1;
         }
 
-        appRegistered = TRUE;
+        appRegistered = true;
     }
 
     return appRegistered;
@@ -113,7 +113,7 @@ enum PoketchAppID Poketch_CurrentAppID(const Poketch *poketch) {
 int Poketch_IncrementAppID(Poketch *poketch) {
     int nextIndex = poketch->appIndex;
 
-    while (TRUE) {
+    while (true) {
         if (++nextIndex >= POKETCH_APPID_MAX) {
             nextIndex = 0;
         }
@@ -135,7 +135,7 @@ int Poketch_IncrementAppID(Poketch *poketch) {
 int Poketch_DecrementAppID(Poketch *poketch) {
     int prevIndex = poketch->appIndex;
 
-    while (TRUE) {
+    while (true) {
         if (--prevIndex < 0) {
             prevIndex = POKETCH_APPID_MAX - 1;
         }
@@ -214,7 +214,7 @@ bool Poketch_CalendarMarked(const Poketch *poketch, uint32_t month, uint32_t day
         return (poketch->calendarMarkBitmap >> (day - 1)) & 1;
     }
 
-    return FALSE;
+    return false;
 }
 
 void Poketch_SetMapMarker(Poketch *poketch, int index, uint8_t x, uint8_t y) {
@@ -243,7 +243,7 @@ void Poketch_CopyDotArtData(const Poketch *poketch, uint8_t *dst) {
 
 void Poketch_ModifyDotArtData(Poketch *poketch, const uint8_t *src) {
     MI_CpuCopy8(src, poketch->dotArtData, POKETCH_DOTART_SIZE_BYTES);
-    poketch->dotArtModifiedByPlayer = TRUE;
+    poketch->dotArtModifiedByPlayer = true;
 }
 
 void Poketch_PokemonHistoryEnqueue(Poketch *poketch, const BoxPokemon *boxPokemon) {

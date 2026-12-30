@@ -61,32 +61,32 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(coinToss, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, coinToss, 1) != NULL) {
                 *appData = coinToss;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(coinToss);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     appData->appID = appID;
 
     if (!PoketchMemory_Read32(appID, &appData->coin, sizeof(appData->coin))) {
-        appData->coin.isHeads = TRUE;
+        appData->coin.isHeads = true;
     }
 
     if (PoketchCoinTossGraphics_New(&appData->graphics, &appData->coin, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->poketchSys = poketchSys;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchCoinToss *appData) {
@@ -115,7 +115,7 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchCoinToss *) appData)->shouldExit = TRUE;
+    ((PoketchCoinToss *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchCoinToss *appData, enum CoinTossState newState) {
@@ -142,7 +142,7 @@ static bool State_LoadApp(PoketchCoinToss *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchCoinToss *appData) {
@@ -165,7 +165,7 @@ static bool State_UpdateApp(PoketchCoinToss *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchCoinToss *appData) {
@@ -176,12 +176,12 @@ static bool State_UnloadApp(PoketchCoinToss *appData) {
             break;
         case 1:
             if (PoketchCoinTossGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool CheckCoinTapped(void) {
@@ -192,9 +192,9 @@ static bool CheckCoinTapped(void) {
         y = (COIN_REST_POSITION_Y - y) * (COIN_REST_POSITION_Y - y);
 
         if (x + y < COIN_RADIUS * COIN_RADIUS) {
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }

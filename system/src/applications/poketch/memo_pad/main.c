@@ -70,12 +70,12 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(memoPadApp, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, memoPadApp, 1) != NULL) {
                 *appData = memoPadApp;
-                return TRUE;
+                return true;
             }
         }
         Heap_Free(memoPadApp);
     }
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -87,20 +87,20 @@ static bool Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *b
     memset(appData->padData.pixels, 0, sizeof(uint8_t) * (MEMO_PAD_WIDTH * MEMO_PAD_HEIGHT));
 
     appData->padData.appID = appID;
-    appData->padData.pencilActive = TRUE;
+    appData->padData.pencilActive = true;
 
     if (MemoPadGraphics_New(&appData->graphics, &appData->padData, bgConfig)) {
         appData->activeTask = STATE_LOAD_APP;
         appData->taskFuncState = 0;
-        appData->shouldExit = FALSE;
-        appData->currentlyDrawing = FALSE;
+        appData->shouldExit = false;
+        appData->currentlyDrawing = false;
         appData->buttonManager = PoketchButtonManager_New(sHitTableMemoPad, NELEMS(sHitTableMemoPad), ButtonCallback, appData);
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchMemoPad *appData) {
@@ -134,7 +134,7 @@ static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t tou
     PoketchMemoPad *memoPad = appData;
 
     if (touchState == 1) {
-        if (((memoPad->padData.pencilActive == TRUE) && (buttonID == 0)) || ((memoPad->padData.pencilActive == FALSE) && (buttonID == 1))) {
+        if (((memoPad->padData.pencilActive == true) && (buttonID == 0)) || ((memoPad->padData.pencilActive == false) && (buttonID == 1))) {
             memoPad->padData.pencilActive ^= 1;
             PoketchMemoPadGraphics_StartTask(memoPad->graphics, MEMO_PAD_GRAPHICS_CHANGE_TOOL);
         }
@@ -142,11 +142,11 @@ static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t tou
 }
 
 static void Exit(void *appData) {
-    ((PoketchMemoPad *) appData)->shouldExit = TRUE;
+    ((PoketchMemoPad *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchMemoPad *appData, uint32_t taskID) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->activeTask = taskID;
     } else {
         appData->activeTask = STATE_SHUTDOWN;
@@ -169,7 +169,7 @@ static bool State_LoadApp(PoketchMemoPad *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchMemoPad *appData) {
@@ -192,18 +192,18 @@ static bool State_UpdateApp(PoketchMemoPad *appData) {
                 if (GetTouchContinueLocation(appData)) {
                     UpdatePixelsOnPath(appData, prevX, prevY, appData->padData.x, appData->padData.y);
                 } else {
-                    appData->currentlyDrawing = FALSE;
+                    appData->currentlyDrawing = false;
                 }
             } else {
                 if (GetTouchStartLocation(appData)) {
                     PoketchMemoPadGraphics_StartTask(appData->graphics, MEMO_PAD_GRAPHICS_UPDATE_CONTENT);
-                    appData->currentlyDrawing = TRUE;
+                    appData->currentlyDrawing = true;
                 }
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool GetTouchStartLocation(PoketchMemoPad *appData) {
@@ -218,11 +218,11 @@ static bool GetTouchStartLocation(PoketchMemoPad *appData) {
             appData->padData.x = x;
             appData->padData.y = y;
 
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool GetTouchContinueLocation(PoketchMemoPad *appData) {
@@ -236,11 +236,11 @@ static bool GetTouchContinueLocation(PoketchMemoPad *appData) {
             appData->padData.x = x;
             appData->padData.y = y;
 
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static void ErasePixelsAroundPoint(PoketchMemoPad *appData, uint32_t x, uint32_t y) {
@@ -302,8 +302,8 @@ static void UpdatePixelsOnPath(PoketchMemoPad *appData, uint32_t x, uint32_t y, 
             minorAxisRounded = (uint32_t) minorAxis;
 
             if ((x < MEMO_PAD_WIDTH) && (minorAxisRounded < MEMO_PAD_HEIGHT)) {
-                if ((appData->padData.pencilActive == FALSE) || (appData->padData.pixels[x][minorAxisRounded] != appData->padData.pencilActive)) {
-                    if (appData->padData.pencilActive == FALSE) {
+                if ((appData->padData.pencilActive == false) || (appData->padData.pixels[x][minorAxisRounded] != appData->padData.pencilActive)) {
+                    if (appData->padData.pencilActive == false) {
                         ErasePixelsAroundPoint(appData, x, minorAxisRounded);
                     }
 
@@ -354,7 +354,7 @@ static void UpdatePixelsOnPath(PoketchMemoPad *appData, uint32_t x, uint32_t y, 
     }
 
     if ((endY < MEMO_PAD_HEIGHT) && (endX < MEMO_PAD_WIDTH)) {
-        if (appData->padData.pencilActive == FALSE) {
+        if (appData->padData.pencilActive == false) {
             ErasePixelsAroundPoint(appData, endX, endY);
         }
 
@@ -373,10 +373,10 @@ static bool State_UnloadApp(PoketchMemoPad *appData) {
             break;
         case 1:
             if (PoketchMemoPadGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

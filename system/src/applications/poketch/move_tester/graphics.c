@@ -97,7 +97,7 @@ static const BgTemplate sMoveTesterBgTemplate = {
     .bgExtPltt = GX_BG_EXTPLTT_01,
     .priority = 2,
     .areaOver = 0,
-    .mosaic = FALSE,
+    .mosaic = false,
 };
 
 static void SetupSprites(PoketchMoveTesterGraphics *graphics);
@@ -142,16 +142,16 @@ bool PoketchMoveTesterGraphics_New(PoketchMoveTesterGraphics **dest, const MoveT
         SetupSprites(graphics);
         *dest = graphics;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void SetupSprites(PoketchMoveTesterGraphics *graphics) {
     int index;
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, move_tester_NCGR_lz, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, move_tester_NCGR_lz, 0, 0, true);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->spriteData, NARC_INDEX_GRAPHIC__POKETCH, move_tester_cell_NCER_lz, move_tester_anim_NANR_lz);
 
     for (index = 0; index < 6; index++) {
@@ -233,8 +233,8 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &sMoveTesterBgTemplate, BG_TYPE_STATIC);
 
-    tileSize = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, move_tester_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, move_tester_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    tileSize = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, move_tester_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, move_tester_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     PoketchGraphics_LoadActivePalette(0, 0);
 
     tileSize /= 0x20;

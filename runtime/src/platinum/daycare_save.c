@@ -9,9 +9,9 @@ static Daycare sDaycare = {
     .mons[0] = {
         .boxMon = {
             .species = SPECIES_BULBASAUR,
-            .hasItem = FALSE,
+            .hasItem = false,
             .friendship = BASE_FRIENDSHIP_VALUE,
-            .isEgg = FALSE,
+            .isEgg = false,
             .form = 0,
             .level = 1,
             .gender = GENDER_MALE,
@@ -21,9 +21,9 @@ static Daycare sDaycare = {
     .mons[1] = {
         .boxMon = {
             .species = SPECIES_CHARMANDER,
-            .hasItem = FALSE,
+            .hasItem = false,
             .friendship = BASE_FRIENDSHIP_VALUE,
-            .isEgg = FALSE,
+            .isEgg = false,
             .form = 0,
             .level = 1,
             .gender = GENDER_MALE,
@@ -44,7 +44,7 @@ BoxPokemon *DaycareMon_GetBoxMon(DaycareMon *daycareMon) {
 }
 
 bool Daycare_HasEgg(const Daycare *daycare) {
-    return FALSE;
+    return false;
 }
 
 Daycare *SaveData_GetDaycare() {

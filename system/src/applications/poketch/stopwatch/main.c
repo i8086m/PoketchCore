@@ -103,7 +103,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
 
             if (SysTask_Start(Task_Main, stopwatch, 1) != NULL) {
                 *appData = stopwatch;
-                return TRUE;
+                return true;
             }
         } else {
             Heap_Free(stopwatch);
@@ -111,7 +111,7 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID) {
@@ -140,14 +140,14 @@ static bool Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID) 
         appData->state = STOPWATCH_GRAPHICS_INIT;
         appData->subState = 0;
         appData->previousTask = appData->state;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
 
         if (RegisterButtonCallback(appData)) {
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchStopwatch *appData) {
@@ -182,7 +182,7 @@ static void Task_Main(SysTask *task, void *appData) {
     if (stopwatch->state < NELEMS(stateFuncs)) {
         if (stopwatch->shouldExit && (stopwatch->state != STATE_SHUTDOWN)) {
             ChangeState(stopwatch, STATE_SHUTDOWN);
-            stopwatch->shouldExit = FALSE;
+            stopwatch->shouldExit = false;
         }
 
         PoketechSystem_UpdateButtonManager(stopwatch->poketchSys, stopwatch->buttonManager);
@@ -198,17 +198,17 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchStopwatch *) appData)->shouldExit = TRUE;
+    ((PoketchStopwatch *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchStopwatch *appData, enum StopwatchTask taskID) {
     appData->previousTask = appData->state;
 
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = taskID;
     } else {
         appData->state = STATE_SHUTDOWN;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
     }
 
     appData->subState = 0;
@@ -233,7 +233,7 @@ static bool State_LoadApp(PoketchStopwatch *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_InactiveTimer(PoketchStopwatch *appData) {
@@ -267,7 +267,7 @@ static bool State_InactiveTimer(PoketchStopwatch *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_ActiveTimer(PoketchStopwatch *appData) {
@@ -301,7 +301,7 @@ static bool State_ActiveTimer(PoketchStopwatch *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_HoldingButton(PoketchStopwatch *appData) {
@@ -326,7 +326,7 @@ static bool State_HoldingButton(PoketchStopwatch *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_ResetSequence(PoketchStopwatch *appData) {
@@ -360,7 +360,7 @@ static bool State_ResetSequence(PoketchStopwatch *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchStopwatch *appData) {
@@ -372,12 +372,12 @@ static bool State_UnloadApp(PoketchStopwatch *appData) {
             break;
         case 1:
             if (PoketchStopwatchGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool RegisterButtonCallback(PoketchStopwatch *appData) {
@@ -391,10 +391,10 @@ static bool RegisterButtonCallback(PoketchStopwatch *appData) {
         PoketchButtonManager_SetButtonTimer(appData->buttonManager, 0, 0, 15);
         PoketchButtonManager_SetButtonTimer(appData->buttonManager, 0, 1, 75);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void FreeButtonManager(PoketchStopwatch *appData) {
@@ -407,8 +407,8 @@ static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touc
 }
 
 static void ResetTimer(PoketchStopwatch *appData) {
-    appData->timerState.isActive = FALSE;
-    appData->timerState.isReset = TRUE;
+    appData->timerState.isActive = false;
+    appData->timerState.isReset = true;
     appData->timerState.subseconds = 0;
     appData->timerState.seconds = 0;
     appData->timerState.minutes = 0;
@@ -424,13 +424,13 @@ static void StartTimer(PoketchStopwatch *appData) {
         appData->startTimestamp = Timer_GetCurrentTimestamp();
     }
 
-    appData->timerState.isActive = TRUE;
-    appData->timerState.isReset = FALSE;
+    appData->timerState.isActive = true;
+    appData->timerState.isReset = false;
 }
 
 static void PauseTimer(PoketchStopwatch *appData) {
     appData->pauseTimestamp = Timer_GetCurrentTimestamp();
-    appData->timerState.isActive = FALSE;
+    appData->timerState.isActive = false;
 }
 
 static void CalcTimerValues(PoketchStopwatch *appData, TimerState *timerState) {

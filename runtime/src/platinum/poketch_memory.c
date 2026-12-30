@@ -20,7 +20,7 @@ void PoketchMemory_Write32(uint32_t appID, const void *src, uint32_t size) {
         MI_CpuCopy32(src, poketchMemoryBuffer, size);
         activeAppID = appID;
     } else {
-        GF_ASSERT(FALSE);
+        GF_ASSERT(false);
     }
 }
 
@@ -28,13 +28,13 @@ bool PoketchMemory_Read32(uint32_t appID, void *dst, uint32_t size) {
     if (size < BUFFER_SIZE) {
         if (appID == activeAppID) {
             MI_CpuCopy32(poketchMemoryBuffer, dst, size);
-            return TRUE;
+            return true;
         }
     } else {
-        GF_ASSERT(FALSE);
+        GF_ASSERT(false);
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchMemory_WriteFast(uint32_t appID, const void *src, uint32_t size) {
@@ -42,7 +42,7 @@ void PoketchMemory_WriteFast(uint32_t appID, const void *src, uint32_t size) {
         MI_CpuCopy32(src, poketchMemoryBuffer, size);
         activeAppID = appID;
     } else {
-        GF_ASSERT(FALSE);
+        GF_ASSERT(false);
     }
 }
 
@@ -50,11 +50,11 @@ bool PoketchMemory_ReadFast(uint32_t appID, void *dst, uint32_t size) {
     if (size < BUFFER_SIZE) {
         if (appID == activeAppID) {
             MI_CpuCopy32(poketchMemoryBuffer, dst, size);
-            return TRUE;
+            return true;
         }
     } else {
-        GF_ASSERT(FALSE);
+        GF_ASSERT(false);
     }
 
-    return FALSE;
+    return false;
 }

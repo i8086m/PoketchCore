@@ -42,11 +42,11 @@ static bool AddTaskToActiveList(uint32_t *activeList, uint32_t taskId) {
     for (uint32_t slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
         if (activeList[POKETCH_TASK_SLOT_BASE + slot] == POKETCH_EMPTY_TASK) {
             activeList[POKETCH_TASK_SLOT_BASE + slot] = taskId;
-            return TRUE;
+            return true;
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static void RemoveTaskFromActiveList(uint32_t *activeList, uint32_t taskId) {
@@ -59,27 +59,27 @@ static void RemoveTaskFromActiveList(uint32_t *activeList, uint32_t taskId) {
         }
     }
 
-    GF_ASSERT(FALSE);
+    GF_ASSERT(false);
 }
 
 bool PoketchTask_TaskIsNotActive(uint32_t *activeList, uint32_t taskId) {
     for (uint32_t slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
         if (activeList[POKETCH_TASK_SLOT_BASE + slot] == taskId) {
-            return FALSE;
+            return false;
         }
     }
 
-    return TRUE;
+    return true;
 }
 
 bool PoketchTask_NoActiveTasks(uint32_t *activeList) {
     for (uint32_t slot = 0; slot < activeList[NUM_SLOTS_IDX]; slot++) {
         if (activeList[POKETCH_TASK_SLOT_BASE + slot] != POKETCH_EMPTY_TASK) {
-            return FALSE;
+            return false;
         }
     }
 
-    return TRUE;
+    return true;
 }
 
 void PoketchTask_Start(const PoketchTask *appTasks, uint32_t taskId, void *taskData, const void *constTaskData, uint32_t *activeTasks, uint32_t taskPriority) {
@@ -111,13 +111,13 @@ void PoketchTask_Start(const PoketchTask *appTasks, uint32_t taskId, void *taskD
 
                 return;
             } else {
-                GF_ASSERT(FALSE);
+                GF_ASSERT(false);
                 break;
             }
         }
     }
 
-    GF_ASSERT(FALSE);
+    GF_ASSERT(false);
 }
 
 void PoketchTask_EndTask(uint32_t *activeList, PoketchTaskManager *taskData) {

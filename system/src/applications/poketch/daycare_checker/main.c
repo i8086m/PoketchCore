@@ -67,12 +67,12 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(daycareApp, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, daycareApp, 1) != NULL) {
                 *appData = daycareApp;
-                return TRUE;
+                return true;
             }
         }
         Heap_Free(daycareApp);
     }
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -83,13 +83,13 @@ static bool Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgCo
     if (PoketchDaycareCheckerGraphics_New(&appData->graphics, &appData->daycareStatus, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchDaycareChecker *appData) {
@@ -117,11 +117,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchDaycareChecker *) appData)->shouldExit = TRUE;
+    ((PoketchDaycareChecker *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchDaycareChecker *appData, uint32_t newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -144,13 +144,13 @@ static bool State_LoadApp(PoketchDaycareChecker *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchDaycareChecker *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -168,7 +168,7 @@ static bool State_UpdateApp(PoketchDaycareChecker *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchDaycareChecker *appData) {
@@ -179,26 +179,26 @@ static bool State_UnloadApp(PoketchDaycareChecker *appData) {
             break;
         case 1:
             if (PoketchDaycareCheckerGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool ScreenIsPressed(PoketchDaycareChecker *apData) {
-    if (PoketechSystem_IsRunningTask(apData->poketchSys) == FALSE) {
+    if (PoketechSystem_IsRunningTask(apData->poketchSys) == false) {
         uint32_t x, y;
 
         if (TouchScreen_GetTapState(&x, &y)) {
             if (INSIDE_POKETCH_SCREEN(x, y)) {
-                return TRUE;
+                return true;
             }
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static void LoadDaycareSummary(DaycareStatus *daycareStatus, Daycare *daycare) {

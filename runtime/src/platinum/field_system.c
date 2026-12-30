@@ -36,5 +36,5 @@ PoketchSystem *FieldSystem_GetPoketchSystem() {
 }
 
 bool FieldSystem_IsRunningTask(FieldSystem *fieldSystem) {
-    return FALSE; // We don't do field tasks here
+    return false; // We don't do field tasks here
 }

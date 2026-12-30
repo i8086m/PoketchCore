@@ -68,13 +68,13 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(digitalWatch, poketchSys, bgConfig, appID)
             && SysTask_Start(Task_Main, digitalWatch, 1)) {
             *appData = digitalWatch;
-            return TRUE;
+            return true;
         }
 
         Heap_Free(digitalWatch);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -85,10 +85,10 @@ static bool Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConf
     if (PoketchDigitalWatchGraphics_New(&appData->graphics, &appData->watchData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->unused_0 = 1;
-        appData->backlightChange = FALSE;
-        appData->watchData.backlightActive = FALSE;
+        appData->backlightChange = false;
+        appData->watchData.backlightActive = false;
 
         RTC_GetCurrentTime(&appData->watchData.time);
 
@@ -106,14 +106,14 @@ static bool Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConf
         appData->buttonManager = PoketchButtonManager_New(sButtonHitTable, NELEMS(sButtonHitTable), ToggleBacklight, appData);
 
         if (appData->buttonManager == NULL) {
-            return FALSE;
+            return false;
         }
 
         appData->poketchSys = poketchSys;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchDigitalWatch *appData) {
@@ -144,7 +144,7 @@ static void Task_Main(SysTask *task, void *callbackData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchDigitalWatch *) appData)->shouldExit = TRUE;
+    ((PoketchDigitalWatch *) appData)->shouldExit = true;
 }
 
 static void ToggleBacklight(uint32_t btnNumber, uint32_t buttonState, uint32_t touchState, void *appDataIn) {
@@ -152,18 +152,18 @@ static void ToggleBacklight(uint32_t btnNumber, uint32_t buttonState, uint32_t t
 
     switch (touchState) {
         case BUTTON_TOUCH_PRESSED:
-            appData->watchData.backlightActive = TRUE;
-            appData->backlightChange = TRUE;
+            appData->watchData.backlightActive = true;
+            appData->backlightChange = true;
             break;
         case BUTTON_TOUCH_RELEASED:
-            appData->watchData.backlightActive = FALSE;
-            appData->backlightChange = TRUE;
+            appData->watchData.backlightActive = false;
+            appData->backlightChange = true;
             break;
     }
 }
 
 static void ChangeState(PoketchDigitalWatch *appData, enum DigitalWatchState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -186,17 +186,17 @@ static bool State_LoadApp(PoketchDigitalWatch *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchDigitalWatch *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     if (appData->backlightChange) {
-        appData->backlightChange = FALSE;
+        appData->backlightChange = false;
         PoketchDigitalWatchGraphics_StartTask(appData->graphics, DIGITAL_WATCH_GRAPHICS_TOGGLE_BACKLIGHT);
     }
 
@@ -210,7 +210,7 @@ static bool State_UpdateApp(PoketchDigitalWatch *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchDigitalWatch *appData) {
@@ -222,11 +222,11 @@ static bool State_UnloadApp(PoketchDigitalWatch *appData) {
 
         case 1:
             if (PoketchDigitalWatchGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
 
             break;
     }
 
-    return FALSE;
+    return false;
 }

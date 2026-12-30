@@ -26,7 +26,7 @@
         .flip = NNS_G2D_RENDERERFLIP_NONE,                         \
         .oamPriority = 2,                                          \
         .priority = MAX_HISTORY_SIZE - (4 * r) - c,                \
-        .hasAffineTransform = TRUE,                                \
+        .hasAffineTransform = true,                                \
     }
 
 static void EndTask(PoketchTaskManager *taskMan);
@@ -49,10 +49,10 @@ bool PoketchPokemonHistoryGraphics_New(PokemonHistoryGraphics **dest, const Hist
         graphics->animMan = PoketchGraphics_GetAnimationManager();
         *dest = graphics;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchPokemonHistoryGraphics_Free(PokemonHistoryGraphics *graphics) {
@@ -97,7 +97,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
 
     PokemonHistoryGraphics *graphics = PoketchTask_GetTaskData(taskMan);
@@ -162,18 +162,18 @@ static void SetupSprites(PokemonHistoryGraphics *graphics, const HistoryData *hi
 
     int i;
     for (i = 0; i < history->count; i++) {
-        graphics->iconIndices[i] = PokeIconSpriteIndex(history->mons[i].species, FALSE, history->mons[i].icon);
+        graphics->iconIndices[i] = PokeIconSpriteIndex(history->mons[i].species, false, history->mons[i].icon);
         graphics->sprites[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData[i], &graphics->spriteData);
 
         PoketchAnimation_SetSpriteCharNo(graphics->sprites[i], i * 16);
-        PoketchAnimation_SetCParam(graphics->sprites[i], PokeIconPaletteIndex(history->mons[i].species, history->mons[i].icon, FALSE));
+        PoketchAnimation_SetCParam(graphics->sprites[i], PokeIconPaletteIndex(history->mons[i].species, history->mons[i].icon, false));
     }
 
     for (; i < MAX_HISTORY_SIZE; i++) {
         graphics->sprites[i] = NULL;
     }
 
-    PoketchTask_LoadPokemonIcons(0, graphics->iconIndices, history->count, FALSE);
+    PoketchTask_LoadPokemonIcons(0, graphics->iconIndices, history->count, false);
 }
 
 static void UnloadSprites(PokemonHistoryGraphics *graphics) {

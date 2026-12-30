@@ -52,10 +52,10 @@ bool PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerryS
         graphics->animMan = PoketchGraphics_GetAnimationManager();
         graphics->unused = mapData->unused;
         *dest = graphics;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchBerrySearcherGraphics_Free(BerrySearcherGraphics *graphics) {
@@ -101,7 +101,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = TRUE,
+        .mosaic = true,
     };
 
     BerrySearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
@@ -111,10 +111,10 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
 
-    uint32_t tileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, map_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    uint32_t tileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, map_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     tileCount /= TILE_SIZE_4BPP;
 
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, berry_searcher_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, berry_searcher_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
 
     PoketchGraphics_LoadActivePalette(0, 0);
     AddMapLegend(graphics, tileCount);
@@ -148,7 +148,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan) {
 
     switch (PoketchTask_GetState(taskMan)) {
         case 0:
-            graphics->killRefreshTask = TRUE;
+            graphics->killRefreshTask = true;
             PoketchTask_IncrementState(taskMan);
             break;
         case 1:
@@ -171,7 +171,7 @@ static void Task_RefreshMap(SysTask *task, void *taskMan) {
         case 0:
             graphics->mosaicSize = 6;
             graphics->mosaicProgress = 0;
-            graphics->killRefreshTask = FALSE;
+            graphics->killRefreshTask = false;
 
             G2S_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
             G2S_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
@@ -206,13 +206,13 @@ static void Task_RefreshMap(SysTask *task, void *taskMan) {
 static void SetupSprites(BerrySearcherGraphics *graphics) {
     const BerrySearcherData *mapData = graphics->mapData;
 
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, map_NCGR_lz, 0, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, map_NCGR_lz, 0, 0, true);
     PoketchAnimation_LoadSpriteFromNARC(&graphics->animData, NARC_INDEX_GRAPHIC__POKETCH, map_cell_NCER_lz, map_anim_NANR_lz);
 
     PoketchAnimation_AnimationData animData;
     animData.flip = NNS_G2D_RENDERERFLIP_NONE;
     animData.oamPriority = 2;
-    animData.hasAffineTransform = FALSE;
+    animData.hasAffineTransform = false;
 
     float x, y;
     PoketchMap_GetPositionOnMap(mapData->playerX, mapData->playerY, &x, &y);
@@ -223,7 +223,7 @@ static void SetupSprites(BerrySearcherGraphics *graphics) {
     animData.animIdx = ANIM_INDEX_CURSOR;
     graphics->playerCursorSprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->animData);
 
-    PoketchAnimation_SetMosaic(graphics->playerCursorSprite, TRUE);
+    PoketchAnimation_SetMosaic(graphics->playerCursorSprite, true);
 
     animData.priority = 1;
     animData.animIdx = ANIM_INDEX_BERRY;
@@ -233,7 +233,7 @@ static void SetupSprites(BerrySearcherGraphics *graphics) {
     int i;
     for (i = 0; i < MAX_MAP_BERRIES; i++) {
         graphics->berrySprites[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->animData);
-        PoketchAnimation_SetMosaic(graphics->berrySprites[i], TRUE);
+        PoketchAnimation_SetMosaic(graphics->berrySprites[i], true);
     }
 
     SetBerryPositions(graphics);
@@ -246,10 +246,10 @@ static void SetupSprites(BerrySearcherGraphics *graphics) {
         animData.animIdx = ANIM_INDEX_HIDDEN_LOCATION + i;
         graphics->hiddenLocationSprites[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->animData);
 
-        PoketchAnimation_SetMosaic(graphics->hiddenLocationSprites[i], TRUE);
+        PoketchAnimation_SetMosaic(graphics->hiddenLocationSprites[i], true);
 
         if (!mapData->showHiddenLocations[i]) {
-            PoketchAnimation_HideSprite(graphics->hiddenLocationSprites[i], TRUE);
+            PoketchAnimation_HideSprite(graphics->hiddenLocationSprites[i], true);
         }
     }
 
@@ -263,11 +263,11 @@ static void SetBerryPositions(BerrySearcherGraphics *graphics) {
 
         PoketchMap_GetPositionOnMap(graphics->mapData->berries[i].x, graphics->mapData->berries[i].y, &x, &y);
         PoketchAnimation_SetSpritePosition(graphics->berrySprites[i], x, y);
-        PoketchAnimation_HideSprite(graphics->berrySprites[i], FALSE);
+        PoketchAnimation_HideSprite(graphics->berrySprites[i], false);
     }
 
     for (; i < MAX_MAP_BERRIES; i++) {
-        PoketchAnimation_HideSprite(graphics->berrySprites[i], TRUE);
+        PoketchAnimation_HideSprite(graphics->berrySprites[i], true);
     }
 }
 

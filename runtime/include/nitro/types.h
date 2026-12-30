@@ -3,8 +3,6 @@
 #include <stdint.h>
 #include <assert.h>
 
-#define TRUE     1
-#define FALSE    0
 
 #define RUNTIME_ASSERT(x) assert((x))
 #define RUNTIME_ASSERTMSG(x, y) assert((x))

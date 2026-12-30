@@ -69,14 +69,14 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(markingMap, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, markingMap, 1) != NULL) {
                 *appData = markingMap;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(markingMap);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
@@ -85,20 +85,20 @@ static bool Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig
     appData->poketch = PoketchSystem_GetPoketchData(poketchSys);
 
     for (i = 0; i < NUM_MARKING_MAP_ICONS; i++) {
-        appData->mapData.markers[i].isMoving = TRUE;
+        appData->mapData.markers[i].isMoving = true;
         appData->mapData.markers[i].priority = i;
 
         Poketch_MapMarkerPos(appData->poketch, i, &appData->mapData.markers[i].x, &appData->mapData.markers[i].y);
 
         appData->mapData.markers[i].x += POKETCH_SCREEN_MIN_X;
         appData->mapData.markers[i].y += POKETCH_SCREEN_MIN_Y;
-        appData->mapData.markers[i].isMoving = FALSE;
+        appData->mapData.markers[i].isMoving = false;
         appData->markerOrder[i] = i;
     }
 
     appData->mapData.activeMarker = 0;
-    appData->mapData.markerMoving = FALSE;
-    appData->mapData.positionsUpdated = FALSE;
+    appData->mapData.markerMoving = false;
+    appData->mapData.positionsUpdated = false;
 
     for (i = 0; i < HIDDEN_LOCATION_MAX; i++) {
         appData->mapData.showHiddenLocation[i] = SystemVars_CheckHiddenLocation(i);
@@ -117,12 +117,12 @@ static bool Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig
     if (PoketchMarkingMapGraphics_New(&appData->graphics, &appData->mapData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->poketchSys = poketchSys;
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchMarkingMap *appData) {
@@ -155,11 +155,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchMarkingMap *) appData)->shouldExit = TRUE;
+    ((PoketchMarkingMap *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchMarkingMap *markingMap, enum MarkingMapState newState) {
-    if (markingMap->shouldExit == FALSE) {
+    if (markingMap->shouldExit == false) {
         markingMap->state = newState;
     } else {
         markingMap->state = STATE_SHUTDOWN;
@@ -182,17 +182,17 @@ static bool State_LoadApp(PoketchMarkingMap *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_Idle(PoketchMarkingMap *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     appData->mapData.positionsUpdated = CheckPositionsUpdated(appData);
-    appData->mapData.markerMoving = FALSE;
+    appData->mapData.markerMoving = false;
 
     uint32_t x, y;
     if (PoketchSystem_GetDisplayTappedCoords(&x, &y)) {
@@ -207,9 +207,9 @@ static bool State_Idle(PoketchMarkingMap *appData) {
                     UpdateMarkerPriorities(appData, marker);
                     appData->mapData.markers[marker].x = x;
                     appData->mapData.markers[marker].y = y;
-                    appData->mapData.markers[marker].isMoving = TRUE;
+                    appData->mapData.markers[marker].isMoving = true;
                     appData->mapData.activeMarker = marker;
-                    appData->mapData.markerMoving = TRUE;
+                    appData->mapData.markerMoving = true;
                     ChangeState(appData, STATE_MOVING_MARKER);
                     break;
                 }
@@ -217,13 +217,13 @@ static bool State_Idle(PoketchMarkingMap *appData) {
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_MovingMarker(PoketchMarkingMap *appData) {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     appData->mapData.positionsUpdated = CheckPositionsUpdated(appData);
@@ -233,11 +233,11 @@ static bool State_MovingMarker(PoketchMarkingMap *appData) {
         appData->mapData.markers[appData->mapData.activeMarker].x = x;
         appData->mapData.markers[appData->mapData.activeMarker].y = y;
     } else {
-        appData->mapData.markers[appData->mapData.activeMarker].isMoving = FALSE;
+        appData->mapData.markers[appData->mapData.activeMarker].isMoving = false;
         ChangeState(appData, STATE_IDLE);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchMarkingMap *appData) {
@@ -248,12 +248,12 @@ static bool State_UnloadApp(PoketchMarkingMap *appData) {
             break;
         case 1:
             if (PoketchMarkingMapGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void UpdateMarkerPriorities(PoketchMarkingMap *appData, int activeMarker) {
@@ -281,7 +281,7 @@ static void UpdateMarkerPriorities(PoketchMarkingMap *appData, int activeMarker)
 }
 
 static bool CheckPositionsUpdated(PoketchMarkingMap *appData) {
-    bool updated = FALSE;
+    bool updated = false;
 
     if (PoketchSystem_IsPlayerMoving(appData->poketchSys)) {
         int x, y;
@@ -291,22 +291,22 @@ static bool CheckPositionsUpdated(PoketchMarkingMap *appData) {
         if ((x != appData->mapData.playerX) || (y != appData->mapData.playerY)) {
             appData->mapData.playerX = x;
             appData->mapData.playerY = y;
-            updated = TRUE;
+            updated = true;
         }
 
         if (++appData->roamerLookups >= 5) {
             for (int i = 0; i < ROAMING_SLOT_MAX; i++) {
-                if (appData->mapData.roamerData[i].isActive == FALSE) {
+                if (appData->mapData.roamerData[i].isActive == false) {
                     appData->mapData.roamerData[i].isActive = Roamer_GetData(appData->roamers[i], ROAMER_DATA_ACTIVE);
 
                     if (appData->mapData.roamerData[i].isActive) {
-                        updated = TRUE;
+                        updated = true;
                     }
                 }
 
                 if (appData->mapData.roamerData[i].isActive) {
                     appData->mapData.roamerData[i].mapID = Roamer_GetData(appData->roamers[i], ROAMER_DATA_MAP_ID);
-                    updated = TRUE;
+                    updated = true;
                 }
             }
         }

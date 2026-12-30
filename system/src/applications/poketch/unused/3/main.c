@@ -50,27 +50,27 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(unusedApp, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, unusedApp, 1) != NULL) {
                 *appData = unusedApp;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(unusedApp);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchUnusedApp3 *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     if (PoketchUnusedApp3Graphics_New(&appData->graphics, &appData->data, bgConfig)) {
         appData->state = 0;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchUnusedApp3 *appData) {
@@ -97,11 +97,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchUnusedApp3 *) appData)->shouldExit = TRUE;
+    ((PoketchUnusedApp3 *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchUnusedApp3 *appData, uint32_t newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = 2;
@@ -124,7 +124,7 @@ static bool State_LoadApp(PoketchUnusedApp3 *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchUnusedApp3 *appData) {
@@ -132,7 +132,7 @@ static bool State_UpdateApp(PoketchUnusedApp3 *appData) {
         ChangeState(appData, 2);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UnloadApp(PoketchUnusedApp3 *appData) {
@@ -143,10 +143,10 @@ static bool State_UnloadApp(PoketchUnusedApp3 *appData) {
             break;
         case 1:
             if (PoketchUnusedApp3Graphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

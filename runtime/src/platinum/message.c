@@ -194,7 +194,7 @@ String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, uint32_t bankID, ui
         string = String_Init(length);
         String_CopyNumChars(string, sObtainedPokemonText, length);
     } else {
-        GF_ASSERT(FALSE);
+        GF_ASSERT(false);
         string = nullptr;
     }
     return string;
@@ -233,7 +233,7 @@ void MessageLoader_GetString(const MessageLoader *loader, uint32_t entryID, Stri
     } else if (loader->narcID == NARC_INDEX_MSGDATA__PL_MSG && loader->bankID == TEXT_BANK_POKETCH_LINK_SEARCHER) {
         MessageLoader_CopyString(string, sLinkSearcherTexts[entryID]);
     } else {
-        GF_ASSERT(FALSE);
+        GF_ASSERT(false);
         String_Clear(string);
     }
 }

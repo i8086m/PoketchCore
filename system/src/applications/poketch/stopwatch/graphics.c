@@ -94,7 +94,7 @@ bool PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerSt
         graphics->bgConfig = BgConfig_New();
 
         if (graphics->bgConfig == NULL) {
-            return FALSE;
+            return false;
         }
 
         if (PoketchAnimation_LoadSpriteFromNARC(&graphics->voltorbSprites, NARC_INDEX_GRAPHIC__POKETCH, stopwatch_cell_NCER_lz, stopwatch_anim_NANR_lz)) {
@@ -102,14 +102,14 @@ bool PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerSt
                 PoketchTask_InitActiveTaskList(graphics->activeTasks, STOPWATCH_TASK_SLOTS);
                 graphics->timerUpdateTask = NULL;
                 *dest = graphics;
-                return TRUE;
+                return true;
             } else {
                 PoketchAnimation_FreeSpriteData(&graphics->voltorbSprites);
             }
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 void PoketchStopwatchGraphics_Free(PoketchStopwatchGraphics *graphics) {
@@ -195,14 +195,14 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
         .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 2,
         .areaOver = 0,
-        .mosaic = FALSE,
+        .mosaic = false,
     };
     GXSDispCnt dispCnt;
     PoketchStopwatchGraphics *bgGraphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(bgGraphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
-    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, stopwatch_bg_tiles_NCGR_lz, bgGraphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
-    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, stopwatch_NSCR_lz, bgGraphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE);
+    Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, stopwatch_bg_tiles_NCGR_lz, bgGraphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
+    Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, stopwatch_NSCR_lz, bgGraphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
 
     PoketchGraphics_LoadActivePalette(0, 0);
     Bg_CopyTilemapBufferToVRAM(bgGraphics->bgConfig, BG_LAYER_SUB_2);
@@ -228,10 +228,10 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
 }
 
 static bool LoadObjectTiles(PoketchStopwatchGraphics *graphics) {
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, TRUE);
-    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, stopwatch_NCGR_lz, POKETCH_DIGITS_NCGR_NUM_TILES * TILE_SIZE_4BPP, 0, TRUE);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, true);
+    Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, stopwatch_NCGR_lz, POKETCH_DIGITS_NCGR_NUM_TILES * TILE_SIZE_4BPP, 0, true);
 
-    return TRUE;
+    return true;
 }
 
 static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *timerState) {
@@ -242,7 +242,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {32 + 16, 40},
@@ -250,7 +250,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {80, 40},
@@ -258,7 +258,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {80 + 16, 40},
@@ -266,7 +266,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {128, 40},
@@ -274,7 +274,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {128 + 16, 40},
@@ -282,7 +282,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {176, 40},
@@ -290,7 +290,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {176 + 16, 40},
@@ -298,7 +298,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 0,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
         {
             .translation = {112, 96},
@@ -306,7 +306,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
             .priority = 2,
-            .hasAffineTransform = FALSE,
+            .hasAffineTransform = false,
         },
     };
     uint32_t i;
@@ -317,8 +317,8 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
 
     graphics->animSpriteData[BUTTON_SPRITES] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData[i], &graphics->voltorbSprites);
 
-    if (timerState->isActive == FALSE) {
-        PoketchAnimation_HideSprite(graphics->animSpriteData[BUTTON_SPRITES], TRUE);
+    if (timerState->isActive == false) {
+        PoketchAnimation_HideSprite(graphics->animSpriteData[BUTTON_SPRITES], true);
     }
 }
 
@@ -343,7 +343,7 @@ static void Task_HandleInactiveTimerGraphics(SysTask *task, void *taskMan) {
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     const TimerState *timerState = PoketchTask_GetConstTaskData(taskMan);
 
-    PoketchAnimation_HideSprite(graphics->animSpriteData[BUTTON_SPRITES], TRUE);
+    PoketchAnimation_HideSprite(graphics->animSpriteData[BUTTON_SPRITES], true);
     UpdateButtonTiles(graphics->bgConfig, BUTTON_UNPRESSED);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
     EndTask(taskMan);
@@ -352,7 +352,7 @@ static void Task_HandleInactiveTimerGraphics(SysTask *task, void *taskMan) {
 static void Task_HandleTimerTransition(SysTask *task, void *taskMan) {
     PoketchStopwatchGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
-    PoketchAnimation_HideSprite(graphics->animSpriteData[BUTTON_SPRITES], FALSE);
+    PoketchAnimation_HideSprite(graphics->animSpriteData[BUTTON_SPRITES], false);
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[BUTTON_SPRITES], 11);
     UpdateButtonTiles(graphics->bgConfig, BUTTON_PRESSED);
 
@@ -510,10 +510,10 @@ static bool UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPe
         }
 
         blinkManager->buttonTileGroup = blinkingButtonTileGroups[blinkManager->blinkState];
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void UpdateButtonTiles(BgConfig *bgConfig, enum ButtonTileGroup buttonTileGroup) {

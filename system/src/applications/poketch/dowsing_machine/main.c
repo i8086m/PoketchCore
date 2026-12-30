@@ -72,28 +72,28 @@ static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
         if (Init(dowsingMachine, poketchSys, bgConfig, appID)) {
             if (SysTask_Start(Task_Main, dowsingMachine, 1) != NULL) {
                 *appData = dowsingMachine;
-                return TRUE;
+                return true;
             }
         }
 
         Heap_Free(dowsingMachine);
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     if (PoketchDowsingMachineGraphics_New(&appData->graphics, &appData->dowsingData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
-        appData->shouldExit = FALSE;
+        appData->shouldExit = false;
         appData->unused = NULL;
         appData->poketchSys = poketchSys;
 
-        return TRUE;
+        return true;
     }
 
-    return FALSE;
+    return false;
 }
 
 static void Free(PoketchDowsingMachine *appData) {
@@ -125,11 +125,11 @@ static void Task_Main(SysTask *task, void *appData) {
 }
 
 static void Exit(void *appData) {
-    ((PoketchDowsingMachine *) appData)->shouldExit = TRUE;
+    ((PoketchDowsingMachine *) appData)->shouldExit = true;
 }
 
 static void ChangeState(PoketchDowsingMachine *appData, enum DowsingMachineState newState) {
-    if (appData->shouldExit == FALSE) {
+    if (appData->shouldExit == false) {
         appData->state = newState;
     } else {
         appData->state = STATE_SHUTDOWN;
@@ -152,7 +152,7 @@ static bool State_LoadApp(PoketchDowsingMachine *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool State_UpdateApp(PoketchDowsingMachine *appData) {
@@ -161,7 +161,7 @@ static bool State_UpdateApp(PoketchDowsingMachine *appData) {
     if (appData->shouldExit) {
         PoketchDowsingMachineGraphics_StopAllAnimations(appData->graphics);
         ChangeState(appData, STATE_SHUTDOWN);
-        return FALSE;
+        return false;
     }
 
     switch (appData->subState) {
@@ -179,7 +179,7 @@ static bool State_UpdateApp(PoketchDowsingMachine *appData) {
                 break;
             }
 
-            if ((PoketchSystem_IsPlayerMoving(appData->poketchSys) == TRUE) || PoketechSystem_IsRunningTask(appData->poketchSys)) {
+            if ((PoketchSystem_IsPlayerMoving(appData->poketchSys) == true) || PoketechSystem_IsRunningTask(appData->poketchSys)) {
                 PoketchDowsingMachineGraphics_StopAllAnimations(appData->graphics);
                 appData->subState = 2;
                 break;
@@ -206,19 +206,19 @@ static bool State_UpdateApp(PoketchDowsingMachine *appData) {
             break;
     }
 
-    return FALSE;
+    return false;
 }
 
 static bool CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint32_t *y) {
-    if (PoketechSystem_IsRunningTask(appData->poketchSys) == FALSE) {
+    if (PoketechSystem_IsRunningTask(appData->poketchSys) == false) {
         if (TouchScreen_GetTapState(x, y)) {
             if ((*x - 24 < 176) & (*y - 24 < 144)) {
-                return TRUE;
+                return true;
             }
         }
     }
 
-    return FALSE;
+    return false;
 }
 
 static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y) {
@@ -277,10 +277,10 @@ static bool State_UnloadApp(PoketchDowsingMachine *appData) {
             break;
         case 1:
             if (PoketchDowsingMachineGraphics_NoActiveTasks(appData->graphics)) {
-                return TRUE;
+                return true;
             }
             break;
     }
 
-    return FALSE;
+    return false;
 }

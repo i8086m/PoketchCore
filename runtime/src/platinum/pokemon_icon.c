@@ -21,7 +21,7 @@ uint32_t Pokemon_IconSpriteIndex(Pokemon *mon) {
 }
 
 uint32_t PokeIconSpriteIndex(uint32_t species, uint32_t isEgg, uint32_t form) {
-    if (isEgg == TRUE) {
+    if (isEgg == true) {
         if (species == SPECIES_MANAPHY) {
             return IconTilesIndex(ICON_MANAPHY_EGG);
         }
@@ -77,7 +77,7 @@ uint32_t PokeIconSpriteIndex(uint32_t species, uint32_t isEgg, uint32_t form) {
 
 
 uint8_t PokeIconPaletteIndex(uint32_t species, uint32_t form, uint32_t isEgg) {
-    if (isEgg == TRUE) {
+    if (isEgg == true) {
         if (species == SPECIES_MANAPHY) {
             species = ICON_MANAPHY_EGG;
         } else {
