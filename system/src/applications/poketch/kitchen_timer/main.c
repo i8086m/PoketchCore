@@ -106,7 +106,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchKitchenTimer *kitchenTimer = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchKitchenTimer));
+    PoketchKitchenTimer *kitchenTimer = Heap_Alloc(sizeof(PoketchKitchenTimer));
 
     if (kitchenTimer != NULL) {
         if (Init(kitchenTimer, poketchSys, bgConfig, appID)) {

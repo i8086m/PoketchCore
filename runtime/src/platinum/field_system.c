@@ -14,15 +14,15 @@ static FieldSystem *sFieldSystem;
 FieldSystem *InitFieldSystem() {
     BgConfig *bgConfig = BgConfig_New(HEAP_ID_APPLICATION);
 
-    Location *location = Heap_Alloc(HEAP_ID_APPLICATION, sizeof(Location));
+    Location *location = Heap_Alloc(sizeof(Location));
     location->mapHeaderID = 0;
     location->x = 0;
     location->z = 0;
 
-    RadarChain *chain = Heap_Alloc(HEAP_ID_APPLICATION, sizeof(RadarChain));
+    RadarChain *chain = Heap_Alloc(sizeof(RadarChain));
     chain->dummy = 0xDEADBEEF; // Dummy value, this struct is reduntant
 
-    FieldSystem *fieldSystem = Heap_Alloc(HEAP_ID_APPLICATION, sizeof(FieldSystem));
+    FieldSystem *fieldSystem = Heap_Alloc(sizeof(FieldSystem));
 
     memset(fieldSystem, 0, sizeof(FieldSystem));
 

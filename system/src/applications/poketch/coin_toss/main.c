@@ -51,7 +51,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchCoinToss *coinToss = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchCoinToss));
+    PoketchCoinToss *coinToss = Heap_Alloc(sizeof(PoketchCoinToss));
 
     if (coinToss != NULL) {
         if (Init(coinToss, poketchSys, bgConfig, appID)) {

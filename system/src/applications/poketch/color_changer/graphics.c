@@ -25,7 +25,7 @@ static void Task_UpdateColor(SysTask *task, void *taskMan);
 
 BOOL PoketchColorChangerGraphics_New(ColorChangerGraphics **dest, const ColorChangerData *colorData, BgConfig *bgConfig)
 {
-    ColorChangerGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(ColorChangerGraphics));
+    ColorChangerGraphics *graphics = Heap_Alloc(sizeof(ColorChangerGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, COLOR_CHANGER_TASK_SLOTS);

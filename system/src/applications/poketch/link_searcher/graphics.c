@@ -46,7 +46,7 @@ static void PrintSearchResults(LinkSearcherGraphics *graphics, const LinkResults
 
 BOOL PoketchLinkSearcherGraphics_New(LinkSearcherGraphics **dest, const LinkResults *results, BgConfig *bgConfig)
 {
-    LinkSearcherGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(LinkSearcherGraphics));
+    LinkSearcherGraphics *graphics = Heap_Alloc(sizeof(LinkSearcherGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, LINK_SEARCHER_TASK_SLOTS);

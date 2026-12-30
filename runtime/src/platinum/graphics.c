@@ -81,9 +81,9 @@ void *LoadMemberFromNARC(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed,
     void *data;
 
     if (compressed || allocAtEnd == TRUE) {
-        data = Heap_AllocAtEnd(heapID, NARC_GetMemberSizeByIndexPair(narcID, narcMemberIdx));
+        data = Heap_Alloc(NARC_GetMemberSizeByIndexPair(narcID, narcMemberIdx));
     } else {
-        data = Heap_Alloc(heapID, NARC_GetMemberSizeByIndexPair(narcID, narcMemberIdx));
+        data = Heap_Alloc(NARC_GetMemberSizeByIndexPair(narcID, narcMemberIdx));
     }
 
     if (data != NULL) {
@@ -93,9 +93,9 @@ void *LoadMemberFromNARC(enum NarcID narcID, u32 narcMemberIdx, BOOL compressed,
             void *uncompBuf;
 
             if (allocAtEnd == FALSE) {
-                uncompBuf = Heap_Alloc(heapID, MI_GetUncompressedSize(data));
+                uncompBuf = Heap_Alloc(MI_GetUncompressedSize(data));
             } else {
-                uncompBuf = Heap_AllocAtEnd(heapID, MI_GetUncompressedSize(data));
+                uncompBuf = Heap_Alloc(MI_GetUncompressedSize(data));
             }
 
             if (uncompBuf) {
@@ -132,9 +132,9 @@ void *LoadMemberFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, enu
     u32 fileSize = NARC_GetMemberSize(narc, narcMemberIdx);
 
     if (compressed || allocAtEnd == TRUE) {
-        data = Heap_AllocAtEnd(heapID, fileSize);
+        data = Heap_Alloc(fileSize);
     } else {
-        data = Heap_Alloc(heapID, fileSize);
+        data = Heap_Alloc(fileSize);
     }
 
     if (data != NULL) {
@@ -145,9 +145,9 @@ void *LoadMemberFromOpenNARC(NARC *narc, u32 narcMemberIdx, BOOL compressed, enu
 
             void *uncompBuf;
             if (allocAtEnd == FALSE) {
-                uncompBuf = Heap_Alloc(heapID, fileSize);
+                uncompBuf = Heap_Alloc(fileSize);
             } else {
-                uncompBuf = Heap_AllocAtEnd(heapID, fileSize);
+                uncompBuf = Heap_Alloc(fileSize);
             }
 
             if (uncompBuf) {

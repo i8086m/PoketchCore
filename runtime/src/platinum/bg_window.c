@@ -41,7 +41,7 @@ static void CopyWindowToVramText(Window *window);
 static void PutWindowToTilemapText(Window *window);
 
 BgConfig *BgConfig_New(enum HeapID heapID) {
-    BgConfig *bgConfig = Heap_Alloc(heapID, sizeof(BgConfig));
+    BgConfig *bgConfig = Heap_Alloc(sizeof(BgConfig));
 
     memset(bgConfig, 0, sizeof(BgConfig));
 
@@ -93,7 +93,7 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
     bgConfig->bgs[bgLayer].yCenter = 0;
 
     if (bgTemplate->bufferSize) {
-        bgConfig->bgs[bgLayer].tilemapBuffer = Heap_Alloc(bgConfig->heapID, bgTemplate->bufferSize);
+        bgConfig->bgs[bgLayer].tilemapBuffer = Heap_Alloc(bgTemplate->bufferSize);
 
         MI_CpuClear16(bgConfig->bgs[bgLayer].tilemapBuffer, bgTemplate->bufferSize);
 
@@ -259,7 +259,7 @@ void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, 
         }
 
         u32 decompressedSize = MI_GetUncompressedSize(src);
-        void *tmp = Heap_AllocAtEnd(bgConfig->heapID, decompressedSize);
+        void *tmp = Heap_Alloc(decompressedSize);
 
         CopyOrDecompressData(src, tmp, size);
         LoadBgVRAMScr(bgLayer, tmp, offset * 2, decompressedSize);
@@ -308,7 +308,7 @@ void Bg_LoadTiles(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 tileS
 void Bg_LoadTilesToVRAM(BgConfig *bgConfig, u8 bgLayer, void *src, u32 size, u32 offset) {
     if (size == 0) {
         u32 decompressedSize = MI_GetUncompressedSize(src);
-        void *tmp = Heap_AllocAtEnd(bgConfig->heapID, decompressedSize);
+        void *tmp = Heap_Alloc(decompressedSize);
 
         CopyOrDecompressData(src, tmp, size);
         LoadBgVRAMChar(bgLayer, tmp, offset, decompressedSize);
@@ -344,7 +344,7 @@ static void LoadBgVRAMChar(u8 bgLayer, void *src, u32 offset, u32 size) {
 
 void Bg_FillTilesRange(BgConfig *bgConfig, u32 bgLayer, u32 fillVal, u32 numTiles, u32 offset) {
     u32 size = numTiles * bgConfig->bgs[bgLayer].tileSize;
-    u32 *buf = Heap_AllocAtEnd(bgConfig->heapID, size);
+    u32 *buf = Heap_Alloc(size);
 
     if (bgConfig->bgs[bgLayer].tileSize == TILE_SIZE_4BPP) {
         fillVal = (fillVal << 12) | (fillVal << 8) | (fillVal << 4) | fillVal;
@@ -554,7 +554,7 @@ static void Copy4bppTo8bpp(const u8 *src, u32 size, u8 *dest, u8 palette) {
 }
 
 static void *Convert4bppTo8bpp(const u8 *src, u32 size, u8 palette, u32 heapID) {
-    void *dest = Heap_Alloc(heapID, size * 2);
+    void *dest = Heap_Alloc(size * 2);
     Copy4bppTo8bpp(src, size, dest, palette);
 
     return dest;
@@ -618,7 +618,7 @@ void Bitmap_FillRect8bpp(const Bitmap *bitmap, u16 x, u16 y, u16 width, u16 heig
 }
 
 Window *Window_New(enum HeapID heapID, u8 numWindows) {
-    Window *windows = Heap_Alloc(heapID, sizeof(Window) * numWindows);
+    Window *windows = Heap_Alloc(sizeof(Window) * numWindows);
 
     for (u16 i = 0; i < numWindows; i++) {
         Window_Init(&windows[i]);
@@ -646,7 +646,7 @@ void Window_Add(BgConfig *bgConfig, Window *window, u8 bgLayer, u8 tilemapLeft, 
     }
 
     u32 size = width * height * bgConfig->bgs[bgLayer].tileSize;
-    void *pixels = Heap_Alloc(bgConfig->heapID, size);
+    void *pixels = Heap_Alloc(size);
 
     if (pixels == NULL) {
         return;

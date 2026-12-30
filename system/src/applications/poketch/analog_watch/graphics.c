@@ -27,7 +27,7 @@ static void UnloadSprites(AnalogWatchGraphics *graphics);
 
 BOOL PoketchAnalogWatch_New(AnalogWatchGraphics **dest, const AnalogWatchData *watchData, BgConfig *bgConfig)
 {
-    AnalogWatchGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(AnalogWatchGraphics));
+    AnalogWatchGraphics *graphics = Heap_Alloc(sizeof(AnalogWatchGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, ANALOG_WATCH_TASK_SLOTS);

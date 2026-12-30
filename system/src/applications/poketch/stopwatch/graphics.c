@@ -71,7 +71,7 @@ struct PoketchSystem *FieldSystem_GetPoketchSystem(void);
 
 BOOL PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerState *timerState, BgConfig *bgConfig)
 {
-    PoketchStopwatchGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchStopwatchGraphics));
+    PoketchStopwatchGraphics *graphics = Heap_Alloc(sizeof(PoketchStopwatchGraphics));
 
     if (graphics != NULL) {
         graphics->timerState = timerState;

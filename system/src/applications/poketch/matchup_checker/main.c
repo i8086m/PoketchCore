@@ -69,7 +69,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchMatchupChecker *matchupChecker = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchMatchupChecker));
+    PoketchMatchupChecker *matchupChecker = Heap_Alloc(sizeof(PoketchMatchupChecker));
 
     if (matchupChecker != NULL) {
         if (Init(matchupChecker, poketchSys, bgConfig, appID)) {

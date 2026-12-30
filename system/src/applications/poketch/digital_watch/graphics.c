@@ -24,7 +24,7 @@ static void DrawClockDigits(PoketchDigitalWatchGraphics *graphics);
 
 BOOL PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const DigitalWatchData *watchData, BgConfig *bgConfig)
 {
-    PoketchDigitalWatchGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchDigitalWatchGraphics));
+    PoketchDigitalWatchGraphics *graphics = Heap_Alloc(sizeof(PoketchDigitalWatchGraphics));
 
     if (graphics != NULL) {
         NNSG2dScreenData *screenData;

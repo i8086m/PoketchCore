@@ -82,7 +82,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchStopwatch *stopwatch = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchStopwatch));
+    PoketchStopwatch *stopwatch = Heap_Alloc(sizeof(PoketchStopwatch));
 
     if (stopwatch != NULL) {
         if (Init(stopwatch, bgConfig, appID)) {

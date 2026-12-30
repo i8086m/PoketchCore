@@ -33,7 +33,7 @@ static void Task_UpdateMap(SysTask *task, void *taskData);
 
 BOOL PoketchMarkingMapGraphics_New(MarkingMapGraphics **dest, const MarkingMapData *mapData, BgConfig *bgConfig)
 {
-    MarkingMapGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(MarkingMapGraphics));
+    MarkingMapGraphics *graphics = Heap_Alloc(sizeof(MarkingMapGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, MARKING_MAP_TASK_SLOTS);

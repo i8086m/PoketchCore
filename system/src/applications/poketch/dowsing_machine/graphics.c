@@ -29,7 +29,7 @@ static BOOL CheckItemAnimationComplete(DowsingMachineGraphics *graphics);
 
 BOOL PoketchDowsingMachineGraphics_New(DowsingMachineGraphics **dest, const DowsingMachineData *dowsingData, BgConfig *bgConfig)
 {
-    DowsingMachineGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(DowsingMachineGraphics));
+    DowsingMachineGraphics *graphics = Heap_Alloc(sizeof(DowsingMachineGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, DOWSING_MACHINE_TASK_SLOTS);

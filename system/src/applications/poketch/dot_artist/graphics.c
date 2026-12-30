@@ -21,7 +21,7 @@ static void UpdateTilemap(BgConfig *bgConfig, const DotArt *dotArt);
 
 BOOL PoketchDotArtistGraphics_New(DotArtistGraphics **dest, const DotArt *dotArt, BgConfig *bgConfig)
 {
-    DotArtistGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(DotArtistGraphics));
+    DotArtistGraphics *graphics = Heap_Alloc(sizeof(DotArtistGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, DOT_ARTIST_TASK_SLOTS);
@@ -107,7 +107,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
 
 static void GenerateDotTiles(BgConfig *bgConfig)
 {
-    u8 *tiles = Heap_Alloc(HEAP_ID_POKETCH_APP, TILE_SIZE_4BPP * PALETTE_SIZE);
+    u8 *tiles = Heap_Alloc(TILE_SIZE_4BPP * PALETTE_SIZE);
 
     if (tiles) {
         u32 tileFillValue;

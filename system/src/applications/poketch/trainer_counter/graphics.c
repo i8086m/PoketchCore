@@ -30,7 +30,7 @@ static void UpdateChainCountDigits(PoketchAnimation_AnimatedSpriteData **sprites
 
 BOOL PoketchTrainerCounterGraphics_New(TrainerCounterGraphics **dest, const TrainerCounterData *chainData, BgConfig *bgConfig)
 {
-    TrainerCounterGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(TrainerCounterGraphics));
+    TrainerCounterGraphics *graphics = Heap_Alloc(sizeof(TrainerCounterGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTask, TRAINER_COUNTER_TASK_SLOTS);

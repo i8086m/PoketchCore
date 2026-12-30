@@ -20,7 +20,7 @@ PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTab
 {
     GF_ASSERT(numButtons > 0);
 
-    PoketchButtonManager *buttonManager = Heap_Alloc(heapID, sizeof(PoketchButtonManager));
+    PoketchButtonManager *buttonManager = Heap_Alloc(sizeof(PoketchButtonManager));
 
     if (buttonManager) {
         buttonManager->heapID = heapID;
@@ -28,14 +28,14 @@ PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTab
         buttonManager->hitTable = hitTable;
         buttonManager->numButtons = numButtons;
         buttonManager->buttonCallbackData = callbackData;
-        buttonManager->buttons = Heap_Alloc(heapID, sizeof(PoketchButton) * numButtons);
+        buttonManager->buttons = Heap_Alloc(sizeof(PoketchButton) * numButtons);
 
         if (buttonManager->buttons) {
             for (u32 i = 0; i < numButtons; i++) {
                 PoketchButton_Init(&buttonManager->buttons[i]);
             }
         } else {
-            Heap_FreeExplicit(heapID, buttonManager);
+            Heap_Free(buttonManager);
             buttonManager = NULL;
         }
     }
@@ -46,8 +46,8 @@ PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTab
 void PoketchButtonManager_Free(PoketchButtonManager *buttonManager)
 {
     GF_ASSERT(buttonManager);
-    Heap_FreeExplicit(buttonManager->heapID, buttonManager->buttons);
-    Heap_FreeExplicit(buttonManager->heapID, buttonManager);
+    Heap_Free(buttonManager->buttons);
+    Heap_Free(buttonManager);
 }
 
 // These functions all return ButtonManagerState values.

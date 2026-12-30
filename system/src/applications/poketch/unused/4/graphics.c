@@ -18,7 +18,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan);
 
 BOOL PoketchUnusedApp4Graphics_New(UnusedApp4Graphics **dest, const Unused4Data *data, BgConfig *bgConfig)
 {
-    UnusedApp4Graphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(UnusedApp4Graphics));
+    UnusedApp4Graphics *graphics = Heap_Alloc(sizeof(UnusedApp4Graphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, 8);

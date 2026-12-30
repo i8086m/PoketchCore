@@ -26,7 +26,7 @@ static BOOL IsEqual(const CalculatorValue *value1, const CalculatorValue *value2
 
 BOOL CalculatorValue_New(CalculatorValue **dest, u32 maxDigits)
 {
-    *dest = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(CalculatorValue));
+    *dest = Heap_Alloc(sizeof(CalculatorValue));
 
     if (*dest) {
         (*dest)->maxDigits = maxDigits;

@@ -63,7 +63,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchPokemonHistory *pokemonHistory = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchPokemonHistory));
+    PoketchPokemonHistory *pokemonHistory = Heap_Alloc(sizeof(PoketchPokemonHistory));
 
     if (pokemonHistory != NULL) {
         if (Init(pokemonHistory, poketchSys, bgConfig, appID)) {

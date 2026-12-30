@@ -58,7 +58,7 @@ PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2d
     BOOL success = FALSE;
 
     do {
-        animMan = Heap_Alloc(heapID, sizeof(PoketchAnimation_AnimationManager));
+        animMan = Heap_Alloc(sizeof(PoketchAnimation_AnimationManager));
 
         if (animMan == NULL) {
             break;
@@ -70,19 +70,19 @@ PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2d
         animMan->oamMan = oamMan;
         animMan->heapID = heapID;
         animMan->numSlots = NNS_G2dGetOamManagerOamCapacity(oamMan);
-        animMan->oam = Heap_Alloc(heapID, sizeof(GXOamAttr) * animMan->numSlots);
+        animMan->oam = Heap_Alloc(sizeof(GXOamAttr) * animMan->numSlots);
 
         if (animMan->oam == NULL) {
             break;
         }
 
-        animMan->animatedSpritePool = Heap_Alloc(heapID, sizeof(PoketchAnimation_AnimatedSpriteData) * animMan->numSlots);
+        animMan->animatedSpritePool = Heap_Alloc(sizeof(PoketchAnimation_AnimatedSpriteData) * animMan->numSlots);
 
         if (animMan->animatedSpritePool == NULL) {
             break;
         }
 
-        animMan->animatedSpritePtrArray = Heap_Alloc(heapID, sizeof(PoketchAnimation_AnimatedSpriteData *) * animMan->numSlots);
+        animMan->animatedSpritePtrArray = Heap_Alloc(sizeof(PoketchAnimation_AnimatedSpriteData *) * animMan->numSlots);
 
         if (animMan->animatedSpritePtrArray == NULL) {
             break;
@@ -99,18 +99,18 @@ PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2d
     if (success == FALSE) {
         if (animMan != NULL) {
             if (animMan->oam != NULL) {
-                Heap_FreeExplicit(heapID, animMan->oam);
+                Heap_Free(animMan->oam);
             }
 
             if (animMan->animatedSpritePool != NULL) {
-                Heap_FreeExplicit(heapID, animMan->animatedSpritePool);
+                Heap_Free(animMan->animatedSpritePool);
             }
 
             if (animMan->animatedSpritePtrArray != NULL) {
-                Heap_FreeExplicit(heapID, animMan->animatedSpritePtrArray);
+                Heap_Free(animMan->animatedSpritePtrArray);
             }
 
-            Heap_FreeExplicit(heapID, animMan);
+            Heap_Free(animMan);
         }
 
         return NULL;
@@ -321,12 +321,12 @@ BOOL PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData
 void PoketchAnimation_FreeSpriteData(PoketchAnimation_SpriteData *spriteData)
 {
     if (spriteData->compressedSprite != NULL) {
-        Heap_FreeExplicit(spriteData->heapID, spriteData->compressedSprite);
+        Heap_Free(spriteData->compressedSprite);
         spriteData->compressedSprite = NULL;
     }
 
     if (spriteData->compressedAnim != NULL) {
-        Heap_FreeExplicit(spriteData->heapID, spriteData->compressedAnim);
+        Heap_Free(spriteData->compressedAnim);
         spriteData->compressedAnim = NULL;
     }
 }

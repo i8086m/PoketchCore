@@ -109,7 +109,7 @@ u32 NARC_GetMemberSizeByIndexPair(enum NarcID narcID, int memberIndex) {
 }
 
 NARC *NARC_ctor(enum NarcID narcID, enum HeapID heapID) {
-    NARC *narc = Heap_Alloc(heapID, sizeof(NARC));
+    NARC *narc = Heap_Alloc(sizeof(NARC));
 
     if (narc) {
         u32 chunkSize;
@@ -151,7 +151,7 @@ void *NARC_AllocAndReadWholeMember(NARC *narc, u32 memberIndex, enum HeapID heap
     FS_ReadFile(&narc->file, &fileEnd, 4);
     FS_SeekFile(&narc->file, narc->fimgStart + 8 + fileStart, FS_SEEK_SET);
 
-    void *dest = Heap_Alloc(heapID, fileEnd - fileStart);
+    void *dest = Heap_Alloc(fileEnd - fileStart);
 
     if (dest) {
         FS_ReadFile(&narc->file, dest, fileEnd - fileStart);

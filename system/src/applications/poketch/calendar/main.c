@@ -66,7 +66,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchCalendar *calendar = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchCalendar));
+    PoketchCalendar *calendar = Heap_Alloc(sizeof(PoketchCalendar));
 
     if (calendar != NULL) {
         if (Init(calendar, poketchSys, bgConfig, appID)) {

@@ -61,7 +61,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchDotArtist *dotArtist = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchDotArtist));
+    PoketchDotArtist *dotArtist = Heap_Alloc(sizeof(PoketchDotArtist));
 
     if (dotArtist != NULL) {
         if (Init(dotArtist, poketchSys, bgConfig, appID)) {

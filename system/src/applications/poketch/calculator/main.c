@@ -70,7 +70,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchCalculator *calculator = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchCalculator));
+    PoketchCalculator *calculator = Heap_Alloc(sizeof(PoketchCalculator));
 
     if (calculator != NULL) {
         if (Init(calculator, appID, bgConfig)) {

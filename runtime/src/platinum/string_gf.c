@@ -16,7 +16,7 @@ static void String_Check(const String *string) {
 }
 
 String *String_Init(u32 size, u32 heapID) {
-    String *string = Heap_Alloc(heapID, SIZEOF_STRING_HEADER + (size * sizeof(charcode_t)));
+    String *string = Heap_Alloc(SIZEOF_STRING_HEADER + (size * sizeof(charcode_t)));
 
     if (string) {
         string->integrity = STRING_MAGIC_NUMBER;

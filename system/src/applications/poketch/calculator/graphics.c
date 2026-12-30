@@ -212,7 +212,7 @@ static const struct {
 
 BOOL PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorData *calcState, BgConfig *bgConfig)
 {
-    CalculatorGraphics *graphics = (CalculatorGraphics *)Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(CalculatorGraphics));
+    CalculatorGraphics *graphics = (CalculatorGraphics *)Heap_Alloc(sizeof(CalculatorGraphics));
 
     if (graphics != NULL) {
         graphics->calcData = calcState;

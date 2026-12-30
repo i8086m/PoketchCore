@@ -118,10 +118,7 @@ static PoketchSystem *PoketchSystem_GetFromFieldSystem(void)
 
 void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, SaveData *saveData, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager)
 {
-    Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_POKETCH_MAIN, HEAP_SIZE_POKETCH_MAIN);
-    Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_POKETCH_APP, HEAP_SIZE_POKETCH_APP);
-
-    PoketchSystem *new_system = Heap_Alloc(HEAP_ID_POKETCH_MAIN, sizeof(PoketchSystem));
+    PoketchSystem *new_system = Heap_Alloc(sizeof(PoketchSystem));
 
     if (new_system != NULL) {
         *poketchSys = new_system;
@@ -249,8 +246,6 @@ static void PoketchSystem_MainTask(SysTask *task, void *system)
         PoketchSystem_Shutdown(poketchSys);
         Heap_Free(poketchSys);
         SysTask_Done(task);
-        Heap_Destroy(HEAP_ID_POKETCH_MAIN);
-        Heap_Destroy(HEAP_ID_POKETCH_APP);
     }
 }
 

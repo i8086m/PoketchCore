@@ -26,8 +26,6 @@ void PoketchUnavailableScreen_Init(BgConfig *bgConfig)
         .mosaic = FALSE,
     };
 
-    Heap_Create(HEAP_ID_APPLICATION, HEAP_ID_POKETCH_APP, HEAP_SIZE_PRE_POKETCH_SUBSCREEN);
-
     GXS_SetGraphicsMode(GX_BGMODE_0);
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_32_H);
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_16_I);
@@ -49,7 +47,6 @@ void PoketchUnavailableScreen_Init(BgConfig *bgConfig)
 void PoketchUnavailableScreen_Exit(BgConfig *bgConfig)
 {
     Bg_FreeTilemapBuffer(bgConfig, BG_LAYER_SUB_0);
-    Heap_Destroy(HEAP_ID_POKETCH_APP);
 }
 
 BOOL PoketchUnavailableScreen_IsDone(BgConfig *bgConfig)

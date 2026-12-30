@@ -179,7 +179,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchBerrySearcher *berrySearcher = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchBerrySearcher));
+    PoketchBerrySearcher *berrySearcher = Heap_Alloc(sizeof(PoketchBerrySearcher));
 
     if (berrySearcher != NULL) {
         if (Init(berrySearcher, poketchSys, bgConfig, appID)) {

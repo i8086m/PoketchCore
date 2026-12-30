@@ -55,7 +55,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchDaycareChecker *daycareApp = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchDaycareChecker));
+    PoketchDaycareChecker *daycareApp = Heap_Alloc(sizeof(PoketchDaycareChecker));
 
     if (daycareApp != NULL) {
         if (Init(daycareApp, poketchSys, bgConfig, appID)) {

@@ -77,7 +77,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchLinkSearcher *linkSearcher = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchLinkSearcher));
+    PoketchLinkSearcher *linkSearcher = Heap_Alloc(sizeof(PoketchLinkSearcher));
 
     if (linkSearcher != NULL) {
         if (Init(linkSearcher, poketchSys, bgConfig, appID)) {

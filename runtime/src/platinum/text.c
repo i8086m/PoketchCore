@@ -148,7 +148,7 @@ u8 Text_AddPrinter(const TextPrinterTemplate *template, u32 renderDelay, TextPri
         return 0xFF;
     }
 
-    TextPrinter *printer = Heap_Alloc(HEAP_ID_SYSTEM, sizeof(TextPrinter));
+    TextPrinter *printer = Heap_Alloc(sizeof(TextPrinter));
 
     printer->active = TRUE;
     printer->callbackResult = 0;

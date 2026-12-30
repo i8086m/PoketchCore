@@ -28,7 +28,7 @@ static void UpdateDigitSprites(CounterGraphics *graphics, const CounterData *cou
 
 BOOL PoketchCounterGraphics_New(CounterGraphics **dest, const CounterData *counterData, BgConfig *bgConfig)
 {
-    CounterGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(CounterGraphics));
+    CounterGraphics *graphics = Heap_Alloc(sizeof(CounterGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, COUNTER_TASK_SLOTS);

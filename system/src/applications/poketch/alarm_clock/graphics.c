@@ -43,7 +43,7 @@ static void Task_SoundAlarm(SysTask *task, void *taskMan);
 
 BOOL PoketchAlarmClockGraphics_New(AlarmClockGraphics **dest, const AlarmClockData *clockData, BgConfig *bgConfig)
 {
-    AlarmClockGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(AlarmClockGraphics));
+    AlarmClockGraphics *graphics = Heap_Alloc(sizeof(AlarmClockGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, ALARM_CLOCK_TASK_SLOTS);

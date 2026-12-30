@@ -24,7 +24,7 @@ static void Task_UpdateSwitch(SysTask *task, void *taskMan);
 
 BOOL PoketchBacklightToggleGraphics_New(BacklightToggleGraphics **dest, const BacklightData *backlight, BgConfig *bgConfig)
 {
-    BacklightToggleGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(BacklightToggleGraphics));
+    BacklightToggleGraphics *graphics = Heap_Alloc(sizeof(BacklightToggleGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, BACKLIGHT_TOGGLE_TASK_SLOTS);

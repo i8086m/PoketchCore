@@ -37,7 +37,7 @@ static void Task_StopSpinner(SysTask *task, void *taskMan);
 
 BOOL PoketchRouletteGraphics_New(RouletteGraphics **dest, const RouletteData *rouletteData, BgConfig *bgConfig)
 {
-    RouletteGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(RouletteGraphics));
+    RouletteGraphics *graphics = Heap_Alloc(sizeof(RouletteGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, ROULETTE_TASK_SLOTS);
@@ -186,13 +186,11 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
         .mosaic = FALSE,
     };
 
-    GF_ASSERT(GF_heap_c_dummy_return_true(HEAP_ID_POKETCH_APP));
     RouletteGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &mainBgTemplate, BG_TYPE_STATIC);
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_3, &windowBgTemplate, BG_TYPE_STATIC);
 
-    GF_ASSERT(GF_heap_c_dummy_return_true(HEAP_ID_POKETCH_APP));
 
     u32 bgTileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE, HEAP_ID_POKETCH_APP);
     bgTileCount /= TILE_SIZE_4BPP;
@@ -200,7 +198,6 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, TRUE, HEAP_ID_POKETCH_APP);
     PoketchGraphics_LoadActivePalette(0, 0);
 
-    GF_ASSERT(GF_heap_c_dummy_return_true(HEAP_ID_POKETCH_APP));
 
     SetupWindow(graphics, bgTileCount);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_3);
@@ -209,7 +206,6 @@ static void Task_DrawBackground(SysTask *task, void *taskMan)
     GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
 
     EndTask(taskMan);
-    GF_ASSERT(GF_heap_c_dummy_return_true(HEAP_ID_POKETCH_APP));
 }
 
 static void SetupWindow(RouletteGraphics *graphics, u32 baseTile)

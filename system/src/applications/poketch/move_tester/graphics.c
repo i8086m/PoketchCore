@@ -121,7 +121,7 @@ static void DisplayExclamation(PoketchMoveTesterGraphics *graphics, u32 exclamCo
 
 BOOL PoketchMoveTesterGraphics_New(PoketchMoveTesterGraphics **dest, const MoveTesterData *moveTesterData, BgConfig *bgConfig)
 {
-    PoketchMoveTesterGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchMoveTesterGraphics));
+    PoketchMoveTesterGraphics *graphics = Heap_Alloc(sizeof(PoketchMoveTesterGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, MOVE_TESTER_TASK_SLOTS);

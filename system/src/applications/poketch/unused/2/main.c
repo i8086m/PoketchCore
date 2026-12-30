@@ -47,7 +47,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchUnusedApp2 *unusedApp = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchUnusedApp2));
+    PoketchUnusedApp2 *unusedApp = Heap_Alloc(sizeof(PoketchUnusedApp2));
 
     if (unusedApp != NULL) {
         if (Init(unusedApp, poketchSys, bgConfig, appID)) {

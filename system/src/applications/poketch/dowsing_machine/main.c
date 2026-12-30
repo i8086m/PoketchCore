@@ -59,7 +59,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchDowsingMachine *dowsingMachine = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchDowsingMachine));
+    PoketchDowsingMachine *dowsingMachine = Heap_Alloc(sizeof(PoketchDowsingMachine));
 
     if (dowsingMachine != NULL) {
         if (Init(dowsingMachine, poketchSys, bgConfig, appID)) {

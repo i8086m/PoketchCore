@@ -37,7 +37,7 @@ static void SetGenderSprites(PoketchAnimation_AnimatedSpriteData *genderSymbol, 
 
 BOOL PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const DaycareStatus *daycareStatus, BgConfig *bgConfig)
 {
-    DaycareCheckerGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(DaycareCheckerGraphics));
+    DaycareCheckerGraphics *graphics = Heap_Alloc(sizeof(DaycareCheckerGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, DAYCARE_CHECKER_TASK_SLOTS);

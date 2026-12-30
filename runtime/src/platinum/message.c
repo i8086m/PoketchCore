@@ -200,7 +200,7 @@ String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, u32 bankID, u32 ent
 }
 
 MessageLoader *MessageLoader_Init(enum MessageLoaderMode mode, enum NarcID narcID, u32 bankID, u32 heapID) {
-    MessageLoader *loader = Heap_AllocAtEnd(heapID, sizeof(MessageLoader));
+    MessageLoader *loader = Heap_Alloc(sizeof(MessageLoader));
 
     if (loader) {
         loader->narcID = narcID;

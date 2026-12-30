@@ -55,7 +55,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchAnalogWatch *analogWatch = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchAnalogWatch));
+    PoketchAnalogWatch *analogWatch = Heap_Alloc(sizeof(PoketchAnalogWatch));
 
     if (analogWatch != NULL) {
         if (Init(analogWatch, poketchSys, bgConfig, appID)) {

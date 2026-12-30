@@ -93,7 +93,7 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
 
 BOOL PoketchFriendshipCheckerGraphics_New(FriendshipCheckerGraphics **dest, const FriendshipCheckerData *friendshipData, BgConfig *bgConfig)
 {
-    FriendshipCheckerGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(FriendshipCheckerGraphics));
+    FriendshipCheckerGraphics *graphics = Heap_Alloc(sizeof(FriendshipCheckerGraphics));
 
     if (graphics != NULL) {
 

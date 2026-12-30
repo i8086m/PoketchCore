@@ -37,7 +37,7 @@ static void SetBerryPositions(BerrySearcherGraphics *graphics);
 
 BOOL PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerrySearcherData *mapData, BgConfig *bgConfig)
 {
-    BerrySearcherGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(BerrySearcherGraphics));
+    BerrySearcherGraphics *graphics = Heap_Alloc(sizeof(BerrySearcherGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, BERRY_SEARCHER_TASK_SLOTS);

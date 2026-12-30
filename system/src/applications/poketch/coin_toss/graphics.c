@@ -32,7 +32,7 @@ static void Task_TossCoin(SysTask *task, void *taskMan);
 
 BOOL PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *coin, BgConfig *bgConfig)
 {
-    CoinTossGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(CoinTossGraphics));
+    CoinTossGraphics *graphics = Heap_Alloc(sizeof(CoinTossGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, COIN_TOSS_TASK_SLOTS);

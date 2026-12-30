@@ -46,7 +46,7 @@ static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, BOOL isHid
 
 BOOL PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenTimerDisplay *timerData, BgConfig *bgConfig)
 {
-    KitchenTimerGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(KitchenTimerGraphics));
+    KitchenTimerGraphics *graphics = Heap_Alloc(sizeof(KitchenTimerGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, KITCHEN_TIMER_TASK_SLOTS);

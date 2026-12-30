@@ -53,7 +53,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchPedometer *pedometer = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchPedometer));
+    PoketchPedometer *pedometer = Heap_Alloc(sizeof(PoketchPedometer));
 
     if (pedometer != NULL) {
         if (Init(pedometer, poketchSys, bgConfig, appID)) {

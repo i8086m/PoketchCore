@@ -36,7 +36,7 @@ static void UnloadSprites(PokemonHistoryGraphics *graphics);
 
 BOOL PoketchPokemonHistoryGraphics_New(PokemonHistoryGraphics **dest, const HistoryData *history, BgConfig *bgConfig)
 {
-    PokemonHistoryGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PokemonHistoryGraphics));
+    PokemonHistoryGraphics *graphics = Heap_Alloc(sizeof(PokemonHistoryGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, POKEMON_HISTORY_TASK_SLOTS);

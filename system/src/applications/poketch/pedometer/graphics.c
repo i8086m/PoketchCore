@@ -28,7 +28,7 @@ static void UpdateDigitSprites(PedometerGraphics *graphics, const PedometerData 
 
 BOOL PoketchPedometerGraphics_New(PedometerGraphics **dest, const PedometerData *pedometerData, BgConfig *bgConfig)
 {
-    PedometerGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PedometerGraphics));
+    PedometerGraphics *graphics = Heap_Alloc(sizeof(PedometerGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, PEDOMETER_TASK_SLOTS);

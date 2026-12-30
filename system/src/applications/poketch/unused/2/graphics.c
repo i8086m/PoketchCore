@@ -21,7 +21,7 @@ static void UpdateButtonPosition(UnusedApp2Graphics *graphics, u32 buttonID, BOO
 
 BOOL PoketchUnusedApp2Graphics_New(UnusedApp2Graphics **dest, const Unused2Data *data, BgConfig *bgConfig)
 {
-    UnusedApp2Graphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(UnusedApp2Graphics));
+    UnusedApp2Graphics *graphics = Heap_Alloc(sizeof(UnusedApp2Graphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, 4);

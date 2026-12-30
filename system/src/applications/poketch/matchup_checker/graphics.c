@@ -44,7 +44,7 @@ static BOOL RunAnimationSequence(MatchupCheckerGraphics *graphics, const Matchup
 
 BOOL PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **dest, const MatchupCheckerData *matchupData, BgConfig *bgConfig)
 {
-    MatchupCheckerGraphics *graphics = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(MatchupCheckerGraphics));
+    MatchupCheckerGraphics *graphics = Heap_Alloc(sizeof(MatchupCheckerGraphics));
 
     if (graphics != NULL) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, MATCHUP_CHECKER_TASK_SLOTS);

@@ -54,7 +54,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchTrainerCounter *trainerCounter = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchTrainerCounter));
+    PoketchTrainerCounter *trainerCounter = Heap_Alloc(sizeof(PoketchTrainerCounter));
 
     if (trainerCounter != NULL) {
         if (Init(trainerCounter, poketchSys, bgConfig, appID)) {

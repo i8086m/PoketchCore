@@ -52,7 +52,7 @@ static void NitroStaticInit(void)
 
 static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u32 appID)
 {
-    PoketchFriendshipChecker *friendshipChecker = Heap_Alloc(HEAP_ID_POKETCH_APP, sizeof(PoketchFriendshipChecker));
+    PoketchFriendshipChecker *friendshipChecker = Heap_Alloc(sizeof(PoketchFriendshipChecker));
 
     if (friendshipChecker != NULL) {
         if (Init(friendshipChecker, poketchSys, bgConfig, appID)) {
