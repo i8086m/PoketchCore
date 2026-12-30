@@ -70,7 +70,7 @@ static void SetupSprites(RouletteGraphics *graphics, const RouletteData *roulett
 {
     static const PoketchAnimation_AnimationData animationData[] = {
         {
-            .translation = { FX32_CONST(96), FX32_CONST(96) },
+            .translation = { 96, 96 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -78,7 +78,7 @@ static void SetupSprites(RouletteGraphics *graphics, const RouletteData *roulett
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = { FX32_CONST(187), FX32_CONST(50) },
+            .translation = { 187, 50 },
             .animIdx = 1,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -86,7 +86,7 @@ static void SetupSprites(RouletteGraphics *graphics, const RouletteData *roulett
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(187), FX32_CONST(96) },
+            .translation = { 187, 96 },
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -94,7 +94,7 @@ static void SetupSprites(RouletteGraphics *graphics, const RouletteData *roulett
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(187), FX32_CONST(142) },
+            .translation = { 187, 142 },
             .animIdx = 5,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,

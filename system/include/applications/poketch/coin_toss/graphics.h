@@ -23,8 +23,8 @@ typedef struct CoinTossGraphics {
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_AnimatedSpriteData *sprite;
     PoketchAnimation_SpriteData animData;
-    fx32 coinY;
-    fx32 coinSpeed;
+    float coinY;
+    float coinSpeed;
     BOOL killCoinTask;
 } CoinTossGraphics;
 

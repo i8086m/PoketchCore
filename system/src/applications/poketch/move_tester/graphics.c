@@ -27,7 +27,7 @@
 
 static const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataButtons[] = {
     {
-        .translation = { FX32_CONST(28), FX32_CONST(128) },
+        .translation = { 28, 128 },
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -35,7 +35,7 @@ static const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataButtons[]
         .hasAffineTransform = 0,
     },
     {
-        .translation = { FX32_CONST(116), FX32_CONST(128) },
+        .translation = { 116, 128 },
         .animIdx = 2,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -43,7 +43,7 @@ static const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataButtons[]
         .hasAffineTransform = 0,
     },
     {
-        .translation = { FX32_CONST(108), FX32_CONST(40) },
+        .translation = { 108, 40 },
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -51,7 +51,7 @@ static const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataButtons[]
         .hasAffineTransform = 0,
     },
     {
-        .translation = { FX32_CONST(196), FX32_CONST(40) },
+        .translation = { 196, 40 },
         .animIdx = 2,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -59,7 +59,7 @@ static const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataButtons[]
         .hasAffineTransform = 0,
     },
     {
-        .translation = { FX32_CONST(108), FX32_CONST(72) },
+        .translation = { 108, 72 },
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -67,7 +67,7 @@ static const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataButtons[]
         .hasAffineTransform = 0,
     },
     {
-        .translation = { FX32_CONST(196), FX32_CONST(72) },
+        .translation = { 196, 72 },
         .animIdx = 2,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -77,7 +77,7 @@ static const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataButtons[]
 };
 
 static const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataExclamation = {
-    .translation = { FX32_CONST(44), FX32_CONST(48) },
+    .translation = { 44, 48 },
     .animIdx = 5,
     .flip = NNS_G2D_RENDERERFLIP_NONE,
     .oamPriority = 2,
@@ -151,7 +151,7 @@ static void SetupSprites(PoketchMoveTesterGraphics *graphics)
 
     for (index = 0; index < 5; index++) {
         graphics->exclamSprites[index] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &sPoketchMoveTester_AnimDataExclamation, &graphics->spriteData);
-        PoketchAnimation_SetSpritePosition(graphics->exclamSprites[index], (float)(44 + 8 * index), FX32_CONST(48));
+        PoketchAnimation_SetSpritePosition(graphics->exclamSprites[index], (float)(44 + 8 * index), 48);
     }
 }
 

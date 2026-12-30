@@ -326,7 +326,7 @@ static BOOL GetTouchContinuePosition(PoketchRoulette *appData)
 
 static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX, u32 endY)
 {
-    fx32 minorAxisStep;
+    float minorAxisStep;
 
     if ((y == endY) && (x == endX)) {
         return;
@@ -345,7 +345,7 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX,
             minorAxisStep = 0;
         }
 
-        fx32 minorAxis = (float)y + minorAxisStep;
+        float minorAxis = (float)y + minorAxisStep;
         x += xStep;
 
         while (x != endX) {
@@ -373,7 +373,7 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX,
             minorAxisStep = 0;
         }
 
-        fx32 minorAxis = (float)x + minorAxisStep;
+        float minorAxis = (float)x + minorAxisStep;
         y += yStep;
 
         while (y != endY) {

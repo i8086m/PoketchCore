@@ -57,7 +57,7 @@ void PoketchCounterGraphics_Free(CounterGraphics *graphics)
 static void SetupSprites(CounterGraphics *graphics, const CounterData *counterData)
 {
     static const PoketchAnimation_AnimationData sButtonAnimData = {
-        .translation = { FX32_CONST(114), FX32_CONST(128) },
+        .translation = { 114, 128 },
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -85,7 +85,7 @@ static void SetupSprites(CounterGraphics *graphics, const CounterData *counterDa
 
     for (int i = 0; i < NUM_DIGITS; i++) {
         graphics->digitsAnimation[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &sDigitsAnimData, &graphics->digitSprites);
-        PoketchAnimation_SetSpritePosition(graphics->digitsAnimation[i], FX32_CONST(88) + (FX32_CONST(16) * i), FX32_CONST(64));
+        PoketchAnimation_SetSpritePosition(graphics->digitsAnimation[i], 88 + (16 * i), 64);
     }
 
     UpdateDigitSprites(graphics, counterData);

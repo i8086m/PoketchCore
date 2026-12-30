@@ -71,7 +71,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
 {
     static const PoketchAnimation_AnimationData animationData[] = {
         {
-            .translation = { FX32_CONST(192), FX32_CONST(104) },
+            .translation = { 192, 104 },
             .animIdx = 3,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -79,7 +79,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(48), FX32_CONST(48) },
+            .translation = { 48, 48 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -87,7 +87,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(144), FX32_CONST(48) },
+            .translation = { 144, 48 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_H,
             .oamPriority = 2,
@@ -95,7 +95,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(56), FX32_CONST(80) },
+            .translation = { 56, 80 },
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -103,7 +103,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(136), FX32_CONST(80) },
+            .translation = { 136, 80 },
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_H,
             .oamPriority = 2,
@@ -111,7 +111,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(72), FX32_CONST(120) },
+            .translation = { 72, 120 },
             .animIdx = 6,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -119,23 +119,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(72), FX32_CONST(164) },
-            .animIdx = 6,
-            .flip = NNS_G2D_RENDERERFLIP_V,
-            .oamPriority = 2,
-            .priority = 0,
-            .hasAffineTransform = FALSE,
-        },
-        {
-            .translation = { FX32_CONST(120), FX32_CONST(120) },
-            .animIdx = 6,
-            .flip = NNS_G2D_RENDERERFLIP_NONE,
-            .oamPriority = 2,
-            .priority = 0,
-            .hasAffineTransform = FALSE,
-        },
-        {
-            .translation = { FX32_CONST(120), FX32_CONST(164) },
+            .translation = { 72, 164 },
             .animIdx = 6,
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
@@ -143,7 +127,23 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(64), FX32_CONST(144) },
+            .translation = { 120, 120 },
+            .animIdx = 6,
+            .flip = NNS_G2D_RENDERERFLIP_NONE,
+            .oamPriority = 2,
+            .priority = 0,
+            .hasAffineTransform = FALSE,
+        },
+        {
+            .translation = { 120, 164 },
+            .animIdx = 6,
+            .flip = NNS_G2D_RENDERERFLIP_V,
+            .oamPriority = 2,
+            .priority = 0,
+            .hasAffineTransform = FALSE,
+        },
+        {
+            .translation = { 64, 144 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -151,7 +151,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(80), FX32_CONST(144) },
+            .translation = { 80, 144 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -159,7 +159,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(112), FX32_CONST(144) },
+            .translation = { 112, 144 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -167,7 +167,7 @@ static void SetupSprites(AlarmClockGraphics *graphics, const AlarmClockData *clo
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(128), FX32_CONST(144) },
+            .translation = { 128, 144 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,

@@ -223,10 +223,10 @@ static BOOL CheckScreenTapped(PoketchDowsingMachine *appData, u32 *x, u32 *y)
 
 static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y)
 {
-    static const fx32 sRangeDistances[] = {
-        FX32_CONST(8),
-        FX32_CONST(24),
-        FX32_CONST(48),
+    static const float sRangeDistances[] = {
+        8,
+        24,
+        48,
     };
     HiddenItemTilePosition *hiddenItems = FieldSystem_GetNearbyHiddenItems(PoketchSystem_GetFieldSystem(appData->poketchSys));
     DowsingMachineData *dowsingData = &appData->dowsingData;
@@ -238,7 +238,7 @@ static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y)
 
     if (hiddenItems) {
         int itemX, itemY;
-        fx32 itemDistance;
+        float itemDistance;
 
         for (int i = 0; hiddenItems[i].range != 0xff; i++) {
             GetItemScreenPosition(hiddenItems[i].screenTileX, hiddenItems[i].screenTileZ, &itemX, &itemY);

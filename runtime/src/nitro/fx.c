@@ -4,7 +4,7 @@
 #include <tgmath.h>
 
 
-float FX_MulFunc(const fx32 v1, const fx32 v2) {
+float FX_MulFunc(const float v1, const float v2) {
     return v1 * v2;
 }
 
@@ -18,7 +18,7 @@ float FX_CosIdx(const int idx) {
     return cos(angle);
 }
 
-void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z) {
+void VEC_Set(VecFx32 *a, float x, float y, float z) {
     if (!a) return;
     a->x = x;
     a->y = y;
@@ -30,12 +30,12 @@ int FX_IAbs(int a) {
     return (a < 0) ? -a : a;
 }
 
-fx32 FX_Sqrt(fx32 x) {
+float FX_Sqrt(float x) {
     if (x <= 0) return 0;
     return sqrt(x);
 }
 
-fx32 FX_Inv(const fx32 denom) {
+float FX_Inv(const float denom) {
     if (denom == 0.0f) return 0.0f;
     return 1.0f / denom;
 }
@@ -99,7 +99,7 @@ void MTX_Identity22(MtxFx22 *pDst) {
     pDst->_11 = 1.0f;
 }
 
-void MTX_Rot22(MtxFx22 *pDst, const fx32 sinVal, const fx32 cosVal) {
+void MTX_Rot22(MtxFx22 *pDst, const float sinVal, const float cosVal) {
     if (pDst == nullptr) return;
 
     pDst->_00 = cosVal;
@@ -108,13 +108,13 @@ void MTX_Rot22(MtxFx22 *pDst, const fx32 sinVal, const fx32 cosVal) {
     pDst->_11 = cosVal;
 }
 
-void MTX_ScaleApply22(const MtxFx22 *pSrc, MtxFx22 *pDst, const fx32 x, const fx32 y) {
+void MTX_ScaleApply22(const MtxFx22 *pSrc, MtxFx22 *pDst, const float x, const float y) {
     if (pSrc == nullptr || pDst == nullptr) return;
 
-    const fx32 m00 = FX_MulFunc(pSrc->_00, x);
-    const fx32 m01 = FX_MulFunc(pSrc->_01, y);
-    const fx32 m10 = FX_MulFunc(pSrc->_10, x);
-    const fx32 m11 = FX_MulFunc(pSrc->_11, y);
+    const float m00 = FX_MulFunc(pSrc->_00, x);
+    const float m01 = FX_MulFunc(pSrc->_01, y);
+    const float m10 = FX_MulFunc(pSrc->_10, x);
+    const float m11 = FX_MulFunc(pSrc->_11, y);
 
     pDst->_00 = m00;
     pDst->_01 = m01;
@@ -140,7 +140,7 @@ void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab) {
     ab->z = a->z - b->z;
 }
 
-fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b) {
+float VEC_DotProduct(const VecFx32 *a, const VecFx32 *b) {
     if (a == nullptr || b == nullptr) return 0.0f;
 
     return (a->x * b->x) +
@@ -148,7 +148,7 @@ fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b) {
            (a->z * b->z);
 }
 
-fx32 VEC_Mag(const VecFx32 *v) {
+float VEC_Mag(const VecFx32 *v) {
     if (v == nullptr) return 0.0f;
 
     return sqrtf(
@@ -158,12 +158,12 @@ fx32 VEC_Mag(const VecFx32 *v) {
     );
 }
 
-void VEC_MultAdd(fx32 a, const VecFx32 *v1, const VecFx32 *v2, VecFx32 *pDest) {
+void VEC_MultAdd(float a, const VecFx32 *v1, const VecFx32 *v2, VecFx32 *pDest) {
     if (v1 == nullptr || v2 == nullptr || pDest == nullptr) return;
 
-    const fx32 x = a * v1->x + v2->x;
-    const fx32 y = a * v1->y + v2->y;
-    const fx32 z = a * v1->z + v2->z;
+    const float x = a * v1->x + v2->x;
+    const float y = a * v1->y + v2->y;
+    const float z = a * v1->z + v2->z;
 
     pDest->x = x;
     pDest->y = y;

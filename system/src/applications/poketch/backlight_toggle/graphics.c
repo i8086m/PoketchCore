@@ -51,7 +51,7 @@ void PoketchBacklightToggleGraphics_Free(BacklightToggleGraphics *graphics)
 static void SetupSprites(BacklightToggleGraphics *graphics, const BacklightData *backlight)
 {
     static const PoketchAnimation_AnimationData animData = {
-        .translation = { FX32_CONST(112), FX32_CONST(104) },
+        .translation = { 112, 104 },
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,

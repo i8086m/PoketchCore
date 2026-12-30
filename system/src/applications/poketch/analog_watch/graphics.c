@@ -179,7 +179,7 @@ static BOOL SetupSprites(AnalogWatchGraphics *graphics)
 {
     static const PoketchAnimation_AnimationData animData[] = {
         {
-            .translation = { FX32_CONST(116), FX32_CONST(100) },
+            .translation = { 116, 100 },
             .animIdx = 60,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -187,7 +187,7 @@ static BOOL SetupSprites(AnalogWatchGraphics *graphics)
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = { FX32_CONST(116), FX32_CONST(100) },
+            .translation = { 116, 100 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,

@@ -280,7 +280,7 @@ static void UpdatePixelsOnPath(PoketchMemoPad *appData, u32 x, u32 y, u32 endX, 
 {
     float majorAxisStep;
     u32 minorAxisRounded;
-    fx32 minorAxis, minorAxisStep;
+    float minorAxis, minorAxisStep;
 
     if ((y == endY) && (x == endX)) {
         return;

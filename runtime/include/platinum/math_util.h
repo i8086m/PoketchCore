@@ -3,16 +3,6 @@
 #include <nitro/fx.h>
 
 
-#define LCRNG_MULTIPLIER 1103515245L
-#define LCRNG_INCREMENT  24691
-#define LCRNG_DIVISOR    65536L
-
-#define F32_DEG_TO_IDX(degrees) FX_DEG_TO_IDX(FX32_CONST(degrees))
-
-// Does almost the same as F32_DEG_TO_IDX but takes integers as input instead of float
-// Use if FX_DEG_TO_IDX(FX32_CONST(degrees)) doesn't match
-#define DEG_TO_IDX(degrees) (((degrees) * 0xFFFF) / 360)
-
 enum AffineTransformationMatrixMode {
     AFFINE_MODE_NORMAL = 0,
     AFFINE_MODE_MAX_256,
@@ -34,22 +24,22 @@ typedef struct Vec2s32 {
     s32 y;
 } Vec2s32;
 
-fx32 CalcSineDegrees(u16 degrees);
+float CalcSineDegrees(u16 degrees);
 
-fx32 CalcCosineDegrees(u16 degrees);
+float CalcCosineDegrees(u16 degrees);
 
-fx32 CalcSineDegrees_Wraparound(u16 degrees);
+float CalcSineDegrees_Wraparound(u16 degrees);
 
-fx32 CalcCosineDegrees_Wraparound(u16 degrees);
+float CalcCosineDegrees_Wraparound(u16 degrees);
 
 u16 CalcAngleRotationIdx(u16 degrees);
 
-fx32 CalcSineDegrees_FX32(fx32 degrees);
+float CalcSineDegrees_FX32(float degrees);
 
-fx32 CalcCosineDegrees_FX32(fx32 degrees);
+float CalcCosineDegrees_FX32(float degrees);
 
 void MTRNG_SetSeed(u32 seed);
 
 u32 MTRNG_Next();
 
-void CreateAffineTransformationMatrix(MtxFx22 *matrix, u16 degrees, fx32 xScale, fx32 yScale, u8 mode);
+void CreateAffineTransformationMatrix(MtxFx22 *matrix, u16 degrees, float xScale, float yScale, u8 mode);

@@ -78,8 +78,8 @@ static void SetupSprites(CalendarGraphics *graphics, const CalendarData *calenda
 
 static void SetCurrentDayBoxPosition(PoketchAnimation_AnimatedSpriteData *boxSprite, u32 position)
 {
-    fx32 x = ((CALENDAR_CELL_WIDTH_TILES + 1) * (position % RTC_WEEK_MAX) + 5) * TILE_WIDTH_PIXELS;
-    fx32 y = ((CALENDAR_CELL_HEIGHT_TILES + 1) * (position / RTC_WEEK_MAX) + 6) * TILE_HEIGHT_PIXELS;
+    float x = ((CALENDAR_CELL_WIDTH_TILES + 1) * (position % RTC_WEEK_MAX) + 5) * TILE_WIDTH_PIXELS;
+    float y = ((CALENDAR_CELL_HEIGHT_TILES + 1) * (position / RTC_WEEK_MAX) + 6) * TILE_HEIGHT_PIXELS;
 
     PoketchAnimation_SetSpritePosition(boxSprite, x, y);
 }

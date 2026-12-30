@@ -99,8 +99,8 @@ typedef struct Background {
 
     u16 rotation;
 
-    fx32 xScale;
-    fx32 yScale;
+    float xScale;
+    float yScale;
     int xCenter;
     int yCenter;
 } Background;

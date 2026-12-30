@@ -151,8 +151,8 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
                 const NNSG2dSRTControl *srtCtrl = &(animatedSprite->spriteAnimation.srtCtrl);
                 NNSG2dFVec2 position;
 
-                position.x = animatedSprite->position.x + (fx32)(srtCtrl->srtData.trans.x);
-                position.y = animatedSprite->position.y + (fx32)(srtCtrl->srtData.trans.y);
+                position.x = animatedSprite->position.x + (float)(srtCtrl->srtData.trans.x);
+                position.y = animatedSprite->position.y + (float)(srtCtrl->srtData.trans.y);
 
                 if (animatedSprite->hasAffineTransform == FALSE) {
                     numSlotsUsed = NNS_G2dMakeCellToOams(oam, numSlots, NNS_G2dGetCellAnimationCurrentCell(&animatedSprite->spriteAnimation), NULL, &(position), 0, FALSE);
@@ -247,19 +247,19 @@ BOOL PoketchAnimation_AnimationInactive(PoketchAnimation_AnimatedSpriteData *ani
     return NNS_G2dIsAnimCtrlActive(animCtrl) == FALSE;
 }
 
-void PoketchAnimation_TranslateSprite(PoketchAnimation_AnimatedSpriteData *animatedSprite, fx32 x, fx32 y)
+void PoketchAnimation_TranslateSprite(PoketchAnimation_AnimatedSpriteData *animatedSprite, float x, float y)
 {
     animatedSprite->position.x += x;
     animatedSprite->position.y += y;
 }
 
-void PoketchAnimation_SetSpritePosition(PoketchAnimation_AnimatedSpriteData *animatedSprite, fx32 x, fx32 y)
+void PoketchAnimation_SetSpritePosition(PoketchAnimation_AnimatedSpriteData *animatedSprite, float x, float y)
 {
     animatedSprite->position.x = x;
     animatedSprite->position.y = y;
 }
 
-void PoketchAnimation_GetSpritePosition(const PoketchAnimation_AnimatedSpriteData *animatedSprite, fx32 *x, fx32 *y)
+void PoketchAnimation_GetSpritePosition(const PoketchAnimation_AnimatedSpriteData *animatedSprite, float *x, float *y)
 {
     *x = animatedSprite->position.x;
     *y = animatedSprite->position.y;

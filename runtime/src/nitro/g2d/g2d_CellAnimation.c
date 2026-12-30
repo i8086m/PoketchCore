@@ -96,7 +96,7 @@ typedef enum {
 static NNSG2dCellTransferState *s_pCellStateArray = NULL;
 
 
-static BOOL NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, fx32 frames);
+static BOOL NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames);
 
 
 static void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl) {
@@ -244,7 +244,7 @@ static void SequenceEdgeHandle_(NNSG2dAnimController *pAnimCtrl) {
 }
 
 
-static BOOL NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, fx32 frames) {
+static BOOL NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames) {
     BOOL bChangeFrame = FALSE;
 
     if (pAnimCtrl->bActive != TRUE) {
@@ -351,7 +351,7 @@ static void NNSi_G2dSrtcSetSRTRotZ(NNSG2dSRTControl *pCtrl, u16 rotZ) {
     }
 }
 
-static void NNSi_G2dSrtcSetSRTScale(NNSG2dSRTControl *pCtrl, fx32 x, fx32 y) {
+static void NNSi_G2dSrtcSetSRTScale(NNSG2dSRTControl *pCtrl, float x, float y) {
     if (pCtrl->type == NNS_G2D_SRTCONTROLTYPE_SRT) {
         NNSi_G2dSrtcAffineFlagON(pCtrl, NNS_G2D_AFFINEENABLE_SCALE);
 
@@ -449,7 +449,7 @@ BOOL NNS_G2dIsAnimCtrlActive(const NNSG2dAnimController *pAnimCtrl) {
     return pAnimCtrl->bActive;
 }
 
-void NNS_G2dTickCellAnimation(NNSG2dCellAnimation *pCellAnim, fx32 frames) {
+void NNS_G2dTickCellAnimation(NNSG2dCellAnimation *pCellAnim, float frames) {
     if (NNS_G2dTickAnimCtrl(&pCellAnim->animCtrl, frames)) {
         ApplyCurrentAnimResult_(pCellAnim);
     }
@@ -547,8 +547,8 @@ static void MulMtx22(
 static void NNSi_G2dRemovePositionAdjustmentFromDoubleAffineOBJ(const GXOamAttr *pOam, NNSG2dFVec2 *pV) {
     if (G2_GetOBJEffect(pOam) == GX_OAM_EFFECT_AFFINE_DOUBLE) {
         const GXOamShape oamShape = NNS_G2dGetOAMSize(pOam);
-        const fx32 halfW = NNS_G2dGetOamSizeX(&oamShape) * 0.5f;
-        const fx32 halfH = NNS_G2dGetOamSizeY(&oamShape) * 0.5f;
+        const float halfW = NNS_G2dGetOamSizeX(&oamShape) * 0.5f;
+        const float halfH = NNS_G2dGetOamSizeY(&oamShape) * 0.5f;
 
         pV->x += halfW;
         pV->y += halfH;

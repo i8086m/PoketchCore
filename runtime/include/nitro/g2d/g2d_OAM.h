@@ -24,7 +24,7 @@ typedef struct NNSG2dOamManagerInstance {
     u16 GUID;
     u16 pad16_;
     BOOL bFastTransferEnable;
-    fx32 spriteZoffsetStep;
+    float spriteZoffsetStep;
 } NNSG2dOamManagerInstance;
 
 u16 NNS_G2dGetOamManagerOamCapacity(NNSG2dOamManagerInstance *pMan);

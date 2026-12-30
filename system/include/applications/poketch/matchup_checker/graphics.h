@@ -41,9 +41,9 @@ typedef struct MatchupCheckerGraphics {
     const int *animationCommands;
     u32 commandState;
     u32 commandIdx;
-    fx32 luvdiscOffset;
-    fx32 offsetStep;
-    fx32 commandEndOffset;
+    float luvdiscOffset;
+    float offsetStep;
+    float commandEndOffset;
     u32 commandTimer;
 } MatchupCheckerGraphics;
 

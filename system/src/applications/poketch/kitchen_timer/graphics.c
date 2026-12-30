@@ -78,7 +78,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
 {
     static const PoketchAnimation_AnimationData animData[] = {
         [SPRITE_HAND_LEFT] = {
-            .translation = { FX32_CONST(48), FX32_CONST(56) },
+            .translation = { 48, 56 },
             .animIdx = ANIM_HAND_LEFT_UP,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -86,7 +86,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_HAND_RIGHT] = {
-            .translation = { FX32_CONST(176), FX32_CONST(56) },
+            .translation = { 176, 56 },
             .animIdx = ANIM_HAND_RIGHT_UP,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -94,7 +94,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_START_BUTTON] = {
-            .translation = { FX32_CONST(48), FX32_CONST(160) },
+            .translation = { 48, 160 },
             .animIdx = ANIM_START_BUTTON_UP,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -102,7 +102,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_STOP_BUTTON] = {
-            .translation = { FX32_CONST(112), FX32_CONST(160) },
+            .translation = { 112, 160 },
             .animIdx = ANIM_STOP_BUTTON_UP,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -110,7 +110,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_RESET_BUTTON] = {
-            .translation = { FX32_CONST(176), FX32_CONST(160) },
+            .translation = { 176, 160 },
             .animIdx = ANIM_RESET_BUTTON_UP,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -118,7 +118,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_TENS_UP] = {
-            .translation = { FX32_CONST(80), FX32_CONST(88) },
+            .translation = { 80, 88 },
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -126,7 +126,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_ONES_UP] = {
-            .translation = { FX32_CONST(96), FX32_CONST(88) },
+            .translation = { 96, 88 },
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -134,7 +134,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_TENS_UP] = {
-            .translation = { FX32_CONST(128), FX32_CONST(88) },
+            .translation = { 128, 88 },
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -142,7 +142,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_ONES_UP] = {
-            .translation = { FX32_CONST(144), FX32_CONST(88) },
+            .translation = { 144, 88 },
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -150,7 +150,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_TENS_DOWN] = {
-            .translation = { FX32_CONST(80), FX32_CONST(136) },
+            .translation = { 80, 136 },
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
@@ -158,7 +158,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_ONES_DOWN] = {
-            .translation = { FX32_CONST(96), FX32_CONST(136) },
+            .translation = { 96, 136 },
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
@@ -166,7 +166,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_TENS_DOWN] = {
-            .translation = { FX32_CONST(128), FX32_CONST(136) },
+            .translation = { 128, 136 },
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
@@ -174,7 +174,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_ONES_DOWN] = {
-            .translation = { FX32_CONST(144), FX32_CONST(136) },
+            .translation = { 144, 136 },
             .animIdx = ANIM_ARROW_BUTTON,
             .flip = NNS_G2D_RENDERERFLIP_V,
             .oamPriority = 2,
@@ -182,7 +182,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_TENS_DIGIT] = {
-            .translation = { FX32_CONST(80), FX32_CONST(112) },
+            .translation = { 80, 112 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -190,7 +190,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MINUTES_ONES_DIGIT] = {
-            .translation = { FX32_CONST(96), FX32_CONST(112) },
+            .translation = { 96, 112 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -198,7 +198,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_TENS_DIGIT] = {
-            .translation = { FX32_CONST(128), FX32_CONST(112) },
+            .translation = { 128, 112 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -206,7 +206,7 @@ static void SetupSprites(KitchenTimerGraphics *graphics, const KitchenTimerDispl
             .hasAffineTransform = FALSE,
         },
         [SPRITE_SECONDS_ONES_DIGIT] = {
-            .translation = { FX32_CONST(144), FX32_CONST(112) },
+            .translation = { 144, 112 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,

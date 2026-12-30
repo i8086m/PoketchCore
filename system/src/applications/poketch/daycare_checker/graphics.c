@@ -73,7 +73,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
 {
     static const PoketchAnimation_AnimationData animationData[] = {
         {
-            .translation = { FX32_CONST(56), FX32_CONST(128) },
+            .translation = { 56, 128 },
             .animIdx = 7,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -81,7 +81,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = { FX32_CONST(168), FX32_CONST(128) },
+            .translation = { 168, 128 },
             .animIdx = 6,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -89,7 +89,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = { FX32_CONST(112), FX32_CONST(136) },
+            .translation = { 112, 136 },
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -97,7 +97,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = { FX32_CONST(48), FX32_CONST(40) },
+            .translation = { 48, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -105,7 +105,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(64), FX32_CONST(40) },
+            .translation = { 64, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -113,7 +113,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(80), FX32_CONST(40) },
+            .translation = { 80, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -121,7 +121,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(152), FX32_CONST(40) },
+            .translation = { 152, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -129,7 +129,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(168), FX32_CONST(40) },
+            .translation = { 168, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -137,7 +137,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(184), FX32_CONST(40) },
+            .translation = { 184, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -145,7 +145,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(96), FX32_CONST(40) },
+            .translation = { 96, 40 },
             .animIdx = 10,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -153,7 +153,7 @@ static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(200), FX32_CONST(40) },
+            .translation = { 200, 40 },
             .animIdx = 10,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,

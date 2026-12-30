@@ -28,10 +28,10 @@
 #define POKE_ICON_SIZE 32
 #define ICON_RADIUS    16
 
-#define LEFT_EDGE   FX32_CONST(-10)
-#define RIGHT_EDGE  FX32_CONST(217)
-#define TOP_EDGE    FX32_CONST(-22)
-#define BOTTOM_EDGE FX32_CONST(183)
+#define LEFT_EDGE   -10
+#define RIGHT_EDGE  217
+#define TOP_EDGE    -22
+#define BOTTOM_EDGE 183
 
 #define NO_COLLISION          0
 #define TWO_ICON_COLLISION    1
@@ -77,7 +77,7 @@ static void RunIconActions(FriendshipCheckerGraphics *graphics, const Friendship
 static void UpdateIconAction(FriendshipCheckerGraphics *graphics, int slot, enum IconActions newAction);
 static inline void UpdateIconDirection(PokemonGraphic *pokemon);
 
-static void LimitIconSpeed(fx32 maxSpeed, u32 slowdownRate, VecFx32 *velocity);
+static void LimitIconSpeed(float maxSpeed, u32 slowdownRate, VecFx32 *velocity);
 static BOOL PointWithinDistance(u32 x, u32 y, u32 distance, const VecFx32 *point);
 static BOOL VectorIsZero(const VecFx32 *vec);
 static inline BOOL VectorIsZeroInline(const VecFx32 *vec);
@@ -275,7 +275,7 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
 
 static void SetRandomVelocity(VecFx32 *velocity)
 {
-    fx32 x, y;
+    float x, y;
 
     x = ((MTRNG_Next() % 64) - 32) * 1.0f;
     y = ((MTRNG_Next() % 64) - 32) * 1.0f;
@@ -541,9 +541,9 @@ static void HideActionSprite(FriendshipCheckerGraphics *graphics, int slot)
     PoketchAnimation_HideSprite(graphics->pokemon[slot].actionSprite, TRUE);
 }
 
-static void LimitIconSpeed(fx32 maxSpeed, u32 slowdownRate, VecFx32 *velocity)
+static void LimitIconSpeed(float maxSpeed, u32 slowdownRate, VecFx32 *velocity)
 {
-    fx32 speed = VEC_Mag(velocity);
+    float speed = VEC_Mag(velocity);
 
     if (speed > maxSpeed) {
         VecFx32 unitVector;
@@ -654,7 +654,7 @@ static void HandleShowLikeAction(FriendshipCheckerGraphics *graphics, const Frie
         if (PointWithinDistance(graphics->touchX, graphics->touchY, 8, &graphics->pokemon[slot].position)) {
             VEC_Subtract(&velocity, &graphics->pokemon[slot].position, &velocity);
 
-            if (VEC_Mag(&velocity) > FX32_CONST(0.375f)) {
+            if (VEC_Mag(&velocity) > 0.375f) {
                 VEC_Normalize(&velocity, &velocity);
                 velocity.x *= 0;
                 velocity.y *= 0;
@@ -725,7 +725,7 @@ static void HandleJumpAction(FriendshipCheckerGraphics *graphics, const Friendsh
         VEC_Add(&monSprite->position, &monSprite->iconOffset, &graphics->offsetPosition);
 
         PoketchAnimation_SetSpritePosition(monSprite->iconSprite, graphics->offsetPosition.x, graphics->offsetPosition.y);
-        PoketchAnimation_SetSpritePosition(monSprite->actionSprite, monSprite->position.x, monSprite->position.y + FX32_CONST(8));
+        PoketchAnimation_SetSpritePosition(monSprite->actionSprite, monSprite->position.x, monSprite->position.y + 8);
 
         if (monSprite->jumpPhase == 2) {
             SetRandomVelocity(&monSprite->velocity);
@@ -739,13 +739,13 @@ static void HandleJumpAction(FriendshipCheckerGraphics *graphics, const Friendsh
 static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData)
 {
     VecFx32 iconDisplacement;
-    fx32 usedTimeSteps, remainingTimeSteps;
-    fx32 distance;
+    float usedTimeSteps, remainingTimeSteps;
+    float distance;
     int collidedIcon1, collidedIcon2, collisionCheckResult, slot, slot2;
     VecFx32 collisionAngle, relativeVelocity;
-    fx32 closingSpeed, collisionTimeToHit;
+    float closingSpeed, collisionTimeToHit;
 
-    remainingTimeSteps = FX32_CONST(TIME_STEPS_PER_FRAME);
+    remainingTimeSteps = TIME_STEPS_PER_FRAME;
 
     do {
         usedTimeSteps = remainingTimeSteps;
@@ -757,7 +757,7 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
 
         for (slot = 0; slot < friendshipData->monCount; slot++) {
             if ((graphics->plannedPosition[slot].x < LEFT_EDGE) && (graphics->pokemon[slot].velocity.x != 0)) {
-                fx32 timeToContact = usedTimeSteps - ((graphics->plannedPosition[slot].x - LEFT_EDGE) / graphics->pokemon[slot].velocity.x);
+                float timeToContact = usedTimeSteps - ((graphics->plannedPosition[slot].x - LEFT_EDGE) / graphics->pokemon[slot].velocity.x);
 
                 if (timeToContact < usedTimeSteps) {
                     collisionCheckResult = LEFT_EDGE_COLLISION;
@@ -767,7 +767,7 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
             }
 
             if ((graphics->plannedPosition[slot].x > RIGHT_EDGE) && (graphics->pokemon[slot].velocity.x != 0)) {
-                fx32 timeToContact = usedTimeSteps - ((graphics->plannedPosition[slot].x - RIGHT_EDGE) / graphics->pokemon[slot].velocity.x);
+                float timeToContact = usedTimeSteps - ((graphics->plannedPosition[slot].x - RIGHT_EDGE) / graphics->pokemon[slot].velocity.x);
 
                 if (timeToContact < usedTimeSteps) {
                     collisionCheckResult = RIGHT_EDGE_COLLISION;
@@ -777,7 +777,7 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
             }
 
             if ((graphics->plannedPosition[slot].y < TOP_EDGE) && (graphics->pokemon[slot].velocity.y != 0)) {
-                fx32 timeToContact = usedTimeSteps - ((graphics->plannedPosition[slot].y - TOP_EDGE) / graphics->pokemon[slot].velocity.y);
+                float timeToContact = usedTimeSteps - ((graphics->plannedPosition[slot].y - TOP_EDGE) / graphics->pokemon[slot].velocity.y);
 
                 if (timeToContact < usedTimeSteps) {
                     collisionCheckResult = TOP_EDGE_COLLISION;
@@ -787,7 +787,7 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
             }
 
             if ((graphics->plannedPosition[slot].y > BOTTOM_EDGE) && (graphics->pokemon[slot].velocity.y != 0)) {
-                fx32 timeToContact = usedTimeSteps - ((graphics->plannedPosition[slot].y - BOTTOM_EDGE) / graphics->pokemon[slot].velocity.y);
+                float timeToContact = usedTimeSteps - ((graphics->plannedPosition[slot].y - BOTTOM_EDGE) / graphics->pokemon[slot].velocity.y);
 
                 if (timeToContact < usedTimeSteps) {
                     collisionCheckResult = BOTTOM_EDGE_COLLISION;
@@ -802,12 +802,12 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
                 VEC_Subtract(&graphics->plannedPosition[slot], &graphics->plannedPosition[slot2], &iconDisplacement);
 
                 distance = VEC_Mag(&iconDisplacement);
-                if (distance < FX32_CONST(32)) {
+                if (distance < 32) {
                     VEC_Normalize(&iconDisplacement, &collisionAngle);
                     VEC_Subtract(&graphics->pokemon[slot].velocity, &graphics->pokemon[slot2].velocity, &relativeVelocity);
 
                     closingSpeed = VEC_DotProduct(&relativeVelocity, &collisionAngle);
-                    collisionTimeToHit = usedTimeSteps - ((FX32_CONST(32) - distance) / -closingSpeed);
+                    collisionTimeToHit = usedTimeSteps - ((32 - distance) / -closingSpeed);
 
                     if (collisionTimeToHit < usedTimeSteps) {
                         collisionCheckResult = TWO_ICON_COLLISION;
@@ -836,8 +836,8 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
                     VEC_Subtract(&graphics->pokemon[collidedIcon2].position, &graphics->pokemon[collidedIcon1].position, &iconDisplacement);
                     VEC_Normalize(&iconDisplacement, &collisionAngle);
 
-                    velocity->x = FX_MulFunc(collisionAngle.x, FX32_CONST(0.1f));
-                    velocity->y = FX_MulFunc(collisionAngle.y, FX32_CONST(0.1f));
+                    velocity->x = FX_MulFunc(collisionAngle.x, 0.1f);
+                    velocity->y = FX_MulFunc(collisionAngle.y, 0.1f);
 
                     graphics->pokemon[collidedIcon2].bumpedFromRest = TRUE;
 
@@ -859,8 +859,8 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
                 if (VectorIsZeroInline(velocity) || graphics->pokemon[collidedIcon1].bumpedFromRest) {
                     VEC_Subtract(&graphics->pokemon[collidedIcon1].position, &graphics->pokemon[collidedIcon2].position, &iconDisplacement);
                     VEC_Normalize(&iconDisplacement, &collisionAngle);
-                    velocity->x = FX_MulFunc(collisionAngle.x, FX32_CONST(0.1f));
-                    velocity->y = FX_MulFunc(collisionAngle.y, FX32_CONST(0.1f));
+                    velocity->x = FX_MulFunc(collisionAngle.x, 0.1f);
+                    velocity->y = FX_MulFunc(collisionAngle.y, 0.1f);
 
                     graphics->pokemon[collidedIcon1].bumpedFromRest = TRUE;
 
@@ -922,7 +922,7 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
         VEC_Add(&graphics->pokemon[slot].position, &graphics->pokemon[slot].iconOffset, &graphics->offsetPosition);
 
         PoketchAnimation_SetSpritePosition(graphics->pokemon[slot].iconSprite, graphics->offsetPosition.x, graphics->offsetPosition.y);
-        PoketchAnimation_SetSpritePosition(graphics->pokemon[slot].actionSprite, graphics->pokemon[slot].position.x, graphics->pokemon[slot].position.y + FX32_CONST(8));
+        PoketchAnimation_SetSpritePosition(graphics->pokemon[slot].actionSprite, graphics->pokemon[slot].position.x, graphics->pokemon[slot].position.y + 8);
     }
 }
 

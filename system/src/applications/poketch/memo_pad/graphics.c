@@ -289,7 +289,7 @@ static void SetupSprites(MemoPadGraphics *graphics)
 {
     static const PoketchAnimation_AnimationData animationData[] = {
         {
-            .translation = { FX32_CONST(192), FX32_CONST(56) },
+            .translation = { 192, 56 },
             .animIdx = ERASER_UNPRESSED,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -297,7 +297,7 @@ static void SetupSprites(MemoPadGraphics *graphics)
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(192), FX32_CONST(136) },
+            .translation = { 192, 136 },
             .animIdx = PENCIL_PRESSED,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,

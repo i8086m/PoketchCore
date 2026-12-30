@@ -3,26 +3,20 @@
 
 #include <nitro/types.h>
 
-typedef float fx16;
-typedef float fx32;
-
-#define FX32_CONST(x) x
-
-
 typedef union {
     struct {
-        fx32 _00, _01;
-        fx32 _10, _11;
+        float _00, _01;
+        float _10, _11;
     };
 
-    fx32 m[2][2];
-    fx32 a[4];
+    float m[2][2];
+    float a[4];
 } MtxFx22;
 
 typedef struct {
-    fx32 x;
-    fx32 y;
-    fx32 z;
+    float x;
+    float y;
+    float z;
 } VecFx32;
 
 typedef struct NNSG2dSVec2 {
@@ -31,25 +25,25 @@ typedef struct NNSG2dSVec2 {
 } NNSG2dSVec2;
 
 typedef struct NNSG2dFVec2 {
-    fx32 x;
-    fx32 y;
+    float x;
+    float y;
 } NNSG2dFVec2;
 
 typedef union {
     struct {
-        fx32 _00, _01;
-        fx32 _10, _11;
-        fx32 _20, _21;
+        float _00, _01;
+        float _10, _11;
+        float _20, _21;
     };
 
-    fx32 m[3][2];
-    fx32 a[6];
+    float m[3][2];
+    float a[6];
 } MtxFx32;
 
 
-void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z);
+void VEC_Set(VecFx32 *a, float x, float y, float z);
 
-float FX_MulFunc(fx32 v1, fx32 v2);
+float FX_MulFunc(float v1, float v2);
 
 float FX_SinIdx(int idx);
 
@@ -57,9 +51,9 @@ float FX_CosIdx(int idx);
 
 int FX_IAbs(int a);
 
-float FX_Sqrt(fx32 x);
+float FX_Sqrt(float x);
 
-fx32 FX_Inv(fx32 denom);
+float FX_Inv(float denom);
 
 void CP_SetDiv32_32(u32 numer, u32 denom);
 
@@ -75,20 +69,20 @@ s64 CP_GetDivRemainder64();
 
 s32 CP_GetDivRemainder32();
 
-void MTX_Rot22(MtxFx22 *pDst, fx32 sinVal, fx32 cosVal);
+void MTX_Rot22(MtxFx22 *pDst, float sinVal, float cosVal);
 
-void MTX_ScaleApply22(const MtxFx22 *pSrc, MtxFx22 *pDst, fx32 x, fx32 y);
+void MTX_ScaleApply22(const MtxFx22 *pSrc, MtxFx22 *pDst, float x, float y);
 
 void MTX_Identity22(MtxFx22 *pDst);
 
-void VEC_MultAdd(fx32 a, const VecFx32 *v1, const VecFx32 *v2, VecFx32 *pDest);
+void VEC_MultAdd(float a, const VecFx32 *v1, const VecFx32 *v2, VecFx32 *pDest);
 
-fx32 VEC_Mag(const VecFx32 *v);
+float VEC_Mag(const VecFx32 *v);
 
 void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
 
 void VEC_Normalize(const VecFx32 *pSrc, VecFx32 *pDst);
 
-fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+float VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
 
 void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);

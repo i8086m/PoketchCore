@@ -74,7 +74,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
 {
     static const PoketchAnimation_AnimationData sAnimData[] = {
         [SPRITE_BUTTON] = {
-            .translation = { FX32_CONST(112), FX32_CONST(148) },
+            .translation = { 112, 148 },
             .animIdx = 9,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -82,7 +82,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
             .hasAffineTransform = FALSE,
         },
         [SPRITE_HEART_METER] = {
-            .translation = { FX32_CONST(112), FX32_CONST(32) },
+            .translation = { 112, 32 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -90,7 +90,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
             .hasAffineTransform = FALSE,
         },
         [SPRITE_LUVDISC_LEFT] = {
-            .translation = { FX32_CONST(48), FX32_CONST(88) },
+            .translation = { 48, 88 },
             .animIdx = 5,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -98,7 +98,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
             .hasAffineTransform = FALSE,
         },
         [SPRITE_LUVDISC_RIGHT] = {
-            .translation = { FX32_CONST(176), FX32_CONST(88) },
+            .translation = { 176, 88 },
             .animIdx = 6,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -106,7 +106,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
             .hasAffineTransform = FALSE,
         },
         [SPRITE_MON_ICON_LEFT] = {
-            .translation = { FX32_CONST(48), FX32_CONST(140) },
+            .translation = { 48, 140 },
             .animIdx = 5,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -114,7 +114,7 @@ static void SetupSprites(MatchupCheckerGraphics *graphics, const MatchupCheckerD
             .hasAffineTransform = TRUE,
         },
         [SPRITE_MON_ICON_RIGHT] = {
-            .translation = { FX32_CONST(176), FX32_CONST(140) },
+            .translation = { 176, 140 },
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -312,8 +312,8 @@ static void UpdateMonIcon(MatchupCheckerGraphics *graphics, u32 spriteIdx, u32 p
 
 static void ResetIndicatorPositions(MatchupCheckerGraphics *graphics)
 {
-    PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_LEFT], FX32_CONST(48), FX32_CONST(88));
-    PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_RIGHT], FX32_CONST(176), FX32_CONST(88));
+    PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_LEFT], 48, 88);
+    PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_RIGHT], 176, 88);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_LUVDISC_LEFT], 5);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_LUVDISC_RIGHT], 6);
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HEART_METER], 0);
@@ -469,8 +469,8 @@ func_start:
                 graphics->luvdiscOffset = graphics->commandEndOffset;
             }
 
-            PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_LEFT], FX32_CONST(48) + graphics->luvdiscOffset, FX32_CONST(88));
-            PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_RIGHT], FX32_CONST(176) - graphics->luvdiscOffset, FX32_CONST(88));
+            PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_LEFT], 48 + graphics->luvdiscOffset, 88);
+            PoketchAnimation_SetSpritePosition(graphics->sprites[SPRITE_LUVDISC_RIGHT], 176 - graphics->luvdiscOffset, 88);
         }
 
         if (graphics->commandTimer == 0) {

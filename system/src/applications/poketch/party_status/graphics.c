@@ -351,7 +351,7 @@ static void Task_HandleMonIconBounce(SysTask *task, void *taskData)
         }
 
         if (bounces->timer == 0) {
-            fx32 targetX, targetY;
+            float targetX, targetY;
 
             targetX = sMonPosition[bounces->monSlot].x;
             targetY = (float)(sMonPosition[bounces->monSlot].y + bounces->spriteOffset);

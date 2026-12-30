@@ -19,8 +19,8 @@
 #define ANIM_INDEX_HEADS    1
 #define ANIM_INDEX_TAILS    2
 
-static fx32 sInitalSpeed = 0;
-static fx32 sAcceleration = 0;
+static float sInitalSpeed = 0;
+static float sAcceleration = 0;
 
 static void SetupSprites(CoinTossGraphics *graphics);
 static void UnloadSprites(CoinTossGraphics *graphics);
@@ -42,8 +42,8 @@ BOOL PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *
 
         SetupSprites(graphics);
 
-        sInitalSpeed = FX32_CONST(-10.5f);
-        sAcceleration = FX32_CONST(0.6875f);
+        sInitalSpeed = -10.5f;
+        sAcceleration = 0.6875f;
         *dest = graphics;
         return TRUE;
     }
@@ -54,7 +54,7 @@ BOOL PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *
 static void SetupSprites(CoinTossGraphics *graphics)
 {
     static const PoketchAnimation_AnimationData animationData = {
-        .translation = { FX32_CONST(COIN_REST_POSITION_X), FX32_CONST(COIN_REST_POSITION_Y) },
+        .translation = { COIN_REST_POSITION_X, COIN_REST_POSITION_Y },
         .animIdx = ANIM_INDEX_HEADS,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -171,7 +171,7 @@ static void Task_TossCoin(SysTask *task, void *taskMan)
     case 0:
         PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI09_sseq);
         PoketchAnimation_UpdateAnimationIdx(graphics->sprite, ANIM_INDEX_SPINNING);
-        graphics->coinY = FX32_CONST(COIN_REST_POSITION_Y);
+        graphics->coinY = COIN_REST_POSITION_Y;
         graphics->coinSpeed = sInitalSpeed;
         graphics->killCoinTask = FALSE;
         PoketchTask_IncrementState(taskMan);
@@ -184,21 +184,21 @@ static void Task_TossCoin(SysTask *task, void *taskMan)
         graphics->coinY += graphics->coinSpeed;
         graphics->coinSpeed += sAcceleration;
 
-        if (graphics->coinSpeed > 0 && graphics->coinY >= FX32_CONST(COIN_REST_POSITION_Y)) {
+        if (graphics->coinSpeed > 0 && graphics->coinY >= COIN_REST_POSITION_Y) {
             graphics->coinSpeed = -((graphics->coinSpeed * 56) / 100);
 
-            if (graphics->coinSpeed < FX32_CONST(-2)) {
+            if (graphics->coinSpeed < -2) {
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI10_sseq);
-                graphics->coinY = FX32_CONST(COIN_REST_POSITION_Y);
+                graphics->coinY = COIN_REST_POSITION_Y;
             } else {
                 PoketchSystem_PlaySoundEffect(SEQ_SE_DP_DENSI10_sseq);
                 PoketchAnimation_UpdateAnimationIdx(graphics->sprite, coin->isHeads ? ANIM_INDEX_HEADS : ANIM_INDEX_TAILS);
-                graphics->coinY = FX32_CONST(COIN_REST_POSITION_Y);
+                graphics->coinY = COIN_REST_POSITION_Y;
                 PoketchTask_IncrementState(taskMan);
             }
         }
 
-        PoketchAnimation_SetSpritePosition(graphics->sprite, FX32_CONST(COIN_REST_POSITION_X), graphics->coinY);
+        PoketchAnimation_SetSpritePosition(graphics->sprite, COIN_REST_POSITION_X, graphics->coinY);
         break;
     case 2:
         EndTask(taskMan);

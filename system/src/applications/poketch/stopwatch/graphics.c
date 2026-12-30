@@ -236,7 +236,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
 {
     static const PoketchAnimation_AnimationData animData[] = {
         {
-            .translation = { FX32_CONST(32), FX32_CONST(40) },
+            .translation = { 32, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -244,7 +244,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(32 + 16), FX32_CONST(40) },
+            .translation = { 32 + 16, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -252,7 +252,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(80), FX32_CONST(40) },
+            .translation = { 80, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -260,7 +260,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(80 + 16), FX32_CONST(40) },
+            .translation = { 80 + 16, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -268,7 +268,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(128), FX32_CONST(40) },
+            .translation = { 128, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -276,7 +276,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(128 + 16), FX32_CONST(40) },
+            .translation = { 128 + 16, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -284,7 +284,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(176), FX32_CONST(40) },
+            .translation = { 176, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -292,7 +292,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(176 + 16), FX32_CONST(40) },
+            .translation = { 176 + 16, 40 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -300,7 +300,7 @@ static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *t
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = { FX32_CONST(112), FX32_CONST(96) },
+            .translation = { 112, 96 },
             .animIdx = 10,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,

@@ -79,7 +79,7 @@ static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *resu
 {
     static const PoketchAnimation_AnimationData animData[] = {
         [SPRITE_DS] = {
-            .translation = { FX32_CONST(112), FX32_CONST(150) },
+            .translation = { 112, 150 },
             .animIdx = 3,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -87,7 +87,7 @@ static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *resu
             .hasAffineTransform = FALSE,
         },
         [SPRITE_WIFI_BARS] = {
-            .translation = { FX32_CONST(112), FX32_CONST(102) },
+            .translation = { 112, 102 },
             .animIdx = 1,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -95,7 +95,7 @@ static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *resu
             .hasAffineTransform = FALSE,
         },
         [SPRITE_ERROR_BUBBLE] = {
-            .translation = { FX32_CONST(112), FX32_CONST(102) },
+            .translation = { 112, 102 },
             .animIdx = 2,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -103,7 +103,7 @@ static void SetupSprites(LinkSearcherGraphics *graphics, const LinkResults *resu
             .hasAffineTransform = FALSE,
         },
         [SPRITE_CONNECTED] = {
-            .translation = { FX32_CONST(112), FX32_CONST(150) },
+            .translation = { 112, 150 },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,

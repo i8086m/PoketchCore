@@ -151,9 +151,9 @@ static void Task_PlayCry(SysTask *task, void *taskMan) {
             PoketchTask_IncrementState(taskMan);
             cryState++;
         default: {
-            fx32 offset;
+            float offset;
 
-            int jumpProgress = (s32) (FX32_CONST(180) / 16 * cryState + 0.5f);
+            int jumpProgress = (s32) (180 / 16 * cryState + 0.5f);
             offset = CalcSineDegrees(jumpProgress) * 24;
             PoketchAnimation_SetSpritePosition(graphics->cryingIcon, graphics->cryingIconX, graphics->cryingIconY - offset);
         }
@@ -170,7 +170,7 @@ static void Task_PlayCry(SysTask *task, void *taskMan) {
 static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterData *chainData) {
     static const PoketchAnimation_AnimationData animData[] = {
         {
-            .translation = {FX32_CONST(96), FX32_CONST(32)},
+            .translation = {96, 32},
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -178,7 +178,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = {FX32_CONST(112), FX32_CONST(80)},
+            .translation = {112, 80},
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -186,7 +186,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = {FX32_CONST(176), FX32_CONST(96)},
+            .translation = {176, 96},
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -194,7 +194,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = {FX32_CONST(48), FX32_CONST(104)},
+            .translation = {48, 104},
             .animIdx = 4,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -202,7 +202,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = TRUE,
         },
         {
-            .translation = {FX32_CONST(144), FX32_CONST(40)},
+            .translation = {144, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -210,7 +210,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(144 + 8), FX32_CONST(40)},
+            .translation = {144 + 8, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -218,7 +218,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(144 + 8 * 2), FX32_CONST(40)},
+            .translation = {144 + 8 * 2, 40},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -226,7 +226,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(100), FX32_CONST(144)},
+            .translation = {100, 144},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -234,7 +234,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(100 + 8), FX32_CONST(144)},
+            .translation = {100 + 8, 144},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -242,7 +242,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(100 + 8 * 2), FX32_CONST(144)},
+            .translation = {100 + 8 * 2, 144},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -250,7 +250,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(164), FX32_CONST(160)},
+            .translation = {164, 160},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -258,7 +258,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(164 + 8), FX32_CONST(160)},
+            .translation = {164 + 8, 160},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -266,7 +266,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(164 + 8 * 2), FX32_CONST(160)},
+            .translation = {164 + 8 * 2, 160},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -274,7 +274,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(36), FX32_CONST(168)},
+            .translation = {36, 168},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -282,7 +282,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(36 + 8), FX32_CONST(168)},
+            .translation = {36 + 8, 168},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,
@@ -290,7 +290,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
             .hasAffineTransform = FALSE,
         },
         {
-            .translation = {FX32_CONST(36 + 8 * 2), FX32_CONST(168)},
+            .translation = {36 + 8 * 2, 168},
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 2,

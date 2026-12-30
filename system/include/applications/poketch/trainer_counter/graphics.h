@@ -34,9 +34,9 @@ typedef struct TrainerCounterGraphics {
     PoketchAnimation_SpriteData monData;
     u32 spriteIndices[NUM_POKE_ICONS];
     PoketchAnimation_AnimatedSpriteData *cryingIcon;
-    fx32 cryingIconY;
-    fx32 cryingIconX;
-    fx32 unused;
+    float cryingIconY;
+    float cryingIconX;
+    float unused;
     u32 monIconTileOffset;
 } TrainerCounterGraphics;
 

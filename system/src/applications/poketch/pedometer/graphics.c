@@ -57,7 +57,7 @@ void PoketchPedometerGraphics_Free(PedometerGraphics *graphics)
 static void SetupSprites(PedometerGraphics *graphics, const PedometerData *pedometerData)
 {
     static const PoketchAnimation_AnimationData buttonAnimData = {
-        .translation = { FX32_CONST(114), FX32_CONST(128) },
+        .translation = { 114, 128 },
         .animIdx = 0,
         .flip = NNS_G2D_RENDERERFLIP_NONE,
         .oamPriority = 2,
@@ -84,7 +84,7 @@ static void SetupSprites(PedometerGraphics *graphics, const PedometerData *pedom
 
     for (int i = 0; i < NUM_DIGITS; i++) {
         graphics->digitsAnimation[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &digitsAnimData, &graphics->digitSprites);
-        PoketchAnimation_SetSpritePosition(graphics->digitsAnimation[i], FX32_CONST(80) + FX32_CONST(16) * i, FX32_CONST(64));
+        PoketchAnimation_SetSpritePosition(graphics->digitsAnimation[i], 80 + 16 * i, 64);
     }
 
     UpdateDigitSprites(graphics, pedometerData);

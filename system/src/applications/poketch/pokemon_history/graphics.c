@@ -20,8 +20,8 @@
 
 #define MON_ANIM_DATA(r, c)                                        \
     {                                                              \
-        .translation = { FX32_CONST(48 + HISTORY_ICON_STEP_X * c), \
-            FX32_CONST(48 + HISTORY_ICON_STEP_Y * r) },            \
+        .translation = { 48 + HISTORY_ICON_STEP_X * c, \
+            48 + HISTORY_ICON_STEP_Y * r },            \
         .animIdx = 4,                                              \
         .flip = NNS_G2D_RENDERERFLIP_NONE,                         \
         .oamPriority = 2,                                          \
