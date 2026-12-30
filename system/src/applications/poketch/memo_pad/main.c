@@ -278,31 +278,32 @@ static void ErasePixelsAroundPoint(PoketchMemoPad *appData, u32 x, u32 y)
 
 static void UpdatePixelsOnPath(PoketchMemoPad *appData, u32 x, u32 y, u32 endX, u32 endY)
 {
-    u32 deltaX, deltaY, majorAxisStep, minorAxisRounded;
+    float majorAxisStep;
+    u32 minorAxisRounded;
     fx32 minorAxis, minorAxisStep;
 
     if ((y == endY) && (x == endX)) {
         return;
     }
 
-    deltaX = (endX > x) ? (endX - x) : (x - endX);
-    deltaY = (endY > y) ? (endY - y) : (y - endY);
+    float deltaX = (endX > x) ? (endX - x) : (x - endX);
+    float deltaY = (endY > y) ? (endY - y) : (y - endY);
 
     if (deltaX > deltaY) {
         majorAxisStep = (endX > x) ? 1 : -1;
 
         if (deltaX) {
-            minorAxisStep = (endY - y) * FX32_ONE;
-            minorAxisStep /= (s32)deltaX;
+            minorAxisStep = (endY - y) * 1.0f;
+            minorAxisStep /= deltaX;
         } else {
             minorAxisStep = 0;
         }
 
-        minorAxis = (y << FX32_SHIFT) + minorAxisStep;
+        minorAxis = y + minorAxisStep;
         x += majorAxisStep;
 
         while (x != endX) {
-            minorAxisRounded = minorAxis >> FX32_SHIFT;
+            minorAxisRounded = (u32)minorAxis;
 
             if ((x < MEMO_PAD_WIDTH) && (minorAxisRounded < MEMO_PAD_HEIGHT)) {
                 if ((appData->padData.pencilActive == FALSE) || (appData->padData.pixels[x][minorAxisRounded] != appData->padData.pencilActive)) {
@@ -325,17 +326,17 @@ static void UpdatePixelsOnPath(PoketchMemoPad *appData, u32 x, u32 y, u32 endX, 
         majorAxisStep = (endY > y) ? 1 : -1;
 
         if (deltaY) {
-            minorAxisStep = (endX - x) * FX32_ONE;
-            minorAxisStep /= (s32)deltaY;
+            minorAxisStep = (endX - x) * 1.0f;
+            minorAxisStep /= deltaY;
         } else {
             minorAxisStep = 0;
         }
 
-        minorAxis = (x << FX32_SHIFT) + minorAxisStep;
+        minorAxis = (x) + minorAxisStep;
         y += majorAxisStep;
 
         while (y != endY) {
-            minorAxisRounded = minorAxis >> FX32_SHIFT;
+            minorAxisRounded = (u32)minorAxis;
 
             if ((y < MEMO_PAD_HEIGHT) && (minorAxisRounded < MEMO_PAD_WIDTH)) {
                 if ((appData->padData.pencilActive == 0) || (appData->padData.pixels[minorAxisRounded][y] != appData->padData.pencilActive)) {

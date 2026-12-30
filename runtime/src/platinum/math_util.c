@@ -1,22 +1,20 @@
 #include "math_util.h"
 
 
-fx32 CalcSineDegrees(u16 degrees) {
+float CalcSineDegrees(u16 degrees) {
     if (degrees >= 360) {
         return 0;
     }
 
-    fx16 sin = FX_SinIdx(CalcAngleRotationIdx(degrees));
-    return FX32_CONST(FX_FX16_TO_F32(sin));
+    return FX_SinIdx(CalcAngleRotationIdx(degrees));
 }
 
-fx32 CalcCosineDegrees(u16 degrees) {
+float CalcCosineDegrees(u16 degrees) {
     if (degrees >= 360) {
         return 0;
     }
 
-    fx16 cos = FX_CosIdx(CalcAngleRotationIdx(degrees));
-    return FX32_CONST(FX_FX16_TO_F32(cos));
+    return FX_CosIdx(CalcAngleRotationIdx(degrees));
 }
 
 fx32 CalcSineDegrees_Wraparound(u16 degrees) {
@@ -38,12 +36,12 @@ u16 CalcAngleRotationIdx(u16 degrees) {
 }
 
 fx32 CalcSineDegrees_FX32(fx32 degrees) {
-    u16 degreesUnshifted = degrees >> FX32_SHIFT;
+    u16 degreesUnshifted = (u16)degrees;
     return CalcSineDegrees_Wraparound(degreesUnshifted);
 }
 
 fx32 CalcCosineDegrees_FX32(fx32 degrees) {
-    u16 degreesUnshifted = degrees >> FX32_SHIFT;
+    u16 degreesUnshifted = (u16)degrees;
     return CalcCosineDegrees_Wraparound(degreesUnshifted);
 }
 

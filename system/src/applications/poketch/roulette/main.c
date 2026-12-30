@@ -339,17 +339,17 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX,
         u32 xStep = endX > x ? 1 : -1;
 
         if (deltaX) {
-            minorAxisStep = (endY - y) * FX32_ONE;
-            minorAxisStep /= (s32)deltaX;
+            minorAxisStep = (float)(endY - y) * 1.0f;
+            minorAxisStep /= (float)deltaX;
         } else {
             minorAxisStep = 0;
         }
 
-        fx32 minorAxis = (y << FX32_SHIFT) + minorAxisStep;
+        fx32 minorAxis = (float)y + minorAxisStep;
         x += xStep;
 
         while (x != endX) {
-            u32 minorAxisRounded = minorAxis >> FX32_SHIFT;
+            u32 minorAxisRounded = (u32)minorAxis;
 
             if ((x < DRAWING_REGION_WIDTH) && (minorAxisRounded < DRAWING_REGION_HEIGHT)) {
                 if (appData->rouletteData.pixels[x][minorAxisRounded] == 0) {
@@ -367,17 +367,17 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, u32 x, u32 y, u32 endX,
         u32 yStep = endY > y ? 1 : -1;
 
         if (deltaY) {
-            minorAxisStep = (endX - x) * FX32_ONE;
-            minorAxisStep /= (s32)deltaY;
+            minorAxisStep = (float)(endX - x) * 1.0f;
+            minorAxisStep /= (float)deltaY;
         } else {
             minorAxisStep = 0;
         }
 
-        fx32 minorAxis = (x << FX32_SHIFT) + minorAxisStep;
+        fx32 minorAxis = (float)x + minorAxisStep;
         y += yStep;
 
         while (y != endY) {
-            u32 minorAxisRounded = minorAxis >> FX32_SHIFT;
+            u32 minorAxisRounded = (u32)minorAxis;
 
             if ((y < DRAWING_REGION_HEIGHT) && (minorAxisRounded < DRAWING_REGION_WIDTH)) {
                 if (appData->rouletteData.pixels[minorAxisRounded][y] == 0) {

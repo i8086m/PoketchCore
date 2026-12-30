@@ -151,7 +151,7 @@ static void SetupSprites(PoketchMoveTesterGraphics *graphics)
 
     for (index = 0; index < 5; index++) {
         graphics->exclamSprites[index] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &sPoketchMoveTester_AnimDataExclamation, &graphics->spriteData);
-        PoketchAnimation_SetSpritePosition(graphics->exclamSprites[index], (44 + 8 * index) << FX32_SHIFT, FX32_CONST(48));
+        PoketchAnimation_SetSpritePosition(graphics->exclamSprites[index], (float)(44 + 8 * index), FX32_CONST(48));
     }
 }
 

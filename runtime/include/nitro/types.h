@@ -31,8 +31,6 @@ typedef int32_t BOOL;
 #define RUNTIME_NULL_ASSERT(x) assert(NULL != (x))
 #define RUNTIME_MINMAX_ASSERT(x, min, max) assert(((x) >= (min)) && ((x) <= (max)))
 
-#define FX32_HALF ((fx32)0x800L)
-#define FX32_ONE ((fx32)0x1000L)
 #define GX_SCRFMT_TEXT_HF_MASK (0x0400)
 #define DC_FlushRange(addr, len) ((void)0)
 

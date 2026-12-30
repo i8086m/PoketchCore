@@ -211,7 +211,7 @@ static void Task_ShowRadarPing(SysTask *task, void *taskMan)
 
     switch (PoketchTask_GetState(taskMan)) {
     case 0:
-        PoketchAnimation_SetSpritePosition(graphics->radarSprite, dowsingData->touchX << FX32_SHIFT, dowsingData->touchY << FX32_SHIFT);
+        PoketchAnimation_SetSpritePosition(graphics->radarSprite, (float)dowsingData->touchX, (float)dowsingData->touchY);
         PoketchAnimation_HideSprite(graphics->radarSprite, FALSE);
         PoketchAnimation_UpdateAnimationIdx(graphics->radarSprite, 0);
         PoketchTask_IncrementState(taskMan);
@@ -238,7 +238,7 @@ static void Task_ShowRadarPingRepeat(SysTask *task, void *taskMan)
 
     switch (PoketchTask_GetState(taskMan)) {
     case 0:
-        PoketchAnimation_SetSpritePosition(graphics->radarSprite, dowsingData->touchX << FX32_SHIFT, dowsingData->touchY << FX32_SHIFT);
+        PoketchAnimation_SetSpritePosition(graphics->radarSprite, (float)dowsingData->touchX, (float)dowsingData->touchY);
         PoketchAnimation_UpdateAnimationIdx(graphics->radarSprite, 0);
         PoketchAnimation_HideSprite(graphics->radarSprite, FALSE);
         PoketchTask_IncrementState(taskMan);
@@ -265,7 +265,7 @@ static void Task_ShowNearbyItems(SysTask *task, void *taskMan)
     switch (PoketchTask_GetState(taskMan)) {
     case 0:
         SetItemSpritePositions(graphics, dowsingData);
-        PoketchAnimation_SetSpritePosition(graphics->radarSprite, dowsingData->touchX << FX32_SHIFT, dowsingData->touchY << FX32_SHIFT);
+        PoketchAnimation_SetSpritePosition(graphics->radarSprite, (float)dowsingData->touchX, (float)dowsingData->touchY);
         PoketchAnimation_UpdateAnimationIdx(graphics->radarSprite, 0);
         PoketchAnimation_HideSprite(graphics->radarSprite, FALSE);
         PoketchTask_IncrementState(taskMan);
@@ -300,7 +300,7 @@ static void Task_ShowNearbyItems(SysTask *task, void *taskMan)
 static void SetItemSpritePositions(DowsingMachineGraphics *graphics, const DowsingMachineData *dowsingData)
 {
     for (u32 i = 0; i < dowsingData->itemCount; i++) {
-        PoketchAnimation_SetSpritePosition(graphics->itemSprites[i], dowsingData->itemPositions[i].x << FX32_SHIFT, dowsingData->itemPositions[i].y << FX32_SHIFT);
+        PoketchAnimation_SetSpritePosition(graphics->itemSprites[i], dowsingData->itemPositions[i].x, dowsingData->itemPositions[i].y);
     }
 }
 

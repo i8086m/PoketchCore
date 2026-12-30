@@ -30,8 +30,8 @@ const u16 NNSi_objSizeHTbl[3][4] = {{8, 16, 32, 64,}, {8, 8, 16, 32,}, {16, 32, 
 typedef struct NNSG2dAnimDataSRT {
     u16 index;
     u16 rotZ;
-    fx32 sx;
-    fx32 sy;
+    s32 sx; // FX32 (fixed-point) in assets
+    s32 sy; // FX32 (fixed-point) in assets
     s16 px;
     s16 py;
 } NNSG2dAnimDataSRT;
@@ -102,8 +102,8 @@ static BOOL NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, fx32 frames);
 static void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl) {
     MI_CpuFill16(&pCtrl->srtData, 0, sizeof(NNSG2dSRTData));
 
-    pCtrl->srtData.scale.x = FX32_ONE;
-    pCtrl->srtData.scale.y = FX32_ONE;
+    pCtrl->srtData.scale.x = 1.0f;
+    pCtrl->srtData.scale.y = 1.0f;
 }
 
 static void NNSi_G2dSrtcInitControl(NNSG2dSRTControl *pCtrl, NNSG2dSRTControlType type) {
@@ -126,7 +126,7 @@ static const NNSG2dAnimFrame *GetFrameEnd_(const NNSG2dAnimSequence *pSequence) 
 }
 
 static BOOL ShouldAnmCtrlMoveNext_(NNSG2dAnimController *pAnimCtrl) {
-    if (pAnimCtrl->bActive && (pAnimCtrl->currentTime >= FX32_ONE * (int) pAnimCtrl->pCurrent->frames)) {
+    if (pAnimCtrl->bActive && (pAnimCtrl->currentTime >= 1.0f * (int) pAnimCtrl->pCurrent->frames)) {
         return TRUE;
     }
 
@@ -251,12 +251,12 @@ static BOOL NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, fx32 frames) {
         return FALSE;
     }
 
-    pAnimCtrl->currentTime += abs(FX_Mul(pAnimCtrl->speed, frames));
+    pAnimCtrl->currentTime += fabsf(FX_MulFunc(pAnimCtrl->speed, frames));
 
     while (ShouldAnmCtrlMoveNext_(pAnimCtrl)) {
         bChangeFrame = TRUE;
 
-        pAnimCtrl->currentTime -= FX32_ONE * (int) pAnimCtrl->pCurrent->frames;
+        pAnimCtrl->currentTime -= 1.0f * (float)pAnimCtrl->pCurrent->frames;
         MoveNext_(pAnimCtrl);
 
         if (IsReachEdge_(pAnimCtrl, pAnimCtrl->pCurrent)) {
@@ -379,27 +379,25 @@ static void ApplyCurrentAnimResult_(NNSG2dCellAnimation *pCellAnim) {
     }
     pAnimResult = (const NNSG2dAnimDataSRT *) NNS_G2dGetAnimCtrlCurrentElement(&pCellAnim->animCtrl);
 
-
-    pAnimResult = (const NNSG2dAnimDataSRT *) NNS_G2dGetAnimCtrlCurrentElement(&pCellAnim->animCtrl);
     pCellBank = pCellAnim->pCellDataBank;
 
     pCellAnim->pCurrentCell = NNS_G2dGetCellDataByIdx(pCellBank, pAnimResult->index);
 
-    {
-        const NNSG2dAnimationElement elemType = NNSi_G2dGetAnimSequenceElementType(pCellAnim->animCtrl.pAnimSequence->animType);
-        NNSi_G2dSrtcInitControl(&pCellAnim->srtCtrl, NNS_G2D_SRTCONTROLTYPE_SRT);
 
-        if (elemType != NNS_G2D_ANIMELEMENT_INDEX) {
-            if (elemType == NNS_G2D_ANIMELEMENT_INDEX_T) {
-                const NNSG2dAnimDataT *pAnmResT = (const NNSG2dAnimDataT *) pAnimResult;
-                NNSi_G2dSrtcSetTrans(&pCellAnim->srtCtrl, pAnmResT->px, pAnmResT->py);
-            } else {
-                NNSi_G2dSrtcSetSRTScale(&pCellAnim->srtCtrl, pAnimResult->sx, pAnimResult->sy);
-                NNSi_G2dSrtcSetSRTRotZ(&pCellAnim->srtCtrl, pAnimResult->rotZ);
-                NNSi_G2dSrtcSetTrans(&pCellAnim->srtCtrl, pAnimResult->px, pAnimResult->py);
-            }
+    const NNSG2dAnimationElement elemType = NNSi_G2dGetAnimSequenceElementType(pCellAnim->animCtrl.pAnimSequence->animType);
+    NNSi_G2dSrtcInitControl(&pCellAnim->srtCtrl, NNS_G2D_SRTCONTROLTYPE_SRT);
+
+    if (elemType != NNS_G2D_ANIMELEMENT_INDEX) {
+        if (elemType == NNS_G2D_ANIMELEMENT_INDEX_T) {
+            const NNSG2dAnimDataT *pAnmResT = (const NNSG2dAnimDataT *) pAnimResult;
+            NNSi_G2dSrtcSetTrans(&pCellAnim->srtCtrl, pAnmResT->px, pAnmResT->py);
+        } else {
+            NNSi_G2dSrtcSetSRTScale(&pCellAnim->srtCtrl, pAnimResult->sx / 4096.0f, pAnimResult->sy / 4096.0f);
+            NNSi_G2dSrtcSetSRTRotZ(&pCellAnim->srtCtrl, pAnimResult->rotZ);
+            NNSi_G2dSrtcSetTrans(&pCellAnim->srtCtrl, pAnimResult->px, pAnimResult->py);
         }
     }
+
 
     if (NNS_G2dCellDataBankHasVramTransferData(pCellBank) && NNSi_G2dIsCellAnimVramTransferHandleValid(pCellAnim)) {
         const NNSG2dCellVramTransferData *pCellTransferData = NNSi_G2dGetCellVramTransferData(pCellBank, pAnimResult->index);
@@ -422,7 +420,7 @@ static void NNS_G2dInitAnimCtrl(NNSG2dAnimController *pAnimCtrl) {
     pAnimCtrl->bActive = TRUE;
 
     pAnimCtrl->currentTime = 0;
-    pAnimCtrl->speed = FX32_ONE;
+    pAnimCtrl->speed = 1.0f;
 
     pAnimCtrl->overriddenPlayMode = NNS_G2D_ANIMATIONPLAYMODE_INVALID;
     pAnimCtrl->pAnimSequence = NULL;
@@ -492,8 +490,8 @@ static s16 NNSi_G2dGetOamY(const GXOamAttr *oamAttr) {
 
 
 static void NNS_G2dGetOamTransFx32(const GXOamAttr *pOam, NNSG2dFVec2 *pRet) {
-    pRet->x = NNS_G2dRepeatXinCellSpace(NNSi_G2dGetOamX(pOam)) * FX32_ONE;
-    pRet->y = NNS_G2dRepeatYinCellSpace(NNSi_G2dGetOamY(pOam)) * FX32_ONE;
+    pRet->x = NNS_G2dRepeatXinCellSpace(NNSi_G2dGetOamX(pOam)) * 1.0f;
+    pRet->y = NNS_G2dRepeatYinCellSpace(NNSi_G2dGetOamY(pOam)) * 1.0f;
 }
 
 
@@ -502,12 +500,12 @@ static GXOamShape NNS_G2dGetOAMSize(const GXOamAttr *oamAttr) {
     return result;
 }
 
-static int NNS_G2dGetOamSizeX(const GXOamShape *oamShape) {
+static float NNS_G2dGetOamSizeX(const GXOamShape *oamShape) {
     return NNSi_objSizeWTbl[(*oamShape & GX_OAM_ATTR01_SHAPE_MASK) >> GX_OAM_ATTR01_SHAPE_SHIFT][
         (*oamShape & GX_OAM_ATTR01_SIZE_MASK) >> GX_OAM_ATTR01_SIZE_SHIFT];
 }
 
-static int NNS_G2dGetOamSizeY(const GXOamShape *oamShape) {
+static float NNS_G2dGetOamSizeY(const GXOamShape *oamShape) {
     return NNSi_objSizeHTbl[(*oamShape & GX_OAM_ATTR01_SHAPE_MASK) >> GX_OAM_ATTR01_SHAPE_SHIFT][
         (*oamShape & GX_OAM_ATTR01_SIZE_MASK) >> GX_OAM_ATTR01_SIZE_SHIFT];
 }
@@ -515,40 +513,42 @@ static int NNS_G2dGetOamSizeY(const GXOamShape *oamShape) {
 
 static void NNSi_G2dAdjustDifferenceOfRotateOrientation(const GXOamAttr *pOam, const MtxFx22 *pM, NNSG2dFVec2 *pV, BOOL adjustDoubleAffine) {
     const GXOamShape oamShape = NNS_G2dGetOAMSize(pOam);
-    const int halfW = NNS_G2dGetOamSizeX(&oamShape) >> 1;
-    const int halfH = NNS_G2dGetOamSizeY(&oamShape) >> 1;
+    const float halfW = NNS_G2dGetOamSizeX(&oamShape) * 0.5f;
+    const float halfH = NNS_G2dGetOamSizeY(&oamShape) * 0.5f;
 
-    pV->x += -(halfW << FX32_SHIFT) + pM->_00 * halfW + pM->_10 * halfH;
-    pV->y += -(halfH << FX32_SHIFT) + pM->_01 * halfW + pM->_11 * halfH;
+    pV->x += -halfW + pM->_00 * halfW + pM->_10 * halfH;
+    pV->y += -halfH + pM->_01 * halfW + pM->_11 * halfH;
 
     if (adjustDoubleAffine) {
-        pV->x -= halfW << FX32_SHIFT;
-        pV->y -= halfH << FX32_SHIFT;
+        pV->x -= halfW;
+        pV->y -= halfH;
     }
 }
 
-static void MulMtx22(const MtxFx22 *m, const NNSG2dFVec2 *pSrc, NNSG2dFVec2 *pDst) {
+static void MulMtx22(
+    const MtxFx22 *m,
+    const NNSG2dFVec2 *pSrc,
+    NNSG2dFVec2 *pDst) {
     NNSG2dFVec2 temp;
     NNSG2dFVec2 *pV = pDst;
+
     if (pDst == pSrc) {
         pV = &temp;
     }
 
-    pV->x = (fx32) ((((s64) (m->_00) * pSrc->x + 0x800LL) + ((s64) (m->_10) * pSrc->y + 0x800LL)) >> FX32_SHIFT);
-    pV->y = (fx32) ((((s64) (m->_01) * pSrc->x + 0x800LL) + ((s64) (m->_11) * pSrc->y + 0x800LL)) >> FX32_SHIFT);
+    pV->x = m->_00 * pSrc->x + m->_10 * pSrc->y;
+    pV->y = m->_01 * pSrc->x + m->_11 * pSrc->y;
 
     if (pV == &temp) {
         *pDst = temp;
     }
 }
 
-static void NNSi_G2dRemovePositionAdjustmentFromDoubleAffineOBJ (const GXOamAttr * pOam, NNSG2dFVec2 * pV)
-{
+static void NNSi_G2dRemovePositionAdjustmentFromDoubleAffineOBJ(const GXOamAttr *pOam, NNSG2dFVec2 *pV) {
     if (G2_GetOBJEffect(pOam) == GX_OAM_EFFECT_AFFINE_DOUBLE) {
-
         const GXOamShape oamShape = NNS_G2dGetOAMSize(pOam);
-        const int halfW = NNS_G2dGetOamSizeX(&oamShape) << (FX32_SHIFT - 1);
-        const int halfH = NNS_G2dGetOamSizeY(&oamShape) << (FX32_SHIFT - 1);
+        const fx32 halfW = NNS_G2dGetOamSizeX(&oamShape) * 0.5f;
+        const fx32 halfH = NNS_G2dGetOamSizeY(&oamShape) * 0.5f;
 
         pV->x += halfW;
         pV->y += halfH;
@@ -587,7 +587,7 @@ u16 NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellDa
                 objTrans.y += pBaseTrans->y;
             }
 
-            G2_SetOBJPosition(pDstOam, (objTrans.x + 0x800) >> FX32_SHIFT, (objTrans.y + 0x800) >> FX32_SHIFT);
+            G2_SetOBJPosition(pDstOam, (int)objTrans.x, (int)objTrans.y);
         }
     }
     return numOBJ;

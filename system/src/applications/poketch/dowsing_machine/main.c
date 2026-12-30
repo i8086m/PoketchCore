@@ -242,7 +242,7 @@ static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y)
 
         for (int i = 0; hiddenItems[i].range != 0xff; i++) {
             GetItemScreenPosition(hiddenItems[i].screenTileX, hiddenItems[i].screenTileZ, &itemX, &itemY);
-            itemDistance = FX_Sqrt(((itemX - x) * (itemX - x) + (itemY - y) * (itemY - y)) << FX32_SHIFT);
+            itemDistance = FX_Sqrt((float)((itemX - x) * (itemX - x) + (itemY - y) * (itemY - y)));
 
             if (itemDistance <= sRangeDistances[hiddenItems[i].range]) {
                 if (dowsingData->itemCount < MAX_DOWSING_ITEMS) {

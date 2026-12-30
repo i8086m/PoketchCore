@@ -219,11 +219,11 @@ static void SetupSprites(BerrySearcherGraphics *graphics)
     animData.oamPriority = 2;
     animData.hasAffineTransform = FALSE;
 
-    u32 x, y;
+    float x, y;
     PoketchMap_GetPositionOnMap(mapData->playerX, mapData->playerY, &x, &y);
 
-    animData.translation.x = x << FX32_SHIFT;
-    animData.translation.y = y << FX32_SHIFT;
+    animData.translation.x = x;
+    animData.translation.y = y;
     animData.priority = 0;
     animData.animIdx = ANIM_INDEX_CURSOR;
     graphics->playerCursorSprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->animData);
@@ -245,8 +245,8 @@ static void SetupSprites(BerrySearcherGraphics *graphics)
 
     for (i = 0; i < HIDDEN_LOCATION_MAX; i++) {
         PoketchMap_GetHiddenLocationPosition(i, &x, &y);
-        animData.translation.x = x << FX32_SHIFT;
-        animData.translation.y = y << FX32_SHIFT;
+        animData.translation.x = x;
+        animData.translation.y = y;
         animData.priority = 2;
         animData.animIdx = ANIM_INDEX_HIDDEN_LOCATION + i;
         graphics->hiddenLocationSprites[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->animData);
@@ -265,10 +265,10 @@ static void SetBerryPositions(BerrySearcherGraphics *graphics)
 {
     int i;
     for (i = 0; i < graphics->mapData->berryCount; i++) {
-        u32 x, y;
+        float x, y;
 
         PoketchMap_GetPositionOnMap(graphics->mapData->berries[i].x, graphics->mapData->berries[i].y, &x, &y);
-        PoketchAnimation_SetSpritePosition(graphics->berrySprites[i], x << FX32_SHIFT, y << FX32_SHIFT);
+        PoketchAnimation_SetSpritePosition(graphics->berrySprites[i], x, y);
         PoketchAnimation_HideSprite(graphics->berrySprites[i], FALSE);
     }
 
@@ -312,9 +312,9 @@ static void Task_UpdatePlayerPosition(SysTask *task, void *taskData)
     const BerrySearcherData *mapData = graphics->mapData;
 
     if (mapData->playerPosUpdated) {
-        u32 x, y;
+        float x, y;
 
         PoketchMap_GetPositionOnMap(mapData->playerX, mapData->playerY, &x, &y);
-        PoketchAnimation_SetSpritePosition(graphics->playerCursorSprite, x << FX32_SHIFT, y << FX32_SHIFT);
+        PoketchAnimation_SetSpritePosition(graphics->playerCursorSprite, x, y);
     }
 }

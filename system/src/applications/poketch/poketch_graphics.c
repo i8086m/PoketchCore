@@ -570,7 +570,7 @@ static void PoketchGraphics_LoadAppCounter(PoketchGraphics_TaskData *taskData, P
 {
     if (PoketchAnimation_LoadSpriteFromNARC(&appCounterAnim->spriteData, NARC_INDEX_GRAPHIC__POKETCH, digits_cell_NCER_lz, digits_anim_NANR_lz)) {
         static const PoketchAnimation_AnimationData animData = {
-            .translation = { (176 << FX32_SHIFT), (40 << FX32_SHIFT) },
+            .translation = { (176), (40) },
             .animIdx = 0,
             .flip = NNS_G2D_RENDERERFLIP_NONE,
             .oamPriority = 0,
@@ -596,7 +596,7 @@ static void PoketchGraphics_LoadAppCounter(PoketchGraphics_TaskData *taskData, P
             return;
         }
 
-        PoketchAnimation_TranslateSprite(appCounterAnim->animatedDigits[ONES_DIGIT_IDX], 16 * FX32_ONE, 0);
+        PoketchAnimation_TranslateSprite(appCounterAnim->animatedDigits[ONES_DIGIT_IDX], 16 * 1.0f, 0);
         PoketchAnimation_SetCParam(appCounterAnim->animatedDigits[TENS_DIGIT_IDX], 15);
         PoketchAnimation_SetCParam(appCounterAnim->animatedDigits[ONES_DIGIT_IDX], 15);
 

@@ -219,8 +219,6 @@ static void FillHealthbars(Window *hpBar, u32 hpBarFill)
 
 static u32 GetHealthbarFillAmount(u32 currentHp, u32 maxHp)
 {
-    u32 width;
-
     if (currentHp == 0) {
         return 0;
     }
@@ -229,7 +227,7 @@ static u32 GetHealthbarFillAmount(u32 currentHp, u32 maxHp)
         return HEALTHBAR_WIDTH_TILES * TILE_WIDTH_PIXELS;
     }
 
-    width = (((currentHp << FX32_SHIFT) / maxHp) * HEALTHBAR_SEGMENTS) >> FX32_SHIFT;
+    u32 width = currentHp / maxHp * HEALTHBAR_SEGMENTS;
 
     if (width == 0) { // if HP isn't 0, add a pixel to the bar even if calculated width is 0
         width = 1;
@@ -254,8 +252,8 @@ static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *p
     for (int i = 0; i < partyData->partyCount; i++) {
         if (partyData->mons[i].hasItem != FALSE) {
             animData.animIdx = 0; // Can be 1 if the item is mail
-            animData.translation.x = (sMonPosition[i].x + 28) << FX32_SHIFT;
-            animData.translation.y = (sMonPosition[i].y + 21) << FX32_SHIFT;
+            animData.translation.x = (float)(sMonPosition[i].x + 28);
+            animData.translation.y = (float)(sMonPosition[i].y + 21);
 
             graphics->itemSprites[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->itemSpriteData);
         }
@@ -283,8 +281,8 @@ static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus
             DC_FlushRange(charData->pRawData, POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP);
             GXS_LoadOBJ(charData->pRawData, 8 * TILE_SIZE_4BPP + (POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP) * slot, POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP);
 
-            animData.translation.x = sMonPosition[slot].x << FX32_SHIFT;
-            animData.translation.y = sMonPosition[slot].y << FX32_SHIFT;
+            animData.translation.x = sMonPosition[slot].x;
+            animData.translation.y = sMonPosition[slot].y;
 
             graphics->monSprites[slot] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->monAnimData);
 
@@ -346,7 +344,7 @@ static void Task_HandleMonIconBounce(SysTask *task, void *taskData)
     case 1:
         if (bounces->numCompleted == bounces->minBounces) {
             if (!(partyData->screenTouched && (bounces->monSlot == PoketchPartyStatusGraphics_CheckTouchingMon(partyData->touchX, partyData->touchY, partyData->partyCount)))) {
-                PoketchAnimation_SetSpritePosition(graphics->monSprites[bounces->monSlot], sMonPosition[bounces->monSlot].x << FX32_SHIFT, sMonPosition[bounces->monSlot].y << FX32_SHIFT);
+                PoketchAnimation_SetSpritePosition(graphics->monSprites[bounces->monSlot], sMonPosition[bounces->monSlot].x, sMonPosition[bounces->monSlot].y);
                 bounces->taskState = 0;
                 break;
             }
@@ -355,8 +353,8 @@ static void Task_HandleMonIconBounce(SysTask *task, void *taskData)
         if (bounces->timer == 0) {
             fx32 targetX, targetY;
 
-            targetX = sMonPosition[bounces->monSlot].x << FX32_SHIFT;
-            targetY = (sMonPosition[bounces->monSlot].y + bounces->spriteOffset) << FX32_SHIFT;
+            targetX = sMonPosition[bounces->monSlot].x;
+            targetY = (float)(sMonPosition[bounces->monSlot].y + bounces->spriteOffset);
 
             PoketchAnimation_SetSpritePosition(graphics->monSprites[bounces->monSlot], targetX, targetY);
 

@@ -85,8 +85,8 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, u8 bgLayer, const BgTemplate *bgTem
     }
 
     bgConfig->bgs[bgLayer].rotation = 0;
-    bgConfig->bgs[bgLayer].xScale = FX32_ONE;
-    bgConfig->bgs[bgLayer].yScale = FX32_ONE;
+    bgConfig->bgs[bgLayer].xScale = 1.0f;
+    bgConfig->bgs[bgLayer].yScale = 1.0f;
     bgConfig->bgs[bgLayer].xCenter = 0;
     bgConfig->bgs[bgLayer].yCenter = 0;
 

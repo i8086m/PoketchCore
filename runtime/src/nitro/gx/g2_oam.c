@@ -1,6 +1,8 @@
 #include "nitro/gx/g2_oam.h"
 
 #include <string.h>
+#include <math.h>
+#include <limits.h>
 
 #include "core/rocket/rocket_state.h"
 #include "fx.h"
@@ -19,11 +21,19 @@ void G2_SetOBJPosition(GXOamAttr *oam, int x, int y) {
                        (x & (GX_OAM_ATTR01_X_MASK >> GX_OAM_ATTR01_X_SHIFT)) << GX_OAM_ATTR01_X_SHIFT));
 }
 
+static s16 affine_coefficient(float value) {
+    float scaled = value * 256.0f;
+    if (scaled >= INT16_MAX) return INT16_MAX;
+    if (scaled <= INT16_MIN) return INT16_MIN;
+    if (!isfinite(scaled)) return 0;
+    return (s16)roundf(scaled);
+}
+
 void G2_SetOBJAffine(GXOamAffine *oam, const MtxFx22 *mtx) {
-    oam->PA = (s16) (mtx->_00 >> 4);
-    oam->PB = (s16) (mtx->_01 >> 4);
-    oam->PC = (s16) (mtx->_10 >> 4);
-    oam->PD = (s16) (mtx->_11 >> 4);
+    oam->PA = affine_coefficient(mtx->_00);
+    oam->PB = affine_coefficient(mtx->_01);
+    oam->PC = affine_coefficient(mtx->_10);
+    oam->PD = affine_coefficient(mtx->_11);
 }
 
 void GXS_LoadOAM(const void *pSrc, u32 offset, u32 szByte) {

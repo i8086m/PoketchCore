@@ -56,7 +56,7 @@ static void SetupSprites(ColorChangerGraphics *graphics, const ColorChangerData 
 
     PoketchAnimation_LoadSpriteFromNARC(&graphics->spriteData, NARC_INDEX_GRAPHIC__POKETCH, color_changer_cell_NCER_lz, color_changer_anim_NANR_lz);
     graphics->sprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->spriteData);
-    PoketchAnimation_SetSpritePosition(graphics->sprite, (COLOR_SLIDER_LEFT_X + (COLOR_SLIDER_WIDTH * colorData->color)) << FX32_SHIFT, FX32_CONST(COLOR_SLIDER_Y));
+    PoketchAnimation_SetSpritePosition(graphics->sprite, (float)(COLOR_SLIDER_LEFT_X + COLOR_SLIDER_WIDTH * colorData->color), FX32_CONST(COLOR_SLIDER_Y));
 }
 
 static void UnloadSprites(ColorChangerGraphics *graphics)
@@ -151,6 +151,6 @@ static void Task_UpdateColor(SysTask *task, void *taskMan)
 
     PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
     PoketchGraphics_LoadActivePalette(0, 0);
-    PoketchAnimation_SetSpritePosition(graphics->sprite, (COLOR_SLIDER_LEFT_X + (COLOR_SLIDER_WIDTH * colorData->color)) << FX32_SHIFT, FX32_CONST(COLOR_SLIDER_Y));
+    PoketchAnimation_SetSpritePosition(graphics->sprite, (float)(COLOR_SLIDER_LEFT_X + COLOR_SLIDER_WIDTH * colorData->color), FX32_CONST(COLOR_SLIDER_Y));
     EndTask(taskMan);
 }

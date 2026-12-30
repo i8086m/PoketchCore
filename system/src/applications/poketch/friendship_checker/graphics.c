@@ -241,8 +241,8 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
             GXS_LoadOBJ(charData->pRawData, POKE_ICON_SIZE * TILE_SIZE_4BPP * slot, POKE_ICON_SIZE * TILE_SIZE_4BPP);
             Heap_Free(ncgrFile);
 
-            animData.translation.x = (initialLocations[slot].x) << FX32_SHIFT;
-            animData.translation.y = (initialLocations[slot].y) << FX32_SHIFT;
+            animData.translation.x = initialLocations[slot].x;
+            animData.translation.y = initialLocations[slot].y;
 
             animData.priority = 1;
             graphics->pokemon[slot].iconSprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->monAnimData);
@@ -277,8 +277,8 @@ static void SetRandomVelocity(VecFx32 *velocity)
 {
     fx32 x, y;
 
-    x = ((MTRNG_Next() % 64) - 32) * FX32_ONE;
-    y = ((MTRNG_Next() % 64) - 32) * FX32_ONE;
+    x = ((MTRNG_Next() % 64) - 32) * 1.0f;
+    y = ((MTRNG_Next() % 64) - 32) * 1.0f;
 
     VEC_Set(velocity, x, y, 0);
     VEC_Normalize(velocity, velocity);
@@ -377,8 +377,8 @@ static u32 CheckIfTouchingMon(FriendshipCheckerGraphics *graphics)
     int x, y;
 
     for (int slot = 0; slot < graphics->friendshipData->monCount; slot++) {
-        x = graphics->pokemon[slot].position.x >> FX32_SHIFT;
-        y = graphics->pokemon[slot].position.y >> FX32_SHIFT;
+        x = (int)graphics->pokemon[slot].position.x;
+        y = (int)graphics->pokemon[slot].position.y;
         x = (graphics->touchX - x) * (graphics->touchX - x);
         y = (graphics->touchY - y) * (graphics->touchY - y);
 
@@ -392,23 +392,15 @@ static u32 CheckIfTouchingMon(FriendshipCheckerGraphics *graphics)
 
 static BOOL PointWithinDistance(u32 x, u32 y, u32 distance, const VecFx32 *point)
 {
-    int deltaX, deltaY;
-    int maxDistance;
+    if (point == nullptr) return FALSE;
 
-    x <<= FX32_SHIFT;
-    y <<= FX32_SHIFT;
+    const f32 deltaX = (f32)x - point->x;
+    const f32 deltaY = (f32)y - point->y;
 
-    deltaX = x - point->x;
-    deltaY = y - point->y;
-    deltaX = (deltaX >> FX32_SHIFT) * deltaX;
-    deltaY = (deltaY >> FX32_SHIFT) * deltaY;
+    const f32 distanceSquared = (f32)distance * distance;
+    const f32 pointDistanceSquared = deltaX * deltaX + deltaY * deltaY;
 
-    maxDistance = (s64)(distance * distance) << FX32_SHIFT;
-    if (maxDistance > (deltaX + deltaY)) {
-        return TRUE;
-    }
-
-    return FALSE;
+    return pointDistanceSquared < distanceSquared;
 }
 
 static void TapStateIdle(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData)
@@ -611,7 +603,7 @@ static void HandleGatherAction(FriendshipCheckerGraphics *graphics, const Friend
             } else {
                 VecFx32 velocity;
 
-                VEC_Set(&velocity, graphics->touchX << FX32_SHIFT, graphics->touchY << FX32_SHIFT, 0);
+                VEC_Set(&velocity, graphics->touchX, graphics->touchY, 0);
                 VEC_Subtract(&velocity, &graphics->pokemon[slot].position, &velocity);
                 VEC_Normalize(&velocity, &velocity);
 
@@ -637,7 +629,7 @@ static void HandleRunAwayAction(FriendshipCheckerGraphics *graphics, const Frien
         };
         VecFx32 velocity;
 
-        VEC_Set(&velocity, graphics->touchX << FX32_SHIFT, graphics->touchY << FX32_SHIFT, 0);
+        VEC_Set(&velocity, (float)graphics->touchX, (float)graphics->touchY, 0);
         VEC_Subtract(&graphics->pokemon[slot].position, &velocity, &velocity);
         VEC_Normalize(&velocity, &velocity);
 
@@ -657,7 +649,7 @@ static void HandleShowLikeAction(FriendshipCheckerGraphics *graphics, const Frie
     if (friendshipData->screenHeld) {
         VecFx32 velocity;
 
-        VEC_Set(&velocity, graphics->touchX << FX32_SHIFT, graphics->touchY << FX32_SHIFT, 0);
+        VEC_Set(&velocity, (float)graphics->touchX, (float)graphics->touchY, 0);
 
         if (PointWithinDistance(graphics->touchX, graphics->touchY, 8, &graphics->pokemon[slot].position)) {
             VEC_Subtract(&velocity, &graphics->pokemon[slot].position, &velocity);
@@ -686,7 +678,7 @@ static void HandleShowDislikeAction(FriendshipCheckerGraphics *graphics, const F
 
     if (friendshipData->screenHeld) {
         VecFx32 unused;
-        VEC_Set(&unused, graphics->touchX << FX32_SHIFT, graphics->touchY << FX32_SHIFT, 0);
+        VEC_Set(&unused, (float)graphics->touchX, (float)graphics->touchY, 0);
 
         if (PointWithinDistance(graphics->touchX, graphics->touchY, 8, &graphics->pokemon[slot].position)) {
             VEC_Set(&graphics->pokemon[slot].velocity, 0, 0, 0);
@@ -844,8 +836,8 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
                     VEC_Subtract(&graphics->pokemon[collidedIcon2].position, &graphics->pokemon[collidedIcon1].position, &iconDisplacement);
                     VEC_Normalize(&iconDisplacement, &collisionAngle);
 
-                    velocity->x = FX_Mul(collisionAngle.x, FX32_CONST(0.1f));
-                    velocity->y = FX_Mul(collisionAngle.y, FX32_CONST(0.1f));
+                    velocity->x = FX_MulFunc(collisionAngle.x, FX32_CONST(0.1f));
+                    velocity->y = FX_MulFunc(collisionAngle.y, FX32_CONST(0.1f));
 
                     graphics->pokemon[collidedIcon2].bumpedFromRest = TRUE;
 
@@ -867,8 +859,8 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
                 if (VectorIsZeroInline(velocity) || graphics->pokemon[collidedIcon1].bumpedFromRest) {
                     VEC_Subtract(&graphics->pokemon[collidedIcon1].position, &graphics->pokemon[collidedIcon2].position, &iconDisplacement);
                     VEC_Normalize(&iconDisplacement, &collisionAngle);
-                    velocity->x = FX_Mul(collisionAngle.x, FX32_CONST(0.1f));
-                    velocity->y = FX_Mul(collisionAngle.y, FX32_CONST(0.1f));
+                    velocity->x = FX_MulFunc(collisionAngle.x, FX32_CONST(0.1f));
+                    velocity->y = FX_MulFunc(collisionAngle.y, FX32_CONST(0.1f));
 
                     graphics->pokemon[collidedIcon1].bumpedFromRest = TRUE;
 

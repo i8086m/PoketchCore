@@ -426,7 +426,7 @@ func_start:
             case ANIM_COMMAND_MOVE_FORWARD:
                 graphics->commandTimer = graphics->animationCommands[graphics->commandIdx++];
                 graphics->offsetStep = graphics->animationCommands[graphics->commandIdx++];
-                graphics->offsetStep *= FX32_ONE;
+                graphics->offsetStep *= 1.0f;
                 graphics->commandEndOffset = graphics->luvdiscOffset + graphics->offsetStep;
                 graphics->offsetStep /= graphics->commandTimer;
                 graphics->commandState = 1;
@@ -434,7 +434,7 @@ func_start:
             case ANIM_COMMAND_MOVE_BACKWARD:
                 graphics->commandTimer = graphics->animationCommands[graphics->commandIdx++];
                 graphics->offsetStep = graphics->animationCommands[graphics->commandIdx++];
-                graphics->offsetStep *= FX32_ONE;
+                graphics->offsetStep *= 1.0f;
                 graphics->offsetStep *= -1;
                 graphics->commandEndOffset = graphics->luvdiscOffset + graphics->offsetStep;
                 graphics->offsetStep /= graphics->commandTimer;

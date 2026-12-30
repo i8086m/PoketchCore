@@ -145,14 +145,14 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
         u32 numSlotsUsed;
 
         while (animatedSprite != NULL) {
-            NNS_G2dTickCellAnimation(&animatedSprite->spriteAnimation, FX32_ONE * 2); // Advance cell animation time
+            NNS_G2dTickCellAnimation(&animatedSprite->spriteAnimation, 1.0f * 2); // Advance cell animation time
 
             if (animatedSprite->isHidden == FALSE) {
                 const NNSG2dSRTControl *srtCtrl = &(animatedSprite->spriteAnimation.srtCtrl);
                 NNSG2dFVec2 position;
 
-                position.x = animatedSprite->position.x + (fx32)(srtCtrl->srtData.trans.x << FX32_SHIFT);
-                position.y = animatedSprite->position.y + (fx32)(srtCtrl->srtData.trans.y << FX32_SHIFT);
+                position.x = animatedSprite->position.x + (fx32)(srtCtrl->srtData.trans.x);
+                position.y = animatedSprite->position.y + (fx32)(srtCtrl->srtData.trans.y);
 
                 if (animatedSprite->hasAffineTransform == FALSE) {
                     numSlotsUsed = NNS_G2dMakeCellToOams(oam, numSlots, NNS_G2dGetCellAnimationCurrentCell(&animatedSprite->spriteAnimation), NULL, &(position), 0, FALSE);

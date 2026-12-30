@@ -3,24 +3,10 @@
 
 #include <nitro/types.h>
 
-typedef s16 fx16;
-typedef s32 fx32;
-typedef s64 fx64;
+typedef float fx16;
+typedef float fx32;
 
-#define FX32_SHIFT 12
-#define FX_MUL(v1, v2) FX32_CAST(((fx64)(v1) * (v2) + 0x800LL) >> FX32_SHIFT)
-
-
-#define FX_F32_TO_FX32(x) ((fx32)(((x) > 0) ? \
-                          ((x) * (1 << FX32_SHIFT) + 0.5f) : \
-                          ((x) * (1 << FX32_SHIFT) - 0.5f)))
-
-#define FX32_CONST(x) FX_F32_TO_FX32(x)
-
-#define FX16_SHIFT 12
-#define FX_FX16_TO_F32(x) ((f32)((x) / (f32)(1 << FX16_SHIFT)))
-
-#define FX_Mul(v1, v2) FX_MulFunc(v1, v2)
+#define FX32_CONST(x) x
 
 
 typedef union {
@@ -63,15 +49,15 @@ typedef union {
 
 void VEC_Set(VecFx32 *a, fx32 x, fx32 y, fx32 z);
 
-fx32 FX_MulFunc(fx32 v1, fx32 v2);
+float FX_MulFunc(fx32 v1, fx32 v2);
 
-fx16 FX_SinIdx(int idx);
+float FX_SinIdx(int idx);
 
-fx16 FX_CosIdx(int idx);
+float FX_CosIdx(int idx);
 
 int FX_IAbs(int a);
 
-fx32 FX_Sqrt(fx32 x);
+float FX_Sqrt(fx32 x);
 
 fx32 FX_Inv(fx32 denom);
 
