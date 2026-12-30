@@ -25,7 +25,7 @@ typedef struct PoketchMoveTester {
     uint32_t buttonState;
 } PoketchMoveTester;
 
-typedef BOOL (*StateFunc)(PoketchMoveTester *);
+typedef bool (*StateFunc)(PoketchMoveTester *);
 
 enum MoveTesterState {
     STATE_LOAD_APP = 0,
@@ -95,29 +95,29 @@ static const uint8_t sMoveTesterTypeOrder[] = {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void InitData(MoveTesterData *moveTesterData);
 static void Free(PoketchMoveTester *appData);
 static void Exit(void *appData);
 
 static void ChangeState(PoketchMoveTester *appData, enum MoveTesterState newState);
 static void Task_Main(SysTask *task, void *appData);
-static BOOL State_LoadApp(PoketchMoveTester *appData);
-static BOOL State_UpdateApp(PoketchMoveTester *appData);
-static BOOL State_UnloadApp(PoketchMoveTester *appData);
+static bool State_LoadApp(PoketchMoveTester *appData);
+static bool State_UpdateApp(PoketchMoveTester *appData);
+static bool State_UnloadApp(PoketchMoveTester *appData);
 
 static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static uint32_t GetExclamationCount(uint32_t attackType, uint32_t defenderType1, uint32_t defenderType2);
-static uint32_t GetTypeAfterShift(int32_t type, int32_t shift, BOOL isType2);
+static uint32_t GetTypeAfterShift(int32_t type, int32_t shift, bool isType2);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchMoveTester *moveTester = Heap_Alloc(sizeof(PoketchMoveTester));
 
@@ -135,7 +135,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchMoveTester *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sHitTableMoveTester[] = {
         { .rect = { .top = 112, .bottom = 144, .left = 16, .right = 40 } },
@@ -230,7 +230,7 @@ static void ChangeState(PoketchMoveTester *appData, enum MoveTesterState newStat
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchMoveTester *appData)
+static bool State_LoadApp(PoketchMoveTester *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -248,7 +248,7 @@ static BOOL State_LoadApp(PoketchMoveTester *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchMoveTester *appData)
+static bool State_UpdateApp(PoketchMoveTester *appData)
 {
     if (appData->shouldExit) {
         if (PoketchMoveTesterGraphics_NoActiveTasks(appData->graphics)) {
@@ -311,7 +311,7 @@ static BOOL State_UpdateApp(PoketchMoveTester *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchMoveTester *appData)
+static bool State_UnloadApp(PoketchMoveTester *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -345,7 +345,7 @@ static uint32_t GetExclamationCount(uint32_t attackType, uint32_t defenderType1,
     }
 }
 
-static uint32_t GetTypeAfterShift(int32_t currentType, int32_t shift, BOOL isType2)
+static uint32_t GetTypeAfterShift(int32_t currentType, int32_t shift, bool isType2)
 {
     int index;
 

@@ -23,7 +23,7 @@ typedef struct PoketchMemoPad {
     PoketchButtonManager *buttonManager;
 } PoketchMemoPad;
 
-typedef BOOL (*StateFunc)(PoketchMemoPad *);
+typedef bool (*StateFunc)(PoketchMemoPad *);
 
 enum MemoPadState {
     STATE_LOAD_APP = 0,
@@ -33,20 +33,20 @@ enum MemoPadState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchMemoPad *appData);
 static void Exit(void *appData);
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchMemoPad *appData, uint32_t newState);
-static BOOL State_LoadApp(PoketchMemoPad *appData);
-static BOOL State_UpdateApp(PoketchMemoPad *appData);
-static BOOL State_UnloadApp(PoketchMemoPad *appData);
+static bool State_LoadApp(PoketchMemoPad *appData);
+static bool State_UpdateApp(PoketchMemoPad *appData);
+static bool State_UnloadApp(PoketchMemoPad *appData);
 
-static BOOL GetTouchStartLocation(PoketchMemoPad *appData);
-static BOOL GetTouchContinueLocation(PoketchMemoPad *appData);
+static bool GetTouchStartLocation(PoketchMemoPad *appData);
+static bool GetTouchContinueLocation(PoketchMemoPad *appData);
 static void UpdatePixelsOnPath(PoketchMemoPad *appData, uint32_t x, uint32_t y, uint32_t endX, uint32_t endY);
 
 static void NitroStaticInit(void)
@@ -54,7 +54,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchMemoPad *memoPadApp = Heap_Alloc(sizeof(PoketchMemoPad));
 
@@ -70,7 +70,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchMemoPad *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sHitTableMemoPad[] = {
         { .rect = { .top = 24, .bottom = 88, .left = 180, .right = 204 } },
@@ -153,7 +153,7 @@ static void ChangeState(PoketchMemoPad *appData, uint32_t taskID)
     appData->taskFuncState = 0;
 }
 
-static BOOL State_LoadApp(PoketchMemoPad *appData)
+static bool State_LoadApp(PoketchMemoPad *appData)
 {
     switch (appData->taskFuncState) {
     case 0:
@@ -171,7 +171,7 @@ static BOOL State_LoadApp(PoketchMemoPad *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchMemoPad *appData)
+static bool State_UpdateApp(PoketchMemoPad *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -206,7 +206,7 @@ static BOOL State_UpdateApp(PoketchMemoPad *appData)
     return FALSE;
 }
 
-static BOOL GetTouchStartLocation(PoketchMemoPad *appData)
+static bool GetTouchStartLocation(PoketchMemoPad *appData)
 {
     uint32_t x, y;
 
@@ -226,7 +226,7 @@ static BOOL GetTouchStartLocation(PoketchMemoPad *appData)
     return FALSE;
 }
 
-static BOOL GetTouchContinueLocation(PoketchMemoPad *appData)
+static bool GetTouchContinueLocation(PoketchMemoPad *appData)
 {
     uint32_t x, y;
 
@@ -369,7 +369,7 @@ static void UpdatePixelsOnPath(PoketchMemoPad *appData, uint32_t x, uint32_t y, 
     }
 }
 
-static BOOL State_UnloadApp(PoketchMemoPad *appData)
+static bool State_UnloadApp(PoketchMemoPad *appData)
 {
     switch (appData->taskFuncState) {
     case 0:

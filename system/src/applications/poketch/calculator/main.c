@@ -27,7 +27,7 @@ typedef struct PoketchCalculator {
     CalculatorData calcData;
 } PoketchCalculator;
 
-typedef BOOL (*StateFunc)(PoketchCalculator *);
+typedef bool (*StateFunc)(PoketchCalculator *);
 
 enum CalculatorState {
     STATE_LOAD_APP = 0,
@@ -41,24 +41,24 @@ enum CalculatorState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig);
 static void Free(PoketchCalculator *appData);
 static void Exit(void *appData);
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchCalculator *appData, enum CalculatorState newState);
-static BOOL State_LoadApp(PoketchCalculator *appData);
-static BOOL State_EnterOperand1(PoketchCalculator *appData);
-static BOOL State_EnterOperator(PoketchCalculator *appData);
-static BOOL State_EnterOperand2(PoketchCalculator *appData);
-static BOOL State_ShowResult(PoketchCalculator *appData);
-static BOOL State_ShowValueError(PoketchCalculator *appData);
-static BOOL State_UnloadApp(PoketchCalculator *appData);
+static bool State_LoadApp(PoketchCalculator *appData);
+static bool State_EnterOperand1(PoketchCalculator *appData);
+static bool State_EnterOperator(PoketchCalculator *appData);
+static bool State_EnterOperand2(PoketchCalculator *appData);
+static bool State_ShowResult(PoketchCalculator *appData);
+static bool State_ShowValueError(PoketchCalculator *appData);
+static bool State_UnloadApp(PoketchCalculator *appData);
 
 static void ResetCalculatorState(PoketchCalculator *appData);
-static BOOL EvaluateResult(PoketchCalculator *appData, uint32_t operator);
+static bool EvaluateResult(PoketchCalculator *appData, uint32_t operator);
 static void PlayResultSpeciesCry(PoketchCalculator *appData, const CalculatorValue *result);
 
 static void NitroStaticInit(void)
@@ -66,7 +66,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchCalculator *calculator = Heap_Alloc(sizeof(PoketchCalculator));
 
@@ -82,7 +82,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig)
+static bool Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig)
 {
 
     static const TouchScreenRect sButtonHitboxes[] = {
@@ -224,7 +224,7 @@ static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t tou
     }
 }
 
-static BOOL State_LoadApp(PoketchCalculator *appData)
+static bool State_LoadApp(PoketchCalculator *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -242,7 +242,7 @@ static BOOL State_LoadApp(PoketchCalculator *appData)
     return FALSE;
 }
 
-static BOOL State_EnterOperand1(PoketchCalculator *appData)
+static bool State_EnterOperand1(PoketchCalculator *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -304,7 +304,7 @@ static BOOL State_EnterOperand1(PoketchCalculator *appData)
     return FALSE;
 }
 
-static BOOL State_EnterOperator(PoketchCalculator *appData)
+static bool State_EnterOperator(PoketchCalculator *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -374,7 +374,7 @@ static BOOL State_EnterOperator(PoketchCalculator *appData)
     return FALSE;
 }
 
-static BOOL State_EnterOperand2(PoketchCalculator *appData)
+static bool State_EnterOperand2(PoketchCalculator *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -451,7 +451,7 @@ static BOOL State_EnterOperand2(PoketchCalculator *appData)
     return FALSE;
 }
 
-static BOOL State_ShowResult(PoketchCalculator *appData)
+static bool State_ShowResult(PoketchCalculator *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -525,7 +525,7 @@ static BOOL State_ShowResult(PoketchCalculator *appData)
     return FALSE;
 }
 
-static BOOL State_ShowValueError(PoketchCalculator *appData)
+static bool State_ShowValueError(PoketchCalculator *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -593,7 +593,7 @@ static void ResetCalculatorState(PoketchCalculator *appData)
     appData->decimalActive = FALSE;
 }
 
-static BOOL EvaluateResult(PoketchCalculator *appData, uint32_t operator)
+static bool EvaluateResult(PoketchCalculator *appData, uint32_t operator)
 {
     switch (operator) {
     case CALC_BUTTON_PLUS:
@@ -613,7 +613,7 @@ static BOOL EvaluateResult(PoketchCalculator *appData, uint32_t operator)
     return CalculatorValue_CanBeDisplayed(appData->calcData.result, CALCULATOR_MAX_DIGITS);
 }
 
-static BOOL State_UnloadApp(PoketchCalculator *appData)
+static bool State_UnloadApp(PoketchCalculator *appData)
 {
     switch (appData->subState) {
     case 0:

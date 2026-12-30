@@ -20,7 +20,7 @@
 
 typedef struct BoxPokemon {
     uint16_t species;
-    BOOL hasItem;
+    bool hasItem;
     uint8_t friendship;
     uint32_t isEgg: 1;
     uint32_t hasNickname: 1;
@@ -82,13 +82,13 @@ BoxPokemon *Pokemon_GetBoxPokemon(Pokemon *mon);
 
 uint16_t Pokemon_NationalDexNumber(uint16_t sinnohDexNumber);
 
-BOOL BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon);
+bool BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon);
 
-BOOL BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, BOOL reencrypt);
+bool BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, bool reencrypt);
 
-BOOL Pokemon_EnterDecryptionContext(Pokemon *boxMon);
+bool Pokemon_EnterDecryptionContext(Pokemon *boxMon);
 
-BOOL Pokemon_ExitDecryptionContext(Pokemon *boxMon, BOOL reencrypt);
+bool Pokemon_ExitDecryptionContext(Pokemon *boxMon, bool reencrypt);
 
 uint8_t Pokemon_GetGender(Pokemon *mon);
 

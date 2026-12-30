@@ -19,7 +19,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan);
 static void GenerateDotTiles(BgConfig *bgConfig);
 static void UpdateTilemap(BgConfig *bgConfig, const DotArt *dotArt);
 
-BOOL PoketchDotArtistGraphics_New(DotArtistGraphics **dest, const DotArt *dotArt, BgConfig *bgConfig)
+bool PoketchDotArtistGraphics_New(DotArtistGraphics **dest, const DotArt *dotArt, BgConfig *bgConfig)
 {
     DotArtistGraphics *graphics = Heap_Alloc(sizeof(DotArtistGraphics));
 
@@ -57,12 +57,12 @@ void PoketchDotArtistGraphics_StartTask(DotArtistGraphics *graphics, enum DotArt
     PoketchTask_Start(sDotArtistGraphicsTasks, taskID, graphics, graphics->dotArt, graphics->activeTasks, 2);
 }
 
-BOOL PoketchDotArtistGraphics_TaskIsNotActive(DotArtistGraphics *graphics, enum DotArtistGraphicsTask taskID)
+bool PoketchDotArtistGraphics_TaskIsNotActive(DotArtistGraphics *graphics, enum DotArtistGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchDotArtistGraphics_NoActiveTasks(DotArtistGraphics *graphics)
+bool PoketchDotArtistGraphics_NoActiveTasks(DotArtistGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

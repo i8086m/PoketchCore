@@ -39,10 +39,10 @@ enum LinkSearcherGraphicsTask {
     LINK_SEARCHER_GRAPHICS_UNUSED,
 };
 
-BOOL PoketchLinkSearcherGraphics_New(LinkSearcherGraphics **dest, const LinkResults *results, BgConfig *bgConfig);
+bool PoketchLinkSearcherGraphics_New(LinkSearcherGraphics **dest, const LinkResults *results, BgConfig *bgConfig);
 void PoketchLinkSearchGraphics_Free(LinkSearcherGraphics *graphics);
 void PoketchLinkSearcherGraphics_StartTask(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID);
-BOOL PoketchLinkSearcherGraphics_TaskIsNotActive(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID);
-BOOL PoketchLinkSearcherGraphics_NoActiveTasks(LinkSearcherGraphics *graphics);
+bool PoketchLinkSearcherGraphics_TaskIsNotActive(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID);
+bool PoketchLinkSearcherGraphics_NoActiveTasks(LinkSearcherGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_LINK_SEARCHER_GRAPHICS_H

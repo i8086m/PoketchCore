@@ -22,7 +22,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan);
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 static void Task_UpdateSwitch(SysTask *task, void *taskMan);
 
-BOOL PoketchBacklightToggleGraphics_New(BacklightToggleGraphics **dest, const BacklightData *backlight, BgConfig *bgConfig)
+bool PoketchBacklightToggleGraphics_New(BacklightToggleGraphics **dest, const BacklightData *backlight, BgConfig *bgConfig)
 {
     BacklightToggleGraphics *graphics = Heap_Alloc(sizeof(BacklightToggleGraphics));
 
@@ -87,12 +87,12 @@ void PoketchBacklightToggleGraphics_StartTask(BacklightToggleGraphics *graphics,
     PoketchTask_Start(sBacklightToggleGraphicsTasks, taskID, graphics, graphics->backlight, graphics->activeTasks, 2);
 }
 
-BOOL PoketchBacklighToggleGraphics_TaskIsNotActive(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID)
+bool PoketchBacklighToggleGraphics_TaskIsNotActive(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchBacklightToggle_NoActiveTasks(BacklightToggleGraphics *graphics)
+bool PoketchBacklightToggle_NoActiveTasks(BacklightToggleGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

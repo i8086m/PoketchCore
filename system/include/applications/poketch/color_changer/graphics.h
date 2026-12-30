@@ -32,10 +32,10 @@ enum ColorChangerGraphicsTask {
     COLOR_CHANGER_GRAPHICS_UPDATE_COLOR,
 };
 
-BOOL PoketchColorChangerGraphics_New(ColorChangerGraphics **dest, const ColorChangerData *colorData, BgConfig *bgConfig);
+bool PoketchColorChangerGraphics_New(ColorChangerGraphics **dest, const ColorChangerData *colorData, BgConfig *bgConfig);
 void PoketchColorChangerGraphics_Free(ColorChangerGraphics *graphics);
 void PoketchColorChangerGraphics_StartTask(ColorChangerGraphics *graphics, enum ColorChangerGraphicsTask taskID);
-BOOL PoketchColorChanger_TaskIsNotActive(ColorChangerGraphics *graphics, enum ColorChangerGraphicsTask taskID);
-BOOL PoketchColorChangerGraphics_NoActiveTasks(ColorChangerGraphics *graphics);
+bool PoketchColorChanger_TaskIsNotActive(ColorChangerGraphics *graphics, enum ColorChangerGraphicsTask taskID);
+bool PoketchColorChangerGraphics_NoActiveTasks(ColorChangerGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_COLOR_CHANGER_H

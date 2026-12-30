@@ -68,11 +68,11 @@ enum PartyStatusTask {
 
 #include "bg_window.h"
 
-BOOL PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *playerParty, BgConfig *bgConfig);
+bool PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *playerParty, BgConfig *bgConfig);
 void PartyStatusGraphics_Free(PartyStatusGraphics *graphics);
 void PartyStatusGraphics_StartTask(PartyStatusGraphics *graphics, enum PartyStatusTask taskId);
-BOOL PartyStatusGraphics_TaskIsNotActive(PartyStatusGraphics *graphics, enum PartyStatusTask taskId);
-BOOL PartyStatusGraphics_NoActiveTasks(PartyStatusGraphics *graphics);
+bool PartyStatusGraphics_TaskIsNotActive(PartyStatusGraphics *graphics, enum PartyStatusTask taskId);
+bool PartyStatusGraphics_NoActiveTasks(PartyStatusGraphics *graphics);
 uint32_t PoketchPartyStatusGraphics_CheckTouchingMon(uint32_t touchX, uint32_t touchY, uint32_t partyCount);
 
 #endif // POKEPLATINUM_POKETCH_PARTY_STATUS_GRAPHICS_H

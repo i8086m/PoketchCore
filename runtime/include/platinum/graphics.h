@@ -19,27 +19,27 @@ enum ImageMappingLayout {
 
 void *LoadCompressedMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx);
 
-void *LoadMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx, BOOL compressed, BOOL allocAtEnd);
+void *LoadMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx, bool compressed, bool allocAtEnd);
 
-void *LoadMemberFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BOOL compressed, BOOL allocAtEnd);
+void *LoadMemberFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, bool compressed, bool allocAtEnd);
 
-uint32_t Graphics_LoadTilesToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed);
+uint32_t Graphics_LoadTilesToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed);
 
-void Graphics_LoadTilemapToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed);
+void Graphics_LoadTilemapToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed);
 
 void Graphics_LoadPalette(enum NarcID narcID, uint32_t narcMemberIdx, enum PaletteLoadLocation loadLocation, uint32_t palOffset, uint32_t size);
 
 void Graphics_LoadPaletteWithSrcOffset(enum NarcID narcID, uint32_t narcMemberIdx, enum PaletteLoadLocation loadLocation, uint32_t srcOffset, uint32_t palOffset, uint32_t size);
 
-uint32_t Graphics_LoadObjectTiles(enum NarcID narcID, uint32_t narcMemberIdx, uint32_t offset, uint32_t size, BOOL compressed);
+uint32_t Graphics_LoadObjectTiles(enum NarcID narcID, uint32_t narcMemberIdx, uint32_t offset, uint32_t size, bool compressed);
 
 
-void *Graphics_GetScrnData(enum NarcID narcID, uint32_t narcMemberIdx, BOOL compressed, NNSG2dScreenData **outScreenData);
+void *Graphics_GetScrnData(enum NarcID narcID, uint32_t narcMemberIdx, bool compressed, NNSG2dScreenData **outScreenData);
 
 
-uint32_t Graphics_LoadTilesToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed);
+uint32_t Graphics_LoadTilesToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed);
 
-void Graphics_LoadTilemapToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed);
+void Graphics_LoadTilemapToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed);
 
 void Graphics_LoadPaletteFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, enum PaletteLoadLocation loadLocation, uint32_t offset, uint32_t size);
 

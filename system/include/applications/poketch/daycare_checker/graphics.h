@@ -36,8 +36,8 @@ typedef struct DaycareCheckerGraphics {
     uint32_t monIconOffset;
     uint32_t mosaicSize;
     uint32_t mosaicProgress;
-    BOOL clearMosaicSize;
-    BOOL updateMosaic;
+    bool clearMosaicSize;
+    bool updateMosaic;
     SysTask *mosaicTask;
 } DaycareCheckerGraphics;
 
@@ -47,10 +47,10 @@ enum DaycareGraphicsTask {
     DAYCARE_CHECKER_GRAPHICS_RELOAD,
 };
 
-BOOL PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const DaycareStatus *daycareStatus, BgConfig *bgConfig);
+bool PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const DaycareStatus *daycareStatus, BgConfig *bgConfig);
 void PoketchDaycareCheckerGraphics_Free(DaycareCheckerGraphics *graphics);
 void PoketchDaycareCheckerGraphics_StartTask(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID);
-BOOL PoketchDaycareCheckerGraphics_TaskIsNotActive(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID);
-BOOL PoketchDaycareCheckerGraphics_NoActiveTasks(DaycareCheckerGraphics *graphics);
+bool PoketchDaycareCheckerGraphics_TaskIsNotActive(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID);
+bool PoketchDaycareCheckerGraphics_NoActiveTasks(DaycareCheckerGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_DAYCARE_CHECKER_GRAPHICS_H

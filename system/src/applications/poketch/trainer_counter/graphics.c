@@ -30,7 +30,7 @@ static void UnloadSprites(TrainerCounterGraphics *graphics);
 
 static void UpdateChainCountDigits(PoketchAnimation_AnimatedSpriteData **sprites, uint32_t chainLength);
 
-BOOL PoketchTrainerCounterGraphics_New(TrainerCounterGraphics **dest, const TrainerCounterData *chainData, BgConfig *bgConfig) {
+bool PoketchTrainerCounterGraphics_New(TrainerCounterGraphics **dest, const TrainerCounterData *chainData, BgConfig *bgConfig) {
     TrainerCounterGraphics *graphics = Heap_Alloc(sizeof(TrainerCounterGraphics));
 
     if (graphics != NULL) {
@@ -64,11 +64,11 @@ void PoketchTrainerCounterGraphics_StartTask(TrainerCounterGraphics *graphics, e
     PoketchTask_Start(sTrainerCounterTasks, taskID, graphics, graphics->chainData, graphics->activeTask, 2);
 }
 
-BOOL PoketchTrainerCounterGraphics_TaskIsNotActive(TrainerCounterGraphics *graphics, enum TrainerCounterGraphicsTask taskID) {
+bool PoketchTrainerCounterGraphics_TaskIsNotActive(TrainerCounterGraphics *graphics, enum TrainerCounterGraphicsTask taskID) {
     return PoketchTask_TaskIsNotActive(graphics->activeTask, taskID);
 }
 
-BOOL PoketchTrainerCounterGraphics_NoActiveTasks(TrainerCounterGraphics *graphics) {
+bool PoketchTrainerCounterGraphics_NoActiveTasks(TrainerCounterGraphics *graphics) {
     return PoketchTask_NoActiveTasks(graphics->activeTask);
 }
 
@@ -362,7 +362,7 @@ static void UnloadSprites(TrainerCounterGraphics *graphics) {
 
 static void UpdateChainCountDigits(PoketchAnimation_AnimatedSpriteData **sprites, uint32_t chainLength) {
     int digit;
-    BOOL numberStarted = FALSE;
+    bool numberStarted = FALSE;
 
     if (chainLength > 999) {
         chainLength = 999;

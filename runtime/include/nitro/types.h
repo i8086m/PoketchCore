@@ -3,9 +3,6 @@
 #include <stdint.h>
 #include <assert.h>
 
-
-typedef int32_t BOOL;
-
 #define TRUE     1
 #define FALSE    0
 

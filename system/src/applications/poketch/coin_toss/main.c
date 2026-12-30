@@ -20,7 +20,7 @@ typedef struct PoketchCoinToss {
     PoketchSystem *poketchSys;
 } PoketchCoinToss;
 
-typedef BOOL (*StateFunc)(PoketchCoinToss *);
+typedef bool (*StateFunc)(PoketchCoinToss *);
 
 enum CoinTossState {
     STATE_LOAD_APP = 0,
@@ -30,25 +30,25 @@ enum CoinTossState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchCoinToss *appData);
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchCoinToss *appData, enum CoinTossState newState);
-static BOOL State_LoadApp(PoketchCoinToss *appData);
-static BOOL State_UpdateApp(PoketchCoinToss *appData);
-static BOOL State_UnloadApp(PoketchCoinToss *appData);
+static bool State_LoadApp(PoketchCoinToss *appData);
+static bool State_UpdateApp(PoketchCoinToss *appData);
+static bool State_UnloadApp(PoketchCoinToss *appData);
 
-static BOOL CheckCoinTapped(void);
+static bool CheckCoinTapped(void);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchCoinToss *coinToss = Heap_Alloc(sizeof(PoketchCoinToss));
 
@@ -66,7 +66,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchCoinToss *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     appData->appID = appID;
 
@@ -128,7 +128,7 @@ static void ChangeState(PoketchCoinToss *appData, enum CoinTossState newState)
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchCoinToss *appData)
+static bool State_LoadApp(PoketchCoinToss *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -146,7 +146,7 @@ static BOOL State_LoadApp(PoketchCoinToss *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchCoinToss *appData)
+static bool State_UpdateApp(PoketchCoinToss *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -170,7 +170,7 @@ static BOOL State_UpdateApp(PoketchCoinToss *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchCoinToss *appData)
+static bool State_UnloadApp(PoketchCoinToss *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -187,7 +187,7 @@ static BOOL State_UnloadApp(PoketchCoinToss *appData)
     return FALSE;
 }
 
-static BOOL CheckCoinTapped(void)
+static bool CheckCoinTapped(void)
 {
     uint32_t x, y;
 

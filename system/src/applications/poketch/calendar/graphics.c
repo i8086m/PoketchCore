@@ -32,7 +32,7 @@ static void DrawCalendarNumbers(CalendarGraphics *graphics, const CalendarData *
 static void DrawCurrentMonthNum(BgConfig *bgConfig, uint32_t month);
 static void DrawCalenderCellNum(BgConfig *bgConfig, uint32_t date, uint32_t calendarCell);
 
-BOOL PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *calendar, BgConfig *bgConfig)
+bool PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *calendar, BgConfig *bgConfig)
 {
     CalendarGraphics *graphics = Heap_Alloc(sizeof(CalendarGraphics));
 
@@ -102,12 +102,12 @@ void PoketchCalendarGraphics_StartTask(CalendarGraphics *graphics, enum Calendar
     PoketchTask_Start(sCalendarTasks, taskID, graphics, graphics->calendar, graphics->activeTasks, 2);
 }
 
-BOOL PoketchCalendarGraphics_TaskIsNotActive(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID)
+bool PoketchCalendarGraphics_TaskIsNotActive(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchCalendarGraphics_NoActiveTasks(CalendarGraphics *graphics)
+bool PoketchCalendarGraphics_NoActiveTasks(CalendarGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

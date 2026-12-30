@@ -75,11 +75,11 @@ void Poketch_Init(Poketch *poketch);
 
 void Poketch_Enable(Poketch *poketch);
 
-BOOL Poketch_IsEnabled(Poketch *poketch);
+bool Poketch_IsEnabled(Poketch *poketch);
 
-BOOL Poketch_IsAppRegistered(Poketch *poketch, enum PoketchAppID appID);
+bool Poketch_IsAppRegistered(Poketch *poketch, enum PoketchAppID appID);
 
-BOOL Poketch_RegisterApp(Poketch *poketch, enum PoketchAppID appID);
+bool Poketch_RegisterApp(Poketch *poketch, enum PoketchAppID appID);
 
 enum PoketchAppID Poketch_CurrentAppID(const Poketch *poketch);
 
@@ -108,11 +108,11 @@ uint32_t Poketch_StepCount(const Poketch *poketch);
  */
 void Poketch_SetStepCount(Poketch *poketch, uint32_t value);
 
-BOOL Poketch_IsAlarmSet(const Poketch *poketch);
+bool Poketch_IsAlarmSet(const Poketch *poketch);
 
 void Poketch_AlarmTime(const Poketch *poketch, uint32_t *hour, uint32_t *minute);
 
-void Poketch_SetAlarm(Poketch *poketch, BOOL enabled, uint32_t hour, uint32_t minute);
+void Poketch_SetAlarm(Poketch *poketch, bool enabled, uint32_t hour, uint32_t minute);
 
 /**
  * Marks the given date on the Calendar app as highlighted.
@@ -126,7 +126,7 @@ void Poketch_SetCalendarMark(Poketch *poketch, uint32_t month, uint32_t day);
  */
 void Poketch_ClearCalendarMark(Poketch *poketch, uint32_t month, uint32_t day);
 
-BOOL Poketch_CalendarMarked(const Poketch *poketch, uint32_t month, uint32_t day);
+bool Poketch_CalendarMarked(const Poketch *poketch, uint32_t month, uint32_t day);
 
 /**
  * Sets the location of a map marker. Asserts that index is less than POKETCH_MAPMARKER_COUNT.
@@ -142,7 +142,7 @@ void Poketch_MapMarkerPos(const Poketch *poketch, int index, uint8_t *x, uint8_t
  * Checks whether or not the Dot Art data has been modified at any point.
  * This will return FALSE until Poketch_ModifyDotArtData is called, at which point it will always return TRUE.
  */
-BOOL Poketch_DotArtModified(const Poketch *poketch);
+bool Poketch_DotArtModified(const Poketch *poketch);
 
 void Poketch_CopyDotArtData(const Poketch *poketch, uint8_t *dst);
 

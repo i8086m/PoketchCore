@@ -42,9 +42,9 @@ static void Task_RunMatchupAnimation(SysTask *task, void *taskMan);
 static void UpdateMonIcon(MatchupCheckerGraphics *graphics, uint32_t spriteIdx, uint32_t partyIdx, uint16_t species, uint16_t form);
 static void ResetIndicatorPositions(MatchupCheckerGraphics *graphics);
 static void InitAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData);
-static BOOL RunAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData);
+static bool RunAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData);
 
-BOOL PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **dest, const MatchupCheckerData *matchupData, BgConfig *bgConfig)
+bool PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **dest, const MatchupCheckerData *matchupData, BgConfig *bgConfig)
 {
     MatchupCheckerGraphics *graphics = Heap_Alloc(sizeof(MatchupCheckerGraphics));
 
@@ -180,12 +180,12 @@ void PoketchMatchupCheckerGraphics_StartTask(MatchupCheckerGraphics *graphics, e
     PoketchTask_Start(sMatchupCheckerTasks, taskID, graphics, graphics->matchupData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchMatchupCheckerGraphics_TaskIsNotActive(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID)
+bool PoketchMatchupCheckerGraphics_TaskIsNotActive(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchMatchupCheckerGraphics_NoActiveTasks(MatchupCheckerGraphics *graphics)
+bool PoketchMatchupCheckerGraphics_NoActiveTasks(MatchupCheckerGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
@@ -414,7 +414,7 @@ static void InitAnimationSequence(MatchupCheckerGraphics *graphics, const Matchu
     RunAnimationSequence(graphics, matchupData);
 }
 
-static BOOL RunAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData)
+static bool RunAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData)
 {
 func_start:
     switch (graphics->commandState) {

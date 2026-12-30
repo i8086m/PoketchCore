@@ -47,19 +47,19 @@ void G2S_SetBG3Priority(int priority) {
     rocketGraphicsState.bg[3].priority = priority;
 }
 
-void G2S_BG0Mosaic(BOOL enable) {
+void G2S_BG0Mosaic(bool enable) {
     rocketGraphicsState.bg[0].mosaic = enable;
 }
 
-void G2S_BG1Mosaic(BOOL enable) {
+void G2S_BG1Mosaic(bool enable) {
     rocketGraphicsState.bg[1].mosaic = enable;
 }
 
-void G2S_BG2Mosaic(BOOL enable) {
+void G2S_BG2Mosaic(bool enable) {
     rocketGraphicsState.bg[2].mosaic = enable;
 }
 
-void G2S_BG3Mosaic(BOOL enable) {
+void G2S_BG3Mosaic(bool enable) {
     rocketGraphicsState.bg[3].mosaic = enable;
 }
 

@@ -10,8 +10,8 @@
 #define STOPWATCH_TASK_SLOTS 8
 
 typedef struct TimerState {
-    BOOL isActive;
-    BOOL isReset;
+    bool isActive;
+    bool isReset;
     uint32_t subseconds;
     uint32_t seconds;
     uint32_t minutes;
@@ -37,10 +37,10 @@ enum StopwatchGraphicsTask {
     STOPWATCH_GRAPHICS_FREE = 3,
 };
 
-BOOL PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerState *timerState, BgConfig *bgConfig);
+bool PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerState *timerState, BgConfig *bgConfig);
 void PoketchStopwatchGraphics_Free(PoketchStopwatchGraphics *graphics);
 void PoketchStopwatchGraphics_StartTask(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID);
-BOOL PoketchStopwatchGraphics_TaskIsNotActive(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID);
-BOOL PoketchStopwatchGraphics_NoActiveTasks(PoketchStopwatchGraphics *graphics);
+bool PoketchStopwatchGraphics_TaskIsNotActive(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID);
+bool PoketchStopwatchGraphics_NoActiveTasks(PoketchStopwatchGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_STOPWATCH_GRAPHICS_H

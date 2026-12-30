@@ -25,7 +25,7 @@
 #define PENCIL_UNPRESSED 2
 #define PENCIL_PRESSED   3
 
-static BOOL SetupWindow(MemoPadGraphics *graphics);
+static bool SetupWindow(MemoPadGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
 static void Task_DrawAppBackground(SysTask *task, void *taskMan);
@@ -38,7 +38,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan);
 static void SetupSprites(MemoPadGraphics *graphics);
 static void UnloadSprites(MemoPadGraphics *graphics);
 
-BOOL MemoPadGraphics_New(MemoPadGraphics **dest, const MemoPadData *padState, BgConfig *bgConfig)
+bool MemoPadGraphics_New(MemoPadGraphics **dest, const MemoPadData *padState, BgConfig *bgConfig)
 {
     MemoPadGraphics *graphics = Heap_Alloc(sizeof(MemoPadGraphics));
 
@@ -56,7 +56,7 @@ BOOL MemoPadGraphics_New(MemoPadGraphics **dest, const MemoPadData *padState, Bg
     return FALSE;
 }
 
-static BOOL SetupWindow(MemoPadGraphics *graphics)
+static bool SetupWindow(MemoPadGraphics *graphics)
 {
     static const WindowTemplate windowTemplate = {
         .bgLayer = BG_LAYER_SUB_3,
@@ -112,12 +112,12 @@ void PoketchMemoPadGraphics_StartTask(MemoPadGraphics *graphics, enum MemoPadGra
     PoketchTask_Start(memoPadTasks, taskID, graphics, graphics->padData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchMemoPadGraphics_TaskIsNotActive(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID)
+bool PoketchMemoPadGraphics_TaskIsNotActive(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchMemoPadGraphics_NoActiveTasks(MemoPadGraphics *graphics)
+bool PoketchMemoPadGraphics_NoActiveTasks(MemoPadGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

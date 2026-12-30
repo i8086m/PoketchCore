@@ -57,7 +57,7 @@ typedef struct NNSG2dCellTransferState {
     const void *pSrcNCGR;
     const void *pSrcNCBR;
     uint32_t szSrcData;
-    BOOL bActive;
+    bool bActive;
     uint32_t bDrawn;
     uint32_t bTransferRequested;
     uint32_t srcOffset;
@@ -97,7 +97,7 @@ typedef enum {
 static NNSG2dCellTransferState *s_pCellStateArray = NULL;
 
 
-static BOOL NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames);
+static bool NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames);
 
 
 static void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl) {
@@ -118,7 +118,7 @@ static const NNSG2dAnimFrame *GetFrameLoopBegin_(const NNSG2dAnimSequence *pSequ
 }
 
 
-static BOOL IsAnimCtrlMovingForward_(const NNSG2dAnimController *pAnimCtrl) {
+static bool IsAnimCtrlMovingForward_(const NNSG2dAnimController *pAnimCtrl) {
     return (pAnimCtrl->speed > 0) ^ (pAnimCtrl->bReverse) ? TRUE : FALSE;
 }
 
@@ -126,7 +126,7 @@ static const NNSG2dAnimFrame *GetFrameEnd_(const NNSG2dAnimSequence *pSequence) 
     return pSequence->pAnmFrameArray + (pSequence->numFrames);
 }
 
-static BOOL ShouldAnmCtrlMoveNext_(NNSG2dAnimController *pAnimCtrl) {
+static bool ShouldAnmCtrlMoveNext_(NNSG2dAnimController *pAnimCtrl) {
     if (pAnimCtrl->bActive && (pAnimCtrl->currentTime >= 1.0f * (int) pAnimCtrl->pCurrent->frames)) {
         return TRUE;
     }
@@ -143,7 +143,7 @@ static void MoveNext_(NNSG2dAnimController *pAnimCtrl) {
     }
 }
 
-static BOOL IsReachStartEdge_(const NNSG2dAnimController *pAnimCtrl, const NNSG2dAnimFrame *pFrame) {
+static bool IsReachStartEdge_(const NNSG2dAnimController *pAnimCtrl, const NNSG2dAnimFrame *pFrame) {
     return (pFrame <= (GetFrameLoopBegin_(pAnimCtrl->pAnimSequence) - 1)) ? TRUE : FALSE;
 }
 
@@ -156,14 +156,14 @@ static NNSG2dAnimationPlayMode GetAnimationPlayMode_(const NNSG2dAnimController 
 }
 
 
-static BOOL IsReachEdge_(const NNSG2dAnimController *pAnimCtrl, const NNSG2dAnimFrame *pFrame) {
+static bool IsReachEdge_(const NNSG2dAnimController *pAnimCtrl, const NNSG2dAnimFrame *pFrame) {
     if (IsAnimCtrlMovingForward_(pAnimCtrl)) {
         return (pFrame >= GetFrameEnd_(pAnimCtrl->pAnimSequence)) ? TRUE : FALSE;
     }
     return IsReachStartEdge_(pAnimCtrl, pFrame);
 }
 
-static BOOL IsReversePlayAnim_(const NNSG2dAnimController *pAnimCtrl) {
+static bool IsReversePlayAnim_(const NNSG2dAnimController *pAnimCtrl) {
     {
         const NNSG2dAnimationPlayMode playMode = GetAnimationPlayMode_(pAnimCtrl);
 
@@ -171,7 +171,7 @@ static BOOL IsReversePlayAnim_(const NNSG2dAnimController *pAnimCtrl) {
     }
 }
 
-static BOOL IsLoopAnimSequence_(const NNSG2dAnimController *pAnimCtrl) {
+static bool IsLoopAnimSequence_(const NNSG2dAnimController *pAnimCtrl) {
     {
         const NNSG2dAnimationPlayMode playMode = GetAnimationPlayMode_(pAnimCtrl);
 
@@ -245,8 +245,8 @@ static void SequenceEdgeHandle_(NNSG2dAnimController *pAnimCtrl) {
 }
 
 
-static BOOL NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames) {
-    BOOL bChangeFrame = FALSE;
+static bool NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames) {
+    bool bChangeFrame = FALSE;
 
     if (pAnimCtrl->bActive != TRUE) {
         return FALSE;
@@ -300,7 +300,7 @@ static void NNS_G2dSetCellTransferStateRequested(uint32_t handle, uint32_t srcOf
     pState->szByte = szByte;
 }
 
-BOOL NNSi_G2dCellBankHasBR(const NNSG2dCellDataBank *pCellBank) {
+bool NNSi_G2dCellBankHasBR(const NNSG2dCellDataBank *pCellBank) {
     return pCellBank->cellBankAttr & NNS_G2D_CELLBK_ATTR_CELLWITHBR;
 }
 
@@ -318,7 +318,7 @@ const NNSG2dCellData *NNS_G2dGetCellDataByIdx(const NNSG2dCellDataBank *pCellDat
     }
 }
 
-static BOOL NNS_G2dCellDataBankHasVramTransferData(const NNSG2dCellDataBank *pCellBank) {
+static bool NNS_G2dCellDataBankHasVramTransferData(const NNSG2dCellDataBank *pCellBank) {
     return pCellBank->pVramTransferData != NULL;
 }
 
@@ -361,7 +361,7 @@ static void NNSi_G2dSrtcSetSRTScale(NNSG2dSRTControl *pCtrl, float x, float y) {
     }
 }
 
-static BOOL NNSi_G2dIsCellAnimVramTransferHandleValid(const NNSG2dCellAnimation *pCellAnim) {
+static bool NNSi_G2dIsCellAnimVramTransferHandleValid(const NNSG2dCellAnimation *pCellAnim) {
     return pCellAnim->cellTransferStateHandle != NNS_G2D_INVALID_CELL_TRANSFER_STATE_HANDLE;
 }
 
@@ -446,7 +446,7 @@ NNSG2dAnimController *NNS_G2dGetCellAnimationAnimCtrl(NNSG2dCellAnimation *pCell
 }
 
 
-BOOL NNS_G2dIsAnimCtrlActive(const NNSG2dAnimController *pAnimCtrl) {
+bool NNS_G2dIsAnimCtrlActive(const NNSG2dAnimController *pAnimCtrl) {
     return pAnimCtrl->bActive;
 }
 
@@ -512,7 +512,7 @@ static float NNS_G2dGetOamSizeY(const GXOamShape *oamShape) {
 }
 
 
-static void NNSi_G2dAdjustDifferenceOfRotateOrientation(const GXOamAttr *pOam, const Mtx22 *pM, Vec2f *pV, BOOL adjustDoubleAffine) {
+static void NNSi_G2dAdjustDifferenceOfRotateOrientation(const GXOamAttr *pOam, const Mtx22 *pM, Vec2f *pV, bool adjustDoubleAffine) {
     const GXOamShape oamShape = NNS_G2dGetOAMSize(pOam);
     const float halfW = NNS_G2dGetOamSizeX(&oamShape) * 0.5f;
     const float halfH = NNS_G2dGetOamSizeY(&oamShape) * 0.5f;
@@ -558,7 +558,7 @@ static void NNSi_G2dRemovePositionAdjustmentFromDoubleAffineOBJ(const GXOamAttr 
 
 
 uint16_t NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, uint16_t numDstOam, const NNSG2dCellData *pCell, const Mtx22 *pMtxSR, const Vec2f *pBaseTrans,
-                          uint16_t affineIndex, BOOL bDoubleAffine) {
+                          uint16_t affineIndex, bool bDoubleAffine) {
     uint16_t i = 0;
     Vec2f objTrans;
     GXOamAttr *pDstOam = NULL;
@@ -574,7 +574,7 @@ uint16_t NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, uint16_t numDstOam, const NN
             if (pMtxSR != NULL) {
                 NNSi_G2dRemovePositionAdjustmentFromDoubleAffineOBJ(pDstOam, &objTrans);
                 const GXOamEffect effectTypeAfter = (bDoubleAffine) ? GX_OAM_EFFECT_AFFINE_DOUBLE : GX_OAM_EFFECT_AFFINE;
-                const BOOL bShouldAdjust = (effectTypeAfter == GX_OAM_EFFECT_AFFINE_DOUBLE);
+                const bool bShouldAdjust = (effectTypeAfter == GX_OAM_EFFECT_AFFINE_DOUBLE);
 
                 MulMtx22(pMtxSR, &objTrans, &objTrans);
 

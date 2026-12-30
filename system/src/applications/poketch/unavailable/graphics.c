@@ -48,7 +48,7 @@ void PoketchUnavailableScreen_Exit(BgConfig *bgConfig)
     Bg_FreeTilemapBuffer(bgConfig, BG_LAYER_SUB_0);
 }
 
-BOOL PoketchUnavailableScreen_IsDone(BgConfig *bgConfig)
+bool PoketchUnavailableScreen_IsDone(BgConfig *bgConfig)
 {
     return TRUE;
 }

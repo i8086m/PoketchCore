@@ -32,17 +32,17 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
 PoketchAnimation_AnimatedSpriteData *PoketchAnimation_SetupNewAnimatedSprite(PoketchAnimation_AnimationManager *animMan, const PoketchAnimation_AnimationData *animData, const PoketchAnimation_SpriteData *spriteData);
 void PoketchAnimation_RemoveAnimatedSprite(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite);
 void PoketchAnimation_UpdateAnimationIdx(PoketchAnimation_AnimatedSpriteData *animatedSprite, uint32_t animIdx);
-BOOL PoketchAnimation_AnimationInactive(PoketchAnimation_AnimatedSpriteData *animatedSprite);
+bool PoketchAnimation_AnimationInactive(PoketchAnimation_AnimatedSpriteData *animatedSprite);
 void PoketchAnimation_TranslateSprite(PoketchAnimation_AnimatedSpriteData *animatedSprite, float x, float y);
 void PoketchAnimation_SetSpritePosition(PoketchAnimation_AnimatedSpriteData *animatedSprite, float x, float y);
 void PoketchAnimation_GetSpritePosition(const PoketchAnimation_AnimatedSpriteData *animatedSprite, float *x, float *y);
-void PoketchAnimation_HideSprite(PoketchAnimation_AnimatedSpriteData *animatedSprite, BOOL isHidden);
+void PoketchAnimation_HideSprite(PoketchAnimation_AnimatedSpriteData *animatedSprite, bool isHidden);
 void PoketchAnimation_SetSpritePrority(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite, uint32_t priority);
 void PoketchAnimation_SetCParam(PoketchAnimation_AnimatedSpriteData *animatedSprite, uint32_t value);
 void PoketchAnimation_SetSpriteCharNo(PoketchAnimation_AnimatedSpriteData *animatedSprite, uint32_t value);
-void PoketchAnimation_SetMosaic(PoketchAnimation_AnimatedSpriteData *animatedSprite, BOOL isMosaic);
+void PoketchAnimation_SetMosaic(PoketchAnimation_AnimatedSpriteData *animatedSprite, bool isMosaic);
 void PoketchAnimation_SetSpriteRotation(PoketchAnimation_AnimatedSpriteData *animatedSprite, uint16_t rotation);
-BOOL PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, uint32_t spriteID, uint32_t animID);
+bool PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, uint32_t spriteID, uint32_t animID);
 void PoketchAnimation_FreeSpriteData(PoketchAnimation_SpriteData *spriteData);
 
 #endif // POKEPLATINUM_POKETCH_ANIMATION_H

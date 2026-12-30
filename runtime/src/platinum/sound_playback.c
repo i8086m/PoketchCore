@@ -8,7 +8,7 @@
 #include "res/sound/pl_sound_data.naix"
 
 
-static BOOL Sound_Impl_IsShayminSkyForm(uint16_t species, uint8_t form) {
+static bool Sound_Impl_IsShayminSkyForm(uint16_t species, uint8_t form) {
     if (species == SPECIES_SHAYMIN) {
         if (form == 1) {
             return TRUE;
@@ -46,7 +46,7 @@ void Sound_StopPokemonCries() {
     // TODO Implement
 }
 
-BOOL Sound_IsPokemonCryPlaying() {
+bool Sound_IsPokemonCryPlaying() {
     // TODO Implement
     return FALSE;
 }

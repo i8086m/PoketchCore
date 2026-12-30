@@ -14,7 +14,7 @@
 
 typedef struct AnalogWatchData {
     RTCTime time;
-    BOOL isBright;
+    bool isBright;
 } AnalogWatchData;
 
 typedef struct AnalogWatchGraphics {
@@ -34,10 +34,10 @@ enum AnalogWatchGraphicsTask {
     ANALOG_WATCH_GRAPHICS_FREE,
 };
 
-BOOL PoketchAnalogWatch_New(AnalogWatchGraphics **graphics, const AnalogWatchData *watchData, BgConfig *bgConfig);
+bool PoketchAnalogWatch_New(AnalogWatchGraphics **graphics, const AnalogWatchData *watchData, BgConfig *bgConfig);
 void PoketchAnalogWatchGraphics_Free(AnalogWatchGraphics *graphics);
 void PoketchAnalogWatchGraphics_StartTask(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID);
-BOOL PoketchAnalogWatchGraphics_TaskIsNotActive(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID);
-BOOL PoketchAnalogWatchGraphics_NoActiveTasks(AnalogWatchGraphics *graphics);
+bool PoketchAnalogWatchGraphics_TaskIsNotActive(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID);
+bool PoketchAnalogWatchGraphics_NoActiveTasks(AnalogWatchGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_ANALOG_WATCH_GRAPHICS_H

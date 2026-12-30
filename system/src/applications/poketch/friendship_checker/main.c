@@ -21,7 +21,7 @@ typedef struct PoketchFriendshipChecker {
     PoketchSystem *poketchSys;
 } PoketchFriendshipChecker;
 
-typedef BOOL (*StateFunc)(PoketchFriendshipChecker *);
+typedef bool (*StateFunc)(PoketchFriendshipChecker *);
 
 enum FriendshipCheckerState {
     STATE_LOAD_APP = 0,
@@ -31,24 +31,24 @@ enum FriendshipCheckerState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchFriendshipChecker *appData);
 static void Exit(void *appData);
 static uint32_t GetFriendshipLevel(uint32_t friendship);
 
 static void ChangeState(PoketchFriendshipChecker *appData, enum FriendshipCheckerState newState);
 static void Task_Main(SysTask *task, void *appData);
-static BOOL State_LoadApp(PoketchFriendshipChecker *appData);
-static BOOL State_UpdateApp(PoketchFriendshipChecker *appData);
-static BOOL State_UnloadApp(PoketchFriendshipChecker *appData);
+static bool State_LoadApp(PoketchFriendshipChecker *appData);
+static bool State_UpdateApp(PoketchFriendshipChecker *appData);
+static bool State_UnloadApp(PoketchFriendshipChecker *appData);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchFriendshipChecker *friendshipChecker = Heap_Alloc(sizeof(PoketchFriendshipChecker));
 
@@ -66,7 +66,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     if (PoketchFriendshipCheckerGraphics_New(&appData->graphics, &appData->friendshipCheckerData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
@@ -189,7 +189,7 @@ static void ChangeState(PoketchFriendshipChecker *appData, enum FriendshipChecke
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchFriendshipChecker *appData)
+static bool State_LoadApp(PoketchFriendshipChecker *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -207,7 +207,7 @@ static BOOL State_LoadApp(PoketchFriendshipChecker *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchFriendshipChecker *appData)
+static bool State_UpdateApp(PoketchFriendshipChecker *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -232,7 +232,7 @@ static BOOL State_UpdateApp(PoketchFriendshipChecker *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchFriendshipChecker *appData)
+static bool State_UnloadApp(PoketchFriendshipChecker *appData)
 {
     switch (appData->subState) {
     case 0:

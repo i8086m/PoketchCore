@@ -43,7 +43,7 @@ BoxPokemon *DaycareMon_GetBoxMon(DaycareMon *daycareMon) {
     return &daycareMon->boxMon;
 }
 
-BOOL Daycare_HasEgg(const Daycare *daycare) {
+bool Daycare_HasEgg(const Daycare *daycare) {
     return FALSE;
 }
 

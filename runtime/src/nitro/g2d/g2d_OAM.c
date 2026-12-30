@@ -30,7 +30,7 @@ static OamCache oamCache_[NUM_OAM_TYPES];
 static uint16_t numRegisterdInstance_ = 0;
 
 
-static BOOL IsManageAreaValid_(const NNSG2dOAMManageArea *pArea) {
+static bool IsManageAreaValid_(const NNSG2dOAMManageArea *pArea) {
     return pArea->currentIdx <= pArea->toIdx + 1 && pArea->fromIdx <= pArea->toIdx;
 }
 
@@ -91,7 +91,7 @@ void NNS_G2dResetOamManagerBuffer(NNSG2dOamManagerInstance *pMan) {
 }
 
 
-static BOOL IsOamNotUsed_(uint16_t *pResvTblHead, uint16_t from, uint16_t to) {
+static bool IsOamNotUsed_(uint16_t *pResvTblHead, uint16_t from, uint16_t to) {
     const uint16_t *pCursor = pResvTblHead + from;
     const uint16_t *pEnd = pResvTblHead + to;
 
@@ -124,7 +124,7 @@ static void DoReserveArea_(uint16_t *pResvTblHead, uint16_t from, uint16_t to, u
 }
 
 
-BOOL NNS_G2dGetNewOamManagerInstance(NNSG2dOamManagerInstance *pMan, uint16_t fromOBJ, uint16_t numOBJ, uint16_t fromAffine, uint16_t numAffine, NNSG2dOamType type) {
+bool NNS_G2dGetNewOamManagerInstance(NNSG2dOamManagerInstance *pMan, uint16_t fromOBJ, uint16_t numOBJ, uint16_t fromAffine, uint16_t numAffine, NNSG2dOamType type) {
     uint16_t *pReserveTbl = GetOamReservationTblPtr_(type);
     const uint16_t toOBJ = (uint16_t) (fromOBJ + (numOBJ - 1));
 
@@ -168,7 +168,7 @@ BOOL NNS_G2dGetNewOamManagerInstance(NNSG2dOamManagerInstance *pMan, uint16_t fr
     return TRUE;
 }
 
-static BOOL HasEnoughCapacity_(const NNSG2dOAMManageArea *pArea, uint16_t num) {
+static bool HasEnoughCapacity_(const NNSG2dOAMManageArea *pArea, uint16_t num) {
     return GetCapacity_(pArea) >= num;
 }
 
@@ -207,7 +207,7 @@ static GXOamAttr *GetOamCurrentPtr_(NNSG2dOamManagerInstance *pMan) {
 }
 
 
-BOOL NNS_G2dEntryOamManagerOam(NNSG2dOamManagerInstance *pMan, const GXOamAttr *pOam, uint16_t num) {
+bool NNS_G2dEntryOamManagerOam(NNSG2dOamManagerInstance *pMan, const GXOamAttr *pOam, uint16_t num) {
     if (HasEnoughCapacity_(&pMan->managedAttrArea, num)) {
         int i = 0;
         GXOamAttr *pOamAttr = GetOamCurrentPtr_(pMan);

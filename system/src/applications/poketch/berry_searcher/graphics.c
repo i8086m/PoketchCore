@@ -36,7 +36,7 @@ static void SetupSprites(BerrySearcherGraphics *graphics);
 static void UnloadSprites(BerrySearcherGraphics *graphics);
 static void SetBerryPositions(BerrySearcherGraphics *graphics);
 
-BOOL PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerrySearcherData *mapData, BgConfig *bgConfig)
+bool PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerrySearcherData *mapData, BgConfig *bgConfig)
 {
     BerrySearcherGraphics *graphics = Heap_Alloc(sizeof(BerrySearcherGraphics));
 
@@ -72,12 +72,12 @@ void PoketchBerrySearcherGraphics_StartTask(BerrySearcherGraphics *graphics, enu
     PoketchTask_Start(sBerrySearcherTasks, taskID, graphics, graphics->mapData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchBerrySearcherGraphics_TaskIsNotActive(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskID)
+bool PoketchBerrySearcherGraphics_TaskIsNotActive(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchBerrySearcherGraphics_NoActiveTasks(BerrySearcherGraphics *graphics)
+bool PoketchBerrySearcherGraphics_NoActiveTasks(BerrySearcherGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

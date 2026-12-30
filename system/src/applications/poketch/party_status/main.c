@@ -21,7 +21,7 @@ typedef struct PoketchPartyStatus {
     PoketchSystem *poketchSys;
 } PoketchPartyStatus;
 
-typedef BOOL (*StateFunc)(PoketchPartyStatus *);
+typedef bool (*StateFunc)(PoketchPartyStatus *);
 
 enum PartyStatusState {
     STATE_LOAD_APP = 0,
@@ -31,16 +31,16 @@ enum PartyStatusState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchPartyStatus *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchPartyStatus *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchPartyStatus *appData);
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchPartyStatus *appData, uint32_t newState);
-static BOOL State_LoadApp(PoketchPartyStatus *appData);
-static BOOL State_UpdateApp(PoketchPartyStatus *appData);
-static BOOL State_UnloadApp(PoketchPartyStatus *appData);
+static bool State_LoadApp(PoketchPartyStatus *appData);
+static bool State_UpdateApp(PoketchPartyStatus *appData);
+static bool State_UnloadApp(PoketchPartyStatus *appData);
 static void GetPartyMonInfo(PartyStatus *data, Party *playerParty);
 
 static void NitroStaticInit(void)
@@ -48,7 +48,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchPartyStatus *partyStatus = Heap_Alloc(sizeof(PoketchPartyStatus));
 
@@ -65,7 +65,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchPartyStatus *partyStatus, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchPartyStatus *partyStatus, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     if (PartyStatusGraphics_New(&partyStatus->graphics, &partyStatus->partyData, bgConfig)) {
         partyStatus->state = STATE_LOAD_APP;
@@ -128,7 +128,7 @@ static void ChangeState(PoketchPartyStatus *appData, uint32_t state)
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchPartyStatus *appData)
+static bool State_LoadApp(PoketchPartyStatus *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -146,7 +146,7 @@ static BOOL State_LoadApp(PoketchPartyStatus *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchPartyStatus *appData)
+static bool State_UpdateApp(PoketchPartyStatus *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -179,7 +179,7 @@ static BOOL State_UpdateApp(PoketchPartyStatus *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchPartyStatus *appData)
+static bool State_UnloadApp(PoketchPartyStatus *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -199,7 +199,7 @@ static BOOL State_UnloadApp(PoketchPartyStatus *appData)
 static void GetPartyMonInfo(PartyStatus *data, Party *party)
 {
     Pokemon *mon;
-    BOOL decrypted;
+    bool decrypted;
 
     data->partyCount = Party_GetCurrentCount(party);
 

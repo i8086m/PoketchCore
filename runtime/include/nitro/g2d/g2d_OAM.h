@@ -23,7 +23,7 @@ typedef struct NNSG2dOamManagerInstance {
     NNSG2dOAMManageArea managedAffineArea;
     uint16_t GUID;
     uint16_t pad16_;
-    BOOL bFastTransferEnable;
+    bool bFastTransferEnable;
     float spriteZoffsetStep;
 } NNSG2dOamManagerInstance;
 
@@ -31,11 +31,11 @@ uint16_t NNS_G2dGetOamManagerOamCapacity(NNSG2dOamManagerInstance *pMan);
 
 uint16_t NNS_G2dEntryOamManagerAffine(NNSG2dOamManagerInstance *pMan, const Mtx22 *mtx);
 
-BOOL NNS_G2dEntryOamManagerOam(NNSG2dOamManagerInstance *pMan, const GXOamAttr *pOam, uint16_t num);
+bool NNS_G2dEntryOamManagerOam(NNSG2dOamManagerInstance *pMan, const GXOamAttr *pOam, uint16_t num);
 
 void NNS_G2dResetOamManagerBuffer(NNSG2dOamManagerInstance *pMan);
 
-BOOL NNS_G2dGetNewOamManagerInstance(NNSG2dOamManagerInstance * pMan, uint16_t fromOBJ, uint16_t numOBJ, uint16_t fromAffine, uint16_t numAffine, NNSG2dOamType type);
+bool NNS_G2dGetNewOamManagerInstance(NNSG2dOamManagerInstance * pMan, uint16_t fromOBJ, uint16_t numOBJ, uint16_t fromAffine, uint16_t numAffine, NNSG2dOamType type);
 
 void NNS_G2dApplyAndResetOamManagerBuffer(NNSG2dOamManagerInstance *pMan);
 

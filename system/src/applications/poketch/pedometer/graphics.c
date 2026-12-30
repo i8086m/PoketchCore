@@ -26,7 +26,7 @@ static void Task_UpdateValue(SysTask *task, void *taskMan);
 
 static void UpdateDigitSprites(PedometerGraphics *graphics, const PedometerData *pedometerData);
 
-BOOL PoketchPedometerGraphics_New(PedometerGraphics **dest, const PedometerData *pedometerData, BgConfig *bgConfig)
+bool PoketchPedometerGraphics_New(PedometerGraphics **dest, const PedometerData *pedometerData, BgConfig *bgConfig)
 {
     PedometerGraphics *graphics = Heap_Alloc(sizeof(PedometerGraphics));
 
@@ -115,12 +115,12 @@ void PoketchPedometerGraphics_StartTask(PedometerGraphics *graphics, enum Pedome
     PoketchTask_Start(sPedometerGraphicsTasks, taskID, graphics, graphics->pedometerData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchPedometerGraphics_TaskIsNotActive(PedometerGraphics *graphics, enum PedometerGraphicsTask taskID)
+bool PoketchPedometerGraphics_TaskIsNotActive(PedometerGraphics *graphics, enum PedometerGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchPedometerGraphics_NoActiveTasks(PedometerGraphics *graphics)
+bool PoketchPedometerGraphics_NoActiveTasks(PedometerGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

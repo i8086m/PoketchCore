@@ -35,7 +35,7 @@ typedef struct PoketchCalendar {
     uint32_t lastDayPosition;
 } PoketchCalendar;
 
-typedef BOOL (*StateFunc)(PoketchCalendar *);
+typedef bool (*StateFunc)(PoketchCalendar *);
 
 enum CalendarState {
     STATE_LOAD_APP = 0,
@@ -45,8 +45,8 @@ enum CalendarState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchCalendar *appData);
 static void Exit(void *appData);
 static void TouchCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appID);
@@ -54,16 +54,16 @@ static void InitCalendarData(CalendarData *calendar, PoketchCalendar *appData, c
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchCalendar *appData, enum CalendarState newState);
-static BOOL State_LoadApp(PoketchCalendar *appData);
-static BOOL State_UpdateApp(PoketchCalendar *appData);
-static BOOL State_UnloadApp(PoketchCalendar *appData);
+static bool State_LoadApp(PoketchCalendar *appData);
+static bool State_UpdateApp(PoketchCalendar *appData);
+static bool State_UnloadApp(PoketchCalendar *appData);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchCalendar *calendar = Heap_Alloc(sizeof(PoketchCalendar));
 
@@ -81,7 +81,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchCalendar *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
 
     static const TouchScreenRect sHitboxes[] = {
@@ -199,7 +199,7 @@ static void ChangeState(PoketchCalendar *appData, enum CalendarState newState)
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchCalendar *appData)
+static bool State_LoadApp(PoketchCalendar *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -217,7 +217,7 @@ static BOOL State_LoadApp(PoketchCalendar *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchCalendar *appData)
+static bool State_UpdateApp(PoketchCalendar *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -255,7 +255,7 @@ static BOOL State_UpdateApp(PoketchCalendar *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchCalendar *appData)
+static bool State_UnloadApp(PoketchCalendar *appData)
 {
     switch (appData->subState) {
     case 0:

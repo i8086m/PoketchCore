@@ -23,7 +23,7 @@ typedef struct {
     uint8_t roamerLookups;
 } PoketchMarkingMap;
 
-typedef BOOL (*StateFunc)(PoketchMarkingMap *);
+typedef bool (*StateFunc)(PoketchMarkingMap *);
 
 enum MarkingMapState {
     STATE_LOAD_APP = 0,
@@ -34,27 +34,27 @@ enum MarkingMapState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfi, uint32_t appID);
-static BOOL Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfi, uint32_t appID);
+static bool Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchMarkingMap *appData);
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchMarkingMap *appData, enum MarkingMapState newState);
-static BOOL State_LoadApp(PoketchMarkingMap *appData);
-static BOOL State_Idle(PoketchMarkingMap *appData);
-static BOOL State_MovingMarker(PoketchMarkingMap *appData);
-static BOOL State_UnloadApp(PoketchMarkingMap *appData);
+static bool State_LoadApp(PoketchMarkingMap *appData);
+static bool State_Idle(PoketchMarkingMap *appData);
+static bool State_MovingMarker(PoketchMarkingMap *appData);
+static bool State_UnloadApp(PoketchMarkingMap *appData);
 
 static void UpdateMarkerPriorities(PoketchMarkingMap *appData, int activeMarker);
-static BOOL CheckPositionsUpdated(PoketchMarkingMap *appData);
+static bool CheckPositionsUpdated(PoketchMarkingMap *appData);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchMarkingMap *markingMap = Heap_Alloc(sizeof(PoketchMarkingMap));
 
@@ -72,7 +72,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     int i;
 
@@ -166,7 +166,7 @@ static void ChangeState(PoketchMarkingMap *markingMap, enum MarkingMapState newS
     markingMap->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchMarkingMap *appData)
+static bool State_LoadApp(PoketchMarkingMap *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -184,7 +184,7 @@ static BOOL State_LoadApp(PoketchMarkingMap *appData)
     return FALSE;
 }
 
-static BOOL State_Idle(PoketchMarkingMap *appData)
+static bool State_Idle(PoketchMarkingMap *appData)
 {
 
     if (appData->shouldExit) {
@@ -222,7 +222,7 @@ static BOOL State_Idle(PoketchMarkingMap *appData)
     return FALSE;
 }
 
-static BOOL State_MovingMarker(PoketchMarkingMap *appData)
+static bool State_MovingMarker(PoketchMarkingMap *appData)
 {
 
     if (appData->shouldExit) {
@@ -244,7 +244,7 @@ static BOOL State_MovingMarker(PoketchMarkingMap *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchMarkingMap *appData)
+static bool State_UnloadApp(PoketchMarkingMap *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -286,9 +286,9 @@ static void UpdateMarkerPriorities(PoketchMarkingMap *appData, int activeMarker)
     }
 }
 
-static BOOL CheckPositionsUpdated(PoketchMarkingMap *appData)
+static bool CheckPositionsUpdated(PoketchMarkingMap *appData)
 {
-    BOOL updated = FALSE;
+    bool updated = FALSE;
 
     if (PoketchSystem_IsPlayerMoving(appData->poketchSys)) {
         int x, y;

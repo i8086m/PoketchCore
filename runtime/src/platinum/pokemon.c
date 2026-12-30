@@ -92,18 +92,18 @@ uint16_t BoxPokemon_IconFormOffset(const BoxPokemon *boxMon) {
     return 0;
 }
 
-BOOL BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon) {
+bool BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon) {
     return TRUE;
 }
 
-BOOL BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, BOOL reencrypt) {
+bool BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, bool reencrypt) {
     return TRUE;
 }
 
-BOOL Pokemon_EnterDecryptionContext(Pokemon *boxMon) {
+bool Pokemon_EnterDecryptionContext(Pokemon *boxMon) {
     return TRUE;
 }
 
-BOOL Pokemon_ExitDecryptionContext(Pokemon *boxMon, BOOL reencrypt) {
+bool Pokemon_ExitDecryptionContext(Pokemon *boxMon, bool reencrypt) {
     return TRUE;
 }

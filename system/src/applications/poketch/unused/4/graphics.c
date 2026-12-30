@@ -15,7 +15,7 @@ static void EndTask(PoketchTaskManager *taskMan);
 static void Task_DrawBackground(SysTask *task, void *taskMan);
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 
-BOOL PoketchUnusedApp4Graphics_New(UnusedApp4Graphics **dest, const Unused4Data *data, BgConfig *bgConfig)
+bool PoketchUnusedApp4Graphics_New(UnusedApp4Graphics **dest, const Unused4Data *data, BgConfig *bgConfig)
 {
     UnusedApp4Graphics *graphics = Heap_Alloc(sizeof(UnusedApp4Graphics));
 
@@ -55,12 +55,12 @@ void PoketchUnusedApp4Graphics_StartTask(UnusedApp4Graphics *graphics, uint32_t 
     PoketchTask_Start(sUnusedApp4Tasks, taskID, graphics, graphics->data, graphics->activeTasks, 2);
 }
 
-BOOL PoketchUnusedApp4Graphics_TaskIsNotActive(UnusedApp4Graphics *graphics, uint32_t taskID)
+bool PoketchUnusedApp4Graphics_TaskIsNotActive(UnusedApp4Graphics *graphics, uint32_t taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchUnusedApp4Graphics_NoActiveTasks(UnusedApp4Graphics *graphics)
+bool PoketchUnusedApp4Graphics_NoActiveTasks(UnusedApp4Graphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

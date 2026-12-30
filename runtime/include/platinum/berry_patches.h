@@ -26,4 +26,4 @@ typedef struct BerryPatch {
 
 enum BerryGrowthStage BerryPatches_GetPatchGrowthStage(const BerryPatch *patches, int patchID);
 
-BOOL BerryPatches_IsPatchGrowing(const BerryPatch *patches, int patchID);
+bool BerryPatches_IsPatchGrowing(const BerryPatch *patches, int patchID);

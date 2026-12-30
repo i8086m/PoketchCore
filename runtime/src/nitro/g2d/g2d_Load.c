@@ -40,8 +40,8 @@ typedef struct NNSG2dCharacterDataBlock {
 } NNSG2dCharacterDataBlock;
 
 
-static BOOL CheckAnimSequenceValidity_(const NNSG2dAnimSequenceData *pSeq) {
-    BOOL bHasEffectiveFrame = FALSE;
+static bool CheckAnimSequenceValidity_(const NNSG2dAnimSequenceData *pSeq) {
+    bool bHasEffectiveFrame = FALSE;
 
     for (int i = 0; i < pSeq->numFrames; i++) {
         if (pSeq->pAnmFrameArray[i].frames != 0) {
@@ -125,11 +125,11 @@ static uint16_t NNS_G2dGetNumAnimSequence(const NNSG2dAnimBankData *pAnimBank) {
 }
 
 
-static BOOL NNSi_G2dCellBankHasBR(const NNSG2dCellDataBank *pCellBank) {
+static bool NNSi_G2dCellBankHasBR(const NNSG2dCellDataBank *pCellBank) {
     return pCellBank->cellBankAttr & 0x1;
 }
 
-static BOOL NNSi_G2dIsBinFileSignatureValid(const NNSG2dBinaryFileHeader *pBinFile, const uint32_t binFileSig) {
+static bool NNSi_G2dIsBinFileSignatureValid(const NNSG2dBinaryFileHeader *pBinFile, const uint32_t binFileSig) {
     if (pBinFile != NULL) {
         if ((pBinFile->signature == binFileSig)) {
             return TRUE;
@@ -211,7 +211,7 @@ static void NNS_G2dUnpackNCE(NNSG2dCellDataBank *pCellData) {
     }*/
 }
 
-static BOOL NNSi_G2dIsBinFileVersionValid(const NNSG2dBinaryFileHeader *pBinFile, const uint16_t version) {
+static bool NNSi_G2dIsBinFileVersionValid(const NNSG2dBinaryFileHeader *pBinFile, const uint16_t version) {
     if (pBinFile != NULL) {
         if (pBinFile->version >= version) {
             return TRUE;
@@ -239,7 +239,7 @@ static NNSG2dBinaryBlockHeader *NNS_G2dFindBinaryBlock(NNSG2dBinaryFileHeader *p
 }
 
 
-static BOOL GetUnpackedAnimBankImpl_(void *pNanrFile, NNSG2dAnimBankData **ppAnimBank) {
+static bool GetUnpackedAnimBankImpl_(void *pNanrFile, NNSG2dAnimBankData **ppAnimBank) {
     RUNTIME_NULL_ASSERT(pNanrFile);
     RUNTIME_NULL_ASSERT(ppAnimBank);
     NNSG2dBinaryFileHeader *pBinFile = pNanrFile;
@@ -270,7 +270,7 @@ static void NNS_G2dUnpackNCG(NNSG2dCharacterData *pCharData) {
     }
 }
 
-static BOOL NNS_G2dIsBinFileValid(const NNSG2dBinaryFileHeader *pBinFile, const uint32_t binFileSig, const uint16_t version) {
+static bool NNS_G2dIsBinFileValid(const NNSG2dBinaryFileHeader *pBinFile, const uint32_t binFileSig, const uint16_t version) {
     if (pBinFile != NULL) {
         return NNSi_G2dIsBinFileSignatureValid(pBinFile, binFileSig) && NNSi_G2dIsBinFileVersionValid(pBinFile, version);
     }
@@ -298,7 +298,7 @@ const NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(const NNSG2dAnimBankDa
 
 
 // NCG (Nintendo Character Graphic). 8x8 Tiles
-BOOL NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData) {
+bool NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData) {
     RUNTIME_NULL_ASSERT(pNcgrFile);
     RUNTIME_NULL_ASSERT(ppCharData);
 
@@ -324,7 +324,7 @@ BOOL NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCh
 }
 
 // NCG_BG (Nintendo Character Graphic for BGs) 8x8 but for backgrounds I guess
-BOOL NNS_G2dGetUnpackedBGCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData) {
+bool NNS_G2dGetUnpackedBGCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData) {
     RUNTIME_NULL_ASSERT(pNcgrFile);
     RUNTIME_NULL_ASSERT(ppCharData);
 
@@ -346,7 +346,7 @@ BOOL NNS_G2dGetUnpackedBGCharacterData(void *pNcgrFile, NNSG2dCharacterData **pp
 }
 
 // NCE (Nintendo CEll). Cells
-BOOL NNS_G2dGetUnpackedCellBank(void *pNcerFile, NNSG2dCellDataBank **ppCellBank) {
+bool NNS_G2dGetUnpackedCellBank(void *pNcerFile, NNSG2dCellDataBank **ppCellBank) {
     RUNTIME_NULL_ASSERT(pNcerFile);
     RUNTIME_NULL_ASSERT(ppCellBank);
 
@@ -367,7 +367,7 @@ BOOL NNS_G2dGetUnpackedCellBank(void *pNcerFile, NNSG2dCellDataBank **ppCellBank
 }
 
 // NAN (Nintendo ANimation). Gets either a cell or a multiCell animation bank
-BOOL NNS_G2dGetUnpackedMCAnimBank(void *pNanrFile, NNSG2dAnimBankData **ppAnimBank) {
+bool NNS_G2dGetUnpackedMCAnimBank(void *pNanrFile, NNSG2dAnimBankData **ppAnimBank) {
     RUNTIME_NULL_ASSERT(pNanrFile);
     RUNTIME_NULL_ASSERT(ppAnimBank);
 
@@ -385,7 +385,7 @@ BOOL NNS_G2dGetUnpackedMCAnimBank(void *pNanrFile, NNSG2dAnimBankData **ppAnimBa
 
 
 // NCL (Nintendo CoLoR). Those are pallettes
-BOOL NNS_G2dGetUnpackedPaletteData(void *pNclrFile, NNSG2dPaletteData **ppPltData) {
+bool NNS_G2dGetUnpackedPaletteData(void *pNclrFile, NNSG2dPaletteData **ppPltData) {
     RUNTIME_NULL_ASSERT(pNclrFile);
     RUNTIME_NULL_ASSERT(ppPltData);
 
@@ -421,7 +421,7 @@ typedef enum NNSG2dScreenFormat {
 
 
 // NSC (Nintendo SCReen). Those are background tilemaps
-BOOL NNS_G2dGetUnpackedScreenData(void *pNscrFile, NNSG2dScreenData **ppScrData) {
+bool NNS_G2dGetUnpackedScreenData(void *pNscrFile, NNSG2dScreenData **ppScrData) {
     RUNTIME_NULL_ASSERT(pNscrFile);
     RUNTIME_NULL_ASSERT(ppScrData);
     RUNTIME_ASSERTMSG(NNS_G2dIsBinFileValid(pNscrFile, NNS_G2D_BINFILE_SIG_SCRDATA, NNS_G2dMakeVersionData(1, 0)),

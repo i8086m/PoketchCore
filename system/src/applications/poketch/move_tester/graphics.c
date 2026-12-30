@@ -117,7 +117,7 @@ static void AddTypeText(PoketchMoveTesterGraphics *graphics, Window *window, enu
 static void AddEffectivenessText(PoketchMoveTesterGraphics *graphics, Window *window, uint32_t exclamCount);
 static void DisplayExclamation(PoketchMoveTesterGraphics *graphics, uint32_t exclamCount);
 
-BOOL PoketchMoveTesterGraphics_New(PoketchMoveTesterGraphics **dest, const MoveTesterData *moveTesterData, BgConfig *bgConfig)
+bool PoketchMoveTesterGraphics_New(PoketchMoveTesterGraphics **dest, const MoveTesterData *moveTesterData, BgConfig *bgConfig)
 {
     PoketchMoveTesterGraphics *graphics = Heap_Alloc(sizeof(PoketchMoveTesterGraphics));
 
@@ -199,12 +199,12 @@ void PoketchMoveTesterGraphics_StartTask(PoketchMoveTesterGraphics *graphics, en
     PoketchTask_Start(sMoveTesterTasks, taskID, graphics, graphics->moveTesterData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchMoveTesterGraphics_TaskIsNotActive(PoketchMoveTesterGraphics *graphics, enum MoveTesterGraphicsTask taskID)
+bool PoketchMoveTesterGraphics_TaskIsNotActive(PoketchMoveTesterGraphics *graphics, enum MoveTesterGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchMoveTesterGraphics_NoActiveTasks(PoketchMoveTesterGraphics *graphics)
+bool PoketchMoveTesterGraphics_NoActiveTasks(PoketchMoveTesterGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

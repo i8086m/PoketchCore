@@ -13,10 +13,10 @@ typedef struct UnusedApp1Graphics {
     uint32_t activeTasks[10];
 } UnusedApp1Graphics;
 
-BOOL PoketchUnusedApp1Graphics_New(UnusedApp1Graphics **dest, const Unused1Data *data, BgConfig *bgConfig);
+bool PoketchUnusedApp1Graphics_New(UnusedApp1Graphics **dest, const Unused1Data *data, BgConfig *bgConfig);
 void PoketchUnusedApp1Graphics_Free(UnusedApp1Graphics *graphics);
 void PoketchUnusedApp1Graphics_StartTask(UnusedApp1Graphics *graphics, uint32_t taskID);
-BOOL PoketchUnusedApp1Graphics_TaskIsNotActive(UnusedApp1Graphics *graphics, uint32_t taskID);
-BOOL PoketchUnusedApp1Graphics_NoActiveTasks(UnusedApp1Graphics *graphics);
+bool PoketchUnusedApp1Graphics_TaskIsNotActive(UnusedApp1Graphics *graphics, uint32_t taskID);
+bool PoketchUnusedApp1Graphics_NoActiveTasks(UnusedApp1Graphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_UNUSED_1_GRAPHICS_H

@@ -42,9 +42,9 @@ static void Task_StopBeatingHands(SysTask *task, void *taskMan);
 
 static void UpdateStateButtonSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData);
 static void UpdateDigitSprites(KitchenTimerGraphics *graphics, const KitchenTimerDisplay *timerData);
-static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, BOOL isHidden);
+static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, bool isHidden);
 
-BOOL PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenTimerDisplay *timerData, BgConfig *bgConfig)
+bool PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenTimerDisplay *timerData, BgConfig *bgConfig)
 {
     KitchenTimerGraphics *graphics = Heap_Alloc(sizeof(KitchenTimerGraphics));
 
@@ -266,12 +266,12 @@ void PoketchKitchenTimerGraphics_StartTask(KitchenTimerGraphics *graphics, enum 
     PoketchTask_Start(sKitchenTimerTasks, taskID, graphics, graphics->timerData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchKitchenTimerGraphics_TaskIsNotActive(KitchenTimerGraphics *graphics, enum KitchenTimerGraphicsTask taskID)
+bool PoketchKitchenTimerGraphics_TaskIsNotActive(KitchenTimerGraphics *graphics, enum KitchenTimerGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchKitchenTimerGraphics_NoActiveTasks(KitchenTimerGraphics *graphics)
+bool PoketchKitchenTimerGraphics_NoActiveTasks(KitchenTimerGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
@@ -459,7 +459,7 @@ static void UpdateDigitSprites(KitchenTimerGraphics *graphics, const KitchenTime
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_SECONDS_ONES_DIGIT], timerData->secondsOnesDigit);
 }
 
-static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, BOOL isHidden)
+static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, bool isHidden)
 {
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTES_TENS_UP], isHidden);
     PoketchAnimation_HideSprite(graphics->sprites[SPRITE_MINUTES_ONES_UP], isHidden);

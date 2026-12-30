@@ -108,7 +108,7 @@ void PoketchMap_GetHiddenLocationPosition(int hiddenLocation, float *mapX, float
     *mapY = hiddenLocationPositions[hiddenLocation].y;
 }
 
-BOOL PoketchMap_GetPositionFromMapID(enum MapFileID mapID, float *x, float *y)
+bool PoketchMap_GetPositionFromMapID(enum MapFileID mapID, float *x, float *y)
 {
     static const struct {
         uint16_t mapID;

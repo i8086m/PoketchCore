@@ -35,6 +35,6 @@ PoketchSystem *FieldSystem_GetPoketchSystem() {
     return sFieldSystem->poketchSystem;
 }
 
-BOOL FieldSystem_IsRunningTask(FieldSystem *fieldSystem) {
+bool FieldSystem_IsRunningTask(FieldSystem *fieldSystem) {
     return FALSE; // We don't do field tasks here
 }

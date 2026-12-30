@@ -10,7 +10,7 @@ static void SysTaskManager_InitTasks(SysTaskManager *sysTaskMgr);
 
 static SysTask *SysTaskManager_AllocTask(SysTaskManager *sysTaskMgr);
 
-static BOOL SysTaskManager_FreeTask(SysTaskManager *sysTaskMgr, SysTask *task);
+static bool SysTaskManager_FreeTask(SysTaskManager *sysTaskMgr, SysTask *task);
 
 static SysTask *SysTaskManager_InternalAddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority);
 
@@ -42,7 +42,7 @@ static SysTask *SysTaskManager_AllocTask(SysTaskManager *sysTaskMgr) {
     return task;
 }
 
-static BOOL SysTaskManager_FreeTask(SysTaskManager *sysTaskMgr, SysTask *task) {
+static bool SysTaskManager_FreeTask(SysTaskManager *sysTaskMgr, SysTask *task) {
     if (sysTaskMgr->stackPointer == 0) {
         return FALSE;
     }

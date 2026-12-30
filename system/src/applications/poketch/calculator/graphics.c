@@ -210,7 +210,7 @@ static const struct {
 };
 
 
-BOOL PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorData *calcState, BgConfig *bgConfig)
+bool PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorData *calcState, BgConfig *bgConfig)
 {
     CalculatorGraphics *graphics = (CalculatorGraphics *)Heap_Alloc(sizeof(CalculatorGraphics));
 
@@ -253,12 +253,12 @@ void PoketchCalculatorGraphics_StartTask(CalculatorGraphics *graphics, enum Calc
     PoketchTask_Start(sCalculatorTasks, taskID, graphics, graphics->calcData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchCalculatorGraphics_TaskIsNotActive(CalculatorGraphics *graphics, enum CalculatorGraphicsTask taskID)
+bool PoketchCalculatorGraphics_TaskIsNotActive(CalculatorGraphics *graphics, enum CalculatorGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchCalculatorGraphics_NoActiveTasks(CalculatorGraphics *graphics)
+bool PoketchCalculatorGraphics_NoActiveTasks(CalculatorGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

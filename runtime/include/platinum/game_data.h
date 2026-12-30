@@ -18,11 +18,11 @@ enum HiddenLocation {
     HIDDEN_LOCATION_MAX = 4,
 };
 
-BOOL SystemVars_CheckHiddenLocation(enum HiddenLocation hiddenLocation);
+bool SystemVars_CheckHiddenLocation(enum HiddenLocation hiddenLocation);
 
 void PoketchMap_GetPlayerLocation(FieldSystem *fieldSystem, int *x, int *z);
 
-BOOL MapHeader_IsAtPokemonCenter();
+bool MapHeader_IsAtPokemonCenter();
 
 HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems(FieldSystem *fieldSystem);
 
@@ -30,10 +30,10 @@ BerryPatch *MiscSaveBlock_GetBerryPatches();
 
 uint32_t SpeciesData_GetFormFlipSpriteParam(int monSpecies, int monForm);
 
-BOOL CommSys_IsInitialized();
+bool CommSys_IsInitialized();
 
 void CommManager_InitializePoketchLinkSearch();
 
 void CommManager_EndPoketchLinkSearch();
 
-BOOL CommManager_IsPoketchSearching();
+bool CommManager_IsPoketchSearching();

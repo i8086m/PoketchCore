@@ -43,12 +43,12 @@ struct FontManager {
     NARC *narc;
     uint32_t arcFileIdx;
     FontHeader header;
-    BOOL isMonospace;
+    bool isMonospace;
     GlyphWidthFunc glyphWidthFunc;
     uint8_t *glyphWidths;
 };
 
-FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx, enum GlyphAccessMode glyphAccessMode, BOOL isMonospace);
+FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx, enum GlyphAccessMode glyphAccessMode, bool isMonospace);
 
 void FontManager_Delete(FontManager *fontManager);
 
@@ -58,6 +58,6 @@ void FontManager_TryLoadGlyph(const FontManager *fontManager, charcode_t c, Text
 
 uint32_t FontManager_CalcStringWidth(const FontManager *fontManager, const charcode_t *str, uint32_t letterSpacing);
 
-BOOL FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode_t *str);
+bool FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode_t *str);
 
 uint32_t FontManager_CalcMaxLineWidth(const FontManager *fontManager, const charcode_t *str, uint32_t letterSpacing);

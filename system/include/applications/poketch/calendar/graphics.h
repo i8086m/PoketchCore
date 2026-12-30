@@ -38,10 +38,10 @@ enum CalendarGraphicsTask {
     CALENDAR_GRAPHICS_UPDATE,
 };
 
-BOOL PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *calendar, BgConfig *bgConfig);
+bool PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *calendar, BgConfig *bgConfig);
 void PoketchCalendarGraphics_Free(CalendarGraphics *graphics);
 void PoketchCalendarGraphics_StartTask(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID);
-BOOL PoketchCalendarGraphics_TaskIsNotActive(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID);
-BOOL PoketchCalendarGraphics_NoActiveTasks(CalendarGraphics *graphics);
+bool PoketchCalendarGraphics_TaskIsNotActive(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID);
+bool PoketchCalendarGraphics_NoActiveTasks(CalendarGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_CALENDAR_GRAPHICS_H

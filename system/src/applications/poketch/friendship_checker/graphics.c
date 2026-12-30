@@ -71,16 +71,16 @@ static void ShowHeartSprite(FriendshipCheckerGraphics *graphics, int slot);
 static void ShowShadowSprite(FriendshipCheckerGraphics *graphics, int slot);
 static void HideActionSprite(FriendshipCheckerGraphics *graphics, int slot);
 
-static BOOL NoJumpingMons(FriendshipCheckerGraphics *graphics);
+static bool NoJumpingMons(FriendshipCheckerGraphics *graphics);
 static uint32_t CheckIfTouchingMon(FriendshipCheckerGraphics *graphics);
 static void RunIconActions(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData);
 static void UpdateIconAction(FriendshipCheckerGraphics *graphics, int slot, enum IconActions newAction);
 static inline void UpdateIconDirection(PokemonGraphic *pokemon);
 
 static void LimitIconSpeed(float maxSpeed, uint32_t slowdownRate, Vec3f *velocity);
-static BOOL PointWithinDistance(uint32_t x, uint32_t y, uint32_t distance, const Vec3f *point);
-static BOOL VectorIsZero(const Vec3f *vec);
-static inline BOOL VectorIsZeroInline(const Vec3f *vec);
+static bool PointWithinDistance(uint32_t x, uint32_t y, uint32_t distance, const Vec3f *point);
+static bool VectorIsZero(const Vec3f *vec);
+static inline bool VectorIsZeroInline(const Vec3f *vec);
 static inline void InvertVector(Vec3f *vec);
 
 static void HandleWanderAction(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData, int slot);
@@ -91,7 +91,7 @@ static void HandleShowDislikeAction(FriendshipCheckerGraphics *graphics, const F
 static void HandleJumpAction(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData, int slot);
 static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData);
 
-BOOL PoketchFriendshipCheckerGraphics_New(FriendshipCheckerGraphics **dest, const FriendshipCheckerData *friendshipData, BgConfig *bgConfig)
+bool PoketchFriendshipCheckerGraphics_New(FriendshipCheckerGraphics **dest, const FriendshipCheckerData *friendshipData, BgConfig *bgConfig)
 {
     FriendshipCheckerGraphics *graphics = Heap_Alloc(sizeof(FriendshipCheckerGraphics));
 
@@ -154,12 +154,12 @@ void PoketchFriendshipCheckerGraphics_StartTask(FriendshipCheckerGraphics *graph
     PoketchTask_Start(sFrienshipCheckerTasks, taskID, graphics, graphics->friendshipData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchFriendshipCheckerGraphics_TaskIsNotActive(FriendshipCheckerGraphics *graphics, enum FriendshipCheckerGraphicsTask taskID)
+bool PoketchFriendshipCheckerGraphics_TaskIsNotActive(FriendshipCheckerGraphics *graphics, enum FriendshipCheckerGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchFriendshipCheckerGraphics_NoActiveTasks(FriendshipCheckerGraphics *graphics)
+bool PoketchFriendshipCheckerGraphics_NoActiveTasks(FriendshipCheckerGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
@@ -390,7 +390,7 @@ static uint32_t CheckIfTouchingMon(FriendshipCheckerGraphics *graphics)
     return graphics->friendshipData->monCount;
 }
 
-static BOOL PointWithinDistance(uint32_t x, uint32_t y, uint32_t distance, const Vec3f *point)
+static bool PointWithinDistance(uint32_t x, uint32_t y, uint32_t distance, const Vec3f *point)
 {
     if (point == nullptr) return FALSE;
 
@@ -515,7 +515,7 @@ static void TriggerJumpSequence(FriendshipCheckerGraphics *graphics)
     graphics->jumpingMons = graphics->friendshipData->monCount;
 }
 
-static BOOL NoJumpingMons(FriendshipCheckerGraphics *graphics)
+static bool NoJumpingMons(FriendshipCheckerGraphics *graphics)
 {
     return graphics->jumpingMons == 0;
 }
@@ -556,7 +556,7 @@ static void LimitIconSpeed(float maxSpeed, uint32_t slowdownRate, Vec3f *velocit
     }
 }
 
-static BOOL VectorIsZero(const Vec3f *vec)
+static bool VectorIsZero(const Vec3f *vec)
 {
     return (vec->x == 0) && (vec->y == 0);
 }
@@ -928,7 +928,7 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
     }
 }
 
-static inline BOOL VectorIsZeroInline(const Vec3f *vec)
+static inline bool VectorIsZeroInline(const Vec3f *vec)
 {
     return (vec->x == 0) && (vec->y == 0);
 }

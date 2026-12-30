@@ -26,7 +26,7 @@ static void Task_UpdateValue(SysTask *task, void *taskMan);
 
 static void UpdateDigitSprites(CounterGraphics *graphics, const CounterData *counterData);
 
-BOOL PoketchCounterGraphics_New(CounterGraphics **dest, const CounterData *counterData, BgConfig *bgConfig)
+bool PoketchCounterGraphics_New(CounterGraphics **dest, const CounterData *counterData, BgConfig *bgConfig)
 {
     CounterGraphics *graphics = Heap_Alloc(sizeof(CounterGraphics));
 
@@ -116,12 +116,12 @@ void PoketchCounterGraphics_StartTask(CounterGraphics *graphics, enum CounterGra
     PoketchTask_Start(sCounterGraphicsTasks, taskID, graphics, graphics->counterData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchCounterGraphics_TaskIsNotActive(CounterGraphics *graphics, enum CounterGraphicsTask taskID)
+bool PoketchCounterGraphics_TaskIsNotActive(CounterGraphics *graphics, enum CounterGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchCounterGraphics_NoActiveTasks(CounterGraphics *graphics)
+bool PoketchCounterGraphics_NoActiveTasks(CounterGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

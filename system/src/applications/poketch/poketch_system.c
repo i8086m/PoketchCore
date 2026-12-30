@@ -52,7 +52,7 @@ FS_EXTERN_OVERLAY(poketch_pokemon_history);
 FS_EXTERN_OVERLAY(poketch_unused_4);
 
 static PoketchSystem *PoketchSystem_GetFromFieldSystem(void);
-static BOOL PoketchSystem_InitInternal(PoketchSystem *poketchSys);
+static bool PoketchSystem_InitInternal(PoketchSystem *poketchSys);
 static void PoketchSystem_Shutdown(PoketchSystem *poketchSys);
 static void PoketchSystem_MainTask(SysTask *task, void *system);
 static void PoketchSystem_PostRender(SysTask *, void *system);
@@ -64,15 +64,15 @@ static void PoketchEvent_OnShutdown(PoketchSystem *poketchSys);
 static void PoketchSystem_LoadApp(PoketchSystem *poketchSys, int appID);
 static void PoketchSystem_UnloadApp(PoketchSystem *poketchSys);
 static void PoketchSystem_InitApp(PoketchSystem *poketchSys, uint32_t param1);
-static BOOL PoketchSystem_IsAppInitialized(PoketchSystem *poketchSys);
+static bool PoketchSystem_IsAppInitialized(PoketchSystem *poketchSys);
 static void PoketchSystem_ShutdownApp(PoketchSystem *poketchSys);
-static BOOL PoketchSystem_IsAppShutdown(PoketchSystem *poketchSys);
-static BOOL PoketchSystem_ButtonInit(PoketchSystem *poketchSys);
+static bool PoketchSystem_IsAppShutdown(PoketchSystem *poketchSys);
+static bool PoketchSystem_ButtonInit(PoketchSystem *poketchSys);
 static void PoketchSystem_ButtonShutdown(PoketchSystem *poketchSys);
 static void PoketchSystem_ButtonUpdate(PoketchSystem *poketchSys);
 static void PoketchSystem_OnButtonEvent(uint32_t buttonID, uint32_t buttonEvent, uint32_t touchEvent, void *system);
-static BOOL PoketchSystem_StartTaskIfNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId);
-static inline BOOL PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y);
+static bool PoketchSystem_StartTaskIfNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId);
+static inline bool PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y);
 
 // The order of this array determines the app order in the poketch.
 static const struct {
@@ -140,7 +140,7 @@ void PoketchSystem_StartShutdown(PoketchSystem *poketchSys)
     }
 }
 
-BOOL PoketchSystem_IsSystemShutdown(PoketchSystem *poketchSys)
+bool PoketchSystem_IsSystemShutdown(PoketchSystem *poketchSys)
 {
     return poketchSys == NULL;
 }
@@ -171,7 +171,7 @@ void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID even
     }
 }
 
-BOOL PoketchSystem_IsTapped(PoketchSystem *poketchSys)
+bool PoketchSystem_IsTapped(PoketchSystem *poketchSys)
 {
     return poketchSys->touchingScreen;
 }
@@ -181,7 +181,7 @@ enum PoketchAppID PoketchSystem_CurrentAppID(PoketchSystem *poketchSys)
     return poketchSys->loadedAppID;
 }
 
-static BOOL PoketchSystem_InitInternal(PoketchSystem *poketchSys)
+static bool PoketchSystem_InitInternal(PoketchSystem *poketchSys)
 {
     if (PoketchGraphics_Main(&(poketchSys->taskData), &(poketchSys->constTaskData), poketchSys->oamManager, poketchSys)) {
         poketchSys->systemState = POKETCH_SYSTEM_INIT;
@@ -474,7 +474,7 @@ static void PoketchSystem_InitApp(PoketchSystem *poketchSys, uint32_t)
     poketchSys->appState = POKETCH_APP_STATE_INIT;
 }
 
-static BOOL PoketchSystem_IsAppInitialized(PoketchSystem *poketchSys)
+static bool PoketchSystem_IsAppInitialized(PoketchSystem *poketchSys)
 {
     return poketchSys->appState == POKETCH_APP_STATE_UPDATE;
 }
@@ -487,7 +487,7 @@ static void PoketchSystem_ShutdownApp(PoketchSystem *poketchSys)
     poketchSys->appState = POKETCH_APP_STATE_SHUTDOWN;
 }
 
-static BOOL PoketchSystem_IsAppShutdown(PoketchSystem *poketchSys)
+static bool PoketchSystem_IsAppShutdown(PoketchSystem *poketchSys)
 {
     return poketchSys->appState == POKETCH_APP_STATE_NONE;
 }
@@ -527,7 +527,7 @@ static const TouchScreenHitTable sMainPoketchButtons[] = {
     [POKETCH_SYSTEM_MAIN_BUTTON_SCREEN] = { POKETCH_SCREEN_MIN_Y, POKETCH_SCREEN_MAX_Y, POKETCH_SCREEN_MIN_X, POKETCH_SCREEN_MAX_X } // Screen
 };
 
-static BOOL PoketchSystem_ButtonInit(PoketchSystem *poketchSys)
+static bool PoketchSystem_ButtonInit(PoketchSystem *poketchSys)
 {
     poketchSys->buttonManager = PoketchButtonManager_New(sMainPoketchButtons, NELEMS(sMainPoketchButtons), PoketchSystem_OnButtonEvent, poketchSys);
 
@@ -626,7 +626,7 @@ static void PoketchSystem_OnButtonEvent(uint32_t buttonID, uint32_t buttonEvent,
     }
 }
 
-static BOOL PoketchSystem_StartTaskIfNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId)
+static bool PoketchSystem_StartTaskIfNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId)
 {
     for (uint32_t i = 0; i < 6; i++) {
         if (PoketchGraphics_TaskIsNotActive(taskData, taskId) == FALSE) {
@@ -662,7 +662,7 @@ void PoketchSystem_PlayCry(uint32_t species, uint32_t form)
     }
 }
 
-static inline BOOL PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y)
+static inline bool PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y)
 {
     if ((uint32_t)(x - POKETCH_SCREEN_MIN_X) < (uint32_t)(POKETCH_SCREEN_MAX_X - POKETCH_SCREEN_MIN_X) & (uint32_t)(y - POKETCH_SCREEN_MIN_Y) < (uint32_t)(POKETCH_SCREEN_MAX_Y - POKETCH_SCREEN_MIN_Y)) {
         return TRUE;
@@ -671,7 +671,7 @@ static inline BOOL PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y)
     return FALSE;
 }
 
-BOOL PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y)
+bool PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y)
 {
     PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
 
@@ -684,7 +684,7 @@ BOOL PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y)
     return FALSE;
 }
 
-BOOL PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y)
+bool PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y)
 {
     PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
 
@@ -697,7 +697,7 @@ BOOL PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y)
     return FALSE;
 }
 
-BOOL PoketechSystem_IsRunningTask(const PoketchSystem *poketchSys)
+bool PoketechSystem_IsRunningTask(const PoketchSystem *poketchSys)
 {
     return FieldSystem_IsRunningTask(poketchSys->fieldSystem);
 }
@@ -709,12 +709,12 @@ void PoketechSystem_UpdateButtonManager(const PoketchSystem *poketchSys, Poketch
     }
 }
 
-BOOL PoketchSystem_IsPlayerMoving(const PoketchSystem *poketchSys)
+bool PoketchSystem_IsPlayerMoving(const PoketchSystem *poketchSys)
 {
     return poketchSys->playerMoving;
 }
 
-BOOL PoketchSystem_PedometerUpdated(const PoketchSystem *poketchSys)
+bool PoketchSystem_PedometerUpdated(const PoketchSystem *poketchSys)
 {
     return poketchSys->pedometerUpdated;
 }

@@ -54,13 +54,13 @@ typedef struct {
 
 typedef struct {
     FSDirEntry *p_entry;
-    BOOL skip_string;
+    bool skip_string;
 } FSReadDirInfo;
 
 typedef struct {
     FSDirPos pos;
     const char *path;
-    BOOL find_directory;
+    bool find_directory;
 
     union {
         FSFileID *file;
@@ -136,12 +136,12 @@ void FS_Init(uint32_t default_dma_no);
 
 void FS_InitFile(FSFile *p_file);
 
-BOOL FS_OpenFile(FSFile *p_file, const char *path);
+bool FS_OpenFile(FSFile *p_file, const char *path);
 
-BOOL FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin);
+bool FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin);
 
 int32_t FS_ReadFile(FSFile *p_file, void *dst, int32_t len);
 
-BOOL FS_CloseFile(FSFile *p_file);
+bool FS_CloseFile(FSFile *p_file);
 
 int32_t FS_WriteFile(FSFile *p_file, const void *src, int32_t len);

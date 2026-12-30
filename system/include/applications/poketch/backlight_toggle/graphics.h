@@ -9,7 +9,7 @@
 #define BACKLIGHT_TOGGLE_TASK_SLOTS 4
 
 typedef struct BacklightData {
-    BOOL isOn;
+    bool isOn;
 } BacklightData;
 
 typedef struct BacklightToggleGraphics {
@@ -27,10 +27,10 @@ enum BacklightToggleGraphicsTask {
     BACKLIGHT_TOGGLE_GRAPHICS_UPDATE_SWITCH
 };
 
-BOOL PoketchBacklightToggleGraphics_New(BacklightToggleGraphics **dest, const BacklightData *backlight, BgConfig *bgConfig);
+bool PoketchBacklightToggleGraphics_New(BacklightToggleGraphics **dest, const BacklightData *backlight, BgConfig *bgConfig);
 void PoketchBacklightToggleGraphics_Free(BacklightToggleGraphics *graphics);
 void PoketchBacklightToggleGraphics_StartTask(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID);
-BOOL PoketchBacklighToggleGraphics_TaskIsNotActive(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID);
-BOOL PoketchBacklightToggle_NoActiveTasks(BacklightToggleGraphics *graphics);
+bool PoketchBacklighToggleGraphics_TaskIsNotActive(BacklightToggleGraphics *graphics, enum BacklightToggleGraphicsTask taskID);
+bool PoketchBacklightToggle_NoActiveTasks(BacklightToggleGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_BACKLIGHT_TOGGLE_GRAPHICS_H

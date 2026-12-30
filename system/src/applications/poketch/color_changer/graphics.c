@@ -23,7 +23,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan);
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 static void Task_UpdateColor(SysTask *task, void *taskMan);
 
-BOOL PoketchColorChangerGraphics_New(ColorChangerGraphics **dest, const ColorChangerData *colorData, BgConfig *bgConfig)
+bool PoketchColorChangerGraphics_New(ColorChangerGraphics **dest, const ColorChangerData *colorData, BgConfig *bgConfig)
 {
     ColorChangerGraphics *graphics = Heap_Alloc(sizeof(ColorChangerGraphics));
 
@@ -88,12 +88,12 @@ void PoketchColorChangerGraphics_StartTask(ColorChangerGraphics *graphics, enum 
     PoketchTask_Start(sColorChangerTasks, taskID, graphics, graphics->colorData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchColorChanger_TaskIsNotActive(ColorChangerGraphics *graphics, enum ColorChangerGraphicsTask taskID)
+bool PoketchColorChanger_TaskIsNotActive(ColorChangerGraphics *graphics, enum ColorChangerGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchColorChangerGraphics_NoActiveTasks(ColorChangerGraphics *graphics)
+bool PoketchColorChangerGraphics_NoActiveTasks(ColorChangerGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

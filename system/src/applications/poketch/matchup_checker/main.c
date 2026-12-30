@@ -35,7 +35,7 @@ typedef struct PoketchMatchupChecker {
     BoxPokemon *boxMonPair[2];
 } PoketchMatchupChecker;
 
-typedef BOOL (*StateFunc)(PoketchMatchupChecker *);
+typedef bool (*StateFunc)(PoketchMatchupChecker *);
 
 enum MatchupCheckerState {
     STATE_LOAD_APP = 0,
@@ -45,27 +45,27 @@ enum MatchupCheckerState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchMatchupChecker *appData);
 static void Exit(void *appData);
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchMatchupChecker *appData, enum MatchupCheckerState newState);
-static BOOL State_LoadApp(PoketchMatchupChecker *appData);
-static BOOL State_UpdateApp(PoketchMatchupChecker *appData);
-static BOOL State_UnloadApp(PoketchMatchupChecker *appData);
+static bool State_LoadApp(PoketchMatchupChecker *appData);
+static bool State_UpdateApp(PoketchMatchupChecker *appData);
+static bool State_UnloadApp(PoketchMatchupChecker *appData);
 
-static BOOL UpdateLeftMon(PoketchMatchupChecker *appData);
-static BOOL UpdateRightMon(PoketchMatchupChecker *appData);
+static bool UpdateLeftMon(PoketchMatchupChecker *appData);
+static bool UpdateRightMon(PoketchMatchupChecker *appData);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchMatchupChecker *matchupChecker = Heap_Alloc(sizeof(PoketchMatchupChecker));
 
@@ -83,7 +83,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     Party *party = SaveData_GetParty();
     int nonEggMon = 0;
@@ -181,7 +181,7 @@ static void ChangeState(PoketchMatchupChecker *appData, enum MatchupCheckerState
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchMatchupChecker *appData)
+static bool State_LoadApp(PoketchMatchupChecker *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -199,7 +199,7 @@ static BOOL State_LoadApp(PoketchMatchupChecker *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchMatchupChecker *appData)
+static bool State_UpdateApp(PoketchMatchupChecker *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -265,7 +265,7 @@ static BOOL State_UpdateApp(PoketchMatchupChecker *appData)
     return FALSE;
 }
 
-static BOOL UpdateLeftMon(PoketchMatchupChecker *appData)
+static bool UpdateLeftMon(PoketchMatchupChecker *appData)
 {
     if (appData->matchupData.partySize > 2) {
         do {
@@ -280,7 +280,7 @@ static BOOL UpdateLeftMon(PoketchMatchupChecker *appData)
     return FALSE;
 }
 
-static BOOL UpdateRightMon(PoketchMatchupChecker *appData)
+static bool UpdateRightMon(PoketchMatchupChecker *appData)
 {
     if (appData->matchupData.partySize > 2) {
         do {
@@ -295,7 +295,7 @@ static BOOL UpdateRightMon(PoketchMatchupChecker *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchMatchupChecker *appData)
+static bool State_UnloadApp(PoketchMatchupChecker *appData)
 {
     switch (appData->subState) {
     case 0:

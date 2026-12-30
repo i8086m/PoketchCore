@@ -24,27 +24,27 @@ typedef struct PoketchUnusedApp2 {
     uint32_t pressedButton;
 } PoketchUnusedApp2;
 
-typedef BOOL (*StateFunc)(PoketchUnusedApp2 *);
+typedef bool (*StateFunc)(PoketchUnusedApp2 *);
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchUnusedApp2 *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchUnusedApp2 *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchUnusedApp2 *appData);
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 static void Task_Main(SysTask *task, void *appData);
 static void Exit(void *appData);
 static void ChangeState(PoketchUnusedApp2 *appData, uint32_t newState);
-static BOOL State_LoadApp(PoketchUnusedApp2 *appData);
-static BOOL State_UpdateApp(PoketchUnusedApp2 *appData);
-static BOOL State_UnloadApp(PoketchUnusedApp2 *appData);
+static bool State_LoadApp(PoketchUnusedApp2 *appData);
+static bool State_UpdateApp(PoketchUnusedApp2 *appData);
+static bool State_UnloadApp(PoketchUnusedApp2 *appData);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchUnusedApp2 *unusedApp = Heap_Alloc(sizeof(PoketchUnusedApp2));
 
@@ -62,7 +62,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchUnusedApp2 *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchUnusedApp2 *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     if (PoketchUnusedApp2Graphics_New(&appData->graphics, &appData->data, bgConfig)) {
         static const TouchScreenRect sHitboxes[] = {
@@ -146,7 +146,7 @@ static void ChangeState(PoketchUnusedApp2 *appData, uint32_t newState)
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchUnusedApp2 *appData)
+static bool State_LoadApp(PoketchUnusedApp2 *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -164,7 +164,7 @@ static BOOL State_LoadApp(PoketchUnusedApp2 *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchUnusedApp2 *appData)
+static bool State_UpdateApp(PoketchUnusedApp2 *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, 2);
@@ -202,7 +202,7 @@ static BOOL State_UpdateApp(PoketchUnusedApp2 *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchUnusedApp2 *appData)
+static bool State_UnloadApp(PoketchUnusedApp2 *appData)
 {
     switch (appData->subState) {
     case 0:

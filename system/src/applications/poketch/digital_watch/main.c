@@ -27,7 +27,7 @@ typedef struct PoketchDigitalWatch {
     PoketchSystem *poketchSys;
 } PoketchDigitalWatch;
 
-typedef BOOL (*StateFunc)(PoketchDigitalWatch *);
+typedef bool (*StateFunc)(PoketchDigitalWatch *);
 
 enum DigitalWatchState {
     STATE_LOAD_APP = 0,
@@ -37,16 +37,16 @@ enum DigitalWatchState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchDigitalWatch *appData);
 static void Exit(void *appData);
 
 static void ChangeState(PoketchDigitalWatch *appData, enum DigitalWatchState newState);
 static void Task_Main(SysTask *task, void *taskManager);
-static BOOL State_LoadApp(PoketchDigitalWatch *appData);
-static BOOL State_UpdateApp(PoketchDigitalWatch *appData);
-static BOOL State_UnloadApp(PoketchDigitalWatch *appData);
+static bool State_LoadApp(PoketchDigitalWatch *appData);
+static bool State_UpdateApp(PoketchDigitalWatch *appData);
+static bool State_UnloadApp(PoketchDigitalWatch *appData);
 
 static void ToggleBacklight(uint32_t btnNumber, uint32_t buttonState, uint32_t touchState, void *appDataIn);
 
@@ -55,7 +55,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchDigitalWatch *digitalWatch = Heap_Alloc(sizeof(PoketchDigitalWatch));
 
@@ -72,7 +72,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sButtonHitTable[] = {
         { .rect = { .top = POKETCH_SCREEN_MIN_Y, .bottom = POKETCH_SCREEN_MAX_Y, .left = POKETCH_SCREEN_MIN_X, .right = POKETCH_SCREEN_MAX_X } }
@@ -173,7 +173,7 @@ static void ChangeState(PoketchDigitalWatch *appData, enum DigitalWatchState new
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchDigitalWatch *appData)
+static bool State_LoadApp(PoketchDigitalWatch *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -191,7 +191,7 @@ static BOOL State_LoadApp(PoketchDigitalWatch *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchDigitalWatch *appData)
+static bool State_UpdateApp(PoketchDigitalWatch *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -216,7 +216,7 @@ static BOOL State_UpdateApp(PoketchDigitalWatch *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchDigitalWatch *appData)
+static bool State_UnloadApp(PoketchDigitalWatch *appData)
 {
     switch (appData->subState) {
     case 0:

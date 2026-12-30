@@ -15,8 +15,8 @@ typedef NNSG2dAnimBankData NNSG2dCellAnimBankData;
 typedef struct NNSG2dAnimController {
     const NNSG2dAnimFrame * pCurrent;
     const NNSG2dAnimFrame * pActiveCurrent;
-    BOOL bReverse;
-    BOOL bActive;
+    bool bReverse;
+    bool bActive;
     float currentTime;
     float speed;
     NNSG2dAnimationPlayMode overriddenPlayMode;
@@ -33,12 +33,12 @@ typedef struct NNSG2dCellAnimation {
     NNSG2dSRTControl srtCtrl;
 } NNSG2dCellAnimation;
 
-BOOL NNS_G2dIsAnimCtrlActive(const NNSG2dAnimController *pAnimCtrl);
+bool NNS_G2dIsAnimCtrlActive(const NNSG2dAnimController *pAnimCtrl);
 
 void NNS_G2dTickCellAnimation(NNSG2dCellAnimation *pCellAnim, float frames);
 
 uint16_t NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, uint16_t numDstOam, const NNSG2dCellData *pCell, const Mtx22 *pMtxSR, const Vec2f *pBaseTrans,
-                          uint16_t affineIndex, BOOL bDoubleAffine);
+                          uint16_t affineIndex, bool bDoubleAffine);
 
 
 const NNSG2dCellData *NNS_G2dGetCellAnimationCurrentCell(const NNSG2dCellAnimation *pCellAnim);

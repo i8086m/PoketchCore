@@ -30,7 +30,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan);
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 static void Task_TossCoin(SysTask *task, void *taskMan);
 
-BOOL PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *coin, BgConfig *bgConfig)
+bool PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *coin, BgConfig *bgConfig)
 {
     CoinTossGraphics *graphics = Heap_Alloc(sizeof(CoinTossGraphics));
 
@@ -98,12 +98,12 @@ void PoketchCoinTossGraphics_StartTask(CoinTossGraphics *graphics, enum CoinToss
     PoketchTask_Start(sCoinTossTasks, taskID, graphics, graphics->coin, graphics->activeTasks, 2);
 }
 
-BOOL PoketchCoinTossGraphics_TaskIsNotActive(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID)
+bool PoketchCoinTossGraphics_TaskIsNotActive(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchCoinTossGraphics_NoActiveTasks(CoinTossGraphics *graphics)
+bool PoketchCoinTossGraphics_NoActiveTasks(CoinTossGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

@@ -32,9 +32,9 @@ typedef struct RouletteGraphics {
     PoketchAnimation_SpriteData animData;
     Window window;
     uint32_t windowBaseTile;
-    BOOL killSpinnerTask;
-    BOOL stopSpinner;
-    BOOL spinnerUpToSpeed;
+    bool killSpinnerTask;
+    bool stopSpinner;
+    bool spinnerUpToSpeed;
     uint16_t spinnerAngle;
     uint16_t rotationSpeed;
     uint32_t stopDelay;
@@ -52,10 +52,10 @@ enum RouletteGraphicsTask {
     ROULETTE_GRAPHICS_STOP_SPINNER,
 };
 
-BOOL PoketchRouletteGraphics_New(RouletteGraphics **dest, const RouletteData *rouletteData, BgConfig *bgConfig);
+bool PoketchRouletteGraphics_New(RouletteGraphics **dest, const RouletteData *rouletteData, BgConfig *bgConfig);
 void PoketchRouletteGraphics_Free(RouletteGraphics *graphics);
 void PoketchRouletteGraphics_StartTask(RouletteGraphics *graphics, enum RouletteGraphicsTask taskID);
-BOOL PoketchRouletteGraphics_TaskIsNotActive(RouletteGraphics *graphics, enum RouletteGraphicsTask taskID);
-BOOL PoketchRouletteGraphics_NoActiveTasks(RouletteGraphics *graphics);
+bool PoketchRouletteGraphics_TaskIsNotActive(RouletteGraphics *graphics, enum RouletteGraphicsTask taskID);
+bool PoketchRouletteGraphics_NoActiveTasks(RouletteGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_ROULETTE_GRAPHICS_H

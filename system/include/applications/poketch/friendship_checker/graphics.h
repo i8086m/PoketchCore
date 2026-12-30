@@ -82,8 +82,8 @@ typedef struct FriendshipCheckerGraphics {
     uint32_t touchedMonIdx;
     uint32_t prevTouchedMonIdx;
     uint32_t unused2;
-    BOOL touchingMonIcon;
-    BOOL tappedOnMonIcon;
+    bool touchingMonIcon;
+    bool tappedOnMonIcon;
     uint32_t jumpingMons;
     uint32_t unused3[12];
     PokemonGraphic pokemon[MAX_PARTY_SIZE];
@@ -91,10 +91,10 @@ typedef struct FriendshipCheckerGraphics {
     uint32_t touchY;
 } FriendshipCheckerGraphics;
 
-BOOL PoketchFriendshipCheckerGraphics_New(FriendshipCheckerGraphics **dest, const FriendshipCheckerData *appState, BgConfig *bgConfig);
+bool PoketchFriendshipCheckerGraphics_New(FriendshipCheckerGraphics **dest, const FriendshipCheckerData *appState, BgConfig *bgConfig);
 void PoketchFriendshipCheckerGraphics_Free(FriendshipCheckerGraphics *graphics);
 void PoketchFriendshipCheckerGraphics_StartTask(FriendshipCheckerGraphics *graphics, enum FriendshipCheckerGraphicsTask taskID);
-BOOL PoketchFriendshipCheckerGraphics_TaskIsNotActive(FriendshipCheckerGraphics *graphics, enum FriendshipCheckerGraphicsTask taskID);
-BOOL PoketchFriendshipCheckerGraphics_NoActiveTasks(FriendshipCheckerGraphics *graphics);
+bool PoketchFriendshipCheckerGraphics_TaskIsNotActive(FriendshipCheckerGraphics *graphics, enum FriendshipCheckerGraphicsTask taskID);
+bool PoketchFriendshipCheckerGraphics_NoActiveTasks(FriendshipCheckerGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_FRIENDSHIP_CHECKER_GRAPHICS_H

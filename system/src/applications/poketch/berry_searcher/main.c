@@ -143,7 +143,7 @@ typedef struct PoketchBerrySearcher {
     PoketchSystem *poketchSys;
 } PoketchBerrySearcher;
 
-typedef BOOL (*StateFunc)(PoketchBerrySearcher *);
+typedef bool (*StateFunc)(PoketchBerrySearcher *);
 
 enum BerrySearcherState {
     STATE_LOAD_APP = 0,
@@ -153,19 +153,19 @@ enum BerrySearcherState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchBerrySearcher *appData);
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchBerrySearcher *appData, enum BerrySearcherState newState);
-static BOOL State_LoadApp(PoketchBerrySearcher *appData);
-static BOOL State_UpdateApp(PoketchBerrySearcher *appData);
-static BOOL State_UnloadApp(PoketchBerrySearcher *appData);
+static bool State_LoadApp(PoketchBerrySearcher *appData);
+static bool State_UpdateApp(PoketchBerrySearcher *appData);
+static bool State_UnloadApp(PoketchBerrySearcher *appData);
 
 static int GetReadyBerryPatches(PoketchBerrySearcher *appData);
-static BOOL CheckPlayerPositionUpdated(PoketchBerrySearcher *appData);
+static bool CheckPlayerPositionUpdated(PoketchBerrySearcher *appData);
 static void LoadHiddenLocationsState(PoketchBerrySearcher *appData, PoketchSystem *poketchSys);
 
 static void NitroStaticInit(void)
@@ -173,7 +173,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchBerrySearcher *berrySearcher = Heap_Alloc(sizeof(PoketchBerrySearcher));
 
@@ -191,7 +191,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     appData->poketchSys = poketchSys;
     appData->mapData.berryCount = GetReadyBerryPatches(appData);
@@ -252,7 +252,7 @@ static void ChangeState(PoketchBerrySearcher *appData, enum BerrySearcherState n
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchBerrySearcher *appData)
+static bool State_LoadApp(PoketchBerrySearcher *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -270,7 +270,7 @@ static BOOL State_LoadApp(PoketchBerrySearcher *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchBerrySearcher *appData)
+static bool State_UpdateApp(PoketchBerrySearcher *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -293,7 +293,7 @@ static BOOL State_UpdateApp(PoketchBerrySearcher *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchBerrySearcher *appData)
+static bool State_UnloadApp(PoketchBerrySearcher *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -333,9 +333,9 @@ static int GetReadyBerryPatches(PoketchBerrySearcher *appData)
     return readyPatches;
 }
 
-static BOOL CheckPlayerPositionUpdated(PoketchBerrySearcher *appData)
+static bool CheckPlayerPositionUpdated(PoketchBerrySearcher *appData)
 {
-    BOOL updated = FALSE;
+    bool updated = FALSE;
 
     if (PoketchSystem_IsPlayerMoving(appData->poketchSys)) {
         int x, y;

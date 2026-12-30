@@ -26,7 +26,7 @@ typedef struct SysTaskManager {
     SysTask sentinelTask;
     SysTask **taskStack;
     SysTask *tasks;
-    BOOL locked; // The task manager can't execute while a task is being added
+    bool locked; // The task manager can't execute while a task is being added
     SysTask *currentTask; // The task that is currently being executed
     SysTask *nextTask; // The task that will be executed next
 } SysTaskManager;

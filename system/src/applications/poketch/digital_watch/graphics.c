@@ -23,7 +23,7 @@ static void Task_FreeGraphics(SysTask *sysTask, void *taskMan);
 
 static void DrawClockDigits(PoketchDigitalWatchGraphics *graphics);
 
-BOOL PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const DigitalWatchData *watchData, BgConfig *bgConfig)
+bool PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const DigitalWatchData *watchData, BgConfig *bgConfig)
 {
     PoketchDigitalWatchGraphics *graphics = Heap_Alloc(sizeof(PoketchDigitalWatchGraphics));
 
@@ -87,12 +87,12 @@ void PoketchDigitalWatchGraphics_StartTask(PoketchDigitalWatchGraphics *graphics
     PoketchTask_Start(sDisplayTasks, taskID, graphics, graphics->watchData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchDigitalWatchGraphics_TaskIsNotActive(PoketchDigitalWatchGraphics *graphics, enum DigitalWatchGraphicsTask taskID)
+bool PoketchDigitalWatchGraphics_TaskIsNotActive(PoketchDigitalWatchGraphics *graphics, enum DigitalWatchGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchDigitalWatchGraphics_NoActiveTasks(PoketchDigitalWatchGraphics *graphics)
+bool PoketchDigitalWatchGraphics_NoActiveTasks(PoketchDigitalWatchGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

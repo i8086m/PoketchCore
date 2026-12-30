@@ -14,4 +14,4 @@ void Sound_PlayPokemonCry(uint16_t species, uint8_t form);
 
 void Sound_StopPokemonCries();
 
-BOOL Sound_IsPokemonCryPlaying();
+bool Sound_IsPokemonCryPlaying();

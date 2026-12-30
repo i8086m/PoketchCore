@@ -42,7 +42,7 @@ static void Task_EnterEditMode(SysTask *task, void *taskMan);
 static void Task_UpdateDigits(SysTask *task, void *taskMan);
 static void Task_SoundAlarm(SysTask *task, void *taskMan);
 
-BOOL PoketchAlarmClockGraphics_New(AlarmClockGraphics **dest, const AlarmClockData *clockData, BgConfig *bgConfig)
+bool PoketchAlarmClockGraphics_New(AlarmClockGraphics **dest, const AlarmClockData *clockData, BgConfig *bgConfig)
 {
     AlarmClockGraphics *graphics = Heap_Alloc(sizeof(AlarmClockGraphics));
 
@@ -246,12 +246,12 @@ void PoketchAlarmClockGraphics_StartTask(AlarmClockGraphics *graphics, enum Alar
     PoketchTask_Start(sAlarmClockTasks, taskID, graphics, graphics->clockData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchAlarmClockGraphics_TaskIsNotActive(AlarmClockGraphics *graphics, enum AlarmClockGraphicsTask taskID)
+bool PoketchAlarmClockGraphics_TaskIsNotActive(AlarmClockGraphics *graphics, enum AlarmClockGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchAlarmClockGraphics_NoActiveTasks(AlarmClockGraphics *graphics)
+bool PoketchAlarmClockGraphics_NoActiveTasks(AlarmClockGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

@@ -51,7 +51,7 @@ static const struct {
     { 160, 132 }
 };
 
-BOOL PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *partyData, BgConfig *bgConfig)
+bool PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *partyData, BgConfig *bgConfig)
 {
     PartyStatusGraphics *graphics = Heap_Alloc(sizeof(PartyStatusGraphics));
 
@@ -106,12 +106,12 @@ void PartyStatusGraphics_StartTask(PartyStatusGraphics *appData, enum PartyStatu
     PoketchTask_Start(sPartyStatusTasks, taskID, appData, appData->partyData, appData->activeTaskIds, 2);
 }
 
-BOOL PartyStatusGraphics_TaskIsNotActive(PartyStatusGraphics *appData, enum PartyStatusTask taskID)
+bool PartyStatusGraphics_TaskIsNotActive(PartyStatusGraphics *appData, enum PartyStatusTask taskID)
 {
     return PoketchTask_TaskIsNotActive(appData->activeTaskIds, taskID);
 }
 
-BOOL PartyStatusGraphics_NoActiveTasks(PartyStatusGraphics *graphicsData)
+bool PartyStatusGraphics_NoActiveTasks(PartyStatusGraphics *graphicsData)
 {
     return PoketchTask_NoActiveTasks(graphicsData->activeTaskIds);
 }

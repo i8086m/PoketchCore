@@ -21,9 +21,9 @@ typedef struct BerrySearcherData {
         uint8_t x;
         uint8_t y;
     } berries[MAX_MAP_BERRIES];
-    BOOL unused;
-    BOOL playerPosUpdated;
-    BOOL showHiddenLocations[HIDDEN_LOCATION_MAX];
+    bool unused;
+    bool playerPosUpdated;
+    bool showHiddenLocations[HIDDEN_LOCATION_MAX];
 } BerrySearcherData;
 
 typedef struct BerrySearcherGraphics {
@@ -36,10 +36,10 @@ typedef struct BerrySearcherGraphics {
     PoketchAnimation_AnimatedSpriteData *hiddenLocationSprites[HIDDEN_LOCATION_MAX];
     PoketchAnimation_SpriteData animData;
     SysTask *updateTask;
-    BOOL unused;
+    bool unused;
     int mosaicSize;
     int mosaicProgress;
-    BOOL killRefreshTask;
+    bool killRefreshTask;
 } BerrySearcherGraphics;
 
 enum BerrySearcherGraphicsTask {
@@ -48,10 +48,10 @@ enum BerrySearcherGraphicsTask {
     BERRY_SEARCHER_GRAPHICS_REFRESH,
 };
 
-BOOL PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerrySearcherData *mapData, BgConfig *bgConfig);
+bool PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerrySearcherData *mapData, BgConfig *bgConfig);
 void PoketchBerrySearcherGraphics_Free(BerrySearcherGraphics *graphics);
 void PoketchBerrySearcherGraphics_StartTask(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskId);
-BOOL PoketchBerrySearcherGraphics_TaskIsNotActive(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskId);
-BOOL PoketchBerrySearcherGraphics_NoActiveTasks(BerrySearcherGraphics *graphics);
+bool PoketchBerrySearcherGraphics_TaskIsNotActive(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskId);
+bool PoketchBerrySearcherGraphics_NoActiveTasks(BerrySearcherGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_BERRY_SEARCHER_GRAPHICS_H

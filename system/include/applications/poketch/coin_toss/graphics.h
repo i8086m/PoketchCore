@@ -13,7 +13,7 @@
 #define COIN_RADIUS          24
 
 typedef struct CoinTossResult {
-    BOOL isHeads;
+    bool isHeads;
 } CoinTossResult;
 
 typedef struct CoinTossGraphics {
@@ -25,7 +25,7 @@ typedef struct CoinTossGraphics {
     PoketchAnimation_SpriteData animData;
     float coinY;
     float coinSpeed;
-    BOOL killCoinTask;
+    bool killCoinTask;
 } CoinTossGraphics;
 
 enum CoinTossGraphicsTask {
@@ -34,10 +34,10 @@ enum CoinTossGraphicsTask {
     COIN_TOSS_GRAPHICS_TOSS_COIN,
 };
 
-BOOL PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *coin, BgConfig *bgConfig);
+bool PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *coin, BgConfig *bgConfig);
 void PoketchCoinTossGraphics_Free(CoinTossGraphics *graphics);
 void PoketchCoinTossGraphics_StartTask(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID);
-BOOL PoketchCoinTossGraphics_TaskIsNotActive(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID);
-BOOL PoketchCoinTossGraphics_NoActiveTasks(CoinTossGraphics *graphics);
+bool PoketchCoinTossGraphics_TaskIsNotActive(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID);
+bool PoketchCoinTossGraphics_NoActiveTasks(CoinTossGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_COIN_TOSS_GRAPHICS_H

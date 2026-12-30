@@ -7,4 +7,4 @@ FieldSystem *InitFieldSystem();
 
 PoketchSystem *FieldSystem_GetPoketchSystem();
 
-BOOL FieldSystem_IsRunningTask(FieldSystem *fieldSystem);
+bool FieldSystem_IsRunningTask(FieldSystem *fieldSystem);

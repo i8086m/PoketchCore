@@ -47,10 +47,10 @@ enum TrainerCounterGraphicsTask {
     TRAINER_COUNTER_GRAPHICS_PLAY_CRY,
 };
 
-BOOL PoketchTrainerCounterGraphics_New(TrainerCounterGraphics **dest, const TrainerCounterData *chainData, BgConfig *bgConfig);
+bool PoketchTrainerCounterGraphics_New(TrainerCounterGraphics **dest, const TrainerCounterData *chainData, BgConfig *bgConfig);
 void PoketchTrainerCounterGraphics_Free(TrainerCounterGraphics *graphics);
 void PoketchTrainerCounterGraphics_StartTask(TrainerCounterGraphics *graphics, enum TrainerCounterGraphicsTask taskID);
-BOOL PoketchTrainerCounterGraphics_TaskIsNotActive(TrainerCounterGraphics *graphics, enum TrainerCounterGraphicsTask taskID);
-BOOL PoketchTrainerCounterGraphics_NoActiveTasks(TrainerCounterGraphics *graphics);
+bool PoketchTrainerCounterGraphics_TaskIsNotActive(TrainerCounterGraphics *graphics, enum TrainerCounterGraphicsTask taskID);
+bool PoketchTrainerCounterGraphics_NoActiveTasks(TrainerCounterGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_TRAINER_COUNTER_GRAPHICS_H

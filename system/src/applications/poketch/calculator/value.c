@@ -22,9 +22,9 @@ static uint32_t GetLengthLeftOfDecimal(const CalculatorValue *value);
 static uint32_t GetLength(const CalculatorValue *value);
 static void Simplify(CalculatorValue *value);
 static void AlignDecimalPoints(const CalculatorValue *value1, const CalculatorValue *value2, CalculatorValue *result1, CalculatorValue *result2);
-static BOOL IsEqual(const CalculatorValue *value1, const CalculatorValue *value2);
+static bool IsEqual(const CalculatorValue *value1, const CalculatorValue *value2);
 
-BOOL CalculatorValue_New(CalculatorValue **dest, uint32_t maxDigits)
+bool CalculatorValue_New(CalculatorValue **dest, uint32_t maxDigits)
 {
     *dest = Heap_Alloc(sizeof(CalculatorValue));
 
@@ -174,7 +174,7 @@ void CalculatorValue_Divide(const CalculatorValue *value1, const CalculatorValue
     result->isNegative = value1->isNegative ^ value2->isNegative;
 }
 
-BOOL CalculatorValue_AppendDigit(CalculatorValue *value, uint32_t newDigit)
+bool CalculatorValue_AppendDigit(CalculatorValue *value, uint32_t newDigit)
 {
     if (GetLength(value) >= value->maxDigits) {
         return FALSE;
@@ -188,7 +188,7 @@ BOOL CalculatorValue_AppendDigit(CalculatorValue *value, uint32_t newDigit)
     return TRUE;
 }
 
-BOOL CalculatorValue_AppendDecimalDigit(CalculatorValue *value, uint32_t newDigit)
+bool CalculatorValue_AppendDecimalDigit(CalculatorValue *value, uint32_t newDigit)
 {
     if (GetLength(value) >= value->maxDigits) {
         return FALSE;
@@ -201,7 +201,7 @@ BOOL CalculatorValue_AppendDecimalDigit(CalculatorValue *value, uint32_t newDigi
     return TRUE;
 }
 
-static BOOL IsEqual(const CalculatorValue *value, const CalculatorValue *value2)
+static bool IsEqual(const CalculatorValue *value, const CalculatorValue *value2)
 {
     if (value->significand != value2->significand) {
         return FALSE;
@@ -220,7 +220,7 @@ static BOOL IsEqual(const CalculatorValue *value, const CalculatorValue *value2)
     return TRUE;
 }
 
-BOOL CalculatorValue_CanBeDisplayed(const CalculatorValue *value, uint32_t maxDigits)
+bool CalculatorValue_CanBeDisplayed(const CalculatorValue *value, uint32_t maxDigits)
 {
     uint32_t length;
 
@@ -241,7 +241,7 @@ BOOL CalculatorValue_CanBeDisplayed(const CalculatorValue *value, uint32_t maxDi
     return TRUE;
 }
 
-BOOL CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, uint16_t *displaySymbols)
+bool CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, uint16_t *displaySymbols)
 {
     uint64_t significand;
     uint32_t numDigits, totalSymbols;

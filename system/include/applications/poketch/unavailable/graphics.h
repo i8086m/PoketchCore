@@ -5,6 +5,6 @@
 
 void PoketchUnavailableScreen_Init(BgConfig *bgConfig);
 void PoketchUnavailableScreen_Exit(BgConfig *bgConfig);
-BOOL PoketchUnavailableScreen_IsDone(BgConfig *bgConfig);
+bool PoketchUnavailableScreen_IsDone(BgConfig *bgConfig);
 
 #endif // POKEPLATINUM_PRE_POKETCH_SUBSCREEN_H

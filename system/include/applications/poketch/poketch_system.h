@@ -73,7 +73,7 @@ enum PoketchEventID {
 
 typedef struct PoketchSystem PoketchSystem;
 
-typedef BOOL (*PoketchAppInitFunction)(void **app, PoketchSystem *poketchSys, BgConfig *bgl, uint32_t appID);
+typedef bool (*PoketchAppInitFunction)(void **app, PoketchSystem *poketchSys, BgConfig *bgl, uint32_t appID);
 typedef void (*PoketchAppShutdownFunction)(void *app);
 typedef void (*PoketchAppSaveFunction)(void *app);
 
@@ -87,7 +87,7 @@ struct PoketchSystem {
     uint8_t appStarting;
     uint8_t pedometerUpdated;
     uint32_t buttonState;
-    BOOL skipApp;
+    bool skipApp;
     uint32_t appSkipTimer;
     enum PoketchAppID loadedAppID;
     FSOverlayID loadedAppOverlayID;
@@ -115,9 +115,9 @@ struct PoketchSystem {
 
 void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager);
 void PoketchSystem_StartShutdown(PoketchSystem *poketchSys);
-BOOL PoketchSystem_IsSystemShutdown(PoketchSystem *poketchSys);
+bool PoketchSystem_IsSystemShutdown(PoketchSystem *poketchSys);
 void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID eventID, uint32_t);
-BOOL PoketchSystem_IsTapped(PoketchSystem *poketchSys);
+bool PoketchSystem_IsTapped(PoketchSystem *poketchSys);
 enum PoketchAppID PoketchSystem_CurrentAppID(PoketchSystem *poketchSys);
 void PoketchSystem_SetAppFunctions(PoketchAppInitFunction initFunction, PoketchAppShutdownFunction shutdownFunction);
 void PoketchSystem_NotifyAppLoaded(PoketchSystem *poketchSys);
@@ -126,12 +126,12 @@ void PoketchSystem_SetSaveFunction(PoketchAppSaveFunction saveFunction, void *sa
 PoketchGraphics_TaskData *PoketchSystem_GetTaskData(void);
 void PoketchSystem_PlaySoundEffect(uint32_t soundID);
 void PoketchSystem_PlayCry(uint32_t species, uint32_t form);
-BOOL PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y);
-BOOL PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y);
-BOOL PoketechSystem_IsRunningTask(const PoketchSystem *poketchSys);
+bool PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y);
+bool PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y);
+bool PoketechSystem_IsRunningTask(const PoketchSystem *poketchSys);
 void PoketechSystem_UpdateButtonManager(const PoketchSystem *poketchSys, PoketchButtonManager *buttonManager);
-BOOL PoketchSystem_IsPlayerMoving(const PoketchSystem *poketchSys);
-BOOL PoketchSystem_PedometerUpdated(const PoketchSystem *poketchSys);
+bool PoketchSystem_IsPlayerMoving(const PoketchSystem *poketchSys);
+bool PoketchSystem_PedometerUpdated(const PoketchSystem *poketchSys);
 FieldSystem *PoketchSystem_GetFieldSystem(const PoketchSystem *poketchSys);
 Poketch *PoketchSystem_GetPoketchData(const PoketchSystem *poketchSys);
 int PoketchSystem_GetBorderColor(const PoketchSystem *poketchSys);

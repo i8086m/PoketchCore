@@ -19,12 +19,12 @@ static uint32_t LoadObjectTiles(void *ncgrBuffer, uint32_t offset, uint32_t size
 
 static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, uint32_t srcOffset, uint32_t offset, uint32_t size);
 
-uint32_t Graphics_LoadTilesToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed) {
+uint32_t Graphics_LoadTilesToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed) {
     void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, FALSE);
     return LoadTilesToBgLayer(ncgrBuffer, bgConfig, bgLayer, offset, size);
 }
 
-void Graphics_LoadTilemapToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed) {
+void Graphics_LoadTilemapToBgLayer(enum NarcID narcID, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed) {
     void *nscrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, TRUE);
     LoadTilemapToBgLayer(nscrBuffer, bgConfig, bgLayer, offset, size);
 }
@@ -38,13 +38,13 @@ void Graphics_LoadPaletteWithSrcOffset(enum NarcID narcID, uint32_t narcMemberId
     LoadPaletteWithSrcOffset(nclrBuffer, loadLocation, srcOffset, palOffset, size);
 }
 
-uint32_t Graphics_LoadObjectTiles(enum NarcID narcID, uint32_t narcMemberIdx, uint32_t offset, uint32_t size, BOOL compressed) {
+uint32_t Graphics_LoadObjectTiles(enum NarcID narcID, uint32_t narcMemberIdx, uint32_t offset, uint32_t size, bool compressed) {
     void *ncgrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, TRUE);
     return LoadObjectTiles(ncgrBuffer, offset, size);
 }
 
 
-void *Graphics_GetScrnData(enum NarcID narcID, uint32_t narcMemberIdx, BOOL compressed, NNSG2dScreenData **outScreenData) {
+void *Graphics_GetScrnData(enum NarcID narcID, uint32_t narcMemberIdx, bool compressed, NNSG2dScreenData **outScreenData) {
     void *nscrBuffer = LoadMemberFromNARC(narcID, narcMemberIdx, compressed, FALSE);
 
     if (nscrBuffer != NULL) {
@@ -75,7 +75,7 @@ void *LoadCompressedMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx) {
 }
 
 
-void *LoadMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx, BOOL compressed, BOOL allocAtEnd) {
+void *LoadMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx, bool compressed, bool allocAtEnd) {
     void *data;
 
     if (compressed || allocAtEnd == TRUE) {
@@ -109,12 +109,12 @@ void *LoadMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx, BOOL compre
 }
 
 
-uint32_t Graphics_LoadTilesToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed) {
+uint32_t Graphics_LoadTilesToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed) {
     void *ncgrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, FALSE);
     return LoadTilesToBgLayer(ncgrBuffer, bgConfig, bgLayer, offset, size);
 }
 
-void Graphics_LoadTilemapToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, BOOL compressed) {
+void Graphics_LoadTilemapToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed) {
     void *nscrBuffer = LoadMemberFromOpenNARC(narc, narcMemberIdx, compressed, TRUE);
     LoadTilemapToBgLayer(nscrBuffer, bgConfig, bgLayer, offset, size);
 }
@@ -124,7 +124,7 @@ void Graphics_LoadPaletteFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, enum P
     LoadPaletteWithSrcOffset(nclrBuffer, loadLocation, FALSE, offset, size);
 }
 
-void *LoadMemberFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BOOL compressed, BOOL allocAtEnd) {
+void *LoadMemberFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, bool compressed, bool allocAtEnd) {
     void *data;
     uint32_t fileSize = NARC_GetMemberSize(narc, narcMemberIdx);
 

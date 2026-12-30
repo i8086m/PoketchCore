@@ -36,7 +36,7 @@ static void DrawSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *d
 static void SetLevelSprites(PoketchAnimation_AnimatedSpriteData **digitSprites, uint32_t level);
 static void SetGenderSprites(PoketchAnimation_AnimatedSpriteData *genderSymbol, enum Gender gender);
 
-BOOL PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const DaycareStatus *daycareStatus, BgConfig *bgConfig)
+bool PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const DaycareStatus *daycareStatus, BgConfig *bgConfig)
 {
     DaycareCheckerGraphics *graphics = Heap_Alloc(sizeof(DaycareCheckerGraphics));
 
@@ -212,12 +212,12 @@ void PoketchDaycareCheckerGraphics_StartTask(DaycareCheckerGraphics *graphics, e
     PoketchTask_Start(daycareTasks, taskID, graphics, graphics->dayCareSummary, graphics->activeTasks, 2);
 }
 
-BOOL PoketchDaycareCheckerGraphics_TaskIsNotActive(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID)
+bool PoketchDaycareCheckerGraphics_TaskIsNotActive(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchDaycareCheckerGraphics_NoActiveTasks(DaycareCheckerGraphics *graphics)
+bool PoketchDaycareCheckerGraphics_NoActiveTasks(DaycareCheckerGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
@@ -359,7 +359,7 @@ static void LoadDaycareMonIcons(uint32_t offset, const DaycareStatus *daycareSta
 
 static void DrawSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus)
 {
-    BOOL hideSprite;
+    bool hideSprite;
 
     for (int index = 0; index < daycareStatus->numMons; index++) {
         PoketchAnimation_SetCParam(graphics->sprites[index], 1 + PokeIconPaletteIndex(daycareStatus->species[index], daycareStatus->forms[index], FALSE));

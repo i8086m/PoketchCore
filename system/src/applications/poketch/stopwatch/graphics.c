@@ -50,7 +50,7 @@ typedef struct ButtonBlinkManager {
 static void SetupSprites(PoketchStopwatchGraphics *graphics, const TimerState *timerState);
 static void UnloadSprites(PoketchStopwatchGraphics *graphics);
 static void UpdateTimerDigits(PoketchStopwatchGraphics *graphics);
-static BOOL LoadObjectTiles(PoketchStopwatchGraphics *graphics);
+static bool LoadObjectTiles(PoketchStopwatchGraphics *graphics);
 
 static void EndTask(PoketchTaskManager *taskMan);
 static void Task_DrawAppScreen(SysTask *task, void *taskMan);
@@ -65,11 +65,11 @@ static void Task_BeginExplosion(SysTask *task, void *taskMan);
 static void Task_PostResetBlinkingAnimation(SysTask *task, void *taskMan);
 static void Task_FreeGraphics(SysTask *task, void *taskMan);
 
-static BOOL UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPerBlinkState);
+static bool UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPerBlinkState);
 static void UpdateButtonTiles(BgConfig *bgConfig, enum ButtonTileGroup buttonTileGroup);
 struct PoketchSystem *FieldSystem_GetPoketchSystem(void);
 
-BOOL PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerState *timerState, BgConfig *bgConfig)
+bool PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerState *timerState, BgConfig *bgConfig)
 {
     PoketchStopwatchGraphics *graphics = Heap_Alloc(sizeof(PoketchStopwatchGraphics));
 
@@ -158,12 +158,12 @@ void PoketchStopwatchGraphics_StartTask(PoketchStopwatchGraphics *graphics, enum
     PoketchTask_Start(sStopwatchTasks, taskID, graphics, graphics->timerState, graphics->activeTasks, 2);
 }
 
-BOOL PoketchStopwatchGraphics_TaskIsNotActive(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID)
+bool PoketchStopwatchGraphics_TaskIsNotActive(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchStopwatchGraphics_NoActiveTasks(PoketchStopwatchGraphics *graphics)
+bool PoketchStopwatchGraphics_NoActiveTasks(PoketchStopwatchGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
@@ -220,7 +220,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan)
     EndTask(taskMan);
 }
 
-static BOOL LoadObjectTiles(PoketchStopwatchGraphics *graphics)
+static bool LoadObjectTiles(PoketchStopwatchGraphics *graphics)
 {
     Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, digits_NCGR_lz, 0, 0, TRUE);
     Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, stopwatch_NCGR_lz, POKETCH_DIGITS_NCGR_NUM_TILES * TILE_SIZE_4BPP, 0, TRUE);
@@ -498,7 +498,7 @@ static void Task_PostResetBlinkingAnimation(SysTask *task, void *taskMan)
     }
 }
 
-static BOOL UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPerBlinkState)
+static bool UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPerBlinkState)
 {
     static const uint8_t blinkingButtonTileGroups[] = {
         BUTTON_BLINKING_BRIGHT,

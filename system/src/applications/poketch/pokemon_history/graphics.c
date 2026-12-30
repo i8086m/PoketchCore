@@ -35,7 +35,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan);
 static void SetupSprites(PokemonHistoryGraphics *graphics, const HistoryData *history);
 static void UnloadSprites(PokemonHistoryGraphics *graphics);
 
-BOOL PoketchPokemonHistoryGraphics_New(PokemonHistoryGraphics **dest, const HistoryData *history, BgConfig *bgConfig)
+bool PoketchPokemonHistoryGraphics_New(PokemonHistoryGraphics **dest, const HistoryData *history, BgConfig *bgConfig)
 {
     PokemonHistoryGraphics *graphics = Heap_Alloc(sizeof(PokemonHistoryGraphics));
 
@@ -70,12 +70,12 @@ void PoketchPokemonHistoryGraphics_StartTask(PokemonHistoryGraphics *graphics, e
     PoketchTask_Start(sPokemonHistoryTasks, taskID, graphics, graphics->history, graphics->activeTasks, 2);
 }
 
-BOOL PoketchPokemonHistoryGraphics_TaskIsNotActive(PokemonHistoryGraphics *graphics, enum PokemonHistoryGraphicsTask taskID)
+bool PoketchPokemonHistoryGraphics_TaskIsNotActive(PokemonHistoryGraphics *graphics, enum PokemonHistoryGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchPokemonHistoryGraphics_NoActiveTasks(PokemonHistoryGraphics *graphics)
+bool PoketchPokemonHistoryGraphics_NoActiveTasks(PokemonHistoryGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

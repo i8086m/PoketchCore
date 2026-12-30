@@ -45,7 +45,7 @@ static void PrintUnusableError(LinkSearcherGraphics *graphics);
 static void PrintDontMoveError(LinkSearcherGraphics *graphics);
 static void PrintSearchResults(LinkSearcherGraphics *graphics, const LinkResults *results);
 
-BOOL PoketchLinkSearcherGraphics_New(LinkSearcherGraphics **dest, const LinkResults *results, BgConfig *bgConfig)
+bool PoketchLinkSearcherGraphics_New(LinkSearcherGraphics **dest, const LinkResults *results, BgConfig *bgConfig)
 {
     LinkSearcherGraphics *graphics = Heap_Alloc(sizeof(LinkSearcherGraphics));
 
@@ -151,12 +151,12 @@ void PoketchLinkSearcherGraphics_StartTask(LinkSearcherGraphics *graphics, enum 
     PoketchTask_Start(sLinkSearcherTasks, taskID, graphics, graphics->linkResults, graphics->activeTasks, 2);
 }
 
-BOOL PoketchLinkSearcherGraphics_TaskIsNotActive(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID)
+bool PoketchLinkSearcherGraphics_TaskIsNotActive(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchLinkSearcherGraphics_NoActiveTasks(LinkSearcherGraphics *graphics)
+bool PoketchLinkSearcherGraphics_NoActiveTasks(LinkSearcherGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

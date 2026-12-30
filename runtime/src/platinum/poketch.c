@@ -79,16 +79,16 @@ void Poketch_Enable(Poketch *poketch) {
     poketch->poketchEnabled = 1;
 }
 
-BOOL Poketch_IsEnabled(Poketch *poketch) {
+bool Poketch_IsEnabled(Poketch *poketch) {
     return poketch->poketchEnabled;
 }
 
-BOOL Poketch_IsAppRegistered(Poketch *poketch, enum PoketchAppID appID) {
+bool Poketch_IsAppRegistered(Poketch *poketch, enum PoketchAppID appID) {
     return poketch->appRegistry[appID];
 }
 
-BOOL Poketch_RegisterApp(Poketch *poketch, enum PoketchAppID appID) {
-    BOOL appRegistered = FALSE;
+bool Poketch_RegisterApp(Poketch *poketch, enum PoketchAppID appID) {
+    bool appRegistered = FALSE;
 
     GF_ASSERT(appID >= 0 && appID < POKETCH_APPID_MAX);
 
@@ -176,7 +176,7 @@ void Poketch_SetStepCount(Poketch *poketch, uint32_t value) {
     }
 }
 
-BOOL Poketch_IsAlarmSet(const Poketch *poketch) {
+bool Poketch_IsAlarmSet(const Poketch *poketch) {
     return poketch->alarmSet;
 }
 
@@ -185,7 +185,7 @@ void Poketch_AlarmTime(const Poketch *poketch, uint32_t *hour, uint32_t *minute)
     *minute = poketch->alarmMinute;
 }
 
-void Poketch_SetAlarm(Poketch *poketch, BOOL enabled, uint32_t hour, uint32_t minute) {
+void Poketch_SetAlarm(Poketch *poketch, bool enabled, uint32_t hour, uint32_t minute) {
     poketch->alarmSet = enabled;
     poketch->alarmHour = hour;
     poketch->alarmMinute = minute;
@@ -209,7 +209,7 @@ void Poketch_ClearCalendarMark(Poketch *poketch, uint32_t month, uint32_t day) {
     }
 }
 
-BOOL Poketch_CalendarMarked(const Poketch *poketch, uint32_t month, uint32_t day) {
+bool Poketch_CalendarMarked(const Poketch *poketch, uint32_t month, uint32_t day) {
     if (poketch->calendarMonth == month) {
         return (poketch->calendarMarkBitmap >> (day - 1)) & 1;
     }
@@ -231,7 +231,7 @@ void Poketch_MapMarkerPos(const Poketch *poketch, int index, uint8_t *x, uint8_t
     *y = poketch->markMapPositions[index].y;
 }
 
-BOOL Poketch_DotArtModified(const Poketch *poketch) {
+bool Poketch_DotArtModified(const Poketch *poketch) {
     return poketch->dotArtModifiedByPlayer;
 }
 
@@ -294,7 +294,7 @@ uint32_t Poketch_PokemonHistoryForm(const Poketch *poketch, int index) {
 static Poketch sPoketch = {0};
 
 Poketch *SaveData_GetPoketch() {
-    static BOOL poketchInitialized = false;
+    static bool poketchInitialized = false;
 
     if (!poketchInitialized) {
         Poketch_Init(&sPoketch);

@@ -7,7 +7,7 @@
 
 typedef struct Unused2Data {
     uint32_t unused;
-    BOOL buttonUnlocked[NUM_BUTTONS];
+    bool buttonUnlocked[NUM_BUTTONS];
     uint16_t pressedButtonID;
 } Unused2Data;
 
@@ -17,10 +17,10 @@ typedef struct UnusedApp2Graphics {
     uint32_t activeTasks[6];
 } UnusedApp2Graphics;
 
-BOOL PoketchUnusedApp2Graphics_New(UnusedApp2Graphics **dest, const Unused2Data *data, BgConfig *bgConfig);
+bool PoketchUnusedApp2Graphics_New(UnusedApp2Graphics **dest, const Unused2Data *data, BgConfig *bgConfig);
 void PoketchUnusedApp2Graphics_Free(UnusedApp2Graphics *graphics);
 void PoketchUnusedApp2Graphics_StartTask(UnusedApp2Graphics *graphics, uint32_t taskID);
-BOOL PoketchUnusedApp2Graphics_TaskIsNotActive(UnusedApp2Graphics *graphics, uint32_t taskID);
-BOOL PoketchUnusedApp2Graphics_NoActiveTasks(UnusedApp2Graphics *graphics);
+bool PoketchUnusedApp2Graphics_TaskIsNotActive(UnusedApp2Graphics *graphics, uint32_t taskID);
+bool PoketchUnusedApp2Graphics_NoActiveTasks(UnusedApp2Graphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_UNUSED_2_GRAPHICS_H

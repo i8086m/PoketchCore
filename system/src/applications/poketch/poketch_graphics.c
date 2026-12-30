@@ -42,7 +42,7 @@ These are grouped into 8 themes, with each theme containing 2 palettes.
 #define GENERATE_DOWN_BUTTON_SPRITE(__dst, __value) PoketchGraphics_GeneratePoketchButtonSprite((__dst), 64 + (__value), 2, 4)
 
 typedef struct PoketchGraphics_AppCounterAnimationData {
-    BOOL animationLoaded;
+    bool animationLoaded;
     PoketchAnimation_AnimationManager *animMan;
     PoketchAnimation_SpriteData spriteData;
     PoketchAnimation_AnimatedSpriteData *animatedDigits[2];
@@ -101,7 +101,7 @@ static void PoketchGraphics_UnusedTask_3(SysTask *task, void *taskMan);
 static void PoketchGraphics_UnusedTask_4(SysTask *task, void *taskMan);
 static void PoketchGraphics_FreeTilemapBufferTask(SysTask *task, void *taskMan);
 
-BOOL PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchGraphics_ConstTaskData *constTaskData, NNSG2dOamManagerInstance *oamMan, PoketchSystem *poketchSys)
+bool PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchGraphics_ConstTaskData *constTaskData, NNSG2dOamManagerInstance *oamMan, PoketchSystem *poketchSys)
 {
     *taskDataPtr = Heap_Alloc(sizeof(PoketchGraphics_TaskData));
 
@@ -274,12 +274,12 @@ void PoketchGraphics_StartTask(PoketchGraphics_TaskData *taskData, uint32_t task
     PoketchTask_Start(poketchTasks, taskId, taskData, taskData->constTaskData, taskData->activeTasks, 2);
 }
 
-BOOL PoketchGraphics_TaskIsNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId)
+bool PoketchGraphics_TaskIsNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId)
 {
     return PoketchTask_TaskIsNotActive(taskData->activeTasks, taskId);
 }
 
-BOOL PoketchGraphics_NoActiveTasks(PoketchGraphics_TaskData *taskData)
+bool PoketchGraphics_NoActiveTasks(PoketchGraphics_TaskData *taskData)
 {
     return PoketchTask_NoActiveTasks(taskData->activeTasks);
 }

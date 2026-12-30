@@ -38,10 +38,10 @@ enum CounterGraphicsTask {
     COUNTER_GRAPHICS_UPDATE_VALUE,
 };
 
-BOOL PoketchCounterGraphics_New(CounterGraphics **graphics, const CounterData *counterState, BgConfig *bgConfig);
+bool PoketchCounterGraphics_New(CounterGraphics **graphics, const CounterData *counterState, BgConfig *bgConfig);
 void PoketchCounterGraphics_Free(CounterGraphics *graphics);
 void PoketchCounterGraphics_StartTask(CounterGraphics *graphics, enum CounterGraphicsTask taskID);
-BOOL PoketchCounterGraphics_TaskIsNotActive(CounterGraphics *graphics, enum CounterGraphicsTask taskID);
-BOOL PoketchCounterGraphics_NoActiveTasks(CounterGraphics *graphics);
+bool PoketchCounterGraphics_TaskIsNotActive(CounterGraphics *graphics, enum CounterGraphicsTask taskID);
+bool PoketchCounterGraphics_NoActiveTasks(CounterGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_COUNTER_GRAPHICS_H

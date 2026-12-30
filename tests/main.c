@@ -115,6 +115,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
         return 1;
     }
 
+    printf("%d", sizeof(bool));
+
     ShowWindow(hwnd, show_command);
 
     // Request 60 FPS pacing.

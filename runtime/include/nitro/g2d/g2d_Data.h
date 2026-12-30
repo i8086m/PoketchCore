@@ -85,7 +85,7 @@ typedef struct NNSG2dScreenData {
 
 typedef struct NNSG2dPaletteData {
     GXTexFmt fmt;
-    BOOL bExtendedPlt;
+    uint32_t bExtendedPlt; // BOOL
     uint32_t szByte;
     void *pRawData;
 } NNSG2dPaletteData;

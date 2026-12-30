@@ -26,10 +26,10 @@ enum DotArtistGraphicsTask {
     DOT_ARTIST_GRAPHICS_FREE,
 };
 
-BOOL PoketchDotArtistGraphics_New(DotArtistGraphics **graphics, const DotArt *dotArt, BgConfig *bgConfig);
+bool PoketchDotArtistGraphics_New(DotArtistGraphics **graphics, const DotArt *dotArt, BgConfig *bgConfig);
 void PoketchDotArtistGraphics_Free(DotArtistGraphics *graphics);
 void PoketchDotArtistGraphics_StartTask(DotArtistGraphics *graphics, enum DotArtistGraphicsTask taskID);
-BOOL PoketchDotArtistGraphics_TaskIsNotActive(DotArtistGraphics *graphics, enum DotArtistGraphicsTask taskID);
-BOOL PoketchDotArtistGraphics_NoActiveTasks(DotArtistGraphics *graphics);
+bool PoketchDotArtistGraphics_TaskIsNotActive(DotArtistGraphics *graphics, enum DotArtistGraphicsTask taskID);
+bool PoketchDotArtistGraphics_NoActiveTasks(DotArtistGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_DOT_ARTIST_GRAPHICS_H

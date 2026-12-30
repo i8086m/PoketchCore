@@ -33,11 +33,11 @@ typedef struct PoketchAlarmClock {
     uint32_t pressedButton;
     uint32_t buttonState;
     RTCTime currentTime;
-    BOOL alwaysFalse;
-    BOOL currentTimeLoaded;
+    bool alwaysFalse;
+    bool currentTimeLoaded;
 } PoketchAlarmClock;
 
-typedef BOOL (*StateFunc)(PoketchAlarmClock *);
+typedef bool (*StateFunc)(PoketchAlarmClock *);
 
 enum AlarmClockState {
     STATE_LOAD_APP = 0,
@@ -49,8 +49,8 @@ enum AlarmClockState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchAlarmClock *appData);
 static void Exit(void *appData);
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
@@ -58,23 +58,23 @@ static void InitCurrentTime(AlarmClockData *clockData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchAlarmClock *appData, enum AlarmClockState newState);
-static BOOL State_LoadApp(PoketchAlarmClock *appData);
-static BOOL State_EditingAlarm(PoketchAlarmClock *appData);
-static BOOL State_AlarmSet(PoketchAlarmClock *appData);
-static BOOL State_AlarmBlaring(PoketchAlarmClock *appData);
-static BOOL State_UnloadApp(PoketchAlarmClock *appData);
+static bool State_LoadApp(PoketchAlarmClock *appData);
+static bool State_EditingAlarm(PoketchAlarmClock *appData);
+static bool State_AlarmSet(PoketchAlarmClock *appData);
+static bool State_AlarmBlaring(PoketchAlarmClock *appData);
+static bool State_UnloadApp(PoketchAlarmClock *appData);
 
-static BOOL AlwaysFalse(PoketchAlarmClock *appData);
+static bool AlwaysFalse(PoketchAlarmClock *appData);
 static void UpdateCurrentTime(PoketchAlarmClock *appData);
-static BOOL GetCurrentTime(PoketchAlarmClock *appData, uint32_t *hour, uint32_t *minute);
-static BOOL ActivateAlarm(AlarmClockData *clockData);
+static bool GetCurrentTime(PoketchAlarmClock *appData, uint32_t *hour, uint32_t *minute);
+static bool ActivateAlarm(AlarmClockData *clockData);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchAlarmClock *alarmClock = Heap_Alloc(sizeof(PoketchAlarmClock));
 
@@ -92,7 +92,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchAlarmClock *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sButtonHitBoxes[] = {
         [BUTTON_SET_ALARM] = { .rect = { .top = 72, .bottom = 104, .left = 176, .right = 208 } },
@@ -210,7 +210,7 @@ static void ChangeState(PoketchAlarmClock *appData, enum AlarmClockState newStat
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchAlarmClock *appData)
+static bool State_LoadApp(PoketchAlarmClock *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -233,7 +233,7 @@ static BOOL State_LoadApp(PoketchAlarmClock *appData)
     return FALSE;
 }
 
-static BOOL State_EditingAlarm(PoketchAlarmClock *appData)
+static bool State_EditingAlarm(PoketchAlarmClock *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -297,7 +297,7 @@ static BOOL State_EditingAlarm(PoketchAlarmClock *appData)
     return FALSE;
 }
 
-static BOOL State_AlarmSet(PoketchAlarmClock *appData)
+static bool State_AlarmSet(PoketchAlarmClock *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -350,7 +350,7 @@ static BOOL State_AlarmSet(PoketchAlarmClock *appData)
     return FALSE;
 }
 
-static BOOL State_AlarmBlaring(PoketchAlarmClock *appData)
+static bool State_AlarmBlaring(PoketchAlarmClock *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -398,7 +398,7 @@ static BOOL State_AlarmBlaring(PoketchAlarmClock *appData)
     return FALSE;
 }
 
-static BOOL AlwaysFalse(PoketchAlarmClock *appData)
+static bool AlwaysFalse(PoketchAlarmClock *appData)
 {
     return appData->alwaysFalse;
 }
@@ -411,7 +411,7 @@ static void UpdateCurrentTime(PoketchAlarmClock *appData)
     }
 }
 
-static BOOL GetCurrentTime(PoketchAlarmClock *appData, uint32_t *hour, uint32_t *minute)
+static bool GetCurrentTime(PoketchAlarmClock *appData, uint32_t *hour, uint32_t *minute)
 {
     if (appData->currentTimeLoaded) {
         *hour = appData->currentTime.hour;
@@ -422,7 +422,7 @@ static BOOL GetCurrentTime(PoketchAlarmClock *appData, uint32_t *hour, uint32_t 
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchAlarmClock *appData)
+static bool State_UnloadApp(PoketchAlarmClock *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -439,7 +439,7 @@ static BOOL State_UnloadApp(PoketchAlarmClock *appData)
     return FALSE;
 }
 
-static BOOL ActivateAlarm(AlarmClockData *clockData)
+static bool ActivateAlarm(AlarmClockData *clockData)
 {
     return clockData->currentHour == clockData->alarmHour && clockData->currentMinute == clockData->alarmMinute;
 }

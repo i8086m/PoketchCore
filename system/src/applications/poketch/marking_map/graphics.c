@@ -30,7 +30,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan);
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 static void Task_UpdateMap(SysTask *task, void *taskData);
 
-BOOL PoketchMarkingMapGraphics_New(MarkingMapGraphics **dest, const MarkingMapData *mapData, BgConfig *bgConfig)
+bool PoketchMarkingMapGraphics_New(MarkingMapGraphics **dest, const MarkingMapData *mapData, BgConfig *bgConfig)
 {
     MarkingMapGraphics *graphics = Heap_Alloc(sizeof(MarkingMapGraphics));
 
@@ -159,12 +159,12 @@ void PoketchMarkingMapGraphics_StartTask(MarkingMapGraphics *graphics, enum Mark
     PoketchTask_Start(sMarkingMapTasks, taskID, graphics, graphics->mapData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchMarkingMapGraphics_TaskIsNotActive(MarkingMapGraphics *graphics, enum MarkingMapGraphicsTask taskID)
+bool PoketchMarkingMapGraphics_TaskIsNotActive(MarkingMapGraphics *graphics, enum MarkingMapGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchMarkingMapGraphics_NoActiveTasks(MarkingMapGraphics *graphics)
+bool PoketchMarkingMapGraphics_NoActiveTasks(MarkingMapGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

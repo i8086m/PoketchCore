@@ -13,7 +13,7 @@
 #include "touch_screen.h"
 
 typedef struct SavedTimerValue {
-    BOOL isActive;
+    bool isActive;
     uint32_t hours;
     uint32_t minutes;
     uint32_t seconds;
@@ -39,7 +39,7 @@ typedef struct PoketchStopwatch {
     PoketchSystem *poketchSys;
 } PoketchStopwatch;
 
-typedef BOOL (*StateFunc)(PoketchStopwatch *);
+typedef bool (*StateFunc)(PoketchStopwatch *);
 
 enum StopwatchTask {
     STATE_LOAD_APP = 0,
@@ -52,21 +52,21 @@ enum StopwatchTask {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchStopwatch *appData);
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchStopwatch *appData, enum StopwatchTask newState);
-static BOOL State_LoadApp(PoketchStopwatch *appData);
-static BOOL State_InactiveTimer(PoketchStopwatch *appData);
-static BOOL State_ActiveTimer(PoketchStopwatch *appData);
-static BOOL State_HoldingButton(PoketchStopwatch *appData);
-static BOOL State_ResetSequence(PoketchStopwatch *appData);
-static BOOL State_UnloadApp(PoketchStopwatch *appData);
+static bool State_LoadApp(PoketchStopwatch *appData);
+static bool State_InactiveTimer(PoketchStopwatch *appData);
+static bool State_ActiveTimer(PoketchStopwatch *appData);
+static bool State_HoldingButton(PoketchStopwatch *appData);
+static bool State_ResetSequence(PoketchStopwatch *appData);
+static bool State_UnloadApp(PoketchStopwatch *appData);
 
-static BOOL RegisterButtonCallback(PoketchStopwatch *appData);
+static bool RegisterButtonCallback(PoketchStopwatch *appData);
 static void FreeButtonManager(PoketchStopwatch *appData);
 static void ButtonChanged(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 static void ResetTimer(PoketchStopwatch *appData);
@@ -79,7 +79,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchStopwatch *stopwatch = Heap_Alloc(sizeof(PoketchStopwatch));
 
@@ -100,7 +100,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchStopwatch *appData, BgConfig *bgConfig, uint32_t appID)
 {
     appData->appID = appID;
 
@@ -205,7 +205,7 @@ static void ChangeState(PoketchStopwatch *appData, enum StopwatchTask taskID)
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchStopwatch *appData)
+static bool State_LoadApp(PoketchStopwatch *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -228,7 +228,7 @@ static BOOL State_LoadApp(PoketchStopwatch *appData)
     return FALSE;
 }
 
-static BOOL State_InactiveTimer(PoketchStopwatch *appData)
+static bool State_InactiveTimer(PoketchStopwatch *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -263,7 +263,7 @@ static BOOL State_InactiveTimer(PoketchStopwatch *appData)
     return FALSE;
 }
 
-static BOOL State_ActiveTimer(PoketchStopwatch *appData)
+static bool State_ActiveTimer(PoketchStopwatch *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -298,7 +298,7 @@ static BOOL State_ActiveTimer(PoketchStopwatch *appData)
     return FALSE;
 }
 
-static BOOL State_HoldingButton(PoketchStopwatch *appData)
+static bool State_HoldingButton(PoketchStopwatch *appData)
 {
     switch (appData->buttonState) {
     case BUTTON_MANAGER_STATE_TAP:
@@ -324,7 +324,7 @@ static BOOL State_HoldingButton(PoketchStopwatch *appData)
     return FALSE;
 }
 
-static BOOL State_ResetSequence(PoketchStopwatch *appData)
+static bool State_ResetSequence(PoketchStopwatch *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -359,7 +359,7 @@ static BOOL State_ResetSequence(PoketchStopwatch *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchStopwatch *appData)
+static bool State_UnloadApp(PoketchStopwatch *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -377,7 +377,7 @@ static BOOL State_UnloadApp(PoketchStopwatch *appData)
     return FALSE;
 }
 
-static BOOL RegisterButtonCallback(PoketchStopwatch *appData)
+static bool RegisterButtonCallback(PoketchStopwatch *appData)
 {
     static const TouchScreenHitTable buttonHitBox[] = {
         { .circle = { .code = TOUCHSCREEN_USE_CIRCLE, .x = 112, .y = 112, .r = 39 } },

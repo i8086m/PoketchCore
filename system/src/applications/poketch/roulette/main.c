@@ -29,7 +29,7 @@ typedef struct Poketch_Roulette {
     uint32_t button;
 } PoketchRoulette;
 
-typedef BOOL (*StateFunc)(PoketchRoulette *);
+typedef bool (*StateFunc)(PoketchRoulette *);
 
 enum RouletteState {
     STATE_LOAD_APP = 0,
@@ -39,20 +39,20 @@ enum RouletteState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchRoulette *appData);
 static void Exit(void *appData);
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchRoulette *appData, enum RouletteState newState);
-static BOOL State_LoadApp(PoketchRoulette *appData);
-static BOOL State_UpdateApp(PoketchRoulette *appData);
-static BOOL State_UnloadApp(PoketchRoulette *appData);
+static bool State_LoadApp(PoketchRoulette *appData);
+static bool State_UpdateApp(PoketchRoulette *appData);
+static bool State_UnloadApp(PoketchRoulette *appData);
 
-static BOOL GetTouchStartPosition(PoketchRoulette *appData);
-static BOOL GetTouchContinuePosition(PoketchRoulette *appData);
+static bool GetTouchStartPosition(PoketchRoulette *appData);
+static bool GetTouchContinuePosition(PoketchRoulette *appData);
 static void UpdatePixelsOnPath(PoketchRoulette *appData, uint32_t x, uint32_t y, uint32_t endX, uint32_t endY);
 static void ClearPixelArray(RouletteData *rouletteData);
 
@@ -61,7 +61,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchRoulette *roulette = Heap_Alloc(sizeof(PoketchRoulette));
 
@@ -79,7 +79,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchRoulette *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sButtonHitboxes[] = {
         { .rect = { .top = 34, .bottom = 66, .left = 167, .right = 207 } },
@@ -163,7 +163,7 @@ static void ChangeState(PoketchRoulette *appData, enum RouletteState newState)
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchRoulette *appData)
+static bool State_LoadApp(PoketchRoulette *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -181,7 +181,7 @@ static BOOL State_LoadApp(PoketchRoulette *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchRoulette *appData)
+static bool State_UpdateApp(PoketchRoulette *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -286,7 +286,7 @@ static BOOL State_UpdateApp(PoketchRoulette *appData)
     return FALSE;
 }
 
-static BOOL GetTouchStartPosition(PoketchRoulette *appData)
+static bool GetTouchStartPosition(PoketchRoulette *appData)
 {
     uint32_t x, y;
 
@@ -306,7 +306,7 @@ static BOOL GetTouchStartPosition(PoketchRoulette *appData)
     return FALSE;
 }
 
-static BOOL GetTouchContinuePosition(PoketchRoulette *appData)
+static bool GetTouchContinuePosition(PoketchRoulette *appData)
 {
     uint32_t x, y;
 
@@ -400,7 +400,7 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, uint32_t x, uint32_t y,
     }
 }
 
-static BOOL State_UnloadApp(PoketchRoulette *appData)
+static bool State_UnloadApp(PoketchRoulette *appData)
 {
     switch (appData->subState) {
     case 0:

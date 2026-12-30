@@ -28,8 +28,8 @@ typedef struct PoketchTaskManager {
 #include "bg_window.h"
 
 void PoketchTask_InitActiveTaskList(uint32_t *activeList, uint32_t numTaskSlots);
-BOOL PoketchTask_TaskIsNotActive(uint32_t *activeList, uint32_t taskId);
-BOOL PoketchTask_NoActiveTasks(uint32_t *activeList);
+bool PoketchTask_TaskIsNotActive(uint32_t *activeList, uint32_t taskId);
+bool PoketchTask_NoActiveTasks(uint32_t *activeList);
 void PoketchTask_Start(const PoketchTask *appTasks, uint32_t taskId, void *taskData, const void *constTaskData, uint32_t *activeList, uint32_t taskPriority);
 void PoketchTask_EndTask(uint32_t *activeList, PoketchTaskManager *task);
 void *PoketchTask_GetTaskData(PoketchTaskManager *taskMan);
@@ -42,7 +42,7 @@ void PoketchTask_UpdateTilemap2x2(uint16_t *tileBuffer, uint32_t x, uint32_t y, 
 void PoketchTask_MapToActivePaletteFromLuminance(uint16_t *rawData, uint32_t numPaletteEntries);
 void PoketchTask_FillPaletteFromActivePaletteSlot(uint32_t slot, uint32_t offset);
 void PoketchTask_LoadPokemonIconLuminancePalette(uint32_t offset);
-void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, uint32_t numIcons, BOOL isLarge);
+void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, uint32_t numIcons, bool isLarge);
 void Poketch_ShowUnusedDummyText(BgConfig *bgConfig, uint32_t number, uint32_t bgLayer);
 
 #endif // POKEPLATINUM_POKETCH_TASK_H

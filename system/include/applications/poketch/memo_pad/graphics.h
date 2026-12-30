@@ -15,7 +15,7 @@
 #define ERASER_SIZE     4
 
 typedef struct MemoPadData {
-    BOOL pencilActive;
+    bool pencilActive;
     uint32_t x;
     uint32_t y;
     uint8_t pixels[MEMO_PAD_WIDTH][MEMO_PAD_HEIGHT];
@@ -41,10 +41,10 @@ enum MemoPadGraphicsTask {
     MEMO_PAD_GRAPHICS_FREE,
 };
 
-BOOL MemoPadGraphics_New(MemoPadGraphics **graphics, const MemoPadData *padState, BgConfig *bgConfig);
+bool MemoPadGraphics_New(MemoPadGraphics **graphics, const MemoPadData *padState, BgConfig *bgConfig);
 void MemoPadGraphics_Free(MemoPadGraphics *graphics);
 void PoketchMemoPadGraphics_StartTask(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID);
-BOOL PoketchMemoPadGraphics_TaskIsNotActive(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID);
-BOOL PoketchMemoPadGraphics_NoActiveTasks(MemoPadGraphics *graphics);
+bool PoketchMemoPadGraphics_TaskIsNotActive(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID);
+bool PoketchMemoPadGraphics_NoActiveTasks(MemoPadGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_MEMO_PAD_GRAPHICS_H

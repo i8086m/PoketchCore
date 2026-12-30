@@ -21,7 +21,7 @@ typedef struct PoketchColorChanger {
     Poketch *poketch;
 } PoketchColorChanger;
 
-typedef BOOL (*StateFunc)(PoketchColorChanger *);
+typedef bool (*StateFunc)(PoketchColorChanger *);
 
 enum ColorChangerState {
     STATE_LOAD_APP = 0,
@@ -31,25 +31,25 @@ enum ColorChangerState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchColorChanger *appData);
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchColorChanger *appData, enum ColorChangerState newState);
-static BOOL State_LoadApp(PoketchColorChanger *appData);
-static BOOL State_UpdateApp(PoketchColorChanger *appData);
-static BOOL State_UnloadApp(PoketchColorChanger *appData);
+static bool State_LoadApp(PoketchColorChanger *appData);
+static bool State_UpdateApp(PoketchColorChanger *appData);
+static bool State_UnloadApp(PoketchColorChanger *appData);
 
-static BOOL CheckColorChanged(PoketchColorChanger *appData);
+static bool CheckColorChanged(PoketchColorChanger *appData);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchColorChanger *colorChanger = Heap_Alloc(sizeof(PoketchColorChanger));
 
@@ -67,7 +67,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchColorChanger *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     appData->poketch = PoketchSystem_GetPoketchData(poketchSys);
     appData->colorData.color = Poketch_CurrentScreenColor(appData->poketch);
@@ -126,7 +126,7 @@ static void ChangeState(PoketchColorChanger *appData, enum ColorChangerState new
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchColorChanger *appData)
+static bool State_LoadApp(PoketchColorChanger *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -144,7 +144,7 @@ static BOOL State_LoadApp(PoketchColorChanger *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchColorChanger *appData)
+static bool State_UpdateApp(PoketchColorChanger *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -168,7 +168,7 @@ static BOOL State_UpdateApp(PoketchColorChanger *appData)
     return FALSE;
 }
 
-static BOOL CheckColorChanged(PoketchColorChanger *appData)
+static bool CheckColorChanged(PoketchColorChanger *appData)
 {
     if (!PoketechSystem_IsRunningTask(appData->poketchSys)) {
         uint32_t x, y;
@@ -194,7 +194,7 @@ static BOOL CheckColorChanged(PoketchColorChanger *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchColorChanger *appData)
+static bool State_UnloadApp(PoketchColorChanger *appData)
 {
     switch (appData->subState) {
     case 0:

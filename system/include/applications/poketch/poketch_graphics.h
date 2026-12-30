@@ -35,7 +35,7 @@ enum PoketchGraphicsTask {
     TASK_FREE_TILEMAP,
 };
 
-BOOL PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchGraphics_ConstTaskData *constTaskData, NNSG2dOamManagerInstance *oamMan, PoketchSystem *poketchSys);
+bool PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchGraphics_ConstTaskData *constTaskData, NNSG2dOamManagerInstance *oamMan, PoketchSystem *poketchSys);
 PoketchAnimation_AnimationManager *PoketchGraphics_GetAnimationManager(void);
 BgConfig *PoketchGraphics_GetBgConfig(void);
 void PoketchGraphics_LoadActivePalette(uint32_t bgOffset, uint32_t objOffset);
@@ -43,7 +43,7 @@ void PoketchGraphics_LoadActiveBacklightPalette(uint32_t, uint32_t);
 void PoketchGraphics_CopyActivePalette(uint16_t *dest);
 void PoketchGraphics_Close(PoketchGraphics_TaskData *taskData);
 void PoketchGraphics_StartTask(PoketchGraphics_TaskData *taskData, uint32_t taskId);
-BOOL PoketchGraphics_TaskIsNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId);
-BOOL PoketchGraphics_NoActiveTasks(PoketchGraphics_TaskData *taskData);
+bool PoketchGraphics_TaskIsNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId);
+bool PoketchGraphics_NoActiveTasks(PoketchGraphics_TaskData *taskData);
 
 #endif // POKEPLATINUM_POKETCH_GRAPHICS_H

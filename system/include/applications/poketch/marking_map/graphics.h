@@ -18,7 +18,7 @@
 typedef struct {
     int playerX;
     int playerY;
-    BOOL positionsUpdated;
+    bool positionsUpdated;
     struct {
         uint8_t x;
         uint8_t y;
@@ -26,10 +26,10 @@ typedef struct {
         uint8_t isMoving;
     } markers[NUM_MARKING_MAP_ICONS];
     int activeMarker;
-    BOOL markerMoving;
-    BOOL showHiddenLocation[HIDDEN_LOCATION_MAX];
+    bool markerMoving;
+    bool showHiddenLocation[HIDDEN_LOCATION_MAX];
     struct {
-        BOOL isActive;
+        bool isActive;
         enum MapFileID mapID;
     } roamerData[ROAMING_SLOT_MAX];
 } MarkingMapData;
@@ -52,10 +52,10 @@ enum MarkingMapGraphicsTask {
     MARKING_MAP_GRAPHICS_FREE,
 };
 
-BOOL PoketchMarkingMapGraphics_New(MarkingMapGraphics **dest, const MarkingMapData *mapData, BgConfig *bgConfig);
+bool PoketchMarkingMapGraphics_New(MarkingMapGraphics **dest, const MarkingMapData *mapData, BgConfig *bgConfig);
 void PoketchMarkingMapGraphics_Free(MarkingMapGraphics *graphics);
 void PoketchMarkingMapGraphics_StartTask(MarkingMapGraphics *graphics, enum MarkingMapGraphicsTask taskID);
-BOOL PoketchMarkingMapGraphics_TaskIsNotActive(MarkingMapGraphics *graphics, enum MarkingMapGraphicsTask taskID);
-BOOL PoketchMarkingMapGraphics_NoActiveTasks(MarkingMapGraphics *graphics);
+bool PoketchMarkingMapGraphics_TaskIsNotActive(MarkingMapGraphics *graphics, enum MarkingMapGraphicsTask taskID);
+bool PoketchMarkingMapGraphics_NoActiveTasks(MarkingMapGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_MARKING_MAP_GRAPHICS_H

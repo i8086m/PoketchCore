@@ -10,7 +10,7 @@
 #include "render_text.h"
 #include "text.h"
 
-static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint32_t arcFileIdx, BOOL isMonospace);
+static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint32_t arcFileIdx, bool isMonospace);
 
 static void FontManager_FreeWidthsAndNARC(FontManager *fontManager);
 
@@ -44,7 +44,7 @@ static void (*const sFreeGlyphFuncs[])(FontManager *fontManager) = {
     [GLYPH_ACCESS_MODE_IMMEDIATE] = FontManager_FreeGlyphImmediate, [GLYPH_ACCESS_MODE_LAZY] = FontManager_FreeGlyphLazy
 };
 
-FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx, enum GlyphAccessMode glyphAccessMode, BOOL isMonospace) {
+FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx, enum GlyphAccessMode glyphAccessMode, bool isMonospace) {
     FontManager *fontManager = Heap_Alloc(sizeof(FontManager));
 
     if (fontManager) {
@@ -68,7 +68,7 @@ void FontManager_SwitchGlyphAccessMode(FontManager *fontManager, enum GlyphAcces
     }
 }
 
-static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint32_t arcFileIdx, BOOL isMonospace) {
+static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint32_t arcFileIdx, bool isMonospace) {
     fontManager->narc = NARC_ctor(narcID);
 
     if (!fontManager->narc) {
@@ -221,7 +221,7 @@ uint32_t FontManager_CalcStringWidth(const FontManager *fontManager, const charc
     return len - letterSpacing;
 }
 
-BOOL FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode_t *str) {
+bool FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode_t *str) {
     while (*str != CHAR_EOS) {
         if (*str - 1 >= fontManager->header.numGlyphs) {
             return FALSE;

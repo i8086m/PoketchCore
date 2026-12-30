@@ -82,7 +82,7 @@ typedef struct BgTemplate {
     uint8_t bgExtPltt;
     uint8_t priority;
     uint8_t areaOver;
-    BOOL mosaic;
+    bool mosaic;
 } BgTemplate;
 
 typedef struct Background {

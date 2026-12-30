@@ -48,7 +48,7 @@ void String_FormatInt(String *dst, int num, uint32_t maxDigits, enum PaddingMode
 
     String_Check(dst);
 
-    BOOL negative = (num < 0);
+    bool negative = (num < 0);
 
     if (dst->maxSize > (maxDigits + negative)) {
         const charcode_t *digitSet = sDigits_EN;

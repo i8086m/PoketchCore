@@ -23,7 +23,7 @@ typedef struct PoketchCounter {
     enum ButtonManagerState buttonState;
 } PoketchCounter;
 
-typedef BOOL (*StateFunc)(PoketchCounter *);
+typedef bool (*StateFunc)(PoketchCounter *);
 
 enum CounterState {
     STATE_LOAD_APP = 0,
@@ -33,24 +33,24 @@ enum CounterState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchCounter *appData);
 static void Exit(void *appData);
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchCounter *appData, enum CounterState newState);
-static BOOL State_LoadApp(PoketchCounter *appData);
-static BOOL State_UpdateApp(PoketchCounter *appData);
-static BOOL State_UnloadApp(PoketchCounter *appData);
+static bool State_LoadApp(PoketchCounter *appData);
+static bool State_UpdateApp(PoketchCounter *appData);
+static bool State_UnloadApp(PoketchCounter *appData);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchCounter *counterApp = Heap_Alloc(sizeof(PoketchCounter));
 
@@ -66,7 +66,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchCounter *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sButtonHitBox[] = {
         { .rect = { .top = 100, .bottom = 156, .left = 82, .right = 146 } },
@@ -148,7 +148,7 @@ static void ChangeState(PoketchCounter *appData, enum CounterState newState)
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchCounter *appData)
+static bool State_LoadApp(PoketchCounter *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -166,7 +166,7 @@ static BOOL State_LoadApp(PoketchCounter *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchCounter *appData)
+static bool State_UpdateApp(PoketchCounter *appData)
 {
     CounterData *counterState = &appData->counterData;
 
@@ -212,7 +212,7 @@ static BOOL State_UpdateApp(PoketchCounter *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchCounter *appData)
+static bool State_UnloadApp(PoketchCounter *appData)
 {
     switch (appData->subState) {
     case 0:

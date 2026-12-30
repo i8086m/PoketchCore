@@ -39,7 +39,7 @@ typedef struct TextPrinterTemplate {
     uint8_t cacheColor;
 } TextPrinterTemplate;
 
-typedef BOOL (*TextPrinterCallback)(TextPrinterTemplate *, uint16_t);
+typedef bool (*TextPrinterCallback)(TextPrinterTemplate *, uint16_t);
 
 typedef struct TextPrinterSubstruct {
     uint8_t fontID: 4;

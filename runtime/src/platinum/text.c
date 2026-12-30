@@ -47,7 +47,7 @@ static void Text_DestroyPrinterTask(uint8_t printerID) {
     }
 }
 
-static BOOL Text_IsPrinterTaskActive(uint8_t printerID) {
+static bool Text_IsPrinterTaskActive(uint8_t printerID) {
     return sTextPrinterTasks[printerID] != NULL;
 }
 

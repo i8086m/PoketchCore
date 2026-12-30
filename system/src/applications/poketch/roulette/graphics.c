@@ -35,7 +35,7 @@ static void Task_ClearDrawing(SysTask *task, void *taskMan);
 static void Task_RunSpinner(SysTask *task, void *taskMan);
 static void Task_StopSpinner(SysTask *task, void *taskMan);
 
-BOOL PoketchRouletteGraphics_New(RouletteGraphics **dest, const RouletteData *rouletteData, BgConfig *bgConfig)
+bool PoketchRouletteGraphics_New(RouletteGraphics **dest, const RouletteData *rouletteData, BgConfig *bgConfig)
 {
     RouletteGraphics *graphics = Heap_Alloc(sizeof(RouletteGraphics));
 
@@ -139,12 +139,12 @@ void PoketchRouletteGraphics_StartTask(RouletteGraphics *graphics, enum Roulette
     PoketchTask_Start(sRouletteTasks, taskID, graphics, graphics->rouletteData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchRouletteGraphics_TaskIsNotActive(RouletteGraphics *graphics, enum RouletteGraphicsTask taskID)
+bool PoketchRouletteGraphics_TaskIsNotActive(RouletteGraphics *graphics, enum RouletteGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchRouletteGraphics_NoActiveTasks(RouletteGraphics *graphics)
+bool PoketchRouletteGraphics_NoActiveTasks(RouletteGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }

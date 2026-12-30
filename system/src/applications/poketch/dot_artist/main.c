@@ -26,7 +26,7 @@ typedef struct PoketchDotArtist {
     uint8_t packedData[PACKED_SIZE];
 } PoketchDotArtist;
 
-typedef BOOL (*StateFunc)(PoketchDotArtist *);
+typedef bool (*StateFunc)(PoketchDotArtist *);
 
 enum DotArtistState {
     STATE_LOAD_APP = 0,
@@ -36,8 +36,8 @@ enum DotArtistState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchDotArtist *appData);
 static void Exit(void *appData);
 
@@ -51,16 +51,16 @@ static void SaveCallback(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchDotArtist *appData, enum DotArtistState newState);
-static BOOL State_LoadApp(PoketchDotArtist *appData);
-static BOOL State_UpdateApp(PoketchDotArtist *appData);
-static BOOL State_UnloadApp(PoketchDotArtist *appData);
+static bool State_LoadApp(PoketchDotArtist *appData);
+static bool State_UpdateApp(PoketchDotArtist *appData);
+static bool State_UnloadApp(PoketchDotArtist *appData);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchDotArtist *dotArtist = Heap_Alloc(sizeof(PoketchDotArtist));
 
@@ -79,7 +79,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchDotArtist *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     appData->poketchSys = poketchSys;
     SetupDotArtGrid(appData, &appData->dotArt);
@@ -233,7 +233,7 @@ static void ChangeState(PoketchDotArtist *appData, enum DotArtistState newState)
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchDotArtist *appData)
+static bool State_LoadApp(PoketchDotArtist *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -251,7 +251,7 @@ static BOOL State_LoadApp(PoketchDotArtist *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchDotArtist *appData)
+static bool State_UpdateApp(PoketchDotArtist *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -287,7 +287,7 @@ static BOOL State_UpdateApp(PoketchDotArtist *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchDotArtist *appData)
+static bool State_UnloadApp(PoketchDotArtist *appData)
 {
     switch (appData->subState) {
     case 0:

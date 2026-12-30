@@ -54,7 +54,7 @@ static void PoketchAnimation_RemoveAnimatedSpriteFromList(PoketchAnimation_Anima
 PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2dOamManagerInstance *oamMan)
 {
     PoketchAnimation_AnimationManager *animMan;
-    BOOL success = FALSE;
+    bool success = FALSE;
 
     do {
         animMan = Heap_Alloc(sizeof(PoketchAnimation_AnimationManager));
@@ -241,7 +241,7 @@ void PoketchAnimation_UpdateAnimationIdx(PoketchAnimation_AnimatedSpriteData *an
     NNS_G2dInitCellAnimation(&(animatedSprite->spriteAnimation), NNS_G2dGetAnimSequenceByIdx(animatedSprite->anim, animIdx), animatedSprite->cell);
 }
 
-BOOL PoketchAnimation_AnimationInactive(PoketchAnimation_AnimatedSpriteData *animatedSprite)
+bool PoketchAnimation_AnimationInactive(PoketchAnimation_AnimatedSpriteData *animatedSprite)
 {
     NNSG2dAnimController *animCtrl = NNS_G2dGetCellAnimationAnimCtrl(&(animatedSprite->spriteAnimation));
     return NNS_G2dIsAnimCtrlActive(animCtrl) == FALSE;
@@ -265,7 +265,7 @@ void PoketchAnimation_GetSpritePosition(const PoketchAnimation_AnimatedSpriteDat
     *y = animatedSprite->position.y;
 }
 
-void PoketchAnimation_HideSprite(PoketchAnimation_AnimatedSpriteData *animatedSprite, BOOL isHidden)
+void PoketchAnimation_HideSprite(PoketchAnimation_AnimatedSpriteData *animatedSprite, bool isHidden)
 {
     animatedSprite->isHidden = isHidden;
 }
@@ -287,7 +287,7 @@ void PoketchAnimation_SetSpriteCharNo(PoketchAnimation_AnimatedSpriteData *anima
     animatedSprite->charNo = value;
 }
 
-void PoketchAnimation_SetMosaic(PoketchAnimation_AnimatedSpriteData *animatedSprite, BOOL isMosaic)
+void PoketchAnimation_SetMosaic(PoketchAnimation_AnimatedSpriteData *animatedSprite, bool isMosaic)
 {
     animatedSprite->mosaic = isMosaic;
 }
@@ -297,7 +297,7 @@ void PoketchAnimation_SetSpriteRotation(PoketchAnimation_AnimatedSpriteData *ani
     animatedSprite->rotZ = rotation;
 }
 
-BOOL PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, uint32_t spriteID, uint32_t animID)
+bool PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, uint32_t spriteID, uint32_t animID)
 {
     spriteData->compressedSprite = LoadCompressedMemberFromNARC(narcID, spriteID);
     spriteData->compressedAnim = LoadCompressedMemberFromNARC(narcID, animID);

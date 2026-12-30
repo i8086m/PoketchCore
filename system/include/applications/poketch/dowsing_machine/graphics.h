@@ -22,7 +22,7 @@ typedef struct DowsingMachineData {
     int dowsingResult;
     uint32_t itemCount;
     DowsingMachineItemPosition itemPositions[MAX_DOWSING_ITEMS];
-    BOOL unused;
+    bool unused;
 } DowsingMachineData;
 
 typedef struct DowsingMachingGraphics {
@@ -33,7 +33,7 @@ typedef struct DowsingMachingGraphics {
     PoketchAnimation_AnimatedSpriteData *radarSprite;
     PoketchAnimation_AnimatedSpriteData *itemSprites[MAX_DOWSING_ITEMS];
     PoketchAnimation_SpriteData animData;
-    BOOL allowAnimations;
+    bool allowAnimations;
     uint16_t palette[16];
 } DowsingMachineGraphics;
 
@@ -43,11 +43,11 @@ enum DowsingMachineGraphicsTask {
     DOWSING_MACHINE_GRAPHICS_START_PING,
 };
 
-BOOL PoketchDowsingMachineGraphics_New(DowsingMachineGraphics **graphics, const DowsingMachineData *dowsingData, BgConfig *bgConfig);
+bool PoketchDowsingMachineGraphics_New(DowsingMachineGraphics **graphics, const DowsingMachineData *dowsingData, BgConfig *bgConfig);
 void PoketchDowsingMachineGraphics_Free(DowsingMachineGraphics *graphics);
 void PoketchDowsingMachineGraphics_StartTask(DowsingMachineGraphics *graphics, enum DowsingMachineGraphicsTask taskID);
-BOOL PoketchDowsingMachineGraphics_TaskIsNotActive(DowsingMachineGraphics *graphics, enum DowsingMachineGraphicsTask taskID);
-BOOL PoketchDowsingMachineGraphics_NoActiveTasks(DowsingMachineGraphics *graphics);
+bool PoketchDowsingMachineGraphics_TaskIsNotActive(DowsingMachineGraphics *graphics, enum DowsingMachineGraphicsTask taskID);
+bool PoketchDowsingMachineGraphics_NoActiveTasks(DowsingMachineGraphics *graphics);
 void PoketchDowsingMachineGraphics_StopAllAnimations(DowsingMachineGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_DOWSING_MACHINE_GRAPHICS_H

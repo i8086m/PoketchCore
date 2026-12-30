@@ -27,7 +27,7 @@ typedef struct PoketchDowsingMachine {
     void *unused;
 } PoketchDowsingMachine;
 
-typedef BOOL (*StateFunc)(PoketchDowsingMachine *);
+typedef bool (*StateFunc)(PoketchDowsingMachine *);
 
 enum DowsingMachineState {
     STATE_LOAD_APP = 0,
@@ -37,18 +37,18 @@ enum DowsingMachineState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchDowsingMachine *appData);
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchDowsingMachine *appData, enum DowsingMachineState newState);
-static BOOL State_LoadApp(PoketchDowsingMachine *appData);
-static BOOL State_UpdateApp(PoketchDowsingMachine *appData);
-static BOOL State_UnloadApp(PoketchDowsingMachine *appData);
+static bool State_LoadApp(PoketchDowsingMachine *appData);
+static bool State_UpdateApp(PoketchDowsingMachine *appData);
+static bool State_UnloadApp(PoketchDowsingMachine *appData);
 
-static BOOL CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint32_t *y);
+static bool CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint32_t *y);
 static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y);
 static void GetItemScreenPosition(int screenTileX, int screenTileZ, int *x, int *y);
 
@@ -57,7 +57,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchDowsingMachine *dowsingMachine = Heap_Alloc(sizeof(PoketchDowsingMachine));
 
@@ -75,7 +75,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     if (PoketchDowsingMachineGraphics_New(&appData->graphics, &appData->dowsingData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
@@ -136,7 +136,7 @@ static void ChangeState(PoketchDowsingMachine *appData, enum DowsingMachineState
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchDowsingMachine *appData)
+static bool State_LoadApp(PoketchDowsingMachine *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -154,7 +154,7 @@ static BOOL State_LoadApp(PoketchDowsingMachine *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchDowsingMachine *appData)
+static bool State_UpdateApp(PoketchDowsingMachine *appData)
 {
     uint32_t x, y;
 
@@ -209,7 +209,7 @@ static BOOL State_UpdateApp(PoketchDowsingMachine *appData)
     return FALSE;
 }
 
-static BOOL CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint32_t *y)
+static bool CheckScreenTapped(PoketchDowsingMachine *appData, uint32_t *x, uint32_t *y)
 {
     if (PoketechSystem_IsRunningTask(appData->poketchSys) == FALSE) {
         if (TouchScreen_GetTapState(x, y)) {
@@ -272,7 +272,7 @@ static void GetItemScreenPosition(int screenTileX, int screenTileZ, int *x, int 
     *y = 101 + (screenTileZ * 11);
 }
 
-static BOOL State_UnloadApp(PoketchDowsingMachine *appData)
+static bool State_UnloadApp(PoketchDowsingMachine *appData)
 {
     switch (appData->subState) {
     case 0:

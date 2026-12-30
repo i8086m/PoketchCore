@@ -31,7 +31,7 @@ typedef struct PoketchLinkSearcher {
     uint8_t killCommSys;
 } PoketchLinkSearcher;
 
-typedef BOOL (*StateFunc)(PoketchLinkSearcher *);
+typedef bool (*StateFunc)(PoketchLinkSearcher *);
 
 enum LinkSearcherState {
     STATE_LOAD_APP = 0,
@@ -44,35 +44,35 @@ enum LinkSearcherState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchLinkSearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchLinkSearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchLinkSearcher *appData);
 static void Exit(void *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchLinkSearcher *appData, enum LinkSearcherState newState);
-static BOOL State_LoadApp(PoketchLinkSearcher *appData);
-static BOOL State_OnIntroScreen(PoketchLinkSearcher *appData);
-static BOOL State_ShowResults(PoketchLinkSearcher *appData);
-static BOOL State_UnusableError(PoketchLinkSearcher *appData);
-static BOOL State_DontMoveError(PoketchLinkSearcher *appData);
-static BOOL State_UnloadApp(PoketchLinkSearcher *appData);
+static bool State_LoadApp(PoketchLinkSearcher *appData);
+static bool State_OnIntroScreen(PoketchLinkSearcher *appData);
+static bool State_ShowResults(PoketchLinkSearcher *appData);
+static bool State_UnusableError(PoketchLinkSearcher *appData);
+static bool State_DontMoveError(PoketchLinkSearcher *appData);
+static bool State_UnloadApp(PoketchLinkSearcher *appData);
 
-static BOOL CheckPlayerMoving(PoketchLinkSearcher *appData);
-static BOOL ScreenIsPressed(PoketchLinkSearcher *appData);
-static BOOL UpdateLinkSearchResults(PoketchLinkSearcher *appData);
+static bool CheckPlayerMoving(PoketchLinkSearcher *appData);
+static bool ScreenIsPressed(PoketchLinkSearcher *appData);
+static bool UpdateLinkSearchResults(PoketchLinkSearcher *appData);
 static void UpdateCommState(PoketchLinkSearcher *appData);
 static void StartLinkSearch(PoketchLinkSearcher *appData);
-static BOOL LinkResultsReady(PoketchLinkSearcher *appData);
+static bool LinkResultsReady(PoketchLinkSearcher *appData);
 static void StopLinkSearch(PoketchLinkSearcher *appData);
-static BOOL CommStateIdle(PoketchLinkSearcher *appData);
+static bool CommStateIdle(PoketchLinkSearcher *appData);
 
 static void NitroStaticInit(void)
 {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchLinkSearcher *linkSearcher = Heap_Alloc(sizeof(PoketchLinkSearcher));
 
@@ -90,7 +90,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchLinkSearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchLinkSearcher *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     if (PoketchLinkSearcherGraphics_New(&appData->graphics, &appData->results, bgConfig)) {
         appData->state = STATE_LOAD_APP;
@@ -153,7 +153,7 @@ static void ChangeState(PoketchLinkSearcher *appData, enum LinkSearcherState new
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchLinkSearcher *appData)
+static bool State_LoadApp(PoketchLinkSearcher *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -171,7 +171,7 @@ static BOOL State_LoadApp(PoketchLinkSearcher *appData)
     return FALSE;
 }
 
-static BOOL State_OnIntroScreen(PoketchLinkSearcher *appData)
+static bool State_OnIntroScreen(PoketchLinkSearcher *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -197,7 +197,7 @@ static BOOL State_OnIntroScreen(PoketchLinkSearcher *appData)
     return FALSE;
 }
 
-static BOOL State_ShowResults(PoketchLinkSearcher *appData)
+static bool State_ShowResults(PoketchLinkSearcher *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -248,7 +248,7 @@ static BOOL State_ShowResults(PoketchLinkSearcher *appData)
     return FALSE;
 }
 
-static BOOL CheckPlayerMoving(PoketchLinkSearcher *appData)
+static bool CheckPlayerMoving(PoketchLinkSearcher *appData)
 {
     if (PoketechSystem_IsRunningTask(appData->poketchSys)) {
         return TRUE;
@@ -261,7 +261,7 @@ static BOOL CheckPlayerMoving(PoketchLinkSearcher *appData)
     return FALSE;
 }
 
-static BOOL State_UnusableError(PoketchLinkSearcher *appData)
+static bool State_UnusableError(PoketchLinkSearcher *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -289,7 +289,7 @@ static BOOL State_UnusableError(PoketchLinkSearcher *appData)
     return FALSE;
 }
 
-static BOOL State_DontMoveError(PoketchLinkSearcher *appData)
+static bool State_DontMoveError(PoketchLinkSearcher *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -313,7 +313,7 @@ static BOOL State_DontMoveError(PoketchLinkSearcher *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchLinkSearcher *appData)
+static bool State_UnloadApp(PoketchLinkSearcher *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -335,7 +335,7 @@ static BOOL State_UnloadApp(PoketchLinkSearcher *appData)
     return FALSE;
 }
 
-static BOOL ScreenIsPressed(PoketchLinkSearcher *appData)
+static bool ScreenIsPressed(PoketchLinkSearcher *appData)
 {
     if (!PoketechSystem_IsRunningTask(appData->poketchSys)) {
         uint32_t x, y;
@@ -350,7 +350,7 @@ static BOOL ScreenIsPressed(PoketchLinkSearcher *appData)
     return FALSE;
 }
 
-static BOOL UpdateLinkSearchResults(PoketchLinkSearcher *appData)
+static bool UpdateLinkSearchResults(PoketchLinkSearcher *appData)
 {
     static const uint8_t sUnionRoomLinkIDs[] = {
         9, 13, 7, 18, 26
@@ -374,7 +374,7 @@ static BOOL UpdateLinkSearchResults(PoketchLinkSearcher *appData)
         { sOtherLinksLinkIDs, NELEMS(sOtherLinksLinkIDs) }
     };
     int i;
-    BOOL updated = FALSE;
+    bool updated = FALSE;
 
     for (i = 0; i < NELEMS(linkTypes); i++) {
         int j, hits;
@@ -425,7 +425,7 @@ static void StartLinkSearch(PoketchLinkSearcher *appData)
     }
 }
 
-static BOOL LinkResultsReady(PoketchLinkSearcher *appData)
+static bool LinkResultsReady(PoketchLinkSearcher *appData)
 {
     return appData->commState == COMM_STATE_CONNECTED;
 }
@@ -435,7 +435,7 @@ static void StopLinkSearch(PoketchLinkSearcher *appData)
     appData->killCommSys = TRUE;
 }
 
-static BOOL CommStateIdle(PoketchLinkSearcher *appData)
+static bool CommStateIdle(PoketchLinkSearcher *appData)
 {
     return appData->commState == COMM_STATE_IDLE;
 }

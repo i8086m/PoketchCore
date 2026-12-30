@@ -26,9 +26,9 @@ typedef struct AlarmClockGraphics {
     PoketchAnimation_AnimatedSpriteData *sprites[NUM_SPRITES];
     PoketchAnimation_SpriteData alarmSprites;
     PoketchAnimation_SpriteData digitSprites;
-    BOOL stopAlarm;
+    bool stopAlarm;
     uint32_t digitBlinkTimer;
-    BOOL showDigits;
+    bool showDigits;
 } AlarmClockGraphics;
 
 enum AlarmClockGraphicsTask {
@@ -40,11 +40,11 @@ enum AlarmClockGraphicsTask {
     ALARM_CLOCK_GRAPHICS_SOUND_ALARM,
 };
 
-BOOL PoketchAlarmClockGraphics_New(AlarmClockGraphics **dest, const AlarmClockData *clockData, BgConfig *bgConfig);
+bool PoketchAlarmClockGraphics_New(AlarmClockGraphics **dest, const AlarmClockData *clockData, BgConfig *bgConfig);
 void PoketchAlarmClockGraphics_Free(AlarmClockGraphics *graphics);
 void PoketchAlarmClockGraphics_StartTask(AlarmClockGraphics *graphics, enum AlarmClockGraphicsTask taskID);
-BOOL PoketchAlarmClockGraphics_TaskIsNotActive(AlarmClockGraphics *graphics, enum AlarmClockGraphicsTask taskID);
-BOOL PoketchAlarmClockGraphics_NoActiveTasks(AlarmClockGraphics *graphics);
+bool PoketchAlarmClockGraphics_TaskIsNotActive(AlarmClockGraphics *graphics, enum AlarmClockGraphicsTask taskID);
+bool PoketchAlarmClockGraphics_NoActiveTasks(AlarmClockGraphics *graphics);
 void StopSoundingAlarm(AlarmClockGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_ALARM_CLOCK_GRAPHICS_H

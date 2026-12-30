@@ -21,13 +21,13 @@ static void Task_ShowRadarPing(SysTask *task, void *taskMan);
 static void Task_ShowRadarPingRepeat(SysTask *task, void *taskMan);
 static void Task_ShowNearbyItems(SysTask *task, void *taskMan);
 
-static BOOL SetupSprites(DowsingMachineGraphics *graphics);
+static bool SetupSprites(DowsingMachineGraphics *graphics);
 static void SetItemSpritePositions(DowsingMachineGraphics *graphics, const DowsingMachineData *dowsingData);
 static void HideAllSprites(DowsingMachineGraphics *graphics);
 static void ShowNearbyItems(DowsingMachineGraphics *graphics, const DowsingMachineData *dowsingData);
-static BOOL CheckItemAnimationComplete(DowsingMachineGraphics *graphics);
+static bool CheckItemAnimationComplete(DowsingMachineGraphics *graphics);
 
-BOOL PoketchDowsingMachineGraphics_New(DowsingMachineGraphics **dest, const DowsingMachineData *dowsingData, BgConfig *bgConfig)
+bool PoketchDowsingMachineGraphics_New(DowsingMachineGraphics **dest, const DowsingMachineData *dowsingData, BgConfig *bgConfig)
 {
     DowsingMachineGraphics *graphics = Heap_Alloc(sizeof(DowsingMachineGraphics));
 
@@ -51,7 +51,7 @@ BOOL PoketchDowsingMachineGraphics_New(DowsingMachineGraphics **dest, const Dows
     return FALSE;
 }
 
-static BOOL SetupSprites(DowsingMachineGraphics *graphics)
+static bool SetupSprites(DowsingMachineGraphics *graphics)
 {
     static const PoketchAnimation_AnimationData radarAnimData = {
         .translation = { 0 },
@@ -117,12 +117,12 @@ void PoketchDowsingMachineGraphics_StartTask(DowsingMachineGraphics *graphics, e
     PoketchTask_Start(sDowsingMachineTasks, taskID, graphics, graphics->dowsingData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchDowsingMachineGraphics_TaskIsNotActive(DowsingMachineGraphics *graphics, enum DowsingMachineGraphicsTask taskID)
+bool PoketchDowsingMachineGraphics_TaskIsNotActive(DowsingMachineGraphics *graphics, enum DowsingMachineGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchDowsingMachineGraphics_NoActiveTasks(DowsingMachineGraphics *graphics)
+bool PoketchDowsingMachineGraphics_NoActiveTasks(DowsingMachineGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
@@ -318,7 +318,7 @@ static void ShowNearbyItems(DowsingMachineGraphics *graphics, const DowsingMachi
     }
 }
 
-static BOOL CheckItemAnimationComplete(DowsingMachineGraphics *graphics)
+static bool CheckItemAnimationComplete(DowsingMachineGraphics *graphics)
 {
     return PoketchAnimation_AnimationInactive(graphics->itemSprites[0]);
 }

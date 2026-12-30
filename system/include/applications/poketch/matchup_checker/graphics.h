@@ -37,7 +37,7 @@ typedef struct MatchupCheckerGraphics {
     PoketchAnimation_SpriteData indicatorSpriteData;
     PoketchAnimation_SpriteData monIconData;
     uint32_t monIconTileOffset;
-    BOOL killIndicatorTask;
+    bool killIndicatorTask;
     const int *animationCommands;
     uint32_t commandState;
     uint32_t commandIdx;
@@ -57,10 +57,10 @@ enum MatchupCheckerGraphicsTask {
     MATCHUP_CHECKER_GRAPHICS_CHECK_MATCHUP,
 };
 
-BOOL PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **graphics, const MatchupCheckerData *matchupData, BgConfig *bgConfig);
+bool PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **graphics, const MatchupCheckerData *matchupData, BgConfig *bgConfig);
 void PoketchMatchupCheckerGraphics_Free(MatchupCheckerGraphics *graphics);
 void PoketchMatchupCheckerGraphics_StartTask(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID);
-BOOL PoketchMatchupCheckerGraphics_TaskIsNotActive(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID);
-BOOL PoketchMatchupCheckerGraphics_NoActiveTasks(MatchupCheckerGraphics *graphics);
+bool PoketchMatchupCheckerGraphics_TaskIsNotActive(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID);
+bool PoketchMatchupCheckerGraphics_NoActiveTasks(MatchupCheckerGraphics *graphics);
 
 #endif // POKEPLATINUM_POKETCH_MATCHUP_CHECKER_GRAPHICS_H

@@ -21,11 +21,11 @@ static void Task_UpdateBrightness(SysTask *task, void *taskMan);
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 static void Task_Empty(SysTask *task, void *taskMan);
 
-static BOOL SetupSprites(AnalogWatchGraphics *graphics);
+static bool SetupSprites(AnalogWatchGraphics *graphics);
 static void UpdateClockHandSprites(AnalogWatchGraphics *graphics);
 static void UnloadSprites(AnalogWatchGraphics *graphics);
 
-BOOL PoketchAnalogWatch_New(AnalogWatchGraphics **dest, const AnalogWatchData *watchData, BgConfig *bgConfig)
+bool PoketchAnalogWatch_New(AnalogWatchGraphics **dest, const AnalogWatchData *watchData, BgConfig *bgConfig)
 {
     AnalogWatchGraphics *graphics = Heap_Alloc(sizeof(AnalogWatchGraphics));
 
@@ -81,12 +81,12 @@ void PoketchAnalogWatchGraphics_StartTask(AnalogWatchGraphics *graphics, enum An
     PoketchTask_Start(sAnalogWatchTasks, taskID, graphics, graphics->watchData, graphics->activeTasks, 2);
 }
 
-BOOL PoketchAnalogWatchGraphics_TaskIsNotActive(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID)
+bool PoketchAnalogWatchGraphics_TaskIsNotActive(AnalogWatchGraphics *graphics, enum AnalogWatchGraphicsTask taskID)
 {
     return PoketchTask_TaskIsNotActive(graphics->activeTasks, taskID);
 }
 
-BOOL PoketchAnalogWatchGraphics_NoActiveTasks(AnalogWatchGraphics *graphics)
+bool PoketchAnalogWatchGraphics_NoActiveTasks(AnalogWatchGraphics *graphics)
 {
     return PoketchTask_NoActiveTasks(graphics->activeTasks);
 }
@@ -174,7 +174,7 @@ static void UpdateClockHandSprites(AnalogWatchGraphics *graphics)
     PoketchAnimation_UpdateAnimationIdx(graphics->animSpriteData[1], animIdx);
 }
 
-static BOOL SetupSprites(AnalogWatchGraphics *graphics)
+static bool SetupSprites(AnalogWatchGraphics *graphics)
 {
     static const PoketchAnimation_AnimationData animData[] = {
         {

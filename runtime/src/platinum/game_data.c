@@ -2,7 +2,7 @@
 #include "game_data.h"
 
 
-BOOL SystemVars_CheckHiddenLocation(enum HiddenLocation hiddenLocation) {
+bool SystemVars_CheckHiddenLocation(enum HiddenLocation hiddenLocation) {
     return FALSE;
 }
 
@@ -14,7 +14,7 @@ void PoketchMap_GetPlayerLocation(FieldSystem *fieldSystem, int *x, int *z) {
     *z /= 32;
 }
 
-BOOL MapHeader_IsAtPokemonCenter() {
+bool MapHeader_IsAtPokemonCenter() {
     return TRUE;
 }
 
@@ -33,7 +33,7 @@ uint32_t SpeciesData_GetFormFlipSpriteParam(int monSpecies, int monForm) {
     return 0; // TBD
 }
 
-BOOL CommSys_IsInitialized() {
+bool CommSys_IsInitialized() {
     return FALSE; // TBD
 }
 
@@ -45,6 +45,6 @@ void CommManager_EndPoketchLinkSearch() {
     // Nothing here
 }
 
-BOOL CommManager_IsPoketchSearching() {
+bool CommManager_IsPoketchSearching() {
     return FALSE;
 }

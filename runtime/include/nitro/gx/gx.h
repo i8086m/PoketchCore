@@ -254,13 +254,13 @@ void G2S_SetBG2Priority(int priority);
 
 void G2S_SetBG3Priority(int priority);
 
-void G2S_BG0Mosaic(BOOL enable);
+void G2S_BG0Mosaic(bool enable);
 
-void G2S_BG1Mosaic(BOOL enable);
+void G2S_BG1Mosaic(bool enable);
 
-void G2S_BG2Mosaic(BOOL enable);
+void G2S_BG2Mosaic(bool enable);
 
-void G2S_BG3Mosaic(BOOL enable);
+void G2S_BG3Mosaic(bool enable);
 
 void GXS_SetVisiblePlane(int plane);
 

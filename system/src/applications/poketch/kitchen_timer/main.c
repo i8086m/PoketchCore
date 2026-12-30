@@ -28,12 +28,12 @@
 
 typedef struct KitchenTimerData {
     KitchenTimerDisplay display;
-    BOOL buttonUnpressed[NUM_STATE_BUTTONS];
+    bool buttonUnpressed[NUM_STATE_BUTTONS];
     uint64_t startTimestamp;
     uint64_t pauseTimestamp;
     uint64_t elapsedTime;
     uint64_t setSeconds;
-    BOOL isTickingDown;
+    bool isTickingDown;
     int savedState;
 } KitchenTimerData;
 
@@ -49,11 +49,11 @@ typedef struct PoketchKitchenTimer {
     uint32_t pressedButton;
     uint32_t buttonState;
     uint64_t unused2[5];
-    BOOL buttonUpdatePending;
+    bool buttonUpdatePending;
     KitchenTimerData timer;
 } PoketchKitchenTimer;
 
-typedef BOOL (*StateFunc)(PoketchKitchenTimer *);
+typedef bool (*StateFunc)(PoketchKitchenTimer *);
 
 enum KitchenTimerState {
     STATE_LOAD_APP = 0,
@@ -67,14 +67,14 @@ enum KitchenTimerState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchKitchenTimer *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchKitchenTimer *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchKitchenTimer *appData);
 static void Exit(void *appData);
 static void ButtonCallback(uint32_t buttonID, uint32_t buttonState, uint32_t touchState, void *appData);
 
 static void ResetButtonPositions(PoketchKitchenTimer *appData);
-static void UpdateButtonPosition(PoketchKitchenTimer *appData, uint32_t buttonID, BOOL isUp);
+static void UpdateButtonPosition(PoketchKitchenTimer *appData, uint32_t buttonID, bool isUp);
 static void UpdateButtonDir(PoketchKitchenTimer *appData, uint32_t buttonID, enum ButtonDir buttonDir);
 static void SaveTimerData(PoketchKitchenTimer *appData, KitchenTimerData *timer);
 static void LoadTimerData(PoketchKitchenTimer *appData);
@@ -82,19 +82,19 @@ static void InitTimerData(PoketchKitchenTimer *appData);
 
 static void Task_Main(SysTask *task, void *appData);
 static void ChangeState(PoketchKitchenTimer *appData, enum KitchenTimerState newState);
-static BOOL State_LoadApp(PoketchKitchenTimer *appData);
-static BOOL State_EditTimer(PoketchKitchenTimer *appData);
-static BOOL State_TimerRunning(PoketchKitchenTimer *appData);
-static BOOL State_TimerPaused(PoketchKitchenTimer *appData);
-static BOOL State_TimerSounding(PoketchKitchenTimer *appData);
-static BOOL State_SoundingPaused(PoketchKitchenTimer *appData);
-static BOOL State_UnloadApp(PoketchKitchenTimer *appData);
+static bool State_LoadApp(PoketchKitchenTimer *appData);
+static bool State_EditTimer(PoketchKitchenTimer *appData);
+static bool State_TimerRunning(PoketchKitchenTimer *appData);
+static bool State_TimerPaused(PoketchKitchenTimer *appData);
+static bool State_TimerSounding(PoketchKitchenTimer *appData);
+static bool State_SoundingPaused(PoketchKitchenTimer *appData);
+static bool State_UnloadApp(PoketchKitchenTimer *appData);
 
 static uint64_t StartTimer(PoketchKitchenTimer *appData);
 static void PauseTimer(PoketchKitchenTimer *appData);
 static void ResumeTimer(PoketchKitchenTimer *appData);
-static BOOL CheckTimerNotTickingDown(PoketchKitchenTimer *appData);
-static BOOL UpdateElapsedTime(PoketchKitchenTimer *appData);
+static bool CheckTimerNotTickingDown(PoketchKitchenTimer *appData);
+static bool UpdateElapsedTime(PoketchKitchenTimer *appData);
 static void ResetTimer(PoketchKitchenTimer *appData);
 static void UpdateDisplayDigits(PoketchKitchenTimer *appData, uint64_t totalSeconds);
 
@@ -103,7 +103,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchKitchenTimer *kitchenTimer = Heap_Alloc(sizeof(PoketchKitchenTimer));
 
@@ -131,7 +131,7 @@ static void ResetButtonPositions(PoketchKitchenTimer *appData)
     appData->buttonUpdatePending = TRUE;
 }
 
-static void UpdateButtonPosition(PoketchKitchenTimer *appData, uint32_t buttonID, BOOL isUp)
+static void UpdateButtonPosition(PoketchKitchenTimer *appData, uint32_t buttonID, bool isUp)
 {
     appData->timer.buttonUnpressed[buttonID] = isUp;
     appData->timer.display.buttonPressed[buttonID] = isUp ? BUTTON_UP : BUTTON_DOWN;
@@ -184,7 +184,7 @@ static void InitTimerData(PoketchKitchenTimer *appData)
     UpdateButtonPosition(appData, BUTTON_STOP, FALSE);
 }
 
-static BOOL Init(PoketchKitchenTimer *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchKitchenTimer *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     static const TouchScreenRect sButtonHitboxes[] = {
         [BUTTON_START] = { .rect = { .top = 144, .bottom = 176, .left = 16, .right = 80 } },
@@ -330,7 +330,7 @@ static void ChangeState(PoketchKitchenTimer *appData, enum KitchenTimerState new
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchKitchenTimer *appData)
+static bool State_LoadApp(PoketchKitchenTimer *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -348,7 +348,7 @@ static BOOL State_LoadApp(PoketchKitchenTimer *appData)
     return FALSE;
 }
 
-static BOOL State_EditTimer(PoketchKitchenTimer *appData)
+static bool State_EditTimer(PoketchKitchenTimer *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -439,7 +439,7 @@ static BOOL State_EditTimer(PoketchKitchenTimer *appData)
     return FALSE;
 }
 
-static BOOL State_TimerRunning(PoketchKitchenTimer *appData)
+static bool State_TimerRunning(PoketchKitchenTimer *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -488,7 +488,7 @@ static BOOL State_TimerRunning(PoketchKitchenTimer *appData)
     return FALSE;
 }
 
-static BOOL State_TimerPaused(PoketchKitchenTimer *appData)
+static bool State_TimerPaused(PoketchKitchenTimer *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -525,7 +525,7 @@ static BOOL State_TimerPaused(PoketchKitchenTimer *appData)
     return FALSE;
 }
 
-static BOOL State_TimerSounding(PoketchKitchenTimer *appData)
+static bool State_TimerSounding(PoketchKitchenTimer *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -561,7 +561,7 @@ static BOOL State_TimerSounding(PoketchKitchenTimer *appData)
     return FALSE;
 }
 
-static BOOL State_SoundingPaused(PoketchKitchenTimer *appData)
+static bool State_SoundingPaused(PoketchKitchenTimer *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -599,7 +599,7 @@ static BOOL State_SoundingPaused(PoketchKitchenTimer *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchKitchenTimer *appData)
+static bool State_UnloadApp(PoketchKitchenTimer *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -643,12 +643,12 @@ static void ResumeTimer(PoketchKitchenTimer *appData)
     appData->timer.isTickingDown = TRUE;
 }
 
-static BOOL CheckTimerNotTickingDown(PoketchKitchenTimer *appData)
+static bool CheckTimerNotTickingDown(PoketchKitchenTimer *appData)
 {
     return !appData->timer.isTickingDown;
 }
 
-static BOOL UpdateElapsedTime(PoketchKitchenTimer *appData)
+static bool UpdateElapsedTime(PoketchKitchenTimer *appData)
 {
     if (appData->timer.isTickingDown) {
         uint64_t elapsedTime = Timer_TicksToSeconds(Timer_GetCurrentTimestamp() - appData->timer.startTimestamp);

@@ -24,7 +24,7 @@ typedef struct PoketchDaycare {
     Daycare *daycareSaveData;
 } PoketchDaycareChecker;
 
-typedef BOOL (*StateFunc)(PoketchDaycareChecker *);
+typedef bool (*StateFunc)(PoketchDaycareChecker *);
 
 enum DaycareCheckerState {
     STATE_LOAD_APP = 0,
@@ -34,16 +34,16 @@ enum DaycareCheckerState {
 
 static void NitroStaticInit(void);
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
-static BOOL Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
+static bool Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 static void Free(PoketchDaycareChecker *appData);
 static void Task_Main(SysTask *task, void *appData);
 static void Exit(void *appData);
 static void ChangeState(PoketchDaycareChecker *appData, uint32_t newState);
-static BOOL State_LoadApp(PoketchDaycareChecker *appData);
-static BOOL State_UpdateApp(PoketchDaycareChecker *appData);
-static BOOL State_UnloadApp(PoketchDaycareChecker *appData);
-static BOOL ScreenIsPressed(PoketchDaycareChecker *appData);
+static bool State_LoadApp(PoketchDaycareChecker *appData);
+static bool State_UpdateApp(PoketchDaycareChecker *appData);
+static bool State_UnloadApp(PoketchDaycareChecker *appData);
+static bool ScreenIsPressed(PoketchDaycareChecker *appData);
 static void LoadDaycareSummary(DaycareStatus *daycareStatus, Daycare *daycare);
 
 static void NitroStaticInit(void)
@@ -51,7 +51,7 @@ static void NitroStaticInit(void)
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
-static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     PoketchDaycareChecker *daycareApp = Heap_Alloc(sizeof(PoketchDaycareChecker));
 
@@ -67,7 +67,7 @@ static BOOL New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, u
     return FALSE;
 }
 
-static BOOL Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
+static bool Init(PoketchDaycareChecker *appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID)
 {
     appData->daycareSaveData = SaveData_GetDaycare();
 
@@ -127,7 +127,7 @@ static void ChangeState(PoketchDaycareChecker *appData, uint32_t newState)
     appData->subState = 0;
 }
 
-static BOOL State_LoadApp(PoketchDaycareChecker *appData)
+static bool State_LoadApp(PoketchDaycareChecker *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -145,7 +145,7 @@ static BOOL State_LoadApp(PoketchDaycareChecker *appData)
     return FALSE;
 }
 
-static BOOL State_UpdateApp(PoketchDaycareChecker *appData)
+static bool State_UpdateApp(PoketchDaycareChecker *appData)
 {
     if (appData->shouldExit) {
         ChangeState(appData, STATE_SHUTDOWN);
@@ -170,7 +170,7 @@ static BOOL State_UpdateApp(PoketchDaycareChecker *appData)
     return FALSE;
 }
 
-static BOOL State_UnloadApp(PoketchDaycareChecker *appData)
+static bool State_UnloadApp(PoketchDaycareChecker *appData)
 {
     switch (appData->subState) {
     case 0:
@@ -187,7 +187,7 @@ static BOOL State_UnloadApp(PoketchDaycareChecker *appData)
     return FALSE;
 }
 
-static BOOL ScreenIsPressed(PoketchDaycareChecker *apData)
+static bool ScreenIsPressed(PoketchDaycareChecker *apData)
 {
     if (PoketechSystem_IsRunningTask(apData->poketchSys) == FALSE) {
         uint32_t x, y;
@@ -206,7 +206,7 @@ static void LoadDaycareSummary(DaycareStatus *daycareStatus, Daycare *daycare)
 {
     DaycareMon *daycareMon;
     BoxPokemon *boxMon;
-    BOOL reencrypt;
+    bool reencrypt;
 
     daycareStatus->numMons = Daycare_CountMons(daycare);
     daycareStatus->hasEgg = Daycare_HasEgg(daycare);
