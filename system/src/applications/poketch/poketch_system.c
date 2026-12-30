@@ -13,43 +13,13 @@
 #include "bg_window.h"
 #include "field_system.h"
 #include "field_task.h"
-#include "game_overlay.h"
 #include "heap.h"
 #include "poketch_memory.h"
 #include "sound_playback.h"
 #include "sys_task.h"
 #include "touch_screen.h"
 #include "trainer_info.h"
-
-FS_EXTERN_OVERLAY(poketch_digital_watch);
-FS_EXTERN_OVERLAY(poketch_stopwatch);
-FS_EXTERN_OVERLAY(poketch_calculator);
-FS_EXTERN_OVERLAY(poketch_memo_pad);
-FS_EXTERN_OVERLAY(poketch_analog_watch);
-FS_EXTERN_OVERLAY(poketch_dot_artist);
-FS_EXTERN_OVERLAY(poketch_party_status);
-FS_EXTERN_OVERLAY(poketch_friendship_checker);
-FS_EXTERN_OVERLAY(poketch_dowsing_machine);
-FS_EXTERN_OVERLAY(poketch_counter);
-FS_EXTERN_OVERLAY(poketch_pedometer);
-FS_EXTERN_OVERLAY(poketch_backlight_toggle);
-FS_EXTERN_OVERLAY(poketch_unused_1);
-FS_EXTERN_OVERLAY(poketch_unused_2);
-FS_EXTERN_OVERLAY(poketch_daycare_checker);
-FS_EXTERN_OVERLAY(poketch_roulette);
-FS_EXTERN_OVERLAY(poketch_coin_toss);
-FS_EXTERN_OVERLAY(poketch_move_tester);
-FS_EXTERN_OVERLAY(poketch_matchup_checker);
-FS_EXTERN_OVERLAY(poketch_alarm_clock);
-FS_EXTERN_OVERLAY(poketch_kitchen_timer);
-FS_EXTERN_OVERLAY(poketch_marking_map);
-FS_EXTERN_OVERLAY(poketch_berry_searcher);
-FS_EXTERN_OVERLAY(poketch_color_changer);
-FS_EXTERN_OVERLAY(poketch_calendar);
-FS_EXTERN_OVERLAY(poketch_link_searcher);
-FS_EXTERN_OVERLAY(poketch_trainer_counter);
-FS_EXTERN_OVERLAY(poketch_pokemon_history);
-FS_EXTERN_OVERLAY(poketch_unused_4);
+#include "../../../../runtime/include/platinum/overlays.h"
 
 static PoketchSystem *PoketchSystem_GetFromFieldSystem(void);
 
@@ -93,38 +63,38 @@ static void PoketchSystem_OnButtonEvent(uint32_t buttonID, uint32_t buttonEvent,
 
 static bool PoketchSystem_StartTaskIfNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId);
 
-static inline bool PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y);
+static bool PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y);
 
 // The order of this array determines the app order in the poketch.
 static const struct {
     int appID;
     FSOverlayID overlayID;
 } sAppOverlayIDs[] = {
-    {POKETCH_APPID_DIGITALWATCH, FS_OVERLAY_ID(poketch_digital_watch)},
-    {POKETCH_APPID_STOPWATCH, FS_OVERLAY_ID(poketch_stopwatch)},
-    {POKETCH_APPID_CALCULATOR, FS_OVERLAY_ID(poketch_calculator)},
-    {POKETCH_APPID_MEMOPAD, FS_OVERLAY_ID(poketch_memo_pad)},
-    {POKETCH_APPID_ANALOGWATCH, FS_OVERLAY_ID(poketch_analog_watch)},
-    {POKETCH_APPID_DOTART, FS_OVERLAY_ID(poketch_dot_artist)},
-    {POKETCH_APPID_PARTYSTATUS, FS_OVERLAY_ID(poketch_party_status)},
-    {POKETCH_APPID_FRIENDSHIPCHECKER, FS_OVERLAY_ID(poketch_friendship_checker)},
-    {POKETCH_APPID_DOWSINGMACHINE, FS_OVERLAY_ID(poketch_dowsing_machine)},
-    {POKETCH_APPID_COUNTER, FS_OVERLAY_ID(poketch_counter)},
-    {POKETCH_APPID_PEDOMETER, FS_OVERLAY_ID(poketch_pedometer)},
-    {POKETCH_APPID_DAYCARECHECKER, FS_OVERLAY_ID(poketch_daycare_checker)},
-    {POKETCH_APPID_ROULETTE, FS_OVERLAY_ID(poketch_roulette)},
-    {POKETCH_APPID_COINTOSS, FS_OVERLAY_ID(poketch_coin_toss)},
-    {POKETCH_APPID_MOVETESTER, FS_OVERLAY_ID(poketch_move_tester)},
-    {POKETCH_APPID_MATCHUPCHECKER, FS_OVERLAY_ID(poketch_matchup_checker)},
-    {POKETCH_APPID_ALARMCLOCK, FS_OVERLAY_ID(poketch_alarm_clock)},
-    {POKETCH_APPID_KITCHENTIMER, FS_OVERLAY_ID(poketch_kitchen_timer)},
-    {POKETCH_APPID_MARKINGMAP, FS_OVERLAY_ID(poketch_marking_map)},
-    {POKETCH_APPID_BERRYSEARCHER, FS_OVERLAY_ID(poketch_berry_searcher)},
-    {POKETCH_APPID_COLORCHANGER, FS_OVERLAY_ID(poketch_color_changer)},
-    {POKETCH_APPID_CALENDAR, FS_OVERLAY_ID(poketch_calendar)},
-    {POKETCH_APPID_LINKSEARCHER, FS_OVERLAY_ID(poketch_link_searcher)},
-    {POKETCH_APPID_TRAINERCOUNTER, FS_OVERLAY_ID(poketch_trainer_counter)},
-    {POKETCH_APPID_POKEMONHISTORY, FS_OVERLAY_ID(poketch_pokemon_history)}
+    {POKETCH_APPID_DIGITALWATCH, poketch_digital_watch},
+    {POKETCH_APPID_STOPWATCH, poketch_stopwatch},
+    {POKETCH_APPID_CALCULATOR, poketch_calculator},
+    {POKETCH_APPID_MEMOPAD, poketch_memo_pad},
+    {POKETCH_APPID_ANALOGWATCH, poketch_analog_watch},
+    {POKETCH_APPID_DOTART, poketch_dot_artist},
+    {POKETCH_APPID_PARTYSTATUS, poketch_party_status},
+    {POKETCH_APPID_FRIENDSHIPCHECKER, poketch_friendship_checker},
+    {POKETCH_APPID_DOWSINGMACHINE, poketch_dowsing_machine},
+    {POKETCH_APPID_COUNTER, poketch_counter},
+    {POKETCH_APPID_PEDOMETER, poketch_pedometer},
+    {POKETCH_APPID_DAYCARECHECKER, poketch_daycare_checker},
+    {POKETCH_APPID_ROULETTE, poketch_roulette},
+    {POKETCH_APPID_COINTOSS, poketch_coin_toss},
+    {POKETCH_APPID_MOVETESTER, poketch_move_tester},
+    {POKETCH_APPID_MATCHUPCHECKER, poketch_matchup_checker},
+    {POKETCH_APPID_ALARMCLOCK, poketch_alarm_clock},
+    {POKETCH_APPID_KITCHENTIMER, poketch_kitchen_timer},
+    {POKETCH_APPID_MARKINGMAP, poketch_marking_map},
+    {POKETCH_APPID_BERRYSEARCHER, poketch_berry_searcher},
+    {POKETCH_APPID_COLORCHANGER, poketch_color_changer},
+    {POKETCH_APPID_CALENDAR, poketch_calendar},
+    {POKETCH_APPID_LINKSEARCHER, poketch_link_searcher},
+    {POKETCH_APPID_TRAINERCOUNTER, poketch_trainer_counter},
+    {POKETCH_APPID_POKEMONHISTORY, poketch_pokemon_history}
 };
 
 static PoketchSystem *PoketchSystem_GetFromFieldSystem(void) {
@@ -454,7 +424,7 @@ static void PoketchSystem_LoadApp(PoketchSystem *poketchSys, int appID) {
     if (poketchSys->loadedAppID == POKETCH_APPID_NONE) {
         for (int i = 0; i < NELEMS(sAppOverlayIDs); i++) {
             if (sAppOverlayIDs[i].appID == appID) {
-                Overlay_LoadByID(sAppOverlayIDs[i].overlayID, OVERLAY_LOAD_ASYNC);
+                Overlay_LoadByID(sAppOverlayIDs[i].overlayID);
                 poketchSys->loadedAppID = appID;
                 poketchSys->loadedAppOverlayID = sAppOverlayIDs[i].overlayID;
                 break;

@@ -50,7 +50,7 @@ enum StopwatchTask {
     STATE_SHUTDOWN
 };
 
-static void NitroStaticInit(void);
+void Stopwatch_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -90,7 +90,7 @@ static void PauseTimer(PoketchStopwatch *appData);
 
 static void CalcTimerValues(PoketchStopwatch *appData, TimerState *timerState);
 
-static void NitroStaticInit(void) {
+void Stopwatch_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

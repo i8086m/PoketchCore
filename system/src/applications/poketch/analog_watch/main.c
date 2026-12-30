@@ -33,7 +33,7 @@ enum AnalogWatchState {
     STATE_SHUTDOWN,
 };
 
-static void NitroStaticInit(void);
+void AnalogWatch_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -55,7 +55,7 @@ static bool State_UpdateApp(PoketchAnalogWatch *appData);
 
 static bool State_UnloadApp(PoketchAnalogWatch *appData);
 
-static void NitroStaticInit(void) {
+void AnalogWatch_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

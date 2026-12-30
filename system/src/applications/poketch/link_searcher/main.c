@@ -42,7 +42,7 @@ enum LinkSearcherState {
     STATE_SHUTDOWN,
 };
 
-static void NitroStaticInit(void);
+void LinkSearcher_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -84,7 +84,7 @@ static void StopLinkSearch(PoketchLinkSearcher *appData);
 
 static bool CommStateIdle(PoketchLinkSearcher *appData);
 
-static void NitroStaticInit(void) {
+void LinkSearcher_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

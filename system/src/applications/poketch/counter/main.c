@@ -31,7 +31,7 @@ enum CounterState {
     STATE_SHUTDOWN,
 };
 
-static void NitroStaticInit(void);
+void Counter_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -53,7 +53,7 @@ static bool State_UpdateApp(PoketchCounter *appData);
 
 static bool State_UnloadApp(PoketchCounter *appData);
 
-static void NitroStaticInit(void) {
+void Counter_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

@@ -29,7 +29,7 @@ enum FriendshipCheckerState {
     STATE_SHUTDOWN,
 };
 
-static void NitroStaticInit(void);
+void FriendshipChecker_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -51,7 +51,7 @@ static bool State_UpdateApp(PoketchFriendshipChecker *appData);
 
 static bool State_UnloadApp(PoketchFriendshipChecker *appData);
 
-static void NitroStaticInit(void) {
+void FriendshipChecker_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

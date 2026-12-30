@@ -15,35 +15,6 @@ file(GLOB_RECURSE NITRO_SORCES
 file(GLOB_RECURSE SYSTEM_SORCES
         CONFIGURE_DEPENDS
         system/src/applications/poketch/*.c
-        runtime/src/nitro/*.c
-)
-
-set(OVERLAY_SOURCES
-        runtime/src/core/overlays/overlay_digital_watch.c
-        runtime/src/core/overlays/overlay_stopwatch.c
-        runtime/src/core/overlays/overlay_calculator.c
-        runtime/src/core/overlays/overlay_memo_pad.c
-        runtime/src/core/overlays/overlay_analog_watch.c
-        runtime/src/core/overlays/overlay_dot_artist.c
-        runtime/src/core/overlays/overlay_party_status.c
-        runtime/src/core/overlays/overlay_friendship_checker.c
-        runtime/src/core/overlays/overlay_dowsing_machine.c
-        runtime/src/core/overlays/overlay_counter.c
-        runtime/src/core/overlays/overlay_pedometer.c
-        runtime/src/core/overlays/overlay_daycare_checker.c
-        runtime/src/core/overlays/overlay_roulette.c
-        runtime/src/core/overlays/overlay_coin_toss.c
-        runtime/src/core/overlays/overlay_move_tester.c
-        runtime/src/core/overlays/overlay_matchup_checker.c
-        runtime/src/core/overlays/overlay_alarm_clock.c
-        runtime/src/core/overlays/overlay_kitchen_timer.c
-        runtime/src/core/overlays/overlay_marking_map.c
-        runtime/src/core/overlays/overlay_berry_searcher.c
-        runtime/src/core/overlays/overlay_color_changer.c
-        runtime/src/core/overlays/overlay_calendar.c
-        runtime/src/core/overlays/overlay_link_searcher.c
-        runtime/src/core/overlays/overlay_trainer_counter.c
-        runtime/src/core/overlays/overlay_pokemon_history.c
 )
 
 
@@ -79,9 +50,9 @@ set(PLATINUM_SOURCES
         runtime/src/platinum/pokemon.c
         runtime/src/platinum/trainer_info.c
         runtime/src/platinum/daycare.c
-        runtime/src/platinum/game_overlay.c
         runtime/src/platinum/radar_chain_records.c
         runtime/src/platinum/game_data.c
+        runtime/src/platinum/overlays.c
 )
 
 
@@ -98,7 +69,6 @@ set(CORE_SOURCES
 add_executable(poketchcore
         ${NITRO_SORCES}
         ${SYSTEM_SORCES}
-        ${OVERLAY_SOURCES}
         ${PLATINUM_SOURCES}
         ${CORE_SOURCES}
         tests/main.c

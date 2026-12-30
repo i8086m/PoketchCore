@@ -5,6 +5,7 @@
 #include "field/field_system_decl.h"
 
 #include "bg_window.h"
+#include "overlays.h"
 #include "poketch.h"
 #include "poketch_graphics_task_structs.h"
 #include "sys_task_manager.h"

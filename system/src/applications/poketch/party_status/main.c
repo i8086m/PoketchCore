@@ -29,7 +29,7 @@ enum PartyStatusState {
     STATE_SHUTDOWN,
 };
 
-static void NitroStaticInit(void);
+void PartyStatus_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -51,7 +51,7 @@ static bool State_UnloadApp(PoketchPartyStatus *appData);
 
 static void GetPartyMonInfo(PartyStatus *data, Party *playerParty);
 
-static void NitroStaticInit(void) {
+void PartyStatus_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

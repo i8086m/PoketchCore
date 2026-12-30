@@ -32,7 +32,7 @@ enum TrainerCounterState {
     STATE_SHUTDOWN,
 };
 
-static void NitroStaticInit(void);
+void TrainerCounter_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -54,7 +54,7 @@ static bool State_UpdateApp(PoketchTrainerCounter *appData);
 
 static bool State_UnloadApp(PoketchTrainerCounter *appData);
 
-static void NitroStaticInit(void) {
+void TrainerCounter_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

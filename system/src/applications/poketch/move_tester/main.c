@@ -130,7 +130,7 @@ static const uint8_t sMoveTesterTypeOrder[] = {
     TYPE_STEEL
 };
 
-static void NitroStaticInit(void);
+void MoveTester_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -158,7 +158,7 @@ static uint32_t GetExclamationCount(uint32_t attackType, uint32_t defenderType1,
 
 static uint32_t GetTypeAfterShift(int32_t type, int32_t shift, bool isType2);
 
-static void NitroStaticInit(void) {
+void MoveTester_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

@@ -47,7 +47,7 @@ enum AlarmClockState {
     STATE_SHUTDOWN,
 };
 
-static void NitroStaticInit(void);
+void AlarmClock_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -83,7 +83,7 @@ static bool GetCurrentTime(PoketchAlarmClock *appData, uint32_t *hour, uint32_t 
 
 static bool ActivateAlarm(AlarmClockData *clockData);
 
-static void NitroStaticInit(void) {
+void AlarmClock_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

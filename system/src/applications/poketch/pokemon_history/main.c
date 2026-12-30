@@ -41,7 +41,7 @@ enum PokemonHistoryState {
     STATE_SHUTDOWN,
 };
 
-static void NitroStaticInit(void);
+void PokemonHistory_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -63,7 +63,7 @@ static bool State_UpdateApp(PoketchPokemonHistory *appData);
 
 static bool State_UnloadApp(PoketchPokemonHistory *appData);
 
-static void NitroStaticInit(void) {
+void PokemonHistory_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

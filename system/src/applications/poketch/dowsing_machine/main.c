@@ -35,7 +35,7 @@ enum DowsingMachineState {
     STATE_SHUTDOWN,
 };
 
-static void NitroStaticInit(void);
+void DigitalWatch_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -61,7 +61,7 @@ static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y);
 
 static void GetItemScreenPosition(int screenTileX, int screenTileZ, int *x, int *y);
 
-static void NitroStaticInit(void) {
+void DowsingMachine_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

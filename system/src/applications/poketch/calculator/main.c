@@ -39,7 +39,7 @@ enum CalculatorState {
     STATE_SHUTDOWN,
 };
 
-static void NitroStaticInit(void);
+void Calculator_NitroStaticInit(void);
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -75,7 +75,7 @@ static bool EvaluateResult(PoketchCalculator *appData, uint32_t operator);
 
 static void PlayResultSpeciesCry(PoketchCalculator *appData, const CalculatorValue *result);
 
-static void NitroStaticInit(void) {
+void Calculator_NitroStaticInit(void) {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

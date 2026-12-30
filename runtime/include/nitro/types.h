@@ -3,7 +3,6 @@
 #include <stdint.h>
 #include <assert.h>
 
-
 #define RUNTIME_ASSERT(x) assert((x))
 #define RUNTIME_ASSERTMSG(x, y) assert((x))
 #define RUNTIME_NULL_ASSERT(x) assert(NULL != (x))
@@ -19,34 +18,3 @@
 #define GF_ASSERT RUNTIME_ASSERT
 
 #define NELEMS(a) (sizeof(a) / sizeof(*(a)))
-
-typedef uint32_t FSOverlayID;
-
-#define FS_EXTERN_OVERLAY(name)
-#define FS_OVERLAY_ID(name) name
-
-#define poketch_digital_watch 0
-#define poketch_stopwatch 1
-#define poketch_calculator 2
-#define poketch_memo_pad 3
-#define poketch_analog_watch 4
-#define poketch_dot_artist 5
-#define poketch_party_status 6
-#define poketch_friendship_checker 7
-#define poketch_dowsing_machine 8
-#define poketch_counter 9
-#define poketch_pedometer 10
-#define poketch_daycare_checker 11
-#define poketch_roulette 12
-#define poketch_coin_toss 13
-#define poketch_move_tester 14
-#define poketch_matchup_checker 15
-#define poketch_alarm_clock 16
-#define poketch_kitchen_timer 17
-#define poketch_marking_map 18
-#define poketch_berry_searcher 19
-#define poketch_color_changer 20
-#define poketch_calendar 21
-#define poketch_link_searcher 22
-#define poketch_trainer_counter 23
-#define poketch_pokemon_history 24
