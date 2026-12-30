@@ -190,7 +190,6 @@ static void PoketchGraphics_InitPaletteData(PoketchGraphics_TaskData *taskData) 
 
     if (poketchPalettes) {
         MI_CpuCopy32(paletteData->pRawData, taskData->poketchPalettes, NUM_PALETTES * PALETTE_SIZE_BYTES);
-        DC_FlushRange(taskData->poketchPalettes, NUM_PALETTES * PALETTE_SIZE_BYTES);
         Heap_Free(poketchPalettes);
     }
 }
@@ -621,7 +620,6 @@ static void PoketchGraphics_LoadAppCounterPalette(PoketchGraphics_TaskData *task
         taskData->palette[15] = paletteTmp;
     }
 
-    DC_FlushRange(taskData->palette, sizeof(taskData->palette));
     GXS_LoadOBJPltt(taskData->palette, PLTT_OFFSET(offset), sizeof(taskData->palette));
 }
 

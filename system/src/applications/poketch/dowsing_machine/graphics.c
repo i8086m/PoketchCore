@@ -162,11 +162,9 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
     PoketchGraphics_CopyActivePalette(graphics->palette);
 
     graphics->palette[1] = graphics->palette[8];
-    DC_FlushRange(graphics->palette, sizeof(graphics->palette));
     GXS_LoadOBJPltt(graphics->palette, 13 * PALETTE_SIZE_BYTES, PALETTE_SIZE_BYTES);
 
     graphics->palette[1] = graphics->palette[15];
-    DC_FlushRange(graphics->palette, sizeof(graphics->palette));
     GXS_LoadOBJPltt(graphics->palette, 14 * PALETTE_SIZE_BYTES, PALETTE_SIZE_BYTES);
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);

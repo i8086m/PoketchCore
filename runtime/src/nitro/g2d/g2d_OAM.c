@@ -249,8 +249,6 @@ static void LoadOamAndAffineFast_(NNSG2dOamType type, uint16_t fromIdx, uint16_t
     const uint16_t szByte = (uint16_t) (sizeof(GXOamAttr) * (toIdx - fromIdx + 1));
     uint16_t offset = (uint16_t) (sizeof(GXOamAttr) * fromIdx);
 
-    DC_FlushRange(pFrom, szByte);
-
     switch (type) {
         case NNS_G2D_OAMTYPE_SUB:
             GXS_LoadOAM(pFrom, offset, szByte);

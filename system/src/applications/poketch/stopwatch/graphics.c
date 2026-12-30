@@ -19,6 +19,8 @@
 #define BUTTON_WIDTH_TILES  5
 #define BUTTON_HEIGHT_TILES 11
 
+#define GX_SCRFMT_TEXT_HF_MASK (0x0400)
+
 // Sprite Data Indices
 #define HOURS_TENS_DIGIT      0
 #define HOURS_ONES_DIGIT      1

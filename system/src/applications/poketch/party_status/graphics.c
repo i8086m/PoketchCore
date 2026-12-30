@@ -280,7 +280,6 @@ static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus
             NARC_ReadFromMember(narc, partyData->mons[slot].iconSpriteIndex, 0, 640, graphics->iconSpriteBuffer);
 
             NNS_G2dGetUnpackedCharacterData(graphics->iconSpriteBuffer, &charData);
-            DC_FlushRange(charData->pRawData, POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP);
             GXS_LoadOBJ(charData->pRawData, 8 * TILE_SIZE_4BPP + (POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP) * slot, POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP);
 
             animData.translation.x = sMonPosition[slot].x;

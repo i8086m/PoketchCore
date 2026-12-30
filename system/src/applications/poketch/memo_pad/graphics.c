@@ -221,7 +221,6 @@ static void RedrawWindowRegion(uint8_t *pixelsAddr, int x, int y, int width, int
     startTile = (tileY * WINDOW_WIDTH_TILES) + tileX;
 
     while (tileHeight--) {
-        DC_FlushRange(pixelsAddr + (startTile * TILE_SIZE_4BPP), tileWidth * TILE_SIZE_4BPP);
         GXS_LoadBG3Char(pixelsAddr + (startTile * TILE_SIZE_4BPP), (12 + startTile) * TILE_SIZE_4BPP, tileWidth * TILE_SIZE_4BPP);
         startTile += WINDOW_WIDTH_TILES;
     }

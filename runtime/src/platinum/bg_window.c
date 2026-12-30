@@ -270,8 +270,6 @@ void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, uint8_t bgLayer, void *
 }
 
 static void LoadBgVRAMScr(uint8_t bgLayer, void *src, uint32_t offset, uint32_t size) {
-    DC_FlushRange(src, size);
-
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
             GXS_LoadBG0Scr(src, offset, size);
@@ -319,8 +317,6 @@ void Bg_LoadTilesToVRAM(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t
 }
 
 static void LoadBgVRAMChar(uint8_t bgLayer, void *src, uint32_t offset, uint32_t size) {
-    DC_FlushRange(src, size);
-
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
             GXS_LoadBG0Char(src, offset, size);

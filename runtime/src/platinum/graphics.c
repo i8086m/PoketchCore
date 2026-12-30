@@ -208,7 +208,6 @@ static uint32_t LoadObjectTiles(void *ncgrBuffer, uint32_t offset, uint32_t size
                 size = v1->szByte;
             }
 
-            DC_FlushRange(v1->pRawData, size);
             GXS_LoadOBJ(v1->pRawData, offset, size);
         }
 
@@ -234,8 +233,6 @@ static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation 
             if (size == 0) {
                 size = palette->szByte - srcOffset;
             }
-
-            DC_FlushRange(palette->pRawData, size);
 
             sPaletteLoadFuncs[loadLocation](palette->pRawData, offset, size);
         }

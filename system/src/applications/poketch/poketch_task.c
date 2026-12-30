@@ -205,7 +205,6 @@ void PoketchTask_FillPaletteFromActivePaletteSlot(uint32_t slot, uint32_t offset
                 newPalette[paletteSlot] = activePalette[slot];
             }
 
-            DC_FlushRange(newPalette, PALETTE_SIZE_BYTES);
             GXS_LoadOBJPltt(newPalette, PLTT_OFFSET(offset), PALETTE_SIZE_BYTES);
             Heap_Free(newPalette);
         }
@@ -222,7 +221,6 @@ void PoketchTask_LoadPokemonIconLuminancePalette(uint32_t offset) {
 
     if (nclrBuffer) {
         PoketchTask_MapToActivePaletteFromLuminance(palette->pRawData, 4 * SLOTS_PER_PALETTE);
-        DC_FlushRange(palette->pRawData, 4 * PALETTE_SIZE_BYTES);
         GXS_LoadOBJPltt(palette->pRawData, PLTT_OFFSET(offset), 4 * PALETTE_SIZE_BYTES);
         Heap_Free(nclrBuffer);
     }
@@ -242,7 +240,6 @@ void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, 
             for (uint32_t activeIcon = 0; activeIcon < numIcons; activeIcon++) {
                 NARC_ReadFromMember(iconNARC, iconIdxList[activeIcon], 0, readSize[isLarge], ncgrFile);
                 NNS_G2dGetUnpackedCharacterData(ncgrFile, &charData);
-                DC_FlushRange(charData->pRawData, iconSize[isLarge]);
                 GXS_LoadOBJ(charData->pRawData, (offset * 0x20) + (iconSize[isLarge] * activeIcon), iconSize[isLarge]);
             }
 

@@ -256,7 +256,6 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
         for (int slot = 0; slot < friendshipData->monCount; slot++) {
             ncgrFile = NARC_AllocAndReadWholeMember(pokeIconNarc, friendshipData->party[slot].spriteIdx);
             NNS_G2dGetUnpackedCharacterData(ncgrFile, &charData);
-            DC_FlushRange(charData->pRawData, POKE_ICON_SIZE * TILE_SIZE_4BPP);
             GXS_LoadOBJ(charData->pRawData, POKE_ICON_SIZE * TILE_SIZE_4BPP * slot, POKE_ICON_SIZE * TILE_SIZE_4BPP);
             Heap_Free(ncgrFile);
 
