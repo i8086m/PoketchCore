@@ -10,7 +10,7 @@
 #include "platinum/bg_window.h"
 #include "platinum/graphics.h"
 #include "platinum/heap.h"
-#include "platinum/math_util.h"
+#include "platinum/mtrng.h"
 #include "platinum/poketch_memory.h"
 #include "platinum/sys_task_manager.h"
 
@@ -204,8 +204,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
     SetupWindow(graphics, bgTileCount);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_3);
 
-    GXSDispCnt dispCnt = GXS_GetDispCnt();
-    GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
+    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
 
     EndTask(taskMan);
 }

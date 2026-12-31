@@ -12,7 +12,7 @@
 
 #include "platinum/game_data.h"
 #include "platinum/heap.h"
-#include "platinum/math_util.h"
+#include "platinum/mtrng.h"
 #include "platinum/narc.h"
 #include "platinum/pokemon.h"
 #include "platinum/pokemon_icon.h"
@@ -206,7 +206,6 @@ static void Task_InitGraphics(SysTask *task, void *taskMan) {
         .areaOver = 0,
         .mosaic = false,
     };
-    GXSDispCnt dispCnt;
     FriendshipCheckerGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
@@ -219,8 +218,7 @@ static void Task_InitGraphics(SysTask *task, void *taskMan) {
     SetupSprites(graphics, graphics->friendshipData);
     SetupIconMovement(graphics, graphics->friendshipData);
 
-    dispCnt = GXS_GetDispCnt();
-    GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
+    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     EndTask(taskMan);
 }
 
@@ -706,7 +704,7 @@ static void HandleJumpAction(FriendshipCheckerGraphics *graphics, const Friendsh
                 monSprite->jumpPhase = 2;
             }
 
-            VEC_Set(&monSprite->iconOffset, 0, -20 * CalcSineDegrees(monSprite->jumpProgress), 0);
+            VEC_Set(&monSprite->iconOffset, 0, -20 * SinIdx((monSprite->jumpProgress * 65536 + 180) / 360), 0);
             VEC_Add(&monSprite->position, &monSprite->iconOffset, &graphics->offsetPosition);
 
             PoketchAnimation_SetSpritePosition(monSprite->iconSprite, graphics->offsetPosition.x, graphics->offsetPosition.y);

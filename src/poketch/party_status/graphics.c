@@ -142,7 +142,6 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
         .areaOver = 0,
         .mosaic = false,
     };
-    GXSDispCnt dispCnt;
     PartyStatusGraphics *graphics;
     uint32_t bgTileCount;
 
@@ -165,8 +164,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
     SetupMonIconSprites(graphics, graphics->partyData);
     StartMonIconBounceTask(graphics);
 
-    dispCnt = GXS_GetDispCnt();
-    GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
+    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     EndTask(taskMan);
 }
 

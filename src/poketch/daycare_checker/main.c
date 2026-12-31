@@ -212,14 +212,11 @@ static void LoadDaycareSummary(DaycareStatus *daycareStatus, Daycare *daycare) {
     for (int slot = 0; slot < daycareStatus->numMons; slot++) {
         daycareMon = Daycare_GetDaycareMon(daycare, slot);
         boxMon = DaycareMon_GetBoxMon(daycareMon);
-        reencrypt = BoxPokemon_EnterDecryptionContext(boxMon);
 
         daycareStatus->iconSpriteIndices[slot] = BoxPokemon_IconSpriteIndex(boxMon);
         daycareStatus->species[slot] = BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, nullptr);
         daycareStatus->forms[slot] = BoxPokemon_GetValue(boxMon, MON_DATA_FORM, nullptr);
         daycareStatus->levels[slot] = DaycareMon_GiveExperience(daycareMon);
         daycareStatus->genders[slot] = BoxPokemon_GetGender(boxMon);
-
-        BoxPokemon_ExitDecryptionContext(boxMon, reencrypt);
     }
 }

@@ -1,9 +1,7 @@
-#include "platinum/graphics.h"
 
 #include "nitro/nitro.h"
-#include <stdio.h>
-#include <string.h>
 
+#include "platinum/graphics.h"
 #include "platinum/bg_window.h"
 #include "platinum/heap.h"
 #include "platinum/narc.h"

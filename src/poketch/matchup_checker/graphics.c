@@ -228,8 +228,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
     PoketchGraphics_LoadActivePalette(0, 0);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    GXSDispCnt dispCnt = GXS_GetDispCnt();
-    GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2);
+    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
 
     EndTask(taskMan);
 }

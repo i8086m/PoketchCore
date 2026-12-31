@@ -220,7 +220,6 @@ static void EndTask(PoketchTaskManager *taskMan) {
 }
 
 static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
-    GXSDispCnt dispCnt;
     PoketchMoveTesterGraphics *graphics;
     const MoveTesterData *moveTesterData;
     void *unused;
@@ -240,8 +239,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
     AddWindows(graphics, moveTesterData, tileSize);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    dispCnt = GXS_GetDispCnt();
-    GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2);
+    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
 
     EndTask(taskMan);
 }

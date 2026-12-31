@@ -150,7 +150,6 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
         .areaOver = 0,
         .mosaic = false,
     };
-    GXSDispCnt dispCnt;
     DowsingMachineGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
@@ -169,8 +168,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    dispCnt = GXS_GetDispCnt();
-    GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2);
+    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
 
     SetupSprites(graphics);
     EndTask(taskMan);

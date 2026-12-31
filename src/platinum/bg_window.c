@@ -1,12 +1,8 @@
 #include "platinum/bg_window.h"
 
-#include "nitro/nitro.h"
 #include <string.h>
 
-
-#include "platinum/gx_layers.h"
 #include "platinum/heap.h"
-#include "platinum/math_util.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/memory.h"
@@ -47,34 +43,33 @@ BgConfig *BgConfig_New() {
     return bgConfig;
 }
 
-
 void Bg_InitFromTemplate(BgConfig *bgConfig, uint8_t bgLayer, const BgTemplate *bgTemplate, uint8_t bgType) {
     uint8_t screenSize = ConvertToGxBgScreenSize(bgTemplate->screenSize, bgType);
 
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
-            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG0, 1);
+            GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG0);
             G2S_SetBG0Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
             G2S_SetBG0Priority(bgTemplate->priority);
             G2S_BG0Mosaic(bgTemplate->mosaic);
             break;
 
         case BG_LAYER_SUB_1:
-            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG1, 1);
+            GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG1);
             G2S_SetBG1Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
             G2S_SetBG1Priority(bgTemplate->priority);
             G2S_BG1Mosaic(bgTemplate->mosaic);
             break;
 
         case BG_LAYER_SUB_2:
-            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG2, 1);
+            GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
             G2S_SetBG2ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
             G2S_SetBG2Priority(bgTemplate->priority);
             G2S_BG2Mosaic(bgTemplate->mosaic);
             break;
 
         case BG_LAYER_SUB_3:
-            GXLayers_EngineBToggleLayers(GX_PLANEMASK_BG3, 1);
+            GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG3);
             G2S_SetBG3ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
             G2S_SetBG3Priority(bgTemplate->priority);
             G2S_BG3Mosaic(bgTemplate->mosaic);
@@ -519,15 +514,6 @@ static void FillBgTilemapRectText(Background *bg, uint16_t fillVal, uint8_t x, u
     }
 }
 
-void Bg_FillTilemap(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal) {
-    if (bgConfig->bgs[bgLayer].tilemapBuffer == nullptr) {
-        return;
-    }
-
-    MI_CpuFill16(bgConfig->bgs[bgLayer].tilemapBuffer, fillVal, bgConfig->bgs[bgLayer].bufferSize);
-    Bg_CopyTilemapBufferToVRAM(bgConfig, bgLayer);
-}
-
 static void Copy4bppTo8bpp(const uint8_t *src, uint32_t size, uint8_t *dest, uint8_t palette) {
     palette <<= 4;
 
@@ -674,13 +660,6 @@ void Window_Remove(Window *window) {
     window->pixels = nullptr;
 }
 
-typedef void (*WindowFunc)(Window *);
-
-
-static const uint8_t sScreenSizeToTilemapWidth[] = {
-    [BG_SCREEN_SIZE_128x128] = 0x10, [BG_SCREEN_SIZE_256x256] = 0x20, [BG_SCREEN_SIZE_256x512] = 0x20, [BG_SCREEN_SIZE_512x256] = 0x20,
-    [BG_SCREEN_SIZE_512x512] = 0x20, [BG_SCREEN_SIZE_1024x1024] = 0x20,
-};
 
 void Window_CopyToVRAM(Window *window) {
     GF_ASSERT(window != nullptr);

@@ -67,33 +67,6 @@ void GXS_SetVisiblePlane(int plane) {
     rocketGraphicsState.visiblePlanes = plane;
 }
 
-GXSDispCnt GXS_GetDispCnt() {
-    static GXSDispCnt sDispCnt = {0};
-    sDispCnt.visiblePlane = rocketGraphicsState.visiblePlanes;
-    return sDispCnt;
-}
-
-void GX_SetBankForSubBG(GXVRamSubBG sub_bg) {
-    // Nothing here
-    // Always GX_VRAM_SUB_BG_32_H
-}
-
-void GX_SetBankForSubOBJ(GXVRamSubOBJ sub_obj) {
-    // Nothing here
-    // Always GX_VRAM_SUB_OBJ_16_I
-}
-
-void GXS_SetGraphicsMode(GXBGMode bgMode) {
-    // Nothing here
-    // Always GX_BGMODE_0
-}
-
-void GXS_SetVisibleWnd(GXWndMask window) {
-    // Nothing here
-    // Always GX_WNDMASK_NONE
-}
-
-void GXS_SetOBJVRamModeChar(GXOBJVRamModeChar mode) {
-    // Nothing here
-    // Always GX_OBJVRAMMODE_CHAR_1D_32K
+int GXS_GetVisiblePlane() {
+    return rocketGraphicsState.visiblePlanes;
 }

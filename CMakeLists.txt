@@ -34,9 +34,8 @@ set(RUNTIME_PLATINUM_SOURCES
         src/platinum/font.c
         src/platinum/font_manager.c
         src/platinum/graphics.c
-        src/platinum/gx_layers.c
         src/platinum/heap.c
-        src/platinum/math_util.c
+        src/platinum/mtrng.c
         src/platinum/message.c
         src/platinum/narc.c
         src/platinum/party.c
@@ -55,7 +54,6 @@ set(RUNTIME_PLATINUM_SOURCES
         src/platinum/touch_screen.c
         src/platinum/berry_patches.c
         src/platinum/pokemon.c
-        src/platinum/trainer_info.c
         src/platinum/daycare.c
         src/platinum/radar_chain_records.c
         src/platinum/game_data.c

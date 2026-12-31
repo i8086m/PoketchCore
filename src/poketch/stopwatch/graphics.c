@@ -199,7 +199,6 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
         .areaOver = 0,
         .mosaic = false,
     };
-    GXSDispCnt dispCnt;
     PoketchStopwatchGraphics *bgGraphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(bgGraphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
@@ -223,8 +222,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
         PoketchStopwatchGraphics_StartTask(graphics, STOPWATCH_GRAPHICS_UPDATE);
     }
 
-    dispCnt = GXS_GetDispCnt();
-    GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
+    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
 
     EndTask(taskMan);
 }

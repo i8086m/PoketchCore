@@ -5,7 +5,6 @@
 #define MAX_PARTY_SIZE  6
 
 
-
 typedef struct Party {
     int capacity;
     int currentCount;

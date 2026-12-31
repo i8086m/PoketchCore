@@ -5,7 +5,7 @@
 
 #include "platinum/bg_window.h"
 #include "platinum/heap.h"
-#include "platinum/math_util.h"
+#include "platinum/mtrng.h"
 #include "platinum/poketch_memory.h"
 #include "platinum/sys_task.h"
 #include "platinum/sys_task_manager.h"

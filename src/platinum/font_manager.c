@@ -126,18 +126,6 @@ uint32_t FontManager_CalcStringWidth(const FontManager *fontManager, const charc
     return len - letterSpacing;
 }
 
-bool FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode_t *str) {
-    while (*str != CHAR_EOS) {
-        if (*str - 1 >= fontManager->header.numGlyphs) {
-            return false;
-        }
-
-        str++;
-    }
-
-    return true;
-}
-
 static uint8_t GlyphWidthFunc_VariableWidth(const FontManager *fontManager, uint32_t glyphIdx) {
     if (glyphIdx < fontManager->header.numGlyphs) {
         return fontManager->glyphWidths[glyphIdx];

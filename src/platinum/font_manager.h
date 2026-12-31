@@ -49,6 +49,4 @@ void FontManager_TryLoadGlyph(const FontManager *fontManager, charcode_t c, Text
 
 uint32_t FontManager_CalcStringWidth(const FontManager *fontManager, const charcode_t *str, uint32_t letterSpacing);
 
-bool FontManager_AreAllCharsValid(const FontManager *fontManager, const charcode_t *str);
-
 uint32_t FontManager_CalcMaxLineWidth(const FontManager *fontManager, const charcode_t *str, uint32_t letterSpacing);

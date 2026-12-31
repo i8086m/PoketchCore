@@ -64,11 +64,6 @@ uint8_t BoxPokemon_GetGender(BoxPokemon *boxMon) {
     return boxMon->gender;
 }
 
-// Only used in Calculator when national dex is not obtained
-uint16_t Pokemon_NationalDexNumber(uint16_t sinnohDexNumber) {
-    return 0;
-}
-
 BoxPokemon *Pokemon_GetBoxPokemon(Pokemon *mon) {
     return &mon->box;
 }
@@ -90,20 +85,4 @@ uint16_t BoxPokemon_IconFormOffset(const BoxPokemon *boxMon) {
     }
 
     return 0;
-}
-
-bool BoxPokemon_EnterDecryptionContext(BoxPokemon *boxMon) {
-    return true;
-}
-
-bool BoxPokemon_ExitDecryptionContext(BoxPokemon *boxMon, bool reencrypt) {
-    return true;
-}
-
-bool Pokemon_EnterDecryptionContext(Pokemon *boxMon) {
-    return true;
-}
-
-bool Pokemon_ExitDecryptionContext(Pokemon *boxMon, bool reencrypt) {
-    return true;
 }

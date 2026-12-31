@@ -24,11 +24,6 @@ void PoketchUnavailableScreen_Init(BgConfig *bgConfig) {
         .mosaic = false,
     };
 
-    GXS_SetGraphicsMode(GX_BGMODE_0);
-    GX_SetBankForSubBG(GX_VRAM_SUB_BG_32_H);
-    GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_16_I);
-    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
-
     Bg_InitFromTemplate(bgConfig, BG_LAYER_SUB_0, &template, BG_TYPE_STATIC);
 
     NARC *narc = NARC_ctor(NARC_INDEX_GRAPHIC__POKETCH);
@@ -38,7 +33,6 @@ void PoketchUnavailableScreen_Init(BgConfig *bgConfig) {
     Graphics_LoadPaletteFromOpenNARC(narc, unavailable_bg_tiles_NCLR, PAL_LOAD_SUB_BG, 0, 0x20);
     NARC_dtor(narc);
 
-    GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisiblePlane(GX_PLANEMASK_BG0);
 }
 

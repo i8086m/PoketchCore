@@ -1,26 +1,19 @@
+
 #include "poketch/poketch_system.h"
-
-#include <string.h>
-
-#include "platinum/enums/genders.h"
-
 #include "poketch/poketch_button.h"
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_task.h"
 
 #include "platinum/bg_window.h"
-#include "platinum/field_task.h"
-#include "platinum/heap.h"
+#include "platinum/game_data.h"
 #include "platinum/poketch_memory.h"
 #include "platinum/sound_playback.h"
 #include "platinum/sys_task.h"
 #include "platinum/touch_screen.h"
-#include "platinum/trainer_info.h"
 #include "platinum/overlays.h"
+#include "platinum/enums/genders.h"
 
 #include "sound/pl_sound_data.naix"
-
-static PoketchSystem *PoketchSystem_GetFromFieldSystem(void);
 
 static bool PoketchSystem_InitInternal(PoketchSystem *poketchSys);
 

@@ -68,7 +68,6 @@ typedef struct FontAttributes {
     uint8_t maxLetterHeight;
     uint8_t letterSpacing;
     uint8_t lineSpacing;
-    uint8_t dummy;
     uint8_t fgColor;
     uint8_t bgColor;
     uint8_t shadowColor;

@@ -16,26 +16,6 @@ void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes) {
     sFontAttributesPtr = fontAttributes;
 }
 
-void Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset) {
-    TextPrinter printer;
-
-    printer.toPrint.string = string;
-    printer.window = window;
-    printer.fontID = fontID;
-    printer.x = xOffset;
-    printer.y = yOffset;
-    printer.currX = xOffset;
-    printer.currY = yOffset;
-    printer.letterSpacing = sFontAttributesPtr[fontID].letterSpacing;
-    printer.lineSpacing = sFontAttributesPtr[fontID].lineSpacing;
-    printer.fgColor = sFontAttributesPtr[fontID].fgColor;
-    printer.bgColor = sFontAttributesPtr[fontID].bgColor;
-    printer.shadowColor = sFontAttributesPtr[fontID].shadowColor;
-    printer.glyphTable = 0;
-
-    Text_AddPrinter(&printer);
-}
-
 void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color) {
     TextPrinter printer;
 
@@ -48,27 +28,6 @@ void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const St
     printer.currY = yOffset;
     printer.letterSpacing = sFontAttributesPtr[fontID].letterSpacing;
     printer.lineSpacing = sFontAttributesPtr[fontID].lineSpacing;
-    printer.fgColor = GET_TEXT_FG_COLOR(color);
-    printer.shadowColor = GET_TEXT_SHADOW_COLOR(color);
-    printer.bgColor = GET_TEXT_BG_COLOR(color);
-    printer.glyphTable = 0;
-
-    Text_AddPrinter(&printer);
-}
-
-void Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color,
-                                            uint32_t letterSpacing, uint32_t lineSpacing) {
-    TextPrinter printer;
-
-    printer.toPrint.string = string;
-    printer.window = window;
-    printer.fontID = fontID;
-    printer.x = xOffset;
-    printer.y = yOffset;
-    printer.currX = xOffset;
-    printer.currY = yOffset;
-    printer.letterSpacing = letterSpacing;
-    printer.lineSpacing = lineSpacing;
     printer.fgColor = GET_TEXT_FG_COLOR(color);
     printer.shadowColor = GET_TEXT_SHADOW_COLOR(color);
     printer.bgColor = GET_TEXT_BG_COLOR(color);

@@ -8,7 +8,7 @@
 #include "platinum/bg_window.h"
 #include "platinum/graphics.h"
 #include "platinum/heap.h"
-#include "platinum/math_util.h"
+#include "platinum/mtrng.h"
 #include "platinum/pokemon_icon.h"
 #include "platinum/sys_task_manager.h"
 
@@ -102,8 +102,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
     PoketchGraphics_LoadActivePalette(0, 0);
     SetupSprites(graphics, chainData);
 
-    GXSDispCnt dispCnt = GXS_GetDispCnt();
-    GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2);
+    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
     EndTask(taskMan);
 }
 
@@ -154,7 +153,7 @@ static void Task_PlayCry(SysTask *task, void *taskMan) {
             float offset;
 
             int jumpProgress = (int32_t) (180.0f / 16.0f * cryState + 0.5f);
-            offset = CalcSineDegrees(jumpProgress) * 24;
+            offset = SinIdx((jumpProgress * 65536 + 180) / 360) * 24;
             PoketchAnimation_SetSpritePosition(graphics->cryingIcon, graphics->cryingIconX, graphics->cryingIconY - offset);
         }
             PoketchTask_IncrementState(taskMan);

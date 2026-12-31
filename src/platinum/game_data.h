@@ -35,3 +35,5 @@ void CommManager_EndPoketchLinkSearch();
 bool CommManager_IsPoketchSearching();
 
 int CommManager_GetLinkCount(int linkID);
+
+uint32_t TrainerInfo_Gender();

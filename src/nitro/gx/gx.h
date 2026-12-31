@@ -30,14 +30,6 @@
 #define GX_RGB_B_SHIFT            (10)
 #define GX_RGB_B_MASK             (0x7c00)
 
-typedef enum {
-    GX_VRAM_SUB_BG_32_H = 0x0001,
-} GXVRamSubBG;
-
-typedef enum {
-    GX_VRAM_SUB_OBJ_16_I = 0x0002
-} GXVRamSubOBJ;
-
 
 typedef enum {
     GX_BLEND_PLANEMASK_NONE = 0x0000,
@@ -48,10 +40,6 @@ typedef enum {
     GX_BLEND_PLANEMASK_OBJ = 0x0010,
     GX_BLEND_PLANEMASK_BD = 0x0020
 } GXBlendPlaneMask;
-
-typedef enum {
-    GX_BGMODE_0 = 0,
-} GXBGMode;
 
 typedef enum {
     GX_BG_SCRSIZE_256BMP_128x128 = 0,
@@ -214,27 +202,6 @@ typedef enum {
     GX_DISP_SELECT_MAIN_SUB = 1
 } GXDispSelect;
 
-typedef union {
-    uint32_t raw;
-
-    struct {
-        uint32_t bgMode: 3;
-        uint32_t _reserve1: 1;
-        uint32_t objMapChar: 1;
-        uint32_t objMapBmp: 2;
-        uint32_t blankScr: 1;
-        uint32_t visiblePlane: 5;
-        uint32_t visibleWnd: 3;
-        uint32_t dispMode: 1;
-        uint32_t _reserve2: 3;
-        uint32_t extObjMapChar: 2;
-        uint32_t _reserve3: 1;
-        uint32_t hBlankObjProc: 1;
-        uint32_t _reserve4: 6;
-        uint32_t bgExtPltt: 1;
-        uint32_t objExtPltt: 1;
-    };
-} GXSDispCnt;
 
 void G2S_SetBG0Control(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt);
 
@@ -262,14 +229,4 @@ void G2S_BG3Mosaic(bool enable);
 
 void GXS_SetVisiblePlane(int plane);
 
-GXSDispCnt GXS_GetDispCnt();
-
-void GX_SetBankForSubBG(GXVRamSubBG sub_bg);
-
-void GX_SetBankForSubOBJ(GXVRamSubOBJ sub_obj);
-
-void GXS_SetGraphicsMode(GXBGMode bgMode);
-
-void GXS_SetVisibleWnd(GXWndMask window);
-
-void GXS_SetOBJVRamModeChar(GXOBJVRamModeChar mode);
+int GXS_GetVisiblePlane();

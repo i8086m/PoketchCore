@@ -156,7 +156,6 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
         .areaOver = 0,
         .mosaic = false,
     };
-    GXSDispCnt dispCnt;
     MemoPadGraphics *graphics;
 
 
@@ -180,8 +179,7 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_3);
 
-    dispCnt = GXS_GetDispCnt();
-    GXS_SetVisiblePlane(dispCnt.visiblePlane | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
+    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     EndTask(taskMan);
 }
 

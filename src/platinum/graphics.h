@@ -33,9 +33,7 @@ void Graphics_LoadPaletteWithSrcOffset(enum NarcID narcID, uint32_t narcMemberId
 
 uint32_t Graphics_LoadObjectTiles(enum NarcID narcID, uint32_t narcMemberIdx, uint32_t offset, uint32_t size, bool compressed);
 
-
 void *Graphics_GetScrnData(enum NarcID narcID, uint32_t narcMemberIdx, bool compressed, NNSG2dScreenData **outScreenData);
-
 
 uint32_t Graphics_LoadTilesToBgLayerFromOpenNARC(NARC *narc, uint32_t narcMemberIdx, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size, bool compressed);
 

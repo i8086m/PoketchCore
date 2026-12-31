@@ -1,5 +1,6 @@
 #include "platinum/game_data.h"
 
+#include "enums/genders.h"
 #include "poketch/poketch_map.h"
 
 
@@ -120,4 +121,8 @@ int CommManager_GetLinkCount(int linkID) {
         default:
             return 0;
     }
+}
+
+uint32_t TrainerInfo_Gender() {
+    return GENDER_FEMALE;
 }

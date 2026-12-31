@@ -31,9 +31,3 @@ void G2S_SetOBJMosaicSize(int hSize, int vSize) {
     rocketGraphicsState.objMosaicH = hSize;
     rocketGraphicsState.objMosaicV = vSize;
 }
-
-void G2S_SetBlendAlpha(int plane1, int plane2, int ev1, int ev2) {
-    // Nothing here
-    // Only gets called from unused tasks
-    // PoketchGraphics_UnusedTask_3 and PoketchGraphics_UnusedTask_4
-}

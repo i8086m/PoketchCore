@@ -27,12 +27,7 @@ enum TextAlignment {
 
 void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes);
 
-void Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset);
-
 void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color);
-
-void Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color,
-                                            uint32_t letterSpacing, uint32_t lineSpacing);
 
 void Text_AddPrinter(TextPrinter *printer);
 

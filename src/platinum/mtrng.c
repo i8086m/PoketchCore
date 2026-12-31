@@ -1,41 +1,5 @@
-#include "platinum/math_util.h"
+#include "platinum/mtrng.h"
 
-
-float CalcSineDegrees(uint16_t degrees) {
-    if (degrees >= 360) {
-        return 0;
-    }
-
-    return SinIdx(CalcAngleRotationIdx(degrees));
-}
-
-float CalcCosineDegrees(uint16_t degrees) {
-    if (degrees >= 360) {
-        return 0;
-    }
-
-    return CosIdx(CalcAngleRotationIdx(degrees));
-}
-
-float CalcSineDegrees_Wraparound(uint16_t degrees) {
-    degrees %= 360;
-    return CalcSineDegrees(degrees);
-}
-
-float CalcCosineDegrees_Wraparound(uint16_t degrees) {
-    degrees %= 360;
-    return CalcCosineDegrees(degrees);
-}
-
-uint16_t CalcAngleRotationIdx(uint16_t degrees) {
-    if (degrees >= 360) {
-        return 0;
-    }
-
-    return (uint16_t) ((degrees * 65536 + 180) / 360);
-}
-
-static uint32_t sLCRNGState;
 
 // Matsumoto, M. & Nishimura, T. 1998. "Mersenne Twister: A 623-Dimensionally Equidistributed Uniform Pseudo-Random Number Generator."
 #define MT19937_N 624 // degree of recurrence (number of total words)
@@ -95,15 +59,4 @@ uint32_t MTRNG_Next() {
     result ^= (result >> MT19937_L);
 
     return result;
-}
-
-void CreateAffineTransformationMatrix(Mtx22 *matrix, uint16_t degrees, float xScale, float yScale, uint8_t mode) {
-    if (mode == AFFINE_MODE_MAX_256) {
-        degrees = (uint32_t) (0xFFFF * degrees) >> 8;
-    } else if (mode == AFFINE_MODE_MAX_360) {
-        degrees = (uint32_t) (0xFFFF * degrees) / 360;
-    }
-
-    MTX_Rot22(matrix, SinIdx(degrees), CosIdx(degrees));
-    MTX_ScaleApply22(matrix, matrix, xScale, yScale);
 }

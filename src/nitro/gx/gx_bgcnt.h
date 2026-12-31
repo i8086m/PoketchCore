@@ -13,5 +13,3 @@ void G2S_SetBG3Offset(int hOffset, int vOffset);
 void G2S_SetBGMosaicSize(int hSize, int vSize);
 
 void G2S_SetOBJMosaicSize(int hSize, int vSize);
-
-void G2S_SetBlendAlpha(int plane1, int plane2, int ev1, int ev2);

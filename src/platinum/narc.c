@@ -14,7 +14,7 @@ static const char *sNarcPaths[] = {
 };
 
 
-static void ReadFromNarcMemberByPathAndIndex(void *dest, const char *path, int memberIndex, int offset, int bytesToRead) {
+void NARC_ReadWholeMemberByIndexPair(void *dest, enum NarcID narcID, int memberIndex) {
     FSFile file;
     uint32_t btafStart = 0;
     uint32_t btnfStart = 0;
@@ -25,7 +25,7 @@ static void ReadFromNarcMemberByPathAndIndex(void *dest, const char *path, int m
     uint16_t fileCount = 0;
 
     FS_InitFile(&file);
-    FS_OpenFile(&file, path);
+    FS_OpenFile(&file, sNarcPaths[narcID]);
     FS_SeekFile(&file, 12, FS_SEEK_SET);
     FS_ReadFile(&file, &btafStart, 2);
 
@@ -47,22 +47,14 @@ static void ReadFromNarcMemberByPathAndIndex(void *dest, const char *path, int m
     FS_SeekFile(&file, btnfStart + 12 + memberIndex * 8, FS_SEEK_SET);
     FS_ReadFile(&file, &fileStart, 4);
     FS_ReadFile(&file, &fileEnd, 4);
-    FS_SeekFile(&file, chunkSize + 8 + fileStart + offset, FS_SEEK_SET);
+    FS_SeekFile(&file, chunkSize + 8 + fileStart, FS_SEEK_SET);
 
-    if (bytesToRead) {
-        btafStart = bytesToRead;
-    } else {
-        btafStart = fileEnd - fileStart;
-    }
+    btafStart = fileEnd - fileStart;
 
     GF_ASSERT(btafStart != 0);
 
     FS_ReadFile(&file, dest, btafStart);
     FS_CloseFile(&file);
-}
-
-void NARC_ReadWholeMemberByIndexPair(void *dest, enum NarcID narcID, int memberIndex) {
-    ReadFromNarcMemberByPathAndIndex(dest, sNarcPaths[narcID], memberIndex, 0, 0);
 }
 
 uint32_t NARC_GetMemberSizeByIndexPair(enum NarcID narcID, int memberIndex) {
@@ -195,16 +187,4 @@ void NARC_ReadFromMember(NARC *narc, uint32_t memberIndex, uint32_t offset, uint
     FS_ReadFile(&narc->file, &fileStart, 4);
     FS_SeekFile(&narc->file, narc->fimgStart + 8 + fileStart + offset, FS_SEEK_SET);
     FS_ReadFile(&narc->file, dest, bytesToRead);
-}
-
-void NARC_ReadFile(NARC *narc, uint32_t bytesToRead, void *dest) {
-    FS_ReadFile(&narc->file, dest, bytesToRead);
-}
-
-void NARC_Seek(NARC *narc, uint32_t offset) {
-    FS_SeekFile(&narc->file, offset, FS_SEEK_CUR);
-}
-
-uint16_t NARC_GetFileCount(NARC *narc) {
-    return narc->numFiles;
 }

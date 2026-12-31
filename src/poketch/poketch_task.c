@@ -4,7 +4,6 @@
 
 #include "poketch/poketch_graphics.h"
 
-#include "platinum/bg_window.h"
 #include "platinum/graphics.h"
 #include "platinum/heap.h"
 #include "platinum/narc.h"
@@ -15,7 +14,7 @@
 
 #define PLACE_DIGIT(__value, __offset)                                          \
     {                                                                           \
-        uint32_t v2 = ((__value / 4) * 16) + ((__value & 3) * 2);                    \
+        uint32_t v2 = ((__value / 4) * 16) + ((__value & 3) * 2);               \
         bgSrc[0] = v2;                                                          \
         bgSrc[1] = v2 + 1;                                                      \
         bgSrc[2] = v2 + 8;                                                      \
@@ -248,21 +247,4 @@ void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, 
 
         Heap_Free(ncgrFile);
     }
-}
-
-void Poketch_ShowUnusedDummyText(BgConfig *bgConfig, uint32_t number, uint32_t bgLayer) {
-    uint16_t bgSrc[4];
-    uint32_t tensDigit;
-
-    PLACE_DIGIT(1, 0);
-    PLACE_DIGIT(2, 2);
-    PLACE_DIGIT(3, 4);
-
-    tensDigit = number / 10;
-    number -= tensDigit * 10;
-    tensDigit += 4;
-    number += 4;
-
-    PLACE_DIGIT(tensDigit, 6);
-    PLACE_DIGIT(number, 8);
 }

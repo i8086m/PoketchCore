@@ -160,8 +160,6 @@ void Bg_CopyToTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint8_t destX, ui
 
 void Bg_FillTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal, uint8_t x, uint8_t y, uint8_t width, uint8_t height, uint8_t palette);
 
-void Bg_FillTilemap(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal);
-
 void *Bg_GetTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer);
 
 void Bitmap_FillRect4bpp(const Bitmap *bitmap, uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint8_t fillVal);

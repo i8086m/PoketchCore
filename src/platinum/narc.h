@@ -101,23 +101,3 @@ uint32_t NARC_GetMemberSize(NARC *narc, uint32_t memberIndex);
  * @param dest:           Pointer to destination buffer, should be large enough to hold the data
  */
 void NARC_ReadFromMember(NARC *narc, uint32_t memberIndex, uint32_t offset, uint32_t bytesToRead, void *dest);
-
-/*
- * Reads a portion of the archive file from the current cursor into an existing buffer
- *
- * @param narc:           Pointer to the NARC
- * @param bytesToRead:    Number of bytes to read, up to the total bytesToRead of member minus offset
- * @param dest:           Pointer to destination buffer, should be large enough to hold the data
- */
-void NARC_ReadFile(NARC *narc, uint32_t bytesToRead, void *dest);
-
-void NARC_Seek(NARC *narc, uint32_t offset);
-
-/*
- * Gets the total number of archive members
- *
- * @param narc: Pointer to the NARC
- *
- * @returns: Number of archive members
- */
-uint16_t NARC_GetFileCount(NARC *narc);

@@ -127,8 +127,7 @@ static void Task_DrawAppScreen(SysTask *sysTask, void *taskMan) {
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    GXSDispCnt displayControler = GXS_GetDispCnt();
-    GXS_SetVisiblePlane(displayControler.visiblePlane | GX_PLANEMASK_BG2);
+    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
     EndTask(taskMan);
 }
 

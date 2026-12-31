@@ -60,6 +60,4 @@ void PoketchTask_LoadPokemonIconLuminancePalette(uint32_t offset);
 
 void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, uint32_t numIcons, bool isLarge);
 
-void Poketch_ShowUnusedDummyText(BgConfig *bgConfig, uint32_t number, uint32_t bgLayer);
-
 #endif // POKEPLATINUM_POKETCH_TASK_H
