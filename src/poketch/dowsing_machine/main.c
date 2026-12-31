@@ -227,7 +227,7 @@ static void FindNearbyHiddenItems(PoketchDowsingMachine *appData, int x, int y) 
         24,
         48,
     };
-    HiddenItemTilePosition *hiddenItems = FieldSystem_GetNearbyHiddenItems(PoketchSystem_GetFieldSystem(appData->poketchSys));
+    HiddenItemTilePosition *hiddenItems = FieldSystem_GetNearbyHiddenItems();
     DowsingMachineData *dowsingData = &appData->dowsingData;
 
     dowsingData->dowsingResult = DOWSING_RESULT_NO_ITEMS;

@@ -7,10 +7,8 @@
 #include "poketch/poketch_button.h"
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_task.h"
-#include "platinum/field/field_system_decl.h"
 
 #include "platinum/bg_window.h"
-#include "platinum/field_system.h"
 #include "platinum/field_task.h"
 #include "platinum/heap.h"
 #include "platinum/poketch_memory.h"
@@ -98,17 +96,21 @@ static const struct {
     {POKETCH_APPID_POKEMONHISTORY, poketch_pokemon_history}
 };
 
+
+
+static PoketchSystem *funnyHolderForPS;
+
 static PoketchSystem *PoketchSystem_GetFromFieldSystem(void) {
-    return FieldSystem_GetPoketchSystem();
+    return funnyHolderForPS;
 }
 
-void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager) {
+void PoketchSystem_Create(PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager) {
     PoketchSystem *new_system = Heap_Alloc(sizeof(PoketchSystem));
+    funnyHolderForPS = new_system;
 
     if (new_system != nullptr) {
         *poketchSys = new_system;
 
-        new_system->fieldSystem = fieldSystem;
         new_system->poketch = SaveData_GetPoketch();
         new_system->bgl = bgl;
         new_system->oamManager = oamManager;
@@ -656,7 +658,8 @@ bool PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y) {
 }
 
 bool PoketechSystem_IsRunningTask(const PoketchSystem *poketchSys) {
-    return FieldSystem_IsRunningTask(poketchSys->fieldSystem);
+    // Checks for FieldSystem_IsRunningTask() ingame
+    return false;
 }
 
 void PoketechSystem_UpdateButtonManager(const PoketchSystem *poketchSys, PoketchButtonManager *buttonManager) {
@@ -671,10 +674,6 @@ bool PoketchSystem_IsPlayerMoving(const PoketchSystem *poketchSys) {
 
 bool PoketchSystem_PedometerUpdated(const PoketchSystem *poketchSys) {
     return poketchSys->pedometerUpdated;
-}
-
-FieldSystem *PoketchSystem_GetFieldSystem(const PoketchSystem *poketchSys) {
-    return poketchSys->fieldSystem;
 }
 
 Poketch *PoketchSystem_GetPoketchData(const PoketchSystem *poketchSys) {

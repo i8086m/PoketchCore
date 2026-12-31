@@ -1,7 +1,6 @@
 
 #pragma once
 #include "platinum/berry_patches.h"
-#include "platinum/field/field_system.h"
 
 typedef struct HiddenItemTilePosition {
     uint16_t screenTileX;
@@ -19,9 +18,9 @@ enum HiddenLocation {
 
 bool SystemVars_CheckHiddenLocation(enum HiddenLocation hiddenLocation);
 
-void PoketchMap_GetPlayerLocation(FieldSystem *fieldSystem, int *x, int *z);
+void PoketchMap_GetPlayerLocation(int *x, int *z);
 
-HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems(FieldSystem *fieldSystem);
+HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems();
 
 BerryPatch *MiscSaveBlock_GetBerryPatches();
 

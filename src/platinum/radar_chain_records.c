@@ -1,14 +1,12 @@
 #include "platinum/radar_chain_records.h"
 
-#include "nitro/nitro.h"
-
-#include "platinum/field/field_system.h"
+#include "enums/species.h"
 
 #include "platinum/special_encounter.h"
 
 static void SortChainRecords(RadarChainRecords *data, ChainRecord **sorted);
 
-int RadarChainRecords_GetNumFilledSlots(FieldSystem *fieldSystem) {
+int RadarChainRecords_GetNumFilledSlots() {
     RadarChainRecords *recordsData = SpecialEncounter_GetRadarChainRecords(SaveData_GetSpecialEncounters());
 
     int filledSlots = 0;
@@ -22,7 +20,7 @@ int RadarChainRecords_GetNumFilledSlots(FieldSystem *fieldSystem) {
     return filledSlots;
 }
 
-int RadarChainRecords_GetSpecies(FieldSystem *fieldSystem, const uint8_t slot) {
+int RadarChainRecords_GetSpecies(const uint8_t slot) {
     ChainRecord *records[NUM_RADAR_RECORDS];
 
     GF_ASSERT(slot < NUM_RADAR_RECORDS);
@@ -33,7 +31,7 @@ int RadarChainRecords_GetSpecies(FieldSystem *fieldSystem, const uint8_t slot) {
     return records[slot]->species;
 }
 
-int RadarChainRecords_GetChainCount(FieldSystem *fieldSystem, const uint8_t slot) {
+int RadarChainRecords_GetChainCount(const uint8_t slot) {
     ChainRecord *records[NUM_RADAR_RECORDS];
 
     GF_ASSERT(slot < NUM_RADAR_RECORDS);
@@ -45,11 +43,11 @@ int RadarChainRecords_GetChainCount(FieldSystem *fieldSystem, const uint8_t slot
 
 #define RADAR_CHAIN_COUNT_MOCK_VALUE 0
 
-int RadarChainRecords_GetActiveChain(FieldSystem *fieldSystem) {
+int RadarChainRecords_GetActiveChain() {
     return RADAR_CHAIN_COUNT_MOCK_VALUE;
 }
 
-int GetRadarSpecies(FieldSystem *fieldSystem) {
+int GetRadarSpecies() {
     return SPECIES_NONE;
 }
 

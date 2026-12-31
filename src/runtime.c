@@ -3,11 +3,11 @@
 
 #include <stdio.h>
 
-#include "platinum/field_system.h"
 #include "platinum/font.h"
 #include "global.h"
-#include "platinum/field/field_system.h"
+#include "nitro/g2d/g2d_OAM.h"
 #include "platinum/system.h"
+#include "poketch/poketch_system.h"
 #include "poketch/unavailable/graphics.h"
 #include "rocket/rocket.h"
 
@@ -38,14 +38,16 @@ static void PoketchScreenOam_Init(int subOamStart, int subOamCount, int subAffin
 }
 
 
-void createPoketch(FieldSystem *fieldSystem) {
+void createPoketch() {
+    BgConfig *bgConfig = BgConfig_New();
+    PoketchSystem *poketchSystem;
     Poketch *poketch = SaveData_GetPoketch();
 
     if (Poketch_IsEnabled(poketch)) {
-        PoketchSystem_Create(fieldSystem, &fieldSystem->poketchSystem, fieldSystem->bgConfig, &sPoketchScreenOam);
+        PoketchSystem_Create(&poketchSystem, bgConfig, &sPoketchScreenOam);
     } else {
         // The Pokétch is difficult to obtain!?
-        PoketchUnavailableScreen_Init(fieldSystem->bgConfig);
+        PoketchUnavailableScreen_Init(bgConfig);
     }
 }
 
@@ -55,7 +57,10 @@ static void RuntimeRender() {
 }
 
 
+
 void RuntimeInit() {
+
+
     rocketInit();
     InitSystem();
 
@@ -67,9 +72,7 @@ void RuntimeInit() {
 
     Timer_Init();
 
-    FieldSystem *fs = InitFieldSystem();
-
-    createPoketch(fs);
+    createPoketch();
 }
 
 void RuntimeUpdate() {

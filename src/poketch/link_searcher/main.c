@@ -2,7 +2,6 @@
 
 #include "poketch/link_searcher/graphics.h"
 #include "poketch/poketch_system.h"
-#include "platinum/field/field_system.h"
 
 #include "platinum/bg_window.h"
 #include "platinum/game_data.h"
@@ -187,8 +186,6 @@ static bool State_OnIntroScreen(PoketchLinkSearcher *appData) {
 
     if (appData->subState == 0 && ScreenIsPressed(appData)) {
         if (CommStateIdle(appData)) {
-            FieldSystem *fieldSystem = PoketchSystem_GetFieldSystem(appData->poketchSys);
-
             PoketchLinkSearcherGraphics_StartTask(appData->graphics, LINK_SEARCHER_GRAPHICS_SEARCHING);
 
             // The following is never true ingame,

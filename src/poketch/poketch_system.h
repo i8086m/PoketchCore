@@ -2,7 +2,6 @@
 #define POKEPLATINUM_POKETCH_SYSTEM_H
 
 #include "poketch/poketch_button.h"
-#include "platinum/field/field_system_decl.h"
 
 #include "platinum/bg_window.h"
 #include "platinum/overlays.h"
@@ -112,11 +111,10 @@ struct PoketchSystem {
     NNSG2dOamManagerInstance *oamManager;
 
     Poketch *poketch;
-    FieldSystem *fieldSystem;
     enum ButtonDir buttonDir;
 };
 
-void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager);
+void PoketchSystem_Create(PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager);
 
 void PoketchSystem_StartShutdown(PoketchSystem *poketchSys);
 
@@ -154,7 +152,6 @@ bool PoketchSystem_IsPlayerMoving(const PoketchSystem *poketchSys);
 
 bool PoketchSystem_PedometerUpdated(const PoketchSystem *poketchSys);
 
-FieldSystem *PoketchSystem_GetFieldSystem(const PoketchSystem *poketchSys);
 
 Poketch *PoketchSystem_GetPoketchData(const PoketchSystem *poketchSys);
 

@@ -85,7 +85,7 @@ static bool UpdateBlinkState(ButtonBlinkManager *blinkManager, uint32_t framesPe
 
 static void UpdateButtonTiles(BgConfig *bgConfig, enum ButtonTileGroup buttonTileGroup);
 
-struct PoketchSystem *FieldSystem_GetPoketchSystem(void);
+struct PoketchSystem;
 
 bool PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerState *timerState, BgConfig *bgConfig) {
     PoketchStopwatchGraphics *graphics = Heap_Alloc(sizeof(PoketchStopwatchGraphics));

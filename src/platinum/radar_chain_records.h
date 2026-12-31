@@ -1,6 +1,5 @@
 #pragma once
 
-#include "platinum/field/field_system_decl.h"
 
 #define NUM_RADAR_RECORDS 3
 
@@ -15,12 +14,12 @@ typedef struct RadarChainRecords {
 } RadarChainRecords;
 
 
-int RadarChainRecords_GetNumFilledSlots(FieldSystem *fieldSystem);
+int RadarChainRecords_GetNumFilledSlots();
 
-int RadarChainRecords_GetSpecies(FieldSystem *fieldSystem, uint8_t slot);
+int RadarChainRecords_GetSpecies(uint8_t slot);
 
-int RadarChainRecords_GetChainCount(FieldSystem *fieldSystem, uint8_t slot);
+int RadarChainRecords_GetChainCount(uint8_t slot);
 
-int RadarChainRecords_GetActiveChain(FieldSystem *fieldSystem);
+int RadarChainRecords_GetActiveChain();
 
-int GetRadarSpecies(FieldSystem *fieldSystem);
+int GetRadarSpecies();

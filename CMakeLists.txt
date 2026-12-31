@@ -31,7 +31,6 @@ set(RUNTIME_NITRO_SOURCES
 set(RUNTIME_PLATINUM_SOURCES
         src/platinum/bg_window.c
         src/platinum/daycare_save.c
-        src/platinum/field_system.c
         src/platinum/font.c
         src/platinum/font_manager.c
         src/platinum/graphics.c

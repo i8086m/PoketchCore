@@ -57,7 +57,7 @@ bool SystemVars_CheckHiddenLocation(enum HiddenLocation hiddenLocation) {
     return false; // Don't display hidden locations on the map
 }
 
-void PoketchMap_GetPlayerLocation(FieldSystem *fieldSystem, int *x, int *z) {
+void PoketchMap_GetPlayerLocation(int *x, int *z) {
     const MapHeaderID currentLocation = MAP_HEADER_HEARTHOME_CITY;
     for (int i = 0; i < NELEMS(sSpawnLocations); i++) {
         if (sSpawnLocations[i].flyMapHeaderID == currentLocation) {
@@ -70,7 +70,7 @@ void PoketchMap_GetPlayerLocation(FieldSystem *fieldSystem, int *x, int *z) {
     *z = sSpawnLocations[0].flyZ / 32;
 }
 
-HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems(FieldSystem *fieldSystem) {
+HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems() {
     HiddenItemTilePosition *hiddenItems = nullptr;
 
     return hiddenItems;

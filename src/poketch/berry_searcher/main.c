@@ -202,7 +202,7 @@ static bool Init(PoketchBerrySearcher *appData, PoketchSystem *poketchSys, BgCon
     appData->poketchSys = poketchSys;
     appData->mapData.berryCount = GetReadyBerryPatches(appData);
 
-    PoketchMap_GetPlayerLocation(PoketchSystem_GetFieldSystem(appData->poketchSys), &appData->mapData.playerX, &appData->mapData.playerY);
+    PoketchMap_GetPlayerLocation(&appData->mapData.playerX, &appData->mapData.playerY);
 
     LoadHiddenLocationsState(appData, poketchSys);
 
@@ -338,7 +338,7 @@ static bool CheckPlayerPositionUpdated(PoketchBerrySearcher *appData) {
     if (PoketchSystem_IsPlayerMoving(appData->poketchSys)) {
         int x, y;
 
-        PoketchMap_GetPlayerLocation(PoketchSystem_GetFieldSystem(appData->poketchSys), &x, &y);
+        PoketchMap_GetPlayerLocation(&x, &y);
 
         if (x != appData->mapData.playerX || y != appData->mapData.playerY) {
             appData->mapData.playerX = x;

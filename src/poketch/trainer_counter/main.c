@@ -3,7 +3,6 @@
 #include "poketch/poketch_button.h"
 #include "poketch/poketch_system.h"
 #include "poketch/trainer_counter/graphics.h"
-#include "platinum/field/field_system_decl.h"
 #include "platinum/radar_chain_records.h"
 
 #include "platinum/bg_window.h"
@@ -82,21 +81,20 @@ static bool Init(PoketchTrainerCounter *appData, PoketchSystem *poketchSys, BgCo
         {.rect = {.top = 86, .bottom = 122, .left = 24, .right = 72}}
     };
 
-    FieldSystem *fieldSystem = PoketchSystem_GetFieldSystem(poketchSys);
-    appData->chainData.activeChain = RadarChainRecords_GetActiveChain(fieldSystem);
+    appData->chainData.activeChain = RadarChainRecords_GetActiveChain();
 
     if (appData->chainData.activeChain) {
-        appData->chainData.activeSpecies = GetRadarSpecies(fieldSystem);
+        appData->chainData.activeSpecies = GetRadarSpecies();
     } else {
         appData->chainData.activeSpecies = SPECIES_NONE;
     }
 
     for (int i = 0; i < NUM_RADAR_RECORDS; i++) {
-        appData->chainData.bestChains[i] = RadarChainRecords_GetChainCount(fieldSystem, i);
-        appData->chainData.bestChainSpecies[i] = RadarChainRecords_GetSpecies(fieldSystem, i);
+        appData->chainData.bestChains[i] = RadarChainRecords_GetChainCount(i);
+        appData->chainData.bestChainSpecies[i] = RadarChainRecords_GetSpecies(i);
     }
 
-    appData->chainData.bestChainsCount = RadarChainRecords_GetNumFilledSlots(fieldSystem);
+    appData->chainData.bestChainsCount = RadarChainRecords_GetNumFilledSlots();
 
     if (PoketchTrainerCounterGraphics_New(&appData->graphics, &appData->chainData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
@@ -187,13 +185,12 @@ static bool State_UpdateApp(PoketchTrainerCounter *appData) {
 
     enum Species activeSpecies;
 
-    FieldSystem *fieldSystem = PoketchSystem_GetFieldSystem(appData->poketchSys);
-    appData->chainData.activeChain = RadarChainRecords_GetActiveChain(fieldSystem);
+    appData->chainData.activeChain = RadarChainRecords_GetActiveChain();
 
     if (appData->chainData.activeChain == 0) {
         activeSpecies = SPECIES_NONE;
     } else {
-        activeSpecies = GetRadarSpecies(fieldSystem);
+        activeSpecies = GetRadarSpecies();
     }
 
     if (activeSpecies != appData->chainData.activeSpecies) {

@@ -112,7 +112,7 @@ static bool Init(PoketchMarkingMap *appData, PoketchSystem *poketchSys, BgConfig
         appData->roamerLookups = 0;
     }
 
-    PoketchMap_GetPlayerLocation(PoketchSystem_GetFieldSystem(poketchSys), &appData->mapData.playerX, &appData->mapData.playerY);
+    PoketchMap_GetPlayerLocation(&appData->mapData.playerX, &appData->mapData.playerY);
 
     if (PoketchMarkingMapGraphics_New(&appData->graphics, &appData->mapData, bgConfig)) {
         appData->state = STATE_LOAD_APP;
@@ -286,7 +286,7 @@ static bool CheckPositionsUpdated(PoketchMarkingMap *appData) {
     if (PoketchSystem_IsPlayerMoving(appData->poketchSys)) {
         int x, y;
 
-        PoketchMap_GetPlayerLocation(PoketchSystem_GetFieldSystem(appData->poketchSys), &x, &y);
+        PoketchMap_GetPlayerLocation(&x, &y);
 
         if ((x != appData->mapData.playerX) || (y != appData->mapData.playerY)) {
             appData->mapData.playerX = x;
