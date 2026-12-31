@@ -4,10 +4,10 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#include "rtc.h"
+#include "platinum/rtc.h"
 #include "win_audio.h"
 #include "runtime.h"
-#include "timer.h"
+#include "platinum/timer.h"
 #include "rocket/rocket.h"
 
 

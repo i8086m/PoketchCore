@@ -8,76 +8,75 @@ set(CMAKE_C_EXTENSIONS ON)
 
 
 
-file(GLOB_RECURSE SYSTEM_SOURCES
+file(GLOB_RECURSE RUNTIME_POKETCH_SOURCES
         CONFIGURE_DEPENDS
-        system/src/applications/poketch/*.c
+        src/poketch/*.c
 )
 
 set(RUNTIME_NITRO_SOURCES
-        runtime/src/nitro/g2d/g2d_CellAnimation.c
-        runtime/src/nitro/g2d/g2d_Load.c
-        runtime/src/nitro/g2d/g2d_OAM.c
-        runtime/src/nitro/gx/g2_oam.c
-        runtime/src/nitro/gx/gx.c
-        runtime/src/nitro/gx/gx_bgcnt.c
-        runtime/src/nitro/gx/gx_load.c
-        runtime/src/nitro/file.c
-        runtime/src/nitro/memory.c
-        runtime/src/nitro/pm.c
-        runtime/src/nitro/uncompress.c
-        runtime/src/nitro/vec_math.c
+        src/nitro/g2d/g2d_CellAnimation.c
+        src/nitro/g2d/g2d_Load.c
+        src/nitro/g2d/g2d_OAM.c
+        src/nitro/gx/g2_oam.c
+        src/nitro/gx/gx.c
+        src/nitro/gx/gx_bgcnt.c
+        src/nitro/gx/gx_load.c
+        src/nitro/file.c
+        src/nitro/memory.c
+        src/nitro/pm.c
+        src/nitro/uncompress.c
+        src/nitro/vec_math.c
 )
 
 set(RUNTIME_PLATINUM_SOURCES
-        runtime/src/platinum/bg_window.c
-        runtime/src/platinum/daycare_save.c
-        runtime/src/platinum/field_system.c
-        runtime/src/platinum/font.c
-        runtime/src/platinum/font_manager.c
-        runtime/src/platinum/graphics.c
-        runtime/src/platinum/gx_layers.c
-        runtime/src/platinum/heap.c
-        runtime/src/platinum/math_util.c
-        runtime/src/platinum/message.c
-        runtime/src/platinum/narc.c
-        runtime/src/platinum/party.c
-        runtime/src/platinum/pokemon_icon.c
-        runtime/src/platinum/poketch.c
-        runtime/src/platinum/poketch_memory.c
-        runtime/src/platinum/render_text.c
-        runtime/src/platinum/rtc.c
-        runtime/src/platinum/sound_playback.c
-        runtime/src/platinum/special_encounter.c
-        runtime/src/platinum/string_gf.c
-        runtime/src/platinum/sys_task.c
-        runtime/src/platinum/sys_task_manager.c
-        runtime/src/platinum/system.c
-        runtime/src/platinum/text.c
-        runtime/src/platinum/timer.c
-        runtime/src/platinum/touch_screen.c
-        runtime/src/platinum/unk_02033200.c
-        runtime/src/platinum/berry_patches.c
-        runtime/src/platinum/pokemon.c
-        runtime/src/platinum/trainer_info.c
-        runtime/src/platinum/daycare.c
-        runtime/src/platinum/radar_chain_records.c
-        runtime/src/platinum/game_data.c
-        runtime/src/platinum/overlays.c
+        src/platinum/bg_window.c
+        src/platinum/daycare_save.c
+        src/platinum/field_system.c
+        src/platinum/font.c
+        src/platinum/font_manager.c
+        src/platinum/graphics.c
+        src/platinum/gx_layers.c
+        src/platinum/heap.c
+        src/platinum/math_util.c
+        src/platinum/message.c
+        src/platinum/narc.c
+        src/platinum/party.c
+        src/platinum/pokemon_icon.c
+        src/platinum/poketch.c
+        src/platinum/poketch_memory.c
+        src/platinum/render_text.c
+        src/platinum/rtc.c
+        src/platinum/sound_playback.c
+        src/platinum/special_encounter.c
+        src/platinum/string_gf.c
+        src/platinum/sys_task.c
+        src/platinum/sys_task_manager.c
+        src/platinum/system.c
+        src/platinum/text.c
+        src/platinum/timer.c
+        src/platinum/touch_screen.c
+        src/platinum/unk_02033200.c
+        src/platinum/berry_patches.c
+        src/platinum/pokemon.c
+        src/platinum/trainer_info.c
+        src/platinum/daycare.c
+        src/platinum/radar_chain_records.c
+        src/platinum/game_data.c
+        src/platinum/overlays.c
 )
-
 
 set(RUNTIME_CORE_SOURCES
-        runtime/src/runtime.c
-        runtime/src/rocket/rocket_state.c
-        runtime/src/rocket/rocket.c
-        runtime/src/nitroblaster/sdat/sdat_seqs.c
-        runtime/src/nitroblaster/sdat/sdat_waves.c
-        runtime/src/nitroblaster/sdat/sdat_instruments.c
-        runtime/src/nitroblaster/nitroblaster.c
+        src/runtime.c
+        src/rocket/rocket_state.c
+        src/rocket/rocket.c
+        src/nitroblaster/sdat/sdat_seqs.c
+        src/nitroblaster/sdat/sdat_waves.c
+        src/nitroblaster/sdat/sdat_instruments.c
+        src/nitroblaster/nitroblaster.c
 )
 
-add_executable(poketchcore
-        ${SYSTEM_SOURCES}
+add_executable(poketchcore_win32
+        ${RUNTIME_POKETCH_SOURCES}
         ${RUNTIME_NITRO_SOURCES}
         ${RUNTIME_PLATINUM_SOURCES}
         ${RUNTIME_CORE_SOURCES}
@@ -85,22 +84,18 @@ add_executable(poketchcore
         tests/win_audio.c
 )
 
-
-target_include_directories(poketchcore PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include
-        ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/nitro
-        ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/platinum
-        ${CMAKE_CURRENT_SOURCE_DIR}/system/include
+target_include_directories(poketchcore_win32 PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
         ${CMAKE_CURRENT_SOURCE_DIR}/res
 )
 
-target_compile_options(poketchcore PRIVATE
-        -include ${CMAKE_SOURCE_DIR}/runtime/include/nitro/types.h
+target_compile_options(poketchcore_win32 PRIVATE
+        -include ${CMAKE_SOURCE_DIR}/src/global.h
         -Wno-int-conversion
         -Wno-multichar
         -m32
 )
 
-target_link_options(poketchcore PRIVATE -m32)
+target_link_options(poketchcore_win32 PRIVATE -m32)
 
-target_link_libraries(poketchcore PRIVATE winmm m)
+target_link_libraries(poketchcore_win32 PRIVATE winmm m)
