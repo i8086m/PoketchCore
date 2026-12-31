@@ -1,10 +1,5 @@
-/*
- * This header was enums by speciesproc
- * DO NOT MODIFY IT!!!
- */
-#ifndef POKEPLATINUM_GENERATED_SPECIES_ICON_PALETTES_H
-#define POKEPLATINUM_GENERATED_SPECIES_ICON_PALETTES_H
 
+#pragma once
 
 enum FormIconIndex {
     ICON_EGG = SPECIES_EGG,
@@ -597,5 +592,3 @@ static const uint8_t sPokemonIconPaletteIndex[] = {
     [ICON_ROTOM_FAN] = 0,
     [ICON_ROTOM_MOW] = 0,
 };
-
-#endif // POKEPLATINUM_GENERATED_SPECIES_ICON_PALETTES_H

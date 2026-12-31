@@ -5,12 +5,36 @@
 #include "platinum/string_gf.h"
 
 
+enum {
+    LinkSearcher_Text_Title = 0,
+    LinkSearcher_Text_Searching = 1,
+    LinkSearcher_Text_Error = 2,
+    LinkSearcher_Text_Unusable = 3,
+    LinkSearcher_Text_DontMove = 4,
+    LinkSearcher_Text_Status = 5,
+    LinkSearcher_Text_UnionRoom = 6,
+    LinkSearcher_Text_Underground = 7,
+    LinkSearcher_Text_Colosseum = 8,
+    LinkSearcher_Text_OtherLinks = 9,
+    LinkSearcher_Text_TouchToBegin = 10,
+};
+
+
+enum {
+    MoveTester_Text_NotEffective = 0,
+    MoveTester_Text_NotVeryEffective = 1,
+    MoveTester_Text_NotVeryEffective2 = 2,
+    MoveTester_Text_RegularlyEffective = 3,
+    MoveTester_Text_SuperEffective = 4,
+    MoveTester_Text_SuperEffective2 = 5,
+    MoveTester_Text_None = 6,
+};
+
+
 typedef struct MessageLoader {
     uint16_t narcID;
     uint16_t bankID;
 } MessageLoader;
-
-
 
 /**
  * @brief Load a message bank from an archive, then load an entry from that bank

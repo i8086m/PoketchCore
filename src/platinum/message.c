@@ -8,8 +8,7 @@
 #include "platinum/string_gf.h"
 #include "platinum/enums/charcode.h"
 #include "platinum/enums/text_banks.h"
-#include "text/bank/poketch_link_searcher.h"
-#include "text/bank/poketch_move_tester.h"
+
 
 
 static const charcode_t sLinkSearcherText_Title[] = {
@@ -164,7 +163,7 @@ static const charcode_t sMoveTesterText_None[] = {
     CHAR_EOS
 };
 
-static const charcode_t *const sMoveTesterTexts[TEXT_BANK_POKETCH_MOVE_TESTER_ENTRY_COUNT] = {
+static const charcode_t *const sMoveTesterTexts[] = {
     [MoveTester_Text_NotEffective] = sMoveTesterText_NotEffective,
     [MoveTester_Text_NotVeryEffective] = sMoveTesterText_NotVeryEffective,
     [MoveTester_Text_NotVeryEffective2] = sMoveTesterText_NotVeryEffective,

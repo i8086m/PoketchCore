@@ -3,7 +3,7 @@
 #include "platinum/pokemon.h"
 
 #include "pokemon/pl_poke_icon.naix"
-#include "pokemon/species_icon_palettes.h"
+#include "enums/species_icon_palettes.h"
 
 static uint32_t IconTilesIndex(uint32_t icon) {
     return icon + icon_00000_NCGR;

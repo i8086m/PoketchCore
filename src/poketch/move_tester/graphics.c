@@ -23,7 +23,6 @@
 
 #include "graphics/poketch.naix"
 #include "sound/pl_sound_data.naix"
-#include "text/bank/poketch_move_tester.h"
 
 static const PoketchAnimation_AnimationData sPoketchMoveTester_AnimDataButtons[] = {
     {
