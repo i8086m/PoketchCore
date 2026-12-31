@@ -44,9 +44,6 @@ BgConfig *BgConfig_New() {
 
     memset(bgConfig, 0, sizeof(BgConfig));
 
-    bgConfig->scrollScheduled = 0;
-    bgConfig->bufferTransferScheduled = 0;
-
     return bgConfig;
 }
 

@@ -17,6 +17,6 @@ typedef struct System {
 
 extern System gSystem;
 
-void InitSystem();
+void System_Init();
 
-void SetTouchpad(uint16_t x, uint16_t y, uint16_t touch);
+void System_SetTouchpadState(uint16_t x, uint16_t y, uint16_t touch);

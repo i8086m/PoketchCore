@@ -1,16 +1,8 @@
 #include "platinum/poketch.h"
 
-#include "nitro/nitro.h"
-#include <string.h>
-
-
 #include "platinum/pokemon.h"
 #include "platinum/pokemon_icon.h"
 #include "nitro/memory.h"
-
-int Poketch_SaveSize() {
-    return sizeof(Poketch);
-}
 
 static const struct {
     uint8_t x;
@@ -289,16 +281,4 @@ uint32_t Poketch_PokemonHistoryForm(const Poketch *poketch, int index) {
     GF_ASSERT(poketch->pokemonHistoryQueue[index].species);
 
     return poketch->pokemonHistoryQueue[index].form;
-}
-
-static Poketch sPoketch = {0};
-
-Poketch *SaveData_GetPoketch() {
-    static bool poketchInitialized = false;
-
-    if (!poketchInitialized) {
-        Poketch_Init(&sPoketch);
-    }
-
-    return &sPoketch;
 }

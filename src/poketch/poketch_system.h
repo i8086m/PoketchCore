@@ -99,7 +99,6 @@ struct PoketchSystem {
     PoketchButtonManager *buttonManager;
     uint32_t nextBtnTask;
     uint32_t lastBtnReleaseTask;
-    PoketchSystem **poketchSysPtr;
     SysTask *postRenderTask;
 
     PoketchAppInitFunction currAppInit;
@@ -114,11 +113,9 @@ struct PoketchSystem {
     enum ButtonDir buttonDir;
 };
 
-void PoketchSystem_Create(PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager);
+void PoketchSystem_Create(Poketch *poketch, BgConfig *bgConfig, NNSG2dOamManagerInstance *oamManager);
 
 void PoketchSystem_StartShutdown(PoketchSystem *poketchSys);
-
-bool PoketchSystem_IsSystemShutdown(PoketchSystem *poketchSys);
 
 void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID eventID, uint32_t);
 
@@ -134,7 +131,7 @@ void PoketchSystem_NotifyAppUnloaded(PoketchSystem *poketchSys);
 
 void PoketchSystem_SetSaveFunction(PoketchAppSaveFunction saveFunction, void *saveData);
 
-PoketchGraphics_TaskData *PoketchSystem_GetTaskData(void);
+PoketchGraphics_TaskData *PoketchSystem_GetTaskData();
 
 void PoketchSystem_PlaySoundEffect(uint32_t soundID);
 
@@ -151,7 +148,6 @@ void PoketechSystem_UpdateButtonManager(const PoketchSystem *poketchSys, Poketch
 bool PoketchSystem_IsPlayerMoving(const PoketchSystem *poketchSys);
 
 bool PoketchSystem_PedometerUpdated(const PoketchSystem *poketchSys);
-
 
 Poketch *PoketchSystem_GetPoketchData(const PoketchSystem *poketchSys);
 

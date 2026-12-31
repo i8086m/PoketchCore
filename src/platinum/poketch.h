@@ -69,8 +69,6 @@ typedef struct Poketch {
     } pokemonHistoryQueue[POKETCH_POKEMONHISTORY_MAX]; //!< The pokemon to display in the Pokemon History app
 } Poketch;
 
-int Poketch_SaveSize();
-
 void Poketch_Init(Poketch *poketch);
 
 void Poketch_Enable(Poketch *poketch);
@@ -166,5 +164,3 @@ void Poketch_PokemonHistorySpeciesAndIcon(const Poketch *poketch, int index, int
  * This function asserts that index is less than POKETCH_POKEMONHISTORY_MAX.
  */
 uint32_t Poketch_PokemonHistoryForm(const Poketch *poketch, int index);
-
-Poketch *SaveData_GetPoketch();

@@ -106,8 +106,6 @@ typedef struct Background {
 } Background;
 
 typedef struct BgConfig {
-    uint16_t scrollScheduled;
-    uint16_t bufferTransferScheduled;
     Background bgs[8];
 } BgConfig;
 

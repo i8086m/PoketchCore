@@ -9,7 +9,7 @@
 
 uint32_t rocketFramebuffer[ROCKET_DISPLAY_WIDTH * ROCKET_DISPLAY_HEIGHT];
 
-void rocketInit() {
+void Rocket_Init() {
     memset(&rocketGraphicsState, 0, sizeof(rocketGraphicsState));
     rocketGraphicsState.bgMosaicH = 1;
     rocketGraphicsState.bgMosaicV = 1;
@@ -47,7 +47,7 @@ static void setPixel(uint32_t x, uint32_t y, uint32_t pixel) {
     }
 }
 
-void rocketRenderBg(uint32_t bgIndex) {
+void renderBg(uint32_t bgIndex) {
     if (rocketGraphicsState.bg[bgIndex].screenSize != GX_BG_SCRSIZE_TEXT_256x256) {
         printf("Yana kanji!!!!!!!!!!!!\n");
     }
@@ -112,7 +112,7 @@ static uint8_t sampleObjTexturePixel(const uint8_t *baseTilePtr, int texX, int t
     return inTileX & 1 ? byte >> 4 : byte & 0x0F;
 }
 
-void rocketRenderObjsForPriority(int priority) {
+static void renderObjsForPriority(int priority) {
     const GXOamAttr *oamList = (const GXOamAttr *) rocketGraphicsState.oam;
     const GXOamAffine *affineList = (const GXOamAffine *) rocketGraphicsState.oam;
 
@@ -206,7 +206,7 @@ void rocketRenderObjsForPriority(int priority) {
 }
 
 
-void rocketRenderFrame() {
+void Rocket_RenderFrame() {
     // Clear the frame
     for (int i = 0; i < ROCKET_DISPLAY_WIDTH * ROCKET_DISPLAY_HEIGHT; ++i) {
         rocketFramebuffer[i] = rgbToPixel(0, 0, 0);
@@ -216,12 +216,12 @@ void rocketRenderFrame() {
         for (int bgInd = 3; bgInd >= 0; bgInd--) {
             if (rocketGraphicsState.bg[bgInd].priority == priority) {
                 if (rocketGraphicsState.visiblePlanes & (1 << bgInd)) {
-                    rocketRenderBg(bgInd);
+                    renderBg(bgInd);
                 }
             }
         }
         if (rocketGraphicsState.visiblePlanes & GX_PLANEMASK_OBJ) {
-            rocketRenderObjsForPriority(priority);
+            renderObjsForPriority(priority);
         }
     }
 }

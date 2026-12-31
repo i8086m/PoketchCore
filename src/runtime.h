@@ -7,10 +7,10 @@ typedef struct {
     uint16_t touch;
 } TPData;
 
-void setTouchpadPosition(uint16_t x, uint16_t y);
+void Runtime_Init();
 
-void setTouchpadTouch(uint16_t isTouching);
+void Runtime_Update();
 
-void RuntimeInit();
+void Runtime_SetTouchpadPosition(uint16_t x, uint16_t y);
 
-void RuntimeUpdate();
+void Runtime_SetTouchpadTouch(uint16_t isTouching);

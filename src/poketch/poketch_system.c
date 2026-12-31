@@ -97,30 +97,18 @@ static const struct {
 };
 
 
+static PoketchSystem sPoketchSystem;
 
-static PoketchSystem *funnyHolderForPS;
+void PoketchSystem_Create(Poketch *poketch, BgConfig *bgConfig, NNSG2dOamManagerInstance *oamManager) {
 
-static PoketchSystem *PoketchSystem_GetFromFieldSystem(void) {
-    return funnyHolderForPS;
-}
+    sPoketchSystem.poketch = poketch;
+    sPoketchSystem.bgl = bgConfig;
+    sPoketchSystem.oamManager = oamManager;
 
-void PoketchSystem_Create(PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager) {
-    PoketchSystem *new_system = Heap_Alloc(sizeof(PoketchSystem));
-    funnyHolderForPS = new_system;
+    if (PoketchSystem_InitInternal(&sPoketchSystem)) {
+        sPoketchSystem.postRenderTask = SysTask_Start(PoketchSystem_PostRender, &sPoketchSystem, 4);
 
-    if (new_system != nullptr) {
-        *poketchSys = new_system;
-
-        new_system->poketch = SaveData_GetPoketch();
-        new_system->bgl = bgl;
-        new_system->oamManager = oamManager;
-
-        if (PoketchSystem_InitInternal(new_system)) {
-            new_system->poketchSysPtr = poketchSys;
-            new_system->postRenderTask = SysTask_Start(PoketchSystem_PostRender, new_system, 4);
-
-            SysTask_Start(PoketchSystem_MainTask, new_system, 0);
-        }
+        SysTask_Start(PoketchSystem_MainTask, &sPoketchSystem, 0);
     }
 }
 
@@ -128,10 +116,6 @@ void PoketchSystem_StartShutdown(PoketchSystem *poketchSys) {
     if (poketchSys->systemState != POKETCH_SYSTEM_SHUTDOWN && poketchSys->systemState != POKETCH_SYSTEM_UNLOAD) {
         PoketchSystem_SetState(poketchSys, POKETCH_SYSTEM_SHUTDOWN);
     }
-}
-
-bool PoketchSystem_IsSystemShutdown(PoketchSystem *poketchSys) {
-    return poketchSys == nullptr;
 }
 
 void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID eventID, uint32_t) {
@@ -208,7 +192,7 @@ static PoketchEvent sPoketchEvents[] = {
 };
 
 static void PoketchSystem_MainTask(SysTask *task, void *system) {
-    PoketchSystem *poketchSys = (PoketchSystem *) system;
+    PoketchSystem *poketchSys = system;
 
     if (poketchSys->systemState < NELEMS(sPoketchEvents)) {
         if (poketchSys->systemState != POKETCH_SYSTEM_INIT) {
@@ -218,10 +202,8 @@ static void PoketchSystem_MainTask(SysTask *task, void *system) {
         sPoketchEvents[poketchSys->systemState](poketchSys);
     } else {
         GF_ASSERT(poketchSys->systemState == POKETCH_SYSTEM_UNLOAD);
-        *(poketchSys->poketchSysPtr) = nullptr;
 
         PoketchSystem_Shutdown(poketchSys);
-        Heap_Free(poketchSys);
         SysTask_Done(task);
     }
 }
@@ -466,11 +448,9 @@ static bool PoketchSystem_IsAppShutdown(PoketchSystem *poketchSys) {
 }
 
 void PoketchSystem_SetAppFunctions(PoketchAppInitFunction appInit, PoketchAppShutdownFunction appShutdown) {
-    PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
-
-    poketchSys->currAppInit = appInit;
-    poketchSys->currAppShutdown = appShutdown;
-    poketchSys->currAppSave = nullptr;
+    sPoketchSystem.currAppInit = appInit;
+    sPoketchSystem.currAppShutdown = appShutdown;
+    sPoketchSystem.currAppSave = nullptr;
 }
 
 void PoketchSystem_NotifyAppLoaded(PoketchSystem *poketchSys) {
@@ -484,10 +464,8 @@ void PoketchSystem_NotifyAppUnloaded(PoketchSystem *poketchSys) {
 }
 
 void PoketchSystem_SetSaveFunction(PoketchAppSaveFunction saveFunction, void *saveData) {
-    PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
-
-    poketchSys->currAppSave = saveFunction;
-    poketchSys->appSaveData = saveData;
+    sPoketchSystem.currAppSave = saveFunction;
+    sPoketchSystem.appSaveData = saveData;
 }
 
 static const TouchScreenHitTable sMainPoketchButtons[] = {
@@ -520,7 +498,7 @@ static void PoketchSystem_ButtonUpdate(PoketchSystem *poketchSys) {
 }
 
 static void PoketchSystem_OnButtonEvent(uint32_t buttonID, uint32_t buttonEvent, uint32_t touchEvent, void *system) {
-    PoketchSystem *poketchSys = (PoketchSystem *) system;
+    PoketchSystem *poketchSys = system;
 
     if (PoketechSystem_IsRunningTask(poketchSys) == false) {
         switch (touchEvent) {
@@ -604,28 +582,23 @@ static bool PoketchSystem_StartTaskIfNotActive(PoketchGraphics_TaskData *taskDat
 }
 
 PoketchGraphics_TaskData *PoketchSystem_GetTaskData(void) {
-    PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
-    return poketchSys->taskData;
+    return sPoketchSystem.taskData;
 }
 
 void PoketchSystem_PlaySoundEffect(uint32_t soundID) {
-    PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
-
-    if ((poketchSys->appChanging == false) && (PoketechSystem_IsRunningTask(poketchSys) == false)) {
+    if ((sPoketchSystem.appChanging == false) && (PoketechSystem_IsRunningTask(&sPoketchSystem) == false)) {
         Sound_PlayEffect(soundID);
     }
 }
 
 void PoketchSystem_PlayCry(uint32_t species, uint32_t form) {
-    PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
-
-    if (poketchSys->appChanging == false && PoketechSystem_IsRunningTask(poketchSys) == false) {
+    if (sPoketchSystem.appChanging == false && PoketechSystem_IsRunningTask(&sPoketchSystem) == false) {
         Sound_PlayPokemonCry(species, form);
     }
 }
 
-static inline bool PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y) {
-    if ((uint32_t) (x - POKETCH_SCREEN_MIN_X) < (uint32_t) (POKETCH_SCREEN_MAX_X - POKETCH_SCREEN_MIN_X) & (uint32_t) (y - POKETCH_SCREEN_MIN_Y) < (uint32_t) (
+static bool PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y) {
+    if (x - POKETCH_SCREEN_MIN_X < (uint32_t) (POKETCH_SCREEN_MAX_X - POKETCH_SCREEN_MIN_X) & (uint32_t) (y - POKETCH_SCREEN_MIN_Y) < (uint32_t) (
             POKETCH_SCREEN_MAX_Y - POKETCH_SCREEN_MIN_Y)) {
         return true;
     }
@@ -634,10 +607,8 @@ static inline bool PoketchSystem_InsideScreenBounds(uint32_t x, uint32_t y) {
 }
 
 bool PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y) {
-    PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
-
-    if (!poketchSys->appChanging
-        && !PoketechSystem_IsRunningTask(poketchSys)
+    if (!sPoketchSystem.appChanging
+        && !PoketechSystem_IsRunningTask(&sPoketchSystem)
         && TouchScreen_GetHoldState(x, y)) {
         return PoketchSystem_InsideScreenBounds(*x, *y);
     }
@@ -646,10 +617,8 @@ bool PoketchSystem_GetDisplayHeldCoords(uint32_t *x, uint32_t *y) {
 }
 
 bool PoketchSystem_GetDisplayTappedCoords(uint32_t *x, uint32_t *y) {
-    PoketchSystem *poketchSys = PoketchSystem_GetFromFieldSystem();
-
-    if (!poketchSys->appChanging
-        && !PoketechSystem_IsRunningTask(poketchSys)
+    if (!sPoketchSystem.appChanging
+        && !PoketechSystem_IsRunningTask(&sPoketchSystem)
         && TouchScreen_GetTapState(x, y)) {
         return PoketchSystem_InsideScreenBounds(*x, *y);
     }

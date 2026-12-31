@@ -44,17 +44,17 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
             return 0;
 
         case WM_LBUTTONDOWN:
-            setTouchpadTouch(true);
+            Runtime_SetTouchpadTouch(true);
             SetCapture(hwnd);
             return 0;
 
         case WM_LBUTTONUP:
-            setTouchpadTouch(false);
+            Runtime_SetTouchpadTouch(false);
             ReleaseCapture();
             return 0;
 
         case WM_MOUSEMOVE:
-            setTouchpadPosition(GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam));
+            Runtime_SetTouchpadPosition(GET_X_LPARAM(lparam), GET_Y_LPARAM(lparam));
             return 0;
         default:
             return DefWindowProcW(hwnd, msg, wparam, lparam);
@@ -91,7 +91,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
     QueryPerformanceFrequency(&clock_frequency);
     Timer_SetSystemTicksPerSecond(clock_frequency.QuadPart);
     Timer_SetClockSource(read_clock);
-    RuntimeInit();
+    Runtime_Init();
 
     (void) previous;
     (void) command_line;
@@ -142,7 +142,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
         if (!running) break;
 
         set_rtc();
-        RuntimeUpdate();
+        Runtime_Update();
         WinAudio_Update();
         present_frame(hwnd);
 

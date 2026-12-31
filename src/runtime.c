@@ -1,7 +1,6 @@
 #include "runtime.h"
 #include "platinum/timer.h"
 
-#include <stdio.h>
 
 #include "platinum/font.h"
 #include "global.h"
@@ -12,75 +11,40 @@
 #include "rocket/rocket.h"
 
 
-static TPData tpData = {.x = 0, .y = 0, .touch = 0,};
-
-void setTouchpadData(const uint16_t x, const uint16_t y, const uint16_t isTouching) {
-    tpData.x = x;
-    tpData.y = y;
-    tpData.touch = isTouching;
-}
-
-void setTouchpadPosition(const uint16_t x, const uint16_t y) {
-    tpData.x = x;
-    tpData.y = y;
-}
-
-void setTouchpadTouch(const uint16_t isTouching) {
-    tpData.touch = isTouching;
-}
+static TPData sTouchpadData;
+static Poketch sPoketch;
+static BgConfig sBgConfig;
+static NNSG2dOamManagerInstance sOamManager;
 
 
-static NNSG2dOamManagerInstance sPoketchScreenOam;
+void Runtime_Init() {
+    Rocket_Init();
+    System_Init();
+    Timer_Init();
 
-static void PoketchScreenOam_Init(int subOamStart, int subOamCount, int subAffineOamStart, int subAffineOamCount) {
     NNS_G2dInitOamManagerModule();
-    NNS_G2dGetNewOamManagerInstance(&sPoketchScreenOam, subOamStart, subOamCount, subAffineOamStart, subAffineOamCount, NNS_G2D_OAMTYPE_SUB);
-}
-
-
-void createPoketch() {
-    BgConfig *bgConfig = BgConfig_New();
-    PoketchSystem *poketchSystem;
-    Poketch *poketch = SaveData_GetPoketch();
-
-    if (Poketch_IsEnabled(poketch)) {
-        PoketchSystem_Create(&poketchSystem, bgConfig, &sPoketchScreenOam);
-    } else {
-        // The Pokétch is difficult to obtain!?
-        PoketchUnavailableScreen_Init(bgConfig);
-    }
-}
-
-
-static void RuntimeRender() {
-    rocketRenderFrame();
-}
-
-
-
-void RuntimeInit() {
-
-
-    rocketInit();
-    InitSystem();
-
-    PoketchScreenOam_Init(0, 128, 0, 32);
+    NNS_G2dGetNewOamManagerInstance(&sOamManager, 0, 128, 0, 32, NNS_G2D_OAMTYPE_SUB);
 
     Fonts_Init();
     Font_InitManager(FONT_SYSTEM);
     Font_InitManager(FONT_SUBSCREEN);
 
-    Timer_Init();
+    Poketch_Init(&sPoketch);
 
-    createPoketch();
+    if (Poketch_IsEnabled(&sPoketch)) {
+        PoketchSystem_Create(&sPoketch, &sBgConfig, &sOamManager);
+    } else {
+        // The Pokétch is difficult to obtain!?
+        PoketchUnavailableScreen_Init(&sBgConfig);
+    }
 }
 
-void RuntimeUpdate() {
+void Runtime_Update() {
     static bool oddFrame = false;
 
     oddFrame = !oddFrame;
     if (oddFrame) {
-        SetTouchpad(tpData.x, tpData.y, tpData.touch);
+        System_SetTouchpadState(sTouchpadData.x, sTouchpadData.y, sTouchpadData.touch);
         SysTaskManager_ExecuteTasks(gSystem.mainTaskMgr);
     }
 
@@ -89,8 +53,17 @@ void RuntimeUpdate() {
     if (oddFrame) {
         SysTaskManager_ExecuteTasks(gSystem.postVBlankTaskMgr);
     } else {
-        NNS_G2dApplyAndResetOamManagerBuffer(&sPoketchScreenOam);
+        NNS_G2dApplyAndResetOamManagerBuffer(&sOamManager);
     }
 
-    RuntimeRender();
+    Rocket_RenderFrame();
+}
+
+void Runtime_SetTouchpadPosition(const uint16_t x, const uint16_t y) {
+    sTouchpadData.x = x;
+    sTouchpadData.y = y;
+}
+
+void Runtime_SetTouchpadTouch(const uint16_t isTouching) {
+    sTouchpadData.touch = isTouching;
 }

@@ -8,5 +8,5 @@
 
 extern uint32_t rocketFramebuffer[ROCKET_DISPLAY_WIDTH * ROCKET_DISPLAY_HEIGHT];
 
-void rocketInit();
-void rocketRenderFrame();
+void Rocket_Init();
+void Rocket_RenderFrame();
