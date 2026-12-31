@@ -22,6 +22,4 @@ extern System gSystem;
 
 void InitSystem();
 
-void InitKeypadAndTouchpad();
-
 void SetTouchpad(uint16_t x, uint16_t y, uint16_t touch);

@@ -30,7 +30,6 @@ void setTouchpadTouch(const uint16_t isTouching) {
 }
 
 
-
 static NNSG2dOamManagerInstance sPoketchScreenOam;
 
 static void PoketchScreenOam_Init(int subOamStart, int subOamCount, int subAffineOamStart, int subAffineOamCount) {
@@ -60,10 +59,6 @@ void RuntimeInit() {
     rocketInit();
     InitSystem();
 
-    InitKeypadAndTouchpad();
-
-    //InitRTC();
-
     PoketchScreenOam_Init(0, 128, 0, 32);
 
     Fonts_Init();
@@ -76,31 +71,25 @@ void RuntimeInit() {
 
     FieldSystem *fs = InitFieldSystem();
 
-    printf("Starting the pocket monster watch.... No need to worry!\n");
     createPoketch(fs);
-    printf("Success!\n");
 }
 
 void RuntimeUpdate() {
-    SetTouchpad(tpData.x, tpData.y, tpData.touch);
+    static bool oddFrame = false;
 
-    //RunApplication();
+    oddFrame = !oddFrame;
+    if (oddFrame) {
+        SetTouchpad(tpData.x, tpData.y, tpData.touch);
+        SysTaskManager_ExecuteTasks(gSystem.mainTaskMgr);
+    }
 
-    SysTaskManager_ExecuteTasks(gSystem.mainTaskMgr);
-    SysTaskManager_ExecuteTasks(gSystem.printTaskMgr);
-
-    //UpdateRTC();
-
-    SysTaskManager_ExecuteTasks(gSystem.printTaskMgr);
-
-    //OS_WaitIrq(true, OS_IE_V_BLANK);
-
-    // On IRq:
     SysTaskManager_ExecuteTasks(gSystem.vBlankTaskMgr);
 
-    NNS_G2dApplyAndResetOamManagerBuffer(&sPoketchScreenOam);
+    if (oddFrame) {
+        SysTaskManager_ExecuteTasks(gSystem.postVBlankTaskMgr);
+    } else {
+        NNS_G2dApplyAndResetOamManagerBuffer(&sPoketchScreenOam);
+    }
 
     RuntimeRender();
-
-    SysTaskManager_ExecuteTasks(gSystem.postVBlankTaskMgr);
 }

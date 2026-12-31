@@ -21,15 +21,6 @@ void InitSystem() {
     gSystem.printTaskMgr = SysTaskManager_Init(PRINT_TASK_MAX, Heap_Alloc(SysTaskManager_GetRequiredSize(PRINT_TASK_MAX)));
 }
 
-
-void InitKeypadAndTouchpad() {
-    gSystem.touchX = 0;
-    gSystem.touchY = 0;
-    gSystem.touchPressed = 0;
-    gSystem.touchHeld = 0;
-}
-
-
 void SetTouchpad(const uint16_t x, const uint16_t y, const uint16_t touch) {
     gSystem.touchX = x;
     gSystem.touchY = y;
