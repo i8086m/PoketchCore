@@ -12,7 +12,7 @@
 #include "pokemon_icon.h"
 #include "sys_task_manager.h"
 
-#include "res/graphics/poketch/poketch.naix"
+#include "graphics/poketch.naix"
 
 static void EndTask(PoketchTaskManager *taskMan);
 

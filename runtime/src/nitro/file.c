@@ -4,10 +4,6 @@
 #include <string.h>
 
 
-// TODO dirty
-#define BASE_ASSET_PATH "runtime_assets/"
-
-
 // Helper to extract/store FILE* safely inside the existing FSFile struct memory
 static FILE *GetNativeFile(FSFile *p_file) {
     FILE *fp = NULL;
@@ -35,28 +31,16 @@ bool FS_OpenFile(FSFile *p_file, const char *path) {
         return false;
     }
 
-    char fullPath[512];
-    // Skip leading slash if Nitro path starts with "/" (e.g., "/graphic/poketch.narc")
-    const char *relPath = (path[0] == '/' || path[0] == '\\') ? path + 1 : path;
-
-    snprintf(fullPath, sizeof(fullPath), "%s%s", BASE_ASSET_PATH, relPath);
-
-    // Convert forward slashes to Windows backslashes
-    for (char *p = fullPath; *p != '\0'; ++p) {
-        if (*p == '/') {
-            *p = '\\';
-        }
-    }
-
-    FILE *fp = fopen(fullPath, "rb");
+    FILE *fp = fopen(path, "rb");
     if (fp == NULL) {
-        printf("[FS_OpenFile] Failed to open: %s\n", fullPath);
+        printf("[FS_OpenFile] Failed to open: %s\n", path);
         return false;
     }
 
     SetNativeFile(p_file, fp);
     return true;
 }
+
 
 bool FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin) {
     FILE *fp = GetNativeFile(p_file);

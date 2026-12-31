@@ -6,19 +6,29 @@ set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS ON)
 
-file(GLOB_RECURSE NITRO_SORCES
-        CONFIGURE_DEPENDS
-        runtime/src/nitro/*.c
-)
 
 
-file(GLOB_RECURSE SYSTEM_SORCES
+file(GLOB_RECURSE SYSTEM_SOURCES
         CONFIGURE_DEPENDS
         system/src/applications/poketch/*.c
 )
 
+set(RUNTIME_NITRO_SOURCES
+        runtime/src/nitro/g2d/g2d_CellAnimation.c
+        runtime/src/nitro/g2d/g2d_Load.c
+        runtime/src/nitro/g2d/g2d_OAM.c
+        runtime/src/nitro/gx/g2_oam.c
+        runtime/src/nitro/gx/gx.c
+        runtime/src/nitro/gx/gx_bgcnt.c
+        runtime/src/nitro/gx/gx_load.c
+        runtime/src/nitro/file.c
+        runtime/src/nitro/memory.c
+        runtime/src/nitro/pm.c
+        runtime/src/nitro/uncompress.c
+        runtime/src/nitro/vec_math.c
+)
 
-set(PLATINUM_SOURCES
+set(RUNTIME_PLATINUM_SOURCES
         runtime/src/platinum/bg_window.c
         runtime/src/platinum/daycare_save.c
         runtime/src/platinum/field_system.c
@@ -56,21 +66,21 @@ set(PLATINUM_SOURCES
 )
 
 
-set(CORE_SOURCES
-        runtime/src/core/runtime.c
-        runtime/src/core/rocket/rocket_state.c
-        runtime/src/core/rocket/rocket.c
-        runtime/src/core/nitroblaster/sdat/sdat_seqs.c
-        runtime/src/core/nitroblaster/sdat/sdat_waves.c
-        runtime/src/core/nitroblaster/sdat/sdat_instruments.c
-        runtime/src/core/nitroblaster/nitroblaster.c
+set(RUNTIME_CORE_SOURCES
+        runtime/src/runtime.c
+        runtime/src/rocket/rocket_state.c
+        runtime/src/rocket/rocket.c
+        runtime/src/nitroblaster/sdat/sdat_seqs.c
+        runtime/src/nitroblaster/sdat/sdat_waves.c
+        runtime/src/nitroblaster/sdat/sdat_instruments.c
+        runtime/src/nitroblaster/nitroblaster.c
 )
 
 add_executable(poketchcore
-        ${NITRO_SORCES}
-        ${SYSTEM_SORCES}
-        ${PLATINUM_SOURCES}
-        ${CORE_SOURCES}
+        ${SYSTEM_SOURCES}
+        ${RUNTIME_NITRO_SOURCES}
+        ${RUNTIME_PLATINUM_SOURCES}
+        ${RUNTIME_CORE_SOURCES}
         tests/main.c
         tests/win_audio.c
 )
@@ -81,7 +91,7 @@ target_include_directories(poketchcore PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/nitro
         ${CMAKE_CURRENT_SOURCE_DIR}/runtime/include/platinum
         ${CMAKE_CURRENT_SOURCE_DIR}/system/include
-        ${CMAKE_CURRENT_SOURCE_DIR}/system
+        ${CMAKE_CURRENT_SOURCE_DIR}/res
 )
 
 target_compile_options(poketchcore PRIVATE

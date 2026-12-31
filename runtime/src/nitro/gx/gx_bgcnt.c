@@ -1,6 +1,6 @@
 #include <nitro/gx/gx_bgcnt.h>
 
-#include "core/rocket/rocket_state.h"
+#include "rocket/rocket_state.h"
 
 void G2S_SetBG0Offset(int hOffset, int vOffset) {
     rocketGraphicsState.bg[0].hOffset = hOffset;

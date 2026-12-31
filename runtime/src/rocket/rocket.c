@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "core/rocket/rocket.h"
-#include "core/rocket/rocket_state.h"
+#include "rocket/rocket.h"
+#include "rocket/rocket_state.h"
 #include "gx/g2_oam.h"
 #include "gx/gx.h"
 

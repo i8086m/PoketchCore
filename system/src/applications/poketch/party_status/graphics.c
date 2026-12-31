@@ -15,8 +15,8 @@
 #include "sys_task.h"
 #include "sys_task_manager.h"
 
-#include "res/graphics/poketch/poketch.naix"
-#include "res/sound/pl_sound_data.naix"
+#include "graphics/poketch.naix"
+#include "sound/pl_sound_data.naix"
 
 #define POKE_ICON_TILE_COUNT 16
 #define POKE_ICON_SIZE_BYTES (POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP)

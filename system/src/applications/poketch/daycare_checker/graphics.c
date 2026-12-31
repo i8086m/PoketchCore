@@ -18,8 +18,8 @@
 #include "sys_task.h"
 #include "sys_task_manager.h"
 
-#include "res/graphics/poketch/poketch.naix"
-#include "res/sound/pl_sound_data.naix"
+#include "graphics/poketch.naix"
+#include "sound/pl_sound_data.naix"
 
 static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus);
 

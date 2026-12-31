@@ -14,7 +14,7 @@
 #include "heap.h"
 #include "sys_task.h"
 
-#include "res/graphics/poketch/poketch.naix"
+#include "graphics/poketch.naix"
 
 #define ANIMATION_INDEX_CURSOR          0
 #define ANIMATION_INDEX_MARKER          1

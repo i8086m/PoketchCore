@@ -8,8 +8,8 @@
 #include "string_gf.h"
 #include "enums/charcode.h"
 #include "enums/text_banks.h"
-#include "res/text/bank/poketch_link_searcher.h"
-#include "res/text/bank/poketch_move_tester.h"
+#include "text/bank/poketch_link_searcher.h"
+#include "text/bank/poketch_move_tester.h"
 
 
 static const charcode_t sLinkSearcherText_Title[] = {

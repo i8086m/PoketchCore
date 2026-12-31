@@ -14,8 +14,8 @@
 #include "poketch_memory.h"
 #include "sys_task_manager.h"
 
-#include "res/graphics/poketch/poketch.naix"
-#include "res/sound/pl_sound_data.naix"
+#include "graphics/poketch.naix"
+#include "sound/pl_sound_data.naix"
 
 #define WINDOW_WIDTH_TILES  20
 #define WINDOW_HEIGHT_TILES 19

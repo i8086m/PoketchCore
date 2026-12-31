@@ -6,7 +6,7 @@
 #include "heap.h"
 #include "narc.h"
 
-#include "res/graphics/poketch/poketch.naix"
+#include "graphics/poketch.naix"
 
 void PoketchUnavailableScreen_Init(BgConfig *bgConfig) {
     static const BgTemplate template = {

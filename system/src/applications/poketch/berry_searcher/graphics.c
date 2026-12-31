@@ -17,7 +17,7 @@
 #include "sys_task_manager.h"
 #include "text.h"
 
-#include "res/graphics/poketch/poketch.naix"
+#include "graphics/poketch.naix"
 #include "enums/text_banks.h"
 
 #define ANIM_INDEX_CURSOR          0

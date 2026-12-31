@@ -1,4 +1,4 @@
-#include "core/nitroblaster/sdat/sdat_waves.h"
+#include "nitroblaster/sdat/sdat_waves.h"
 
 
 static const uint32_t SWAR750W0_WAVE[377] = {

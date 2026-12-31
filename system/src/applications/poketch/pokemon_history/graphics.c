@@ -16,7 +16,7 @@
 #include "text.h"
 #include "enums/text_banks.h"
 
-#include "res/graphics/poketch/poketch.naix"
+#include "graphics/poketch.naix"
 
 #define MON_ANIM_DATA(r, c)                                        \
     {                                                              \

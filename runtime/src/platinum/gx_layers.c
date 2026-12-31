@@ -2,7 +2,7 @@
 
 #include <nitro.h>
 
-#include "core/rocket/rocket_state.h"
+#include "rocket/rocket_state.h"
 #include "nitro/gx/gx.h"
 
 

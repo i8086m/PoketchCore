@@ -1,4 +1,4 @@
-#include "core/runtime.h"
+#include "runtime.h"
 #include "timer.h"
 
 #include <stdio.h>
@@ -9,7 +9,7 @@
 #include "field/field_system.h"
 #include "system.h"
 #include "applications/poketch/unavailable/graphics.h"
-#include "core/rocket/rocket.h"
+#include "rocket/rocket.h"
 
 
 static TPData tpData = {.x = 0, .y = 0, .touch = 0,};

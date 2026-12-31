@@ -14,7 +14,8 @@
 #include "sys_task_manager.h"
 #include "enums/species.h"
 
-#include "res/graphics/poketch/poketch.naix"
+#include "graphics/poketch.naix"
+#include "sound/pl_sound_data.naix"
 
 #define SPRITE_ALARM_SET_BUTTON   0
 #define SPRITE_EAR_LEFT           1

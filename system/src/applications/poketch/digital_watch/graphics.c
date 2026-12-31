@@ -11,7 +11,7 @@
 #include "sys_task_manager.h"
 #include "memory.h"
 
-#include "res/graphics/poketch/poketch.naix"
+#include "graphics/poketch.naix"
 
 static void CopyDigitTilemap(const uint16_t *rawScreenData, uint16_t *dst);
 

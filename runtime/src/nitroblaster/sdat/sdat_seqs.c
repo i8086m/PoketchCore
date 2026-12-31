@@ -1,5 +1,5 @@
-#include "core/nitroblaster/sdat/sdat_seqs.h"
-#include "res/sound/pl_sound_data.naix"
+#include "nitroblaster/sdat/sdat_seqs.h"
+#include "sound/pl_sound_data.naix"
 
 
 static const SeqEvent SEQ_SE_DP_POKETCH_003[] = {

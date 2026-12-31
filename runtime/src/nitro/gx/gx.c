@@ -1,5 +1,5 @@
 #include <nitro/gx/gx.h>
-#include "core/rocket/rocket_state.h"
+#include "rocket/rocket_state.h"
 
 void G2S_SetBG0Control(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt) {
     rocketGraphicsState.bg[0].screenSize = screenSize;

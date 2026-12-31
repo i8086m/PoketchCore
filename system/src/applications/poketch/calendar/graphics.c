@@ -12,7 +12,7 @@
 #include "rtc.h"
 #include "sys_task_manager.h"
 
-#include "res/graphics/poketch/poketch.naix"
+#include "graphics/poketch.naix"
 
 #define MARKED_CELL_TILE_IDX   143
 #define UNMARKED_CELL_TILE_IDX 131

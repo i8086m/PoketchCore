@@ -1,4 +1,4 @@
-#include "core/nitroblaster/sdat/sdat_instruments.h"
+#include "nitroblaster/sdat/sdat_instruments.h"
 
 
 // PSG

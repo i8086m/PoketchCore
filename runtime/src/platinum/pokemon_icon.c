@@ -5,8 +5,8 @@
 
 #include "pokemon.h"
 
-#include "res/pokemon/pl_poke_icon.naix"
-#include "res/pokemon/species_icon_palettes.h"
+#include "pokemon/pl_poke_icon.naix"
+#include "pokemon/species_icon_palettes.h"
 
 static uint32_t IconTilesIndex(uint32_t icon) {
     return icon + icon_00000_NCGR;

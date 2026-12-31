@@ -12,7 +12,7 @@
 #include "timer.h"
 #include "touch_screen.h"
 
-#include "res/sound/pl_sound_data.naix"
+#include "sound/pl_sound_data.naix"
 
 #define BUTTON_START             0
 #define BUTTON_STOP              1

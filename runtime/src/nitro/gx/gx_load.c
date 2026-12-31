@@ -2,7 +2,7 @@
 #include <string.h>
 #include <nitro/gx/gx_load.h>
 
-#include "core/rocket/rocket_state.h"
+#include "rocket/rocket_state.h"
 
 
 void GXS_LoadBGPltt(const void *pSrc, uint32_t offset, uint32_t szByte) {

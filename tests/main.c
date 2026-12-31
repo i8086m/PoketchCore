@@ -6,9 +6,9 @@
 
 #include "rtc.h"
 #include "win_audio.h"
-#include "core/runtime.h"
-#include "platinum/timer.h"
-#include "core/rocket/rocket.h"
+#include "runtime.h"
+#include "timer.h"
+#include "rocket/rocket.h"
 
 
 static bool running = true;

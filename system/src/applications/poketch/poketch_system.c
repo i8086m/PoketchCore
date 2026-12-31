@@ -1,6 +1,5 @@
 #include "applications/poketch/poketch_system.h"
 
-#include <nitro.h>
 #include <string.h>
 
 #include "enums/genders.h"
@@ -19,7 +18,9 @@
 #include "sys_task.h"
 #include "touch_screen.h"
 #include "trainer_info.h"
-#include "../../../../runtime/include/platinum/overlays.h"
+#include "overlays.h"
+
+#include "sound/pl_sound_data.naix"
 
 static PoketchSystem *PoketchSystem_GetFromFieldSystem(void);
 

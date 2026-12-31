@@ -8,9 +8,9 @@
 
 // Mapping of NARC indices to filesystem paths.
 static const char *sNarcPaths[] = {
-    [NARC_INDEX_GRAPHIC__POKETCH] = "poketch.narc",
-    [NARC_INDEX_GRAPHIC__PL_FONT] = "pl_font.narc",
-    [NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON] = "pl_poke_icon.narc",
+    [NARC_INDEX_GRAPHIC__POKETCH] = "res/graphics/poketch.narc",
+    [NARC_INDEX_GRAPHIC__PL_FONT] = "res/fonts/pl_font.narc",
+    [NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON] = "res/pokemon/pl_poke_icon.narc",
 };
 
 

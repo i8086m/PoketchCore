@@ -1,5 +1,4 @@
-#include "../../include/platinum/overlays.h"
-
+#include "overlays.h"
 
 #include <stdio.h>
 

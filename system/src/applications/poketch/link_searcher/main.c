@@ -12,7 +12,7 @@
 #include "touch_screen.h"
 #include "unk_02033200.h"
 
-#include "res/sound/pl_sound_data.naix"
+#include "sound/pl_sound_data.naix"
 
 #define COMM_STATE_IDLE      0
 #define COMM_STATE_SEARCHING 1

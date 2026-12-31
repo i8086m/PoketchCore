@@ -3,9 +3,10 @@
 #include <stdio.h>
 
 #include "pokemon.h"
-#include "core/nitroblaster/nitroblaster.h"
+#include "nitroblaster/nitroblaster.h"
 #include "enums/species.h"
-#include "res/sound/pl_sound_data.naix"
+#include "sound/pl_sound_data.naix"
+
 
 
 static bool Sound_Impl_IsShayminSkyForm(uint16_t species, uint8_t form) {

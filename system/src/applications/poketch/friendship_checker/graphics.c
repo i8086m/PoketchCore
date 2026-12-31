@@ -20,8 +20,8 @@
 #include "sys_task_manager.h"
 #include "system.h"
 
-#include "res/graphics/poketch/poketch.naix"
-#include "res/sound/pl_sound_data.naix"
+#include "graphics/poketch.naix"
+#include "sound/pl_sound_data.naix"
 
 #define TIME_STEPS_PER_FRAME 16
 

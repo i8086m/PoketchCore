@@ -1,4 +1,4 @@
-#include "core/nitroblaster/nitroblaster.h"
+#include "nitroblaster/nitroblaster.h"
 #include "win_audio.h"
 
 #define WIN32_LEAN_AND_MEAN

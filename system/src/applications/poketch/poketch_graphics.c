@@ -17,7 +17,8 @@
 #include "sys_task_manager.h"
 #include "memory.h"
 
-#include "res/graphics/poketch/poketch.naix"
+#include "graphics/poketch.naix"
+#include "sound/pl_sound_data.naix"
 
 /*
 The poketch palette file contains 16 pallets of 16 colors each.

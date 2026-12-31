@@ -2,7 +2,7 @@
 #include <string.h>
 #include <nitro/g2d/g2d_OAM.h>
 
-#include "core/rocket/rocket_state.h"
+#include "rocket/rocket_state.h"
 #include "memory.h"
 
 #define NUM_HW_OAM_ATTR         128

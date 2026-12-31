@@ -17,9 +17,9 @@
 #include "text.h"
 #include "enums/text_banks.h"
 
-#include "res/graphics/poketch/poketch.naix"
-#include "res/sound/pl_sound_data.naix"
-#include "res/text/bank/poketch_link_searcher.h"
+#include "graphics/poketch.naix"
+#include "sound/pl_sound_data.naix"
+#include "text/bank/poketch_link_searcher.h"
 
 #define SPRITE_DS           0
 #define SPRITE_WIFI_BARS    1

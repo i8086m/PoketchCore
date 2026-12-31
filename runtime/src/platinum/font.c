@@ -11,7 +11,7 @@
 #include "string_gf.h"
 #include "text.h"
 
-#include "res/fonts/pl_font.naix"
+#include "fonts/pl_font.naix"
 
 typedef struct {
     TextGlyph curGlyph;

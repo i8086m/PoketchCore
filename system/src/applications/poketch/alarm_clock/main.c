@@ -12,7 +12,7 @@
 #include "sys_task_manager.h"
 #include "touch_screen.h"
 
-#include "res/sound/pl_sound_data.naix"
+#include "sound/pl_sound_data.naix"
 
 #define BUTTON_SET_ALARM   0
 #define BUTTON_EDIT_ALARM  1

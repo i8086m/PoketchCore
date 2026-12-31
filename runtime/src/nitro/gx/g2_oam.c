@@ -4,7 +4,7 @@
 #include <math.h>
 #include <limits.h>
 
-#include "core/rocket/rocket_state.h"
+#include "rocket/rocket_state.h"
 #include "vec_math.h"
 
 void G2_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam) {

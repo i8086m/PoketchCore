@@ -11,7 +11,7 @@
 #include "sys_task_manager.h"
 #include "touch_screen.h"
 
-#include "res/sound/pl_sound_data.naix"
+#include "sound/pl_sound_data.naix"
 
 #define DOWSING_RESULT_NO_ITEMS     0
 #define DOWSING_RESULT_FAR_ITEMS    1

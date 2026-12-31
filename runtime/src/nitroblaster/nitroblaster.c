@@ -3,9 +3,9 @@
 #include <math.h>
 #include <limits.h>
 
-#include "core/nitroblaster/sdat/sdat_seqs.h"
-#include "core/nitroblaster/sdat/sdat_instruments.h"
-#include "core/nitroblaster/sdat/sdat_waves.h"
+#include "nitroblaster/sdat/sdat_seqs.h"
+#include "nitroblaster/sdat/sdat_instruments.h"
+#include "nitroblaster/sdat/sdat_waves.h"
 
 #define NB_RATE 44100
 #define NB_PLAYERS 8

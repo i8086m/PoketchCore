@@ -10,7 +10,7 @@
 #include "sys_task_manager.h"
 #include "touch_screen.h"
 
-#include "res/sound/pl_sound_data.naix"
+#include "sound/pl_sound_data.naix"
 
 #define ROULETTE_BUTTON_START 0
 #define ROULETTE_BUTTON_STOP  1
