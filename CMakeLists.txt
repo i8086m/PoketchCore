@@ -55,7 +55,6 @@ set(RUNTIME_PLATINUM_SOURCES
         src/platinum/text.c
         src/platinum/timer.c
         src/platinum/touch_screen.c
-        src/platinum/unk_02033200.c
         src/platinum/berry_patches.c
         src/platinum/pokemon.c
         src/platinum/trainer_info.c

@@ -10,7 +10,6 @@
 #include "platinum/sys_task.h"
 #include "platinum/sys_task_manager.h"
 #include "platinum/touch_screen.h"
-#include "platinum/unk_02033200.h"
 
 #include "sound/pl_sound_data.naix"
 
@@ -192,11 +191,12 @@ static bool State_OnIntroScreen(PoketchLinkSearcher *appData) {
 
             PoketchLinkSearcherGraphics_StartTask(appData->graphics, LINK_SEARCHER_GRAPHICS_SEARCHING);
 
-            if (MapHeader_IsAtPokemonCenter()) {
+            // The following is never true ingame,
+            // because MAP_TYPE_POKECENTER is never used for any building
+            /*if (MapHeader_IsAtPokemonCenter()) {
                 ChangeState(appData, STATE_UNUSABLE_ERROR);
-            } else {
-                ChangeState(appData, STATE_SHOW_RESULTS);
-            }
+            } else */
+            ChangeState(appData, STATE_SHOW_RESULTS);
         } else {
             PoketchSystem_PlaySoundEffect(SEQ_SE_DP_BEEP_sseq);
         }
@@ -381,7 +381,7 @@ static bool UpdateLinkSearchResults(PoketchLinkSearcher *appData) {
         int j, hits;
 
         for (j = 0, hits = 0; j < linkTypes[i].numElems; j++) {
-            hits += sub_02034120(linkTypes[i].linkIDs[j]);
+            hits += CommManager_GetLinkCount(linkTypes[i].linkIDs[j]);
         }
 
         if (hits != appData->results.results[i]) {

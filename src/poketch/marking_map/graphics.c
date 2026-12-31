@@ -69,11 +69,11 @@ static void SetupSprites(MarkingMapGraphics *graphics, const MarkingMapData *map
     animData.oamPriority = 2;
     animData.hasAffineTransform = false;
 
-    float x, y;
+    uint32_t x, y;
     PoketchMap_GetPositionOnMap(mapData->playerX, mapData->playerY, &x, &y);
 
-    animData.translation.x = x;
-    animData.translation.y = y;
+    animData.translation.x = (float)x;
+    animData.translation.y = (float)y;
     animData.priority = 1;
     animData.animIdx = ANIMATION_INDEX_CURSOR;
     graphics->playerCursorSprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->animData);
@@ -90,8 +90,8 @@ static void SetupSprites(MarkingMapGraphics *graphics, const MarkingMapData *map
     for (int i = 0; i < HIDDEN_LOCATION_MAX; i++) {
         PoketchMap_GetHiddenLocationPosition(i, &x, &y);
 
-        animData.translation.x = x;
-        animData.translation.y = y;
+        animData.translation.x = (float)x;
+        animData.translation.y = (float)y;
         animData.priority = 9;
         animData.animIdx = ANIMATION_INDEX_HIDDEN_LOCATION + i;
 
@@ -105,8 +105,8 @@ static void SetupSprites(MarkingMapGraphics *graphics, const MarkingMapData *map
     for (int i = 0; i < ROAMING_SLOT_MAX; i++) {
         int positionFound = PoketchMap_GetPositionFromMapID(mapData->roamerData[i].mapID, &x, &y);
 
-        animData.translation.x = x;
-        animData.translation.y = y;
+        animData.translation.x = (float)x;
+        animData.translation.y = (float)y;
         animData.priority = 8;
         animData.animIdx = ANIMATION_INDEX_ROAMER;
 
@@ -229,7 +229,7 @@ static void Task_UpdateMap(SysTask *task, void *taskData) {
     }
 
     if (mapData->positionsUpdated) {
-        float x, y;
+        uint32_t x, y;
 
         PoketchMap_GetPositionOnMap(mapData->playerX, mapData->playerY, &x, &y);
         PoketchAnimation_SetSpritePosition(graphics->playerCursorSprite, x, y);
@@ -237,7 +237,7 @@ static void Task_UpdateMap(SysTask *task, void *taskData) {
         for (uint32_t i = 0; i < ROAMING_SLOT_MAX; i++) {
             if (mapData->roamerData[i].isActive) {
                 if (PoketchMap_GetPositionFromMapID(mapData->roamerData[i].mapID, &x, &y)) {
-                    PoketchAnimation_SetSpritePosition(graphics->roamerSprites[i], x, y);
+                    PoketchAnimation_SetSpritePosition(graphics->roamerSprites[i], (float)x, (float)y);
                     PoketchAnimation_HideSprite(graphics->roamerSprites[i], false);
                 } else {
                     PoketchAnimation_HideSprite(graphics->roamerSprites[i], true);

@@ -1,7 +1,6 @@
 
 #pragma once
 #include "platinum/berry_patches.h"
-#include "platinum/enums/fieldmap.h"
 #include "platinum/field/field_system.h"
 
 typedef struct HiddenItemTilePosition {
@@ -22,8 +21,6 @@ bool SystemVars_CheckHiddenLocation(enum HiddenLocation hiddenLocation);
 
 void PoketchMap_GetPlayerLocation(FieldSystem *fieldSystem, int *x, int *z);
 
-bool MapHeader_IsAtPokemonCenter();
-
 HiddenItemTilePosition *FieldSystem_GetNearbyHiddenItems(FieldSystem *fieldSystem);
 
 BerryPatch *MiscSaveBlock_GetBerryPatches();
@@ -37,3 +34,5 @@ void CommManager_InitializePoketchLinkSearch();
 void CommManager_EndPoketchLinkSearch();
 
 bool CommManager_IsPoketchSearching();
+
+int CommManager_GetLinkCount(int linkID);

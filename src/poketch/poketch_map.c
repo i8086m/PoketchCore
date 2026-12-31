@@ -73,7 +73,7 @@ static const uint16_t mapPositionsY[] = {
     186
 };
 
-void PoketchMap_GetPositionOnMap(uint32_t x, uint32_t y, float *mapX, float *mapY) {
+void PoketchMap_GetPositionOnMap(uint32_t x, uint32_t y, uint32_t *mapX, uint32_t *mapY) {
     GF_ASSERT(x < NELEMS(mapPositionsX));
     GF_ASSERT(y < NELEMS(mapPositionsY));
 
@@ -89,7 +89,7 @@ void PoketchMap_GetPositionOnMap(uint32_t x, uint32_t y, float *mapX, float *map
     *mapY = mapPositionsY[y];
 }
 
-void PoketchMap_GetHiddenLocationPosition(int hiddenLocation, float *mapX, float *mapY) {
+void PoketchMap_GetHiddenLocationPosition(int hiddenLocation, uint32_t *mapX, uint32_t *mapY) {
     static const struct {
         uint32_t x;
         uint32_t y;
@@ -106,7 +106,7 @@ void PoketchMap_GetHiddenLocationPosition(int hiddenLocation, float *mapX, float
     *mapY = hiddenLocationPositions[hiddenLocation].y;
 }
 
-bool PoketchMap_GetPositionFromMapID(enum MapFileID mapID, float *x, float *y) {
+bool PoketchMap_GetPositionFromMapID(enum MapFileID mapID, uint32_t *x, uint32_t *y) {
     static const struct {
         uint16_t mapID;
         uint8_t x;
