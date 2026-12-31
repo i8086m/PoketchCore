@@ -78,7 +78,7 @@ static bool SetupWindow(MemoPadGraphics *graphics) {
     if (graphics->window) {
         Window_AddFromTemplate(graphics->bgConfig, graphics->window, &windowTemplate);
 
-        if (PoketchMemory_ReadFast(graphics->padData->appID, graphics->window->pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP) == false) {
+        if (PoketchMemory_Read32(graphics->padData->appID, graphics->window->pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP) == false) {
             Window_FillTilemap(graphics->window, 0x4);
         }
 
@@ -91,7 +91,7 @@ static bool SetupWindow(MemoPadGraphics *graphics) {
 void MemoPadGraphics_Free(MemoPadGraphics *graphics) {
     if (graphics != nullptr) {
         if (graphics->window) {
-            PoketchMemory_WriteFast(graphics->padData->appID, graphics->window->pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP);
+            PoketchMemory_Write32(graphics->padData->appID, graphics->window->pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP);
             Window_Remove(graphics->window);
             Heap_Free(graphics->window);
         }

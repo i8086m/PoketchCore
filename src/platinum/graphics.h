@@ -12,10 +12,6 @@ enum PaletteLoadLocation {
     PAL_LOAD_SUB_OBJ,
 };
 
-enum ImageMappingLayout {
-    IMAGE_MAPPING_LAYOUT_1D = 0,
-    IMAGE_MAPPING_LAYOUT_2D,
-};
 
 void *LoadCompressedMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx);
 

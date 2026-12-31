@@ -7,14 +7,10 @@
 
 static RenderResult TextPrinter_Render(TextPrinter *printer);
 
-static const FontAttributes *sFontAttributesPtr = nullptr;
 
 static uint16_t sFontHalfRowLookupTable[4 * 4 * 4 * 4];
 static uint16_t sBgColor, sFgColor, sShadowColor;
 
-void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes) {
-    sFontAttributesPtr = fontAttributes;
-}
 
 void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color) {
     TextPrinter printer;
@@ -26,8 +22,8 @@ void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const St
     printer.y = yOffset;
     printer.currX = xOffset;
     printer.currY = yOffset;
-    printer.letterSpacing = sFontAttributesPtr[fontID].letterSpacing;
-    printer.lineSpacing = sFontAttributesPtr[fontID].lineSpacing;
+    printer.letterSpacing = 0;
+    printer.lineSpacing = 0;
     printer.fgColor = GET_TEXT_FG_COLOR(color);
     printer.shadowColor = GET_TEXT_SHADOW_COLOR(color);
     printer.bgColor = GET_TEXT_BG_COLOR(color);
@@ -37,10 +33,6 @@ void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const St
 }
 
 void Text_AddPrinter(TextPrinter *printer) {
-    if (sFontAttributesPtr == nullptr) {
-        return;
-    }
-
     printer->toPrint.raw = String_GetData(printer->toPrint.string);
 
     Text_GenerateFontHalfRowLookupTable(printer->fgColor, printer->bgColor, printer->shadowColor);

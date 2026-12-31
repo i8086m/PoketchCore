@@ -25,7 +25,6 @@ void Runtime_Init() {
     NNS_G2dInitOamManagerModule();
     NNS_G2dGetNewOamManagerInstance(&sOamManager, 0, 128, 0, 32, NNS_G2D_OAMTYPE_SUB);
 
-    Fonts_Init();
     Font_InitManager(FONT_SYSTEM);
     Font_InitManager(FONT_SUBSCREEN);
 

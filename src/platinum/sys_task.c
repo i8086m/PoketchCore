@@ -1,8 +1,4 @@
 #include "platinum/sys_task.h"
-
-#include "nitro/nitro.h"
-#include <string.h>
-
 #include "platinum/sys_task_manager.h"
 #include "platinum/system.h"
 

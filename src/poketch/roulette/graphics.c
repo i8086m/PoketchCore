@@ -225,7 +225,7 @@ static void SetupWindow(RouletteGraphics *graphics, uint32_t baseTile) {
 
     Window_AddFromTemplate(graphics->bgConfig, &graphics->window, &windowTemplate);
 
-    if (PoketchMemory_ReadFast(graphics->rouletteData->appID, graphics->window.pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP) == false) {
+    if (PoketchMemory_Read32(graphics->rouletteData->appID, graphics->window.pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP) == false) {
         Window_FillTilemap(&graphics->window, 4);
     }
 
@@ -242,7 +242,7 @@ static void Task_FreeBackground(SysTask *task, void *taskMan) {
             PoketchTask_IncrementState(taskMan);
             break;
         case 1:
-            PoketchMemory_WriteFast(graphics->rouletteData->appID, graphics->window.pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP);
+            PoketchMemory_Write32(graphics->rouletteData->appID, graphics->window.pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP);
             Window_Remove(&graphics->window);
             Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
             Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_3);

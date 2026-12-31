@@ -4,7 +4,45 @@
 
 #include "platinum/special_encounter.h"
 
-static void SortChainRecords(RadarChainRecords *data, ChainRecord **sorted);
+
+// Sorts RadarChainRecords data in descending order.
+static void SortChainRecords(RadarChainRecords *data, ChainRecord **sorted) {
+    if (data->records[0].chainCount < data->records[1].chainCount) {
+        if (data->records[1].chainCount < data->records[2].chainCount) {
+            // 2 > 1 > 0
+            sorted[0] = &data->records[2];
+            sorted[1] = &data->records[1];
+            sorted[2] = &data->records[0];
+        } else if (data->records[0].chainCount < data->records[2].chainCount) {
+            // 1 > 2 > 0
+            sorted[0] = &data->records[1];
+            sorted[1] = &data->records[2];
+            sorted[2] = &data->records[0];
+        } else {
+            // 1 > 0 > 2
+            sorted[0] = &data->records[1];
+            sorted[1] = &data->records[0];
+            sorted[2] = &data->records[2];
+        }
+    } else {
+        if (data->records[0].chainCount < data->records[2].chainCount) {
+            // 2 > 0 > 1
+            sorted[0] = &data->records[2];
+            sorted[1] = &data->records[0];
+            sorted[2] = &data->records[1];
+        } else if (data->records[1].chainCount < data->records[2].chainCount) {
+            // 0 > 2 > 1
+            sorted[0] = &data->records[0];
+            sorted[1] = &data->records[2];
+            sorted[2] = &data->records[1];
+        } else {
+            // 0 > 1 > 2
+            sorted[0] = &data->records[0];
+            sorted[1] = &data->records[1];
+            sorted[2] = &data->records[2];
+        }
+    }
+}
 
 int RadarChainRecords_GetNumFilledSlots() {
     RadarChainRecords *recordsData = SpecialEncounter_GetRadarChainRecords(SaveData_GetSpecialEncounters());
@@ -49,43 +87,4 @@ int RadarChainRecords_GetActiveChain() {
 
 int GetRadarSpecies() {
     return SPECIES_NONE;
-}
-
-// Sorts RadarChainRecords data in descending order.
-static void SortChainRecords(RadarChainRecords *data, ChainRecord **sorted) {
-    if (data->records[0].chainCount < data->records[1].chainCount) {
-        if (data->records[1].chainCount < data->records[2].chainCount) {
-            // 2 > 1 > 0
-            sorted[0] = &data->records[2];
-            sorted[1] = &data->records[1];
-            sorted[2] = &data->records[0];
-        } else if (data->records[0].chainCount < data->records[2].chainCount) {
-            // 1 > 2 > 0
-            sorted[0] = &data->records[1];
-            sorted[1] = &data->records[2];
-            sorted[2] = &data->records[0];
-        } else {
-            // 1 > 0 > 2
-            sorted[0] = &data->records[1];
-            sorted[1] = &data->records[0];
-            sorted[2] = &data->records[2];
-        }
-    } else {
-        if (data->records[0].chainCount < data->records[2].chainCount) {
-            // 2 > 0 > 1
-            sorted[0] = &data->records[2];
-            sorted[1] = &data->records[0];
-            sorted[2] = &data->records[1];
-        } else if (data->records[1].chainCount < data->records[2].chainCount) {
-            // 0 > 2 > 1
-            sorted[0] = &data->records[0];
-            sorted[1] = &data->records[2];
-            sorted[2] = &data->records[1];
-        } else {
-            // 0 > 1 > 2
-            sorted[0] = &data->records[0];
-            sorted[1] = &data->records[1];
-            sorted[2] = &data->records[2];
-        }
-    }
 }

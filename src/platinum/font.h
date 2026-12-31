@@ -63,17 +63,6 @@ enum FontAttribute {
     FONTATTR_SHADOW_COLOR,
 };
 
-typedef struct FontAttributes {
-    uint8_t maxLetterWidth;
-    uint8_t maxLetterHeight;
-    uint8_t letterSpacing;
-    uint8_t lineSpacing;
-    uint8_t fgColor;
-    uint8_t bgColor;
-    uint8_t shadowColor;
-} FontAttributes;
-
-void Fonts_Init();
 
 void Font_InitManager(enum Font font);
 
@@ -82,7 +71,5 @@ const TextGlyph *Font_TryLoadGlyph(enum Font font, charcode_t c);
 RenderResult Font_RenderText(TextPrinter *printer);
 
 uint32_t Font_CalcStringWidth(enum Font font, const String *string, uint32_t letterSpacing);
-
-uint8_t Font_GetAttribute(uint8_t font, uint8_t attribute);
 
 uint32_t Font_CalcMaxLineWidth(enum Font font, const String *string, uint32_t letterSpacing);

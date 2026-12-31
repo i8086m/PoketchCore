@@ -1,8 +1,6 @@
 #pragma once
 
 
-#include "nitro/pm.h"
-
 #include <nitro/vec_math.h>
 
 #include "nitro/gx/gx_bgcnt.h"

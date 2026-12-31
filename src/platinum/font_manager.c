@@ -6,34 +6,17 @@
 #include "platinum/narc.h"
 #include "platinum/text.h"
 
-static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint32_t arcFileIdx, bool isMonospace);
-
-static void FontManager_FreeWidthsAndNARC(FontManager *fontManager);
-
-static void DecompressGlyph_FromNARC(const FontManager *fontManager, charcode_t c, TextGlyph *outGlyph);
-
-static uint8_t GlyphWidthFunc_VariableWidth(const FontManager *fontManager, uint32_t glyphIdx);
-
-static uint8_t GlyphWidthFunc_FixedWidth(const FontManager *fontManager, uint32_t glyphIdx);
 
 static const uint8_t sGlyphShapes[][2] = {{GLYPH_SHAPE_8x8, GLYPH_SHAPE_8x16,}, {GLYPH_SHAPE_16x8, GLYPH_SHAPE_16x16,},};
 
-FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx, bool isMonospace) {
-    FontManager *fontManager = Heap_Alloc(sizeof(FontManager));
-
-    if (fontManager) {
-        FontManager_Init(fontManager, narcID, arcFileIdx, isMonospace);
+static uint8_t GlyphWidthFunc_VariableWidth(const FontManager *fontManager, uint32_t glyphIdx) {
+    if (glyphIdx < fontManager->header.numGlyphs) {
+        return fontManager->glyphWidths[glyphIdx];
     }
-
-    return fontManager;
+    return fontManager->glyphWidths[CHAR_QUESTION - 1];
 }
 
-void FontManager_Delete(FontManager *fontManager) {
-    FontManager_FreeWidthsAndNARC(fontManager);
-    Heap_Free(fontManager);
-}
-
-static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint32_t arcFileIdx, bool isMonospace) {
+static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint32_t arcFileIdx) {
     fontManager->narc = NARC_ctor(narcID);
 
     if (!fontManager->narc) {
@@ -42,19 +25,12 @@ static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint3
 
     NARC_ReadFromMember(fontManager->narc, arcFileIdx, 0, sizeof(FontHeader), &(fontManager->header));
 
-    fontManager->isMonospace = isMonospace;
+    GF_ASSERT(fontManager->header.widthTableOffset);
 
-    if (isMonospace) {
-        fontManager->glyphWidths = nullptr;
-        fontManager->glyphWidthFunc = GlyphWidthFunc_FixedWidth;
-    } else {
-        GF_ASSERT(fontManager->header.widthTableOffset);
+    fontManager->glyphWidths = Heap_Alloc(fontManager->header.numGlyphs);
+    fontManager->glyphWidthFunc = GlyphWidthFunc_VariableWidth;
 
-        fontManager->glyphWidths = Heap_Alloc(fontManager->header.numGlyphs);
-        fontManager->glyphWidthFunc = GlyphWidthFunc_VariableWidth;
-
-        NARC_ReadFromMember(fontManager->narc, arcFileIdx, fontManager->header.widthTableOffset, fontManager->header.numGlyphs, fontManager->glyphWidths);
-    }
+    NARC_ReadFromMember(fontManager->narc, arcFileIdx, fontManager->header.widthTableOffset, fontManager->header.numGlyphs, fontManager->glyphWidths);
 
     GF_ASSERT(fontManager->header.glyphWidth <= 2 && fontManager->header.glyphHeight <= 2);
 
@@ -74,19 +50,9 @@ static void FontManager_FreeWidthsAndNARC(FontManager *fontManager) {
     }
 }
 
-void FontManager_TryLoadGlyph(const FontManager *fontManager, charcode_t c, TextGlyph *outGlyph) {
-    if (c <= fontManager->header.numGlyphs) {
-        c--;
-    } else {
-        c = CHAR_QUESTION - 1;
-    }
-
-    DecompressGlyph_FromNARC(fontManager, c, outGlyph);
-}
-
 static void DecompressGlyph_FromNARC(const FontManager *fontManager, charcode_t c, TextGlyph *outGlyph) {
     NARC_ReadFromMember(fontManager->narc, fontManager->arcFileIdx, fontManager->header.size + c * fontManager->glyphSize, fontManager->glyphSize,
-                        (void*)fontManager->glyphBuf);
+                        (void *) fontManager->glyphBuf);
 
     switch (fontManager->glyphShape) {
         case GLYPH_SHAPE_8x8:
@@ -115,6 +81,31 @@ static void DecompressGlyph_FromNARC(const FontManager *fontManager, charcode_t 
     outGlyph->height = fontManager->header.maxHeight;
 }
 
+FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx) {
+    FontManager *fontManager = Heap_Alloc(sizeof(FontManager));
+
+    if (fontManager) {
+        FontManager_Init(fontManager, narcID, arcFileIdx);
+    }
+
+    return fontManager;
+}
+
+void FontManager_Delete(FontManager *fontManager) {
+    FontManager_FreeWidthsAndNARC(fontManager);
+    Heap_Free(fontManager);
+}
+
+void FontManager_TryLoadGlyph(const FontManager *fontManager, charcode_t c, TextGlyph *outGlyph) {
+    if (c <= fontManager->header.numGlyphs) {
+        c--;
+    } else {
+        c = CHAR_QUESTION - 1;
+    }
+
+    DecompressGlyph_FromNARC(fontManager, c, outGlyph);
+}
+
 uint32_t FontManager_CalcStringWidth(const FontManager *fontManager, const charcode_t *str, uint32_t letterSpacing) {
     uint32_t len = 0;
 
@@ -126,16 +117,7 @@ uint32_t FontManager_CalcStringWidth(const FontManager *fontManager, const charc
     return len - letterSpacing;
 }
 
-static uint8_t GlyphWidthFunc_VariableWidth(const FontManager *fontManager, uint32_t glyphIdx) {
-    if (glyphIdx < fontManager->header.numGlyphs) {
-        return fontManager->glyphWidths[glyphIdx];
-    }
-    return fontManager->glyphWidths[CHAR_QUESTION - 1];
-}
 
-static uint8_t GlyphWidthFunc_FixedWidth(const FontManager *fontManager, uint32_t glyphIdx) {
-    return fontManager->header.maxWidth;
-}
 
 uint32_t FontManager_CalcMaxLineWidth(const FontManager *fontManager, const charcode_t *str, uint32_t letterSpacing) {
     uint32_t maxLen = 0, lineLen = 0;

@@ -25,8 +25,6 @@ enum TextAlignment {
     TEXT_ALIGN_RIGHT
 };
 
-void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes);
-
 void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color);
 
 void Text_AddPrinter(TextPrinter *printer);

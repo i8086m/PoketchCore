@@ -36,12 +36,11 @@ struct FontManager {
     NARC *narc;
     uint32_t arcFileIdx;
     FontHeader header;
-    bool isMonospace;
     GlyphWidthFunc glyphWidthFunc;
     uint8_t *glyphWidths;
 };
 
-FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx, bool isMonospace);
+FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx);
 
 void FontManager_Delete(FontManager *fontManager);
 
