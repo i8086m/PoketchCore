@@ -14,10 +14,6 @@ SysTask *SysTask_ExecuteOnVBlank(SysTaskFunc callback, void *param, uint32_t pri
     return SysTaskManager_AddTask(gSystem.vBlankTaskMgr, callback, param, priority);
 }
 
-SysTask *SysTask_CreateOnPrintQueue(SysTaskFunc callback, void *param, uint32_t priority) {
-    return SysTaskManager_AddTask(gSystem.printTaskMgr, callback, param, priority);
-}
-
 SysTask *SysTask_ExecuteAfterVBlank(SysTaskFunc callback, void *param, uint32_t priority) {
     return SysTaskManager_AddTask(gSystem.postVBlankTaskMgr, callback, param, priority);
 }

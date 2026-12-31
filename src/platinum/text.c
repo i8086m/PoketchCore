@@ -8,12 +8,8 @@
 #include "platinum/heap.h"
 #include "render_text.h"
 #include "platinum/string_gf.h"
-#include "platinum/sys_task.h"
-#include "platinum/sys_task_manager.h"
 
 static enum RenderResult TextPrinter_Render(TextPrinter *printer);
-
-static void Text_DestroyPrinterTask(uint8_t printerID);
 
 static void Text_ZeroPrinterIconGfx(TextPrinter *printer);
 
@@ -21,8 +17,6 @@ static void Text_FreePrinterIconGfx(TextPrinter *printer);
 
 static const FontAttributes *sFontAttributesPtr = nullptr;
 
-static uint8_t sPausePrinter = false;
-static SysTask *sTextPrinterTasks[MAX_TEXT_PRINTERS] = {0};
 static uint16_t sFontHalfRowLookupTable[4 * 4 * 4 * 4];
 static uint16_t sBgColor, sFgColor, sShadowColor;
 
@@ -30,42 +24,7 @@ void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes) {
     sFontAttributesPtr = fontAttributes;
 }
 
-static void Text_DestroyPrinterTask(uint8_t printerID) {
-    GF_ASSERT(printerID < MAX_TEXT_PRINTERS);
-    GF_ASSERT(sTextPrinterTasks[printerID] != nullptr);
-
-    if (printerID < MAX_TEXT_PRINTERS && sTextPrinterTasks[printerID] != nullptr) {
-        TextPrinter *printer = SysTask_GetParam(sTextPrinterTasks[printerID]);
-
-        if (printer) {
-            Text_FreePrinterIconGfx(printer);
-            Heap_Free(printer);
-        }
-
-        SysTask_Done(sTextPrinterTasks[printerID]);
-        sTextPrinterTasks[printerID] = nullptr;
-    }
-}
-
-static bool Text_IsPrinterTaskActive(uint8_t printerID) {
-    return sTextPrinterTasks[printerID] != nullptr;
-}
-
-void Text_ResetAllPrinters() {
-    for (int i = 0; i < MAX_TEXT_PRINTERS; i++) {
-        sTextPrinterTasks[i] = nullptr;
-    }
-}
-
-uint8_t Text_IsPrinterActive(uint8_t printerID) {
-    return Text_IsPrinterTaskActive(printerID);
-}
-
-void Text_RemovePrinter(uint8_t printerID) {
-    Text_DestroyPrinterTask(printerID);
-}
-
-uint8_t Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextPrinterCallback callback) {
+void Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextPrinterCallback callback) {
     TextPrinterTemplate template;
 
     template.toPrint.string = string;
@@ -85,10 +44,10 @@ uint8_t Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String 
     template.dummy1A = 0;
     template.cacheColor = 0xFF;
 
-    return Text_AddPrinter(&template, renderDelay, callback);
+    Text_AddPrinter(&template, renderDelay, callback);
 }
 
-uint8_t Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
+void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
                                      TextPrinterCallback callback) {
     TextPrinterTemplate template;
 
@@ -109,10 +68,10 @@ uint8_t Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const
     template.dummy1A = 0;
     template.cacheColor = 0xFF;
 
-    return Text_AddPrinter(&template, renderDelay, callback);
+    Text_AddPrinter(&template, renderDelay, callback);
 }
 
-uint8_t Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
+void Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
                                             uint32_t letterSpacing, uint32_t lineSpacing, TextPrinterCallback callback) {
     TextPrinterTemplate template;
 
@@ -133,12 +92,12 @@ uint8_t Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID
     template.dummy1A = 0;
     template.cacheColor = 0xFF;
 
-    return Text_AddPrinter(&template, renderDelay, callback);
+    Text_AddPrinter(&template, renderDelay, callback);
 }
 
-uint8_t Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDelay, TextPrinterCallback callback) {
+void Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDelay, TextPrinterCallback callback) {
     if (sFontAttributesPtr == nullptr) {
-        return 0xFF;
+        return;
     }
 
     TextPrinter *printer = Heap_Alloc(sizeof(TextPrinter));
@@ -154,7 +113,6 @@ uint8_t Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDela
     printer->template.toPrint.raw = String_GetData(printer->template.toPrint.string);
     printer->callback = callback;
 
-    sPausePrinter = false;
     Text_ZeroPrinterIconGfx(printer);
 
     uint32_t i = 0;
@@ -169,13 +127,13 @@ uint8_t Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDela
     }
 
     if (renderDelay != TEXT_SPEED_NO_TRANSFER) {
+        __builtin_trap();
         Window_CopyToVRAM(printer->template.window);
     }
 
     Text_FreePrinterIconGfx(printer);
     Heap_Free(printer);
 
-    return MAX_TEXT_PRINTERS;
 }
 
 static enum RenderResult TextPrinter_Render(TextPrinter *printer) {

@@ -3,14 +3,11 @@
 
 #include "platinum/sys_task_manager.h"
 
-// Used by friendship checker's debug code
-#define PAD_BUTTON_B 0x0
 
 typedef struct System {
     SysTaskManager *mainTaskMgr;
     SysTaskManager *vBlankTaskMgr;
     SysTaskManager *postVBlankTaskMgr;
-    SysTaskManager *printTaskMgr;
     uint32_t heldKeys;
     uint16_t touchX;
     uint16_t touchY;
