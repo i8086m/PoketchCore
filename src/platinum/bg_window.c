@@ -5,7 +5,6 @@
 #include "platinum/heap.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
-#include "nitro/memory.h"
 #include "nitro/uncompress.h"
 
 static uint8_t ConvertToGxBgScreenSize(uint8_t bgScreenSize, uint8_t bgType);
@@ -85,7 +84,7 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, uint8_t bgLayer, const BgTemplate *
     if (bgTemplate->bufferSize) {
         bgConfig->bgs[bgLayer].tilemapBuffer = Heap_Alloc(bgTemplate->bufferSize);
 
-        MI_CpuFill16(bgConfig->bgs[bgLayer].tilemapBuffer, 0, bgTemplate->bufferSize);
+        memset(bgConfig->bgs[bgLayer].tilemapBuffer, 0, bgTemplate->bufferSize);
 
         bgConfig->bgs[bgLayer].bufferSize = bgTemplate->bufferSize;
         bgConfig->bgs[bgLayer].baseTile = bgTemplate->baseTile;
@@ -230,7 +229,7 @@ static void CopyOrDecompressData(const void *src, void *dest, uint32_t size) {
         return;
     }
 
-    MI_CpuCopy16(src, dest, size);
+    memcpy(dest, src, size & ~1u);
 }
 
 void Bg_CopyTilemapBufferToVRAM(BgConfig *bgConfig, uint8_t bgLayer) {
@@ -339,7 +338,9 @@ void Bg_FillTilesRange(BgConfig *bgConfig, uint32_t bgLayer, uint32_t fillVal, u
         fillVal = (fillVal << 24) | (fillVal << 16) | (fillVal << 8) | fillVal;
     }
 
-    MI_CpuFill32(buf, fillVal, size);
+    for (uint32_t i = 0; i < size / sizeof(*buf); i++) {
+        buf[i] = fillVal;
+    }
     LoadBgVRAMChar(bgLayer, buf, offset * bgConfig->bgs[bgLayer].tileSize, size);
     Heap_Free(buf);
 }
@@ -710,10 +711,8 @@ void Window_FillTilemap(Window *window, uint8_t val) {
         val = (val << 4) | val;
     }
 
-    uint32_t fill = (val << 24) | (val << 16) | (val << 8) | val;
     uint32_t size = window->bgConfig->bgs[window->bgLayer].tileSize * window->width * window->height;
-
-    MI_CpuFill32(window->pixels, fill, size);
+    memset(window->pixels, val, size);
 }
 
 void Window_FillRectWithColor(Window *window, uint8_t color, uint16_t x, uint16_t y, uint16_t width, uint16_t height) {

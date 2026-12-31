@@ -13,7 +13,6 @@
 #include "platinum/sound_playback.h"
 #include "platinum/sys_task.h"
 #include "platinum/sys_task_manager.h"
-#include "nitro/memory.h"
 
 #include "graphics/poketch.naix"
 #include "nitro/gx/gx_load.h"
@@ -181,7 +180,7 @@ static void PoketchGraphics_InitPaletteData(PoketchGraphics_TaskData *taskData) 
     void *poketchPalettes = Graphics_GetPlttData(NARC_INDEX_GRAPHIC__POKETCH, generic_bg_tiles_NCLR, &paletteData);
 
     if (poketchPalettes) {
-        MI_CpuCopy32(paletteData->pRawData, taskData->poketchPalettes, NUM_PALETTES * PALETTE_SIZE_BYTES);
+        memcpy(taskData->poketchPalettes, paletteData->pRawData, NUM_PALETTES * PALETTE_SIZE_BYTES);
         Heap_Free(poketchPalettes);
     }
 }
@@ -209,7 +208,7 @@ void PoketchGraphics_CopyActivePalette(uint16_t *dest) {
     Poketch *poketch = PoketchSystem_GetPoketchData(taskData->poketchSys);
     uint32_t screenColour = Poketch_CurrentScreenColor(poketch);
 
-    MI_CpuCopy16(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME], dest, PALETTE_SIZE_BYTES);
+    memcpy(dest, &taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME], PALETTE_SIZE_BYTES);
 }
 
 void PoketchGraphics_Close(PoketchGraphics_TaskData *taskData) {

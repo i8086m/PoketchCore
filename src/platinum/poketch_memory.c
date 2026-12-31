@@ -1,7 +1,7 @@
+#include <string.h>
 #include "platinum/poketch_memory.h"
 
 #include "platinum/enums/poketch_apps.h"
-#include "nitro/memory.h"
 
 #define BUFFER_SIZE 12288
 
@@ -14,7 +14,7 @@ void PoketchMemory_ResetActiveAppID() {
 
 void PoketchMemory_Write32(uint32_t appID, const void *src, uint32_t size) {
     if (size < BUFFER_SIZE) {
-        MI_CpuCopy32(src, poketchMemoryBuffer, size);
+        memcpy(poketchMemoryBuffer, src, size & ~3u);
         activeAppID = appID;
     } else {
         GF_ASSERT(false);
@@ -24,7 +24,7 @@ void PoketchMemory_Write32(uint32_t appID, const void *src, uint32_t size) {
 bool PoketchMemory_Read32(uint32_t appID, void *dst, uint32_t size) {
     if (size < BUFFER_SIZE) {
         if (appID == activeAppID) {
-            MI_CpuCopy32(poketchMemoryBuffer, dst, size);
+            memcpy(dst, poketchMemoryBuffer, size & ~3u);
             return true;
         }
     } else {

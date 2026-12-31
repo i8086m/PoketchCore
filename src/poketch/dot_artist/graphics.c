@@ -1,3 +1,4 @@
+#include <string.h>
 #include "poketch/dot_artist/graphics.h"
 
 
@@ -8,7 +9,6 @@
 #include "platinum/bg_window.h"
 #include "platinum/heap.h"
 #include "platinum/sys_task_manager.h"
-#include "nitro/memory.h"
 
 static void EndTask(PoketchTaskManager *taskMan);
 
@@ -103,11 +103,8 @@ static void GenerateDotTiles(BgConfig *bgConfig) {
     uint8_t *tiles = Heap_Alloc(TILE_SIZE_4BPP * PALETTE_SIZE);
 
     if (tiles) {
-        uint32_t tileFillValue;
-
         for (int i = 0; i < PALETTE_SIZE; i++) {
-            tileFillValue = (i << 28) | (i << 24) | (i << 20) | (i << 16) | (i << 12) | (i << 8) | (i << 4) | i;
-            MI_CpuFill32(tiles + i * TILE_SIZE_4BPP, tileFillValue, TILE_SIZE_4BPP);
+            memset(tiles + i * TILE_SIZE_4BPP, (i << 4) | i, TILE_SIZE_4BPP);
         }
 
         Bg_LoadTiles(bgConfig, BG_LAYER_SUB_2, tiles, TILE_SIZE_4BPP * PALETTE_SIZE, 0);

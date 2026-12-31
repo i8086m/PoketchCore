@@ -3,7 +3,6 @@
 #include <nitro/g2d/g2d_OAM.h>
 
 #include "rocket/rocket_state.h"
-#include "nitro/memory.h"
 #include "nitro/gx/gx_load.h"
 
 #define NUM_HW_OAM_ATTR         128
@@ -82,7 +81,10 @@ void NNS_G2dResetOamManagerBuffer(NNSG2dOamManagerInstance *pMan) {
         void *pData = GetOamFromPtr_(pMan);
 
         //DC_InvalidateRange(pData, szByte);
-        MI_CpuFill32(pData, OAM_SETTING_INVISIBLE, szByte);
+        uint32_t *words = pData;
+        for (uint32_t i = 0; i < szByte / sizeof(*words); i++) {
+            words[i] = OAM_SETTING_INVISIBLE;
+        }
     } else {
         ResetOam_(pMan->type, pMan->managedAttrArea.fromIdx, pMan->managedAttrArea.toIdx);
     }
@@ -121,7 +123,9 @@ static uint16_t *GetAffineReservationTblPtr_(NNSG2dOamType type) {
 }
 
 static void DoReserveArea_(uint16_t *pResvTblHead, uint16_t from, uint16_t to, uint16_t ownerGUID) {
-    MI_CpuFill16(pResvTblHead + from, ownerGUID, sizeof(uint16_t) * (uint32_t) (to - from + 1));
+    for (uint32_t i = from; i <= to; i++) {
+        pResvTblHead[i] = ownerGUID;
+    }
 }
 
 
@@ -302,7 +306,9 @@ void NNS_G2dApplyAndResetOamManagerBuffer(NNSG2dOamManagerInstance *pMan) {
 }
 
 static void DoRestoreArea_(uint16_t *pResvTblHead, uint16_t from, uint16_t to) {
-    MI_CpuFill16(pResvTblHead + from, OAM_NOT_USED, sizeof(uint16_t) * (uint32_t) (to - from + 1));
+    for (uint32_t i = from; i <= to; i++) {
+        pResvTblHead[i] = OAM_NOT_USED;
+    }
 }
 
 
@@ -311,7 +317,10 @@ static void SetOamReservationTblNotUsed_(NNSG2dOamType type) {
 }
 
 static void ClearOamByDefaultValue_(NNSG2dOamType type) {
-    MI_CpuFill16(GetOamBufferPtr_(type, 0), OAM_SETTING_INVISIBLE, sizeof(GXOamAttr) * NUM_HW_OAM_ATTR);
+    uint16_t *words = (uint16_t *) GetOamBufferPtr_(type, 0);
+    for (size_t i = 0; i < sizeof(GXOamAttr) * NUM_HW_OAM_ATTR / sizeof(*words); i++) {
+        words[i] = OAM_SETTING_INVISIBLE;
+    }
 }
 
 static void SetAffineReservationTblNotUsed_(NNSG2dOamType type) {

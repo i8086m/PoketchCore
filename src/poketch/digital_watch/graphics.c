@@ -1,3 +1,4 @@
+#include <string.h>
 #include "poketch/digital_watch/graphics.h"
 
 
@@ -8,7 +9,6 @@
 #include "platinum/graphics.h"
 #include "platinum/heap.h"
 #include "platinum/sys_task_manager.h"
-#include "nitro/memory.h"
 
 #include "graphics/poketch.naix"
 
@@ -59,8 +59,8 @@ static void CopyDigitTilemap(const uint16_t *rawScreenData, uint16_t *dst) {
     int row;
 
     for (row = 0; row < 9; row++) {
-        MI_CpuCopy16(rawScreenData, dst, 32 * sizeof(uint16_t));
-        MI_CpuCopy16(&rawScreenData[offset], &dst[32], 8 * sizeof(uint16_t));
+        memcpy(dst, rawScreenData, 32 * sizeof(uint16_t));
+        memcpy(&dst[32], &rawScreenData[offset], 8 * sizeof(uint16_t));
 
         rawScreenData += 32;
         dst += 40;

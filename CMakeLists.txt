@@ -22,7 +22,6 @@ set(RUNTIME_NITRO_SOURCES
         src/nitro/gx/gx_bgcnt.c
         src/nitro/gx/gx_load.c
         src/nitro/file.c
-        src/nitro/memory.c
         src/nitro/uncompress.c
         src/nitro/vec_math.c
 )

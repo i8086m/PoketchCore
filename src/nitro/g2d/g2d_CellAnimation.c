@@ -1,8 +1,8 @@
+#include <string.h>
 #include <math.h>
 #include <stdio.h>
 #include <nitro/g2d/g2d_CellAnimation.h>
 
-#include "nitro/memory.h"
 
 
 const uint16_t NNSi_objSizeWTbl[3][4] = {{8, 16, 32, 64}, {16, 32, 32, 64}, {8, 8, 16, 32}};
@@ -101,7 +101,7 @@ static bool NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames);
 
 
 static void NNSi_G2dSrtcSetInitialValue(NNSG2dSRTControl *pCtrl) {
-    MI_CpuFill16(&pCtrl->srtData, 0, sizeof(NNSG2dSRTData));
+    memset(&pCtrl->srtData, 0, sizeof(pCtrl->srtData));
 
     pCtrl->srtData.scale.x = 1.0f;
     pCtrl->srtData.scale.y = 1.0f;

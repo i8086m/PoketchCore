@@ -9,7 +9,6 @@
 #include "platinum/sys_task.h"
 #include "platinum/sys_task_manager.h"
 #include "platinum/touch_screen.h"
-#include "nitro/memory.h"
 
 #define PACKED_SIZE ((CANVAS_WIDTH * CANVAS_HEIGHT) / 4)
 

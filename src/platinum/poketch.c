@@ -1,8 +1,8 @@
+#include <string.h>
 #include "platinum/poketch.h"
 
 #include "platinum/pokemon.h"
 #include "platinum/pokemon_icon.h"
-#include "nitro/memory.h"
 
 static const struct {
     uint8_t x;
@@ -229,12 +229,12 @@ bool Poketch_DotArtModified(const Poketch *poketch) {
 
 void Poketch_CopyDotArtData(const Poketch *poketch, uint8_t *dst) {
     if (poketch->dotArtModifiedByPlayer) {
-        MI_CpuCopy8(poketch->dotArtData, dst, POKETCH_DOTART_SIZE_BYTES);
+        memcpy(dst, poketch->dotArtData, POKETCH_DOTART_SIZE_BYTES);
     }
 }
 
 void Poketch_ModifyDotArtData(Poketch *poketch, const uint8_t *src) {
-    MI_CpuCopy8(src, poketch->dotArtData, POKETCH_DOTART_SIZE_BYTES);
+    memcpy(poketch->dotArtData, src, POKETCH_DOTART_SIZE_BYTES);
     poketch->dotArtModifiedByPlayer = true;
 }
 
