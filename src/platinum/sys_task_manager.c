@@ -1,6 +1,5 @@
 #include "platinum/sys_task_manager.h"
 
-#include "nitro/nitro.h"
 #include <string.h>
 
 static void SysTaskManager_InitTask(SysTaskManager *sysTaskMgr, SysTask *task);

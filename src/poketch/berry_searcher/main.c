@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 #include "poketch/berry_searcher/graphics.h"
 #include "poketch/poketch_system.h"

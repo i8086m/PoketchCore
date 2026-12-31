@@ -1,8 +1,9 @@
 #include "poketch/poketch_animation.h"
 
-#include "nitro/nitro.h"
 #include <string.h>
 
+#include "nitro/g2d/g2d_CellAnimation.h"
+#include "nitro/g2d/g2d_Load.h"
 #include "platinum/graphics.h"
 #include "platinum/heap.h"
 

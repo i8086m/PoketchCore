@@ -1,7 +1,6 @@
 #include "poketch/move_tester/graphics.h"
 
 #include "nitro/vec_math.h"
-#include "nitro/nitro.h"
 
 #include "platinum/narc.h"
 #include "platinum/enums/pokemon_types.h"

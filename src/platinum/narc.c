@@ -1,6 +1,5 @@
 #include "platinum/narc.h"
 
-#include "nitro/nitro.h"
 #include <stdio.h>
 #include <string.h>
 

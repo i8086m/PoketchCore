@@ -1,6 +1,5 @@
 #include "platinum/string_gf.h"
 
-#include "nitro/nitro.h"
 #include <string.h>
 
 #include "platinum/enums/charcode.h"

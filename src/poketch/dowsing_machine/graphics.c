@@ -1,6 +1,5 @@
 #include "poketch/dowsing_machine/graphics.h"
 
-#include "nitro/nitro.h"
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"
@@ -12,6 +11,7 @@
 #include "platinum/sys_task_manager.h"
 
 #include "graphics/poketch.naix"
+#include "nitro/gx/gx_load.h"
 
 static void EndTask(PoketchTaskManager *taskMan);
 

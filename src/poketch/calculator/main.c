@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 #include "poketch/calculator/graphics.h"
 #include "poketch/calculator/value.h"

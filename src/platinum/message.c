@@ -1,6 +1,5 @@
 #include "platinum/message.h"
 
-#include "nitro/nitro.h"
 
 #include "platinum/heap.h"
 #include "platinum/narc.h"

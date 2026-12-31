@@ -1,11 +1,11 @@
 
-#include "nitro/nitro.h"
 
 #include "platinum/graphics.h"
 #include "platinum/bg_window.h"
 #include "platinum/heap.h"
 #include "platinum/narc.h"
 #include "nitro/uncompress.h"
+#include "nitro/g2d/g2d_Load.h"
 #include "nitro/gx/gx_load.h"
 
 

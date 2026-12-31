@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 #include "poketch/poketch_button.h"
 #include "poketch/poketch_system.h"

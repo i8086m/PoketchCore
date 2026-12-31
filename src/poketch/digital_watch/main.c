@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 #include "poketch/digital_watch/graphics.h"
 #include "poketch/poketch_button.h"

@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 
 #include "poketch/matchup_checker/graphics.h"

@@ -1,6 +1,5 @@
 #include "poketch/matchup_checker/graphics.h"
 
-#include "nitro/nitro.h"
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"

@@ -1,6 +1,5 @@
 #pragma once
 
-#include "nitro/nitro.h"
 
 #include "g2d_Data.h"
 

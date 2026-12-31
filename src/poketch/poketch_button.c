@@ -1,6 +1,5 @@
 #include "poketch/poketch_button.h"
 
-#include "nitro/nitro.h"
 #include <string.h>
 
 #include "platinum/heap.h"

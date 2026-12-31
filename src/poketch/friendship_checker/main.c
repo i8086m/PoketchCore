@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 #include "poketch/friendship_checker/graphics.h"
 #include "poketch/poketch_system.h"

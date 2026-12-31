@@ -1,7 +1,6 @@
 #include "poketch/color_changer/graphics.h"
 
 #include "nitro/vec_math.h"
-#include "nitro/nitro.h"
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"

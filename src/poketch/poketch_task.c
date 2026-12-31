@@ -1,7 +1,8 @@
 #include "poketch/poketch_task.h"
 
-#include "nitro/nitro.h"
 
+#include "nitro/g2d/g2d_Load.h"
+#include "nitro/gx/gx_load.h"
 #include "poketch/poketch_graphics.h"
 
 #include "platinum/graphics.h"

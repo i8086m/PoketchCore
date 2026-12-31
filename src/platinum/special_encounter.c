@@ -1,6 +1,5 @@
 #include "platinum/special_encounter.h"
 
-#include "nitro/nitro.h"
 
 #include "platinum/enums/species.h"
 #include "platinum/enums/fieldmap.h"

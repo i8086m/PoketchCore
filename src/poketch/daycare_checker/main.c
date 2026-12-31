@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 
 #include "poketch/daycare_checker/graphics.h"

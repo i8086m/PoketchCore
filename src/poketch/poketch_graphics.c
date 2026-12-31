@@ -1,6 +1,5 @@
 #include "poketch/poketch_graphics.h"
 
-#include "nitro/nitro.h"
 #include <string.h>
 
 #include "poketch/poketch_animation.h"
@@ -17,6 +16,7 @@
 #include "nitro/memory.h"
 
 #include "graphics/poketch.naix"
+#include "nitro/gx/gx_load.h"
 #include "sound/pl_sound_data.naix"
 
 /*

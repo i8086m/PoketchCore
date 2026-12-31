@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 #include "poketch/color_changer/graphics.h"
 #include "poketch/poketch_system.h"

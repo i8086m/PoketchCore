@@ -1,6 +1,5 @@
 #include "poketch/friendship_checker/graphics.h"
 
-#include "nitro/nitro.h"
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"
@@ -21,6 +20,8 @@
 #include "platinum/system.h"
 
 #include "graphics/poketch.naix"
+#include "nitro/g2d/g2d_Load.h"
+#include "nitro/gx/gx_load.h"
 #include "sound/pl_sound_data.naix"
 
 #define TIME_STEPS_PER_FRAME 16

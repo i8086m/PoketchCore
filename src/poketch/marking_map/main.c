@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 #include "poketch/marking_map/graphics.h"
 #include "poketch/poketch_system.h"

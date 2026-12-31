@@ -1,6 +1,5 @@
 #include "poketch/party_status/graphics.h"
 
-#include "nitro/nitro.h"
 
 
 #include "poketch/poketch_animation.h"
@@ -16,6 +15,8 @@
 #include "platinum/sys_task_manager.h"
 
 #include "graphics/poketch.naix"
+#include "nitro/g2d/g2d_Load.h"
+#include "nitro/gx/gx_load.h"
 #include "sound/pl_sound_data.naix"
 
 #define POKE_ICON_TILE_COUNT 16

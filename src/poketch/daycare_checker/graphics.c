@@ -1,6 +1,5 @@
 #include "poketch/daycare_checker/graphics.h"
 
-#include "nitro/nitro.h"
 
 
 #include "poketch/poketch_animation.h"
@@ -19,6 +18,7 @@
 #include "platinum/sys_task_manager.h"
 
 #include "graphics/poketch.naix"
+#include "nitro/gx/gx_bgcnt.h"
 #include "sound/pl_sound_data.naix"
 
 static void SetupSprites(DaycareCheckerGraphics *graphics, const DaycareStatus *daycareStatus);

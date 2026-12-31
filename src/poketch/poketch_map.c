@@ -1,6 +1,5 @@
 #include "poketch/poketch_map.h"
 
-#include "nitro/nitro.h"
 
 #include "platinum/enums/fieldmap.h"
 

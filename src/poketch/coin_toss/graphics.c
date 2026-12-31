@@ -1,6 +1,5 @@
 #include "poketch/coin_toss/graphics.h"
 
-#include "nitro/nitro.h"
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"

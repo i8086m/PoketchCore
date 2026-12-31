@@ -4,6 +4,7 @@
 
 #include "rocket/rocket_state.h"
 #include "nitro/memory.h"
+#include "nitro/gx/gx_load.h"
 
 #define NUM_HW_OAM_ATTR         128
 #define NUM_HW_OAM_AFFINE       32

@@ -1,6 +1,5 @@
 #include "platinum/touch_screen.h"
 
-#include "nitro/nitro.h"
 #include <string.h>
 
 #include "platinum/system.h"

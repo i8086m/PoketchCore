@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 #include <tgmath.h>
 
 #include "poketch/dowsing_machine/graphics.h"

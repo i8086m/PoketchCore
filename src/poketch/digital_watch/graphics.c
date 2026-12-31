@@ -1,6 +1,5 @@
 #include "poketch/digital_watch/graphics.h"
 
-#include "nitro/nitro.h"
 
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_task.h"

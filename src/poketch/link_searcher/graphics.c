@@ -1,6 +1,5 @@
 #include "poketch/link_searcher/graphics.h"
 
-#include "nitro/nitro.h"
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"

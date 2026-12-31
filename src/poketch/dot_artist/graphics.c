@@ -1,6 +1,5 @@
 #include "poketch/dot_artist/graphics.h"
 
-#include "nitro/nitro.h"
 
 
 #include "poketch/poketch_graphics.h"

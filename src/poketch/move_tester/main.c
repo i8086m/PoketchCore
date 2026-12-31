@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 #include "platinum/enums/pokemon_types.h"
 

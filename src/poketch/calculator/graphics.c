@@ -1,6 +1,5 @@
 #include "poketch/calculator/graphics.h"
 
-#include "nitro/nitro.h"
 
 #include "poketch/calculator/value.h"
 #include "poketch/poketch_graphics.h"

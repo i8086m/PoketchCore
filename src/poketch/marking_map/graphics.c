@@ -1,6 +1,5 @@
 #include "poketch/marking_map/graphics.h"
 
-#include "nitro/nitro.h"
 
 #include "platinum/enums/roaming_slots.h"
 

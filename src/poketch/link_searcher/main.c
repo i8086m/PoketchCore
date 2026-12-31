@@ -1,4 +1,3 @@
-#include "nitro/nitro.h"
 
 #include "poketch/link_searcher/graphics.h"
 #include "poketch/poketch_system.h"
