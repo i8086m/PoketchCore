@@ -65,7 +65,7 @@ enum ScrollDirection {
 };
 
 typedef struct Bitmap {
-    const uint8_t *pixels;
+    uint8_t *pixels;
     uint16_t width;
     uint16_t height;
 } Bitmap;

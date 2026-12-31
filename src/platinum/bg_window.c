@@ -542,9 +542,19 @@ void *Bg_GetTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer) {
     return bgConfig->bgs[bgLayer].tilemapBuffer;
 }
 
-#define CalcPixelAddressFromBlit4bpp(ptr, x, y, width) ((uint8_t *)((ptr) + (((x) >> 1) & 3) + (((x) << 2) & 0x3FE0) + ((((y) << 2) & 0x3FE0) * (width)) + (((uint32_t)(((y) << 2) & 0x1C)))))
-#define CalcPixelAddressFromBlit8bpp(ptr, x, y, width) ((uint8_t *)((ptr) + ((x) & 7) + (((x) << 3) & 0x7FC0) + ((((y) << 3) & 0x7FC0) * (width)) + (((uint32_t)(((y) << 3) & 0x38)))))
-#define ConvertPixelsToTiles(x)                        (((x) + ((x) & 7)) >> 3)
+static uint8_t *CalcPixelAddressFromBlit4bpp(uint8_t *pixels, int x, int y, int width) {
+    return pixels + ((x >> 1) & 3) + ((x << 2) & 0x3FE0)
+        + (((y << 2) & 0x3FE0) * width) + ((y << 2) & 0x1C);
+}
+
+static uint8_t *CalcPixelAddressFromBlit8bpp(uint8_t *pixels, int x, int y, int width) {
+    return pixels + (x & 7) + ((x << 3) & 0x7FC0)
+        + (((y << 3) & 0x7FC0) * width) + ((y << 3) & 0x38);
+}
+
+static int ConvertPixelsToTiles(int pixels) {
+    return (pixels + (pixels & 7)) >> 3;
+}
 
 void Bitmap_FillRect4bpp(const Bitmap *bitmap, uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint8_t fillVal) {
     int xEnd = x + width;
@@ -729,99 +739,77 @@ void Window_FillRectWithColor(Window *window, uint8_t color, uint16_t x, uint16_
     }
 }
 
-#define CopyGlyph4bpp(glyphPixels, srcX, srcY, srcWidth, srcHeight, windowPixels, destX, destY, destWidth, table) \
-    {                                                                                                             \
-        int srcJ, destJ, srcI, destI, bits;                                                                       \
-        uint8_t toOrr;                                                                                                 \
-        uint8_t tableFlag;                                                                                             \
-        uint8_t tableBit;                                                                                              \
-        uint8_t *dest;                                                                                                 \
-        const uint8_t *src;                                                                                            \
-        uint32_t pixelData;                                                                                            \
-                                                                                                                  \
-        src = glyphPixels + (srcY / 8 * 64) + (srcX / 8 * 32);                                                    \
-        if (srcY == 0) {                                                                                          \
-            destI = destY + srcY;                                                                                 \
-            tableBit = table & 0xFF;                                                                              \
-        } else {                                                                                                  \
-            destI = destY + srcY;                                                                                 \
-            for (srcI = 0; srcI < 8; srcI++) {                                                                    \
-                if (((table >> srcI) & 1) != 0) {                                                                 \
-                    destI++;                                                                                      \
-                }                                                                                                 \
-            }                                                                                                     \
-            tableBit = table >> 8;                                                                                \
-        }                                                                                                         \
-        for (srcI = 0; srcI < srcHeight; srcI++) {                                                                \
-            pixelData = *(uint32_t *)src;                                                                              \
-            tableFlag = (tableBit >> srcI) & 1;                                                                   \
-            for (srcJ = 0, destJ = destX + srcX; srcJ < srcWidth; srcJ++, destJ++) {                              \
-                dest = CalcPixelAddressFromBlit4bpp(windowPixels, destJ, destI, destWidth);                       \
-                toOrr = (pixelData >> (srcJ * 4)) & 0xF;                                                          \
-                if (toOrr != 0) {                                                                                 \
-                    bits = (destJ & 1) * 4;                                                                       \
-                    toOrr = (toOrr << bits) | (*dest & (0xF0 >> bits));                                           \
-                    *dest = toOrr;                                                                                \
-                    if (tableFlag) {                                                                              \
-                        dest = CalcPixelAddressFromBlit4bpp(windowPixels, destJ, destI + 1, destWidth);           \
-                        *dest = toOrr;                                                                            \
-                    }                                                                                             \
-                }                                                                                                 \
-            }                                                                                                     \
-            if (tableFlag) {                                                                                      \
-                destI += 2;                                                                                       \
-            } else {                                                                                              \
-                destI += 1;                                                                                       \
-            }                                                                                                     \
-            src += 4;                                                                                             \
-        }                                                                                                         \
+static int GetGlyphDestinationRow(int srcY, int destY, uint16_t table) {
+    int row = destY + srcY;
+    if (srcY != 0) {
+        for (int i = 0; i < 8; i++) {
+            row += (table >> i) & 1;
+        }
     }
+    return row;
+}
 
-#define CopyGlyph8bpp(glyphPixels, srcX, srcY, srcWidth, srcHeight, windowPixels, destX, destY, destWidth, table) \
-    {                                                                                                             \
-        int srcJ, destJ, srcI, destI;                                                                             \
-        uint8_t toOrr;                                                                                                 \
-        uint8_t tableFlag;                                                                                             \
-        uint8_t tableBit;                                                                                              \
-        uint8_t *dest;                                                                                                 \
-        const uint8_t *src;                                                                                            \
-        uint8_t *pixelData;                                                                                            \
-                                                                                                                  \
-        src = glyphPixels + (srcY / 8 * 128) + (srcX / 8 * 64);                                                   \
-        if (srcY == 0) {                                                                                          \
-            destI = destY + srcY;                                                                                 \
-            tableBit = table & 0xFF;                                                                              \
-        } else {                                                                                                  \
-            destI = destY + srcY;                                                                                 \
-            for (srcI = 0; srcI < 8; srcI++) {                                                                    \
-                if (((table >> srcI) & 1) != 0) {                                                                 \
-                    destI++;                                                                                      \
-                }                                                                                                 \
-            }                                                                                                     \
-            tableBit = table >> 8;                                                                                \
-        }                                                                                                         \
-        for (srcI = 0; srcI < srcHeight; srcI++) {                                                                \
-            pixelData = (uint8_t *)src;                                                                                \
-            tableFlag = (tableBit >> srcI) & 1;                                                                   \
-            for (srcJ = 0, destJ = destX + srcX; srcJ < srcWidth; srcJ++, destJ++) {                              \
-                dest = CalcPixelAddressFromBlit8bpp(windowPixels, destJ, destI, destWidth);                       \
-                toOrr = pixelData[srcJ];                                                                          \
-                if (toOrr != 0) {                                                                                 \
-                    *dest = toOrr;                                                                                \
-                    if (tableFlag) {                                                                              \
-                        dest = CalcPixelAddressFromBlit8bpp(windowPixels, destJ, destI + 1, destWidth);           \
-                        *dest = toOrr;                                                                            \
-                    }                                                                                             \
-                }                                                                                                 \
-            }                                                                                                     \
-            if (tableFlag) {                                                                                      \
-                destI += 2;                                                                                       \
-            } else {                                                                                              \
-                destI += 1;                                                                                       \
-            }                                                                                                     \
-            src += 8;                                                                                             \
-        }                                                                                                         \
+static void CopyGlyph4bpp(const uint8_t *glyphPixels, int srcX, int srcY, int srcWidth, int srcHeight,
+                          uint8_t *windowPixels, int destX, int destY, int destWidth, uint16_t table) {
+    const uint8_t *src = glyphPixels + (srcY / 8 * 64) + (srcX / 8 * 32);
+    int destRow = GetGlyphDestinationRow(srcY, destY, table);
+    uint8_t tableBits = srcY == 0 ? table & 0xFF : table >> 8;
+
+    for (int y = 0; y < srcHeight; y++, src += 4) {
+        uint32_t pixelData;
+        memcpy(&pixelData, src, sizeof(pixelData));
+        bool duplicate = (tableBits >> y) & 1;
+
+        for (int x = 0; x < srcWidth; x++) {
+            uint8_t color = (pixelData >> (x * 4)) & 0xF;
+            if (color == 0) {
+                continue;
+            }
+
+            int destCol = destX + srcX + x;
+            int shift = (destCol & 1) * 4;
+            uint8_t *dest = CalcPixelAddressFromBlit4bpp(windowPixels, destCol, destRow, destWidth);
+            uint8_t packed = (color << shift) | (*dest & (0xF0 >> shift));
+            *dest = packed;
+
+            if (duplicate) {
+                dest = CalcPixelAddressFromBlit4bpp(windowPixels, destCol, destRow + 1, destWidth);
+                *dest = packed;
+            }
+        }
+
+        destRow += duplicate ? 2 : 1;
     }
+}
+
+static void CopyGlyph8bpp(const uint8_t *glyphPixels, int srcX, int srcY, int srcWidth, int srcHeight,
+                          uint8_t *windowPixels, int destX, int destY, int destWidth, uint16_t table) {
+    const uint8_t *src = glyphPixels + (srcY / 8 * 128) + (srcX / 8 * 64);
+    int destRow = GetGlyphDestinationRow(srcY, destY, table);
+    uint8_t tableBits = srcY == 0 ? table & 0xFF : table >> 8;
+
+    for (int y = 0; y < srcHeight; y++, src += 8) {
+        bool duplicate = (tableBits >> y) & 1;
+
+        for (int x = 0; x < srcWidth; x++) {
+            uint8_t color = src[x];
+            if (color == 0) {
+                continue;
+            }
+
+            int destCol = destX + srcX + x;
+            uint8_t *dest = CalcPixelAddressFromBlit8bpp(windowPixels, destCol, destRow, destWidth);
+            *dest = color;
+
+            if (duplicate) {
+                dest = CalcPixelAddressFromBlit8bpp(windowPixels, destCol, destRow + 1, destWidth);
+                *dest = color;
+            }
+        }
+
+        destRow += duplicate ? 2 : 1;
+    }
+}
 
 void Window_CopyGlyph(Window *window, const uint8_t *glyphPixels, uint16_t srcWidth, uint16_t srcHeight, uint16_t destX, uint16_t destY, uint16_t table) {
     uint8_t *windowPixels = window->pixels;
