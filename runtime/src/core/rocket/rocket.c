@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 #include "core/rocket/rocket.h"
 #include "core/rocket/rocket_state.h"
@@ -7,6 +8,14 @@
 
 
 uint32_t rocketFramebuffer[ROCKET_DISPLAY_WIDTH * ROCKET_DISPLAY_HEIGHT];
+
+void rocketInit() {
+    memset(&rocketGraphicsState, 0, sizeof(rocketGraphicsState));
+    rocketGraphicsState.bgMosaicH = 1;
+    rocketGraphicsState.bgMosaicV = 1;
+    rocketGraphicsState.objMosaicH = 1;
+    rocketGraphicsState.objMosaicV = 1;
+}
 
 // Lookup table for OAM dimensions
 // [shape][size] to {width, height}

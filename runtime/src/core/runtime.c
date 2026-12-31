@@ -57,6 +57,7 @@ static void RuntimeRender() {
 
 
 void RuntimeInit() {
+    rocketInit();
     InitSystem();
 
     InitKeypadAndTouchpad();
