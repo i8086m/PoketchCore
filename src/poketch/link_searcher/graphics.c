@@ -299,14 +299,14 @@ static void PrintIntroMessage(LinkSearcherGraphics *graphics) {
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Title, graphics->string);
     uint32_t xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
-    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_COLOR(1, 8, 4));
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_TouchToBegin, graphics->string);
     xOffset = (192 - Font_CalcMaxLineWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
 
     uint32_t yOffset = 64;
     yOffset -= String_NumLines(graphics->string) * 8;
-    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, yOffset, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, yOffset, TEXT_COLOR(1, 8, 4));
 
     Window_LoadTiles(&graphics->window);
 }
@@ -316,7 +316,7 @@ static void PrintSearchingMessage(LinkSearcherGraphics *graphics) {
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Searching, graphics->string);
     uint32_t xOffset = (192 - Font_CalcMaxLineWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
-    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 16, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 16, TEXT_COLOR(1, 8, 4));
 
     Window_LoadTiles(&graphics->window);
 }
@@ -326,10 +326,10 @@ static void PrintUnusableError(LinkSearcherGraphics *graphics) {
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Error, graphics->string);
     uint32_t xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
-    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_COLOR(1, 8, 4));
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Unusable, graphics->string);
-    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 16, 24, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 16, 24, TEXT_COLOR(1, 8, 4));
 
     Window_LoadTiles(&graphics->window);
 }
@@ -339,11 +339,11 @@ static void PrintDontMoveError(LinkSearcherGraphics *graphics) {
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Error, graphics->string);
     uint32_t xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
-    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_COLOR(1, 8, 4));
 
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_DontMove, graphics->string);
     xOffset = (192 - Font_CalcMaxLineWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
-    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 24, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 24, TEXT_COLOR(1, 8, 4));
 
     Window_LoadTiles(&graphics->window);
 }
@@ -360,14 +360,13 @@ static void PrintSearchResults(LinkSearcherGraphics *graphics, const LinkResults
     MessageLoader_GetString(graphics->msgLoader, LinkSearcher_Text_Status, graphics->string);
 
     uint32_t xOffset = (192 - Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0)) / 2;
-    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+    Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, xOffset, 8, TEXT_COLOR(1, 8, 4));
 
     for (int i = 0; i < 4; i++) {
         MessageLoader_GetString(graphics->msgLoader, entryIDs[i], graphics->string);
-        Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 8, 32 + 16 * i, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+        Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 8, 32 + 16 * i, TEXT_COLOR(1, 8, 4));
         String_FormatInt(graphics->string, results->results[i], 2, PADDING_MODE_ZEROES);
-        Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 160, 32 + 16 * i, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4),
-                                          nullptr);
+        Text_AddPrinterWithParamsAndColor(&graphics->window, FONT_SYSTEM, graphics->string, 160, 32 + 16 * i, TEXT_COLOR(1, 8, 4));
     }
 
     Window_LoadTiles(&graphics->window);

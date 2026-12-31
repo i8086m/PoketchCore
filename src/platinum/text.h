@@ -2,7 +2,6 @@
 
 #include "platinum/bg_window.h"
 #include "platinum/font.h"
-#include "render_text.h"
 #include "platinum/string_gf.h"
 
 typedef uint32_t TextColor;
@@ -20,8 +19,6 @@ typedef uint32_t TextColor;
 #define GET_TEXT_BG_COLOR(color)     (((color) >> TEXT_COLOR_BG_SHIFT) & TEXT_COLOR_MASK)
 
 
-#define TEXT_SPEED_NO_TRANSFER 0xFF
-
 enum TextAlignment {
     TEXT_ALIGN_LEFT,
     TEXT_ALIGN_CENTER,
@@ -30,15 +27,14 @@ enum TextAlignment {
 
 void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes);
 
-void Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextPrinterCallback callback);
+void Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset);
 
-void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
-                                     TextPrinterCallback callback);
+void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color);
 
-void Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
-                                            uint32_t letterSpacing, uint32_t lineSpacing, TextPrinterCallback callback);
+void Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color,
+                                            uint32_t letterSpacing, uint32_t lineSpacing);
 
-void Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDelay, TextPrinterCallback callback);
+void Text_AddPrinter(TextPrinter *printer);
 
 void Text_GenerateFontHalfRowLookupTable(uint8_t fgColor, uint8_t bgColor, uint8_t shadowColor);
 

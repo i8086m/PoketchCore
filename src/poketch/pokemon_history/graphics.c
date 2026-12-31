@@ -117,8 +117,8 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
     String *string = MessageBank_GetNewStringFromNARC(NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKETCH_POKEMON_HISTORY, 0);
 
     if (string) {
-        Text_AddPrinterWithParamsAndColor(&window, FONT_SYSTEM, string, (192 - Font_CalcStringWidth(FONT_SYSTEM, string, 0)) / 2, 0, TEXT_SPEED_NO_TRANSFER,
-                                          TEXT_COLOR(1, 8, 4), nullptr);
+        Text_AddPrinterWithParamsAndColor(&window, FONT_SYSTEM, string, (192 - Font_CalcStringWidth(FONT_SYSTEM, string, 0)) / 2, 0,
+                                          TEXT_COLOR(1, 8, 4));
         Window_LoadTiles(&window);
         String_Free(string);
     }

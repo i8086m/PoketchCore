@@ -1,7 +1,8 @@
 #pragma once
 
+#include "font.h"
+#include "string_gf.h"
 #include "platinum/narc.h"
-#include "render_text.h"
 
 enum GlyphShape {
     GLYPH_SHAPE_8x8 = 0,
@@ -12,14 +13,8 @@ enum GlyphShape {
     GLYPH_SHAPE_MAX,
 };
 
-enum GlyphAccessMode {
-    GLYPH_ACCESS_MODE_IMMEDIATE = 0,
-    GLYPH_ACCESS_MODE_LAZY,
-};
-
 typedef struct FontManager FontManager;
 
-typedef void (*GlyphBitmapFunc)(const FontManager *fontManager, charcode_t c, TextGlyph *outGlyph);
 
 typedef uint8_t (*GlyphWidthFunc)(const FontManager *fontManager, uint32_t glyph);
 
@@ -34,8 +29,6 @@ typedef struct FontHeader {
 } FontHeader;
 
 struct FontManager {
-    int glyphAccessMode;
-    GlyphBitmapFunc glyphBitmapFunc;
     enum GlyphShape glyphShape;
     uint32_t glyphSize;
     uint8_t *narcBuf;
@@ -48,11 +41,9 @@ struct FontManager {
     uint8_t *glyphWidths;
 };
 
-FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx, enum GlyphAccessMode glyphAccessMode, bool isMonospace);
+FontManager *FontManager_New(enum NarcID narcID, uint32_t arcFileIdx, bool isMonospace);
 
 void FontManager_Delete(FontManager *fontManager);
-
-void FontManager_SwitchGlyphAccessMode(FontManager *fontManager, enum GlyphAccessMode glyphAccessMode);
 
 void FontManager_TryLoadGlyph(const FontManager *fontManager, charcode_t c, TextGlyph *outGlyph);
 

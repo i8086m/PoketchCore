@@ -63,9 +63,7 @@ void RuntimeInit() {
 
     Fonts_Init();
     Font_InitManager(FONT_SYSTEM);
-    Font_InitManager(FONT_MESSAGE);
     Font_InitManager(FONT_SUBSCREEN);
-    Font_InitManager(FONT_UNOWN);
 
     Timer_Init();
 

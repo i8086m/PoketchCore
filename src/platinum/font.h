@@ -1,7 +1,7 @@
 #pragma once
 
 
-#include "render_text.h"
+#include "bg_window.h"
 #include "platinum/string_gf.h"
 
 #define MAX_LETTER_HEIGHT       16
@@ -12,12 +12,43 @@
 #define TEXT_LINES_WITH_SPACING(n, spacing)       ((n) * MAX_LETTER_HEIGHT + ((n) - 1) * spacing)
 #define TEXT_LINES_WITH_SPACING_TILES(n, spacing) ((n) * MAX_LETTER_HEIGHT_TILES + ((n) - 1) * spacing)
 
+typedef struct TextGlyph {
+    uint8_t gfx[128];
+    uint8_t width;
+    uint8_t height;
+} TextGlyph;
+
+
+union StringToPrint {
+    const charcode_t *raw;
+    const String *string;
+};
+
+typedef struct TextPrinter {
+    union StringToPrint toPrint;
+    Window *window;
+    uint8_t fontID;
+    uint8_t x;
+    uint8_t y;
+    uint16_t currX;
+    uint16_t currY;
+    uint16_t letterSpacing;
+    uint16_t lineSpacing;
+    uint8_t fgColor;
+    uint8_t bgColor;
+    uint8_t shadowColor;
+    uint16_t glyphTable;
+} TextPrinter;
+
+typedef enum RenderResult {
+    RENDER_PRINT,
+    RENDER_FINISH,
+    RENDER_REPEAT, // Run render function again, if e.g. a control code is encountered.
+} RenderResult;
+
 enum Font {
     FONT_SYSTEM = 0,
-    FONT_MESSAGE,
     FONT_SUBSCREEN,
-    FONT_UNOWN,
-
     FONT_MAX,
 };
 
@@ -49,7 +80,7 @@ void Font_InitManager(enum Font font);
 
 const TextGlyph *Font_TryLoadGlyph(enum Font font, charcode_t c);
 
-enum RenderResult Font_RenderText(enum Font font, TextPrinter *printer);
+RenderResult Font_RenderText(TextPrinter *printer);
 
 uint32_t Font_CalcStringWidth(enum Font font, const String *string, uint32_t letterSpacing);
 

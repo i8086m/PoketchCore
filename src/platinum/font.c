@@ -7,7 +7,7 @@
 
 #include "platinum/font_manager.h"
 #include "platinum/heap.h"
-#include "render_text.h"
+#include "enums/charcode.h"
 #include "platinum/string_gf.h"
 #include "platinum/text.h"
 
@@ -23,15 +23,13 @@ static const struct {
     uint16_t arcFileIdx;
     uint16_t isMonospace;
 } sFontArchiveData[FONT_MAX] = {
-    [FONT_SYSTEM] = {.arcFileIdx = font_system_NFGR, .isMonospace = false,}, [FONT_MESSAGE] = {.arcFileIdx = font_message_NFGR, .isMonospace = false,},
-    [FONT_SUBSCREEN] = {.arcFileIdx = font_subscreen_NFGR, .isMonospace = false,}, [FONT_UNOWN] = {.arcFileIdx = font_unown_NFGR, .isMonospace = false,},
+    [FONT_SYSTEM] = {.arcFileIdx = font_system_NFGR, .isMonospace = false,},
+    [FONT_SUBSCREEN] = {.arcFileIdx = font_subscreen_NFGR, .isMonospace = false,},
 };
 
 static const FontAttributes sFontAttributes[FONT_MAX + 1] = {
     [FONT_SYSTEM] = {.maxLetterWidth = 11, .maxLetterHeight = 16, .letterSpacing = 0, .lineSpacing = 0, .fgColor = 1, .bgColor = 15, .shadowColor = 2,},
-    [FONT_MESSAGE] = {.maxLetterWidth = 11, .maxLetterHeight = 16, .letterSpacing = 0, .lineSpacing = 0, .fgColor = 1, .bgColor = 15, .shadowColor = 2,},
     [FONT_SUBSCREEN] = {.maxLetterWidth = 11, .maxLetterHeight = 16, .letterSpacing = 0, .lineSpacing = 0, .fgColor = 1, .bgColor = 15, .shadowColor = 2,},
-    [FONT_UNOWN] = {.maxLetterWidth = 11, .maxLetterHeight = 16, .letterSpacing = 0, .lineSpacing = 0, .fgColor = 1, .bgColor = 15, .shadowColor = 2,},
 };
 
 static FontWork work;
@@ -49,8 +47,7 @@ void Fonts_Init() {
 }
 
 void Font_InitManager(enum Font font) {
-    sFontWork->fontManagers[font] = FontManager_New(NARC_INDEX_GRAPHIC__PL_FONT, sFontArchiveData[font].arcFileIdx, GLYPH_ACCESS_MODE_LAZY,
-                                                    sFontArchiveData[font].isMonospace);
+    sFontWork->fontManagers[font] = FontManager_New(NARC_INDEX_GRAPHIC__PL_FONT, sFontArchiveData[font].arcFileIdx, sFontArchiveData[font].isMonospace);
 }
 
 void Font_Free(enum Font font) {
@@ -82,16 +79,28 @@ const TextGlyph *Font_TryLoadGlyph(enum Font font, charcode_t c) {
     return &sFontWork->curGlyph;
 }
 
-enum RenderResult Font_RenderText(enum Font font, TextPrinter *printer) {
-    TextPrinterSubstruct *substruct = (TextPrinterSubstruct *) printer->substruct;
+RenderResult Font_RenderText(TextPrinter *printer) {
+    charcode_t currChar = *printer->toPrint.raw;
+    printer->toPrint.raw++;
 
-    if (!substruct->fontIDSet) {
-        substruct->fontID = font;
-        substruct->fontIDSet = true;
+    switch (currChar) {
+        case CHAR_EOS:
+            return RENDER_FINISH;
+
+        case CHAR_CR:
+            printer->currX = printer->x;
+            printer->currY += Font_GetAttribute(printer->fontID, 1) + printer->lineSpacing;
+            return RENDER_REPEAT;
     }
 
-    return RenderText(printer);
+    const TextGlyph *glyph = Font_TryLoadGlyph(printer->fontID, currChar);
+    Window_CopyGlyph(printer->window, glyph->gfx, glyph->width, glyph->height, printer->currX, printer->currY,
+                     printer->glyphTable);
+
+    printer->currX += glyph->width + printer->letterSpacing;
+    return RENDER_PRINT;
 }
+
 
 uint32_t Font_CalcStringWidth(enum Font font, const String *string, uint32_t letterSpacing) {
     GF_ASSERT(sFontWork->fontManagers[font] != nullptr);

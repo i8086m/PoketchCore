@@ -1,19 +1,11 @@
 #include "platinum/text.h"
 
-#include "nitro/nitro.h"
-#include <string.h>
 
 #include "platinum/bg_window.h"
 #include "platinum/font.h"
-#include "platinum/heap.h"
-#include "render_text.h"
 #include "platinum/string_gf.h"
 
-static enum RenderResult TextPrinter_Render(TextPrinter *printer);
-
-static void Text_ZeroPrinterIconGfx(TextPrinter *printer);
-
-static void Text_FreePrinterIconGfx(TextPrinter *printer);
+static RenderResult TextPrinter_Render(TextPrinter *printer);
 
 static const FontAttributes *sFontAttributesPtr = nullptr;
 
@@ -24,123 +16,88 @@ void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes) {
     sFontAttributesPtr = fontAttributes;
 }
 
-void Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextPrinterCallback callback) {
-    TextPrinterTemplate template;
+void Text_AddPrinterWithParams(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset) {
+    TextPrinter printer;
 
-    template.toPrint.string = string;
-    template.window = window;
-    template.fontID = fontID;
-    template.x = xOffset;
-    template.y = yOffset;
-    template.currX = xOffset;
-    template.currY = yOffset;
-    template.letterSpacing = sFontAttributesPtr[fontID].letterSpacing;
-    template.lineSpacing = sFontAttributesPtr[fontID].lineSpacing;
-    template.dummy14 = sFontAttributesPtr[fontID].dummy;
-    template.fgColor = sFontAttributesPtr[fontID].fgColor;
-    template.bgColor = sFontAttributesPtr[fontID].bgColor;
-    template.shadowColor = sFontAttributesPtr[fontID].shadowColor;
-    template.glyphTable = 0;
-    template.dummy1A = 0;
-    template.cacheColor = 0xFF;
+    printer.toPrint.string = string;
+    printer.window = window;
+    printer.fontID = fontID;
+    printer.x = xOffset;
+    printer.y = yOffset;
+    printer.currX = xOffset;
+    printer.currY = yOffset;
+    printer.letterSpacing = sFontAttributesPtr[fontID].letterSpacing;
+    printer.lineSpacing = sFontAttributesPtr[fontID].lineSpacing;
+    printer.fgColor = sFontAttributesPtr[fontID].fgColor;
+    printer.bgColor = sFontAttributesPtr[fontID].bgColor;
+    printer.shadowColor = sFontAttributesPtr[fontID].shadowColor;
+    printer.glyphTable = 0;
 
-    Text_AddPrinter(&template, renderDelay, callback);
+    Text_AddPrinter(&printer);
 }
 
-void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
-                                     TextPrinterCallback callback) {
-    TextPrinterTemplate template;
+void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color) {
+    TextPrinter printer;
 
-    template.toPrint.string = string;
-    template.window = window;
-    template.fontID = fontID;
-    template.x = xOffset;
-    template.y = yOffset;
-    template.currX = xOffset;
-    template.currY = yOffset;
-    template.letterSpacing = sFontAttributesPtr[fontID].letterSpacing;
-    template.lineSpacing = sFontAttributesPtr[fontID].lineSpacing;
-    template.dummy14 = sFontAttributesPtr[fontID].dummy;
-    template.fgColor = GET_TEXT_FG_COLOR(color);
-    template.shadowColor = GET_TEXT_SHADOW_COLOR(color);
-    template.bgColor = GET_TEXT_BG_COLOR(color);
-    template.glyphTable = 0;
-    template.dummy1A = 0;
-    template.cacheColor = 0xFF;
+    printer.toPrint.string = string;
+    printer.window = window;
+    printer.fontID = fontID;
+    printer.x = xOffset;
+    printer.y = yOffset;
+    printer.currX = xOffset;
+    printer.currY = yOffset;
+    printer.letterSpacing = sFontAttributesPtr[fontID].letterSpacing;
+    printer.lineSpacing = sFontAttributesPtr[fontID].lineSpacing;
+    printer.fgColor = GET_TEXT_FG_COLOR(color);
+    printer.shadowColor = GET_TEXT_SHADOW_COLOR(color);
+    printer.bgColor = GET_TEXT_BG_COLOR(color);
+    printer.glyphTable = 0;
 
-    Text_AddPrinter(&template, renderDelay, callback);
+    Text_AddPrinter(&printer);
 }
 
-void Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, uint32_t renderDelay, TextColor color,
-                                            uint32_t letterSpacing, uint32_t lineSpacing, TextPrinterCallback callback) {
-    TextPrinterTemplate template;
+void Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color,
+                                            uint32_t letterSpacing, uint32_t lineSpacing) {
+    TextPrinter printer;
 
-    template.toPrint.string = string;
-    template.window = window;
-    template.fontID = fontID;
-    template.x = xOffset;
-    template.y = yOffset;
-    template.currX = xOffset;
-    template.currY = yOffset;
-    template.letterSpacing = letterSpacing;
-    template.lineSpacing = lineSpacing;
-    template.dummy14 = sFontAttributesPtr[fontID].dummy;
-    template.fgColor = GET_TEXT_FG_COLOR(color);
-    template.shadowColor = GET_TEXT_SHADOW_COLOR(color);
-    template.bgColor = GET_TEXT_BG_COLOR(color);
-    template.glyphTable = 0;
-    template.dummy1A = 0;
-    template.cacheColor = 0xFF;
+    printer.toPrint.string = string;
+    printer.window = window;
+    printer.fontID = fontID;
+    printer.x = xOffset;
+    printer.y = yOffset;
+    printer.currX = xOffset;
+    printer.currY = yOffset;
+    printer.letterSpacing = letterSpacing;
+    printer.lineSpacing = lineSpacing;
+    printer.fgColor = GET_TEXT_FG_COLOR(color);
+    printer.shadowColor = GET_TEXT_SHADOW_COLOR(color);
+    printer.bgColor = GET_TEXT_BG_COLOR(color);
+    printer.glyphTable = 0;
 
-    Text_AddPrinter(&template, renderDelay, callback);
+    Text_AddPrinter(&printer);
 }
 
-void Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDelay, TextPrinterCallback callback) {
+void Text_AddPrinter(TextPrinter *printer) {
     if (sFontAttributesPtr == nullptr) {
         return;
     }
 
-    TextPrinter *printer = Heap_Alloc(sizeof(TextPrinter));
+    printer->toPrint.raw = String_GetData(printer->toPrint.string);
 
-    printer->active = true;
-    printer->callbackResult = 0;
+    Text_GenerateFontHalfRowLookupTable(printer->fgColor, printer->bgColor, printer->shadowColor);
 
-    for (int i = 0; i < 7; i++) {
-        printer->substruct[i] = 0;
-    }
-
-    printer->template = *template;
-    printer->template.toPrint.raw = String_GetData(printer->template.toPrint.string);
-    printer->callback = callback;
-
-    Text_ZeroPrinterIconGfx(printer);
-
-    uint32_t i = 0;
-    Text_GenerateFontHalfRowLookupTable(template->fgColor, template->bgColor, template->shadowColor);
-
-    while (i < 1024) {
+    for (uint32_t i = 0; i < 1024; i++) {
         if (TextPrinter_Render(printer) == RENDER_FINISH) {
             break;
         }
-
-        i++;
     }
-
-    if (renderDelay != TEXT_SPEED_NO_TRANSFER) {
-        __builtin_trap();
-        Window_CopyToVRAM(printer->template.window);
-    }
-
-    Text_FreePrinterIconGfx(printer);
-    Heap_Free(printer);
-
 }
 
-static enum RenderResult TextPrinter_Render(TextPrinter *printer) {
-    enum RenderResult result;
+static RenderResult TextPrinter_Render(TextPrinter *printer) {
+    RenderResult result;
 
     do {
-        result = Font_RenderText(printer->template.fontID, printer);
+        result = Font_RenderText(printer);
     } while (result == RENDER_REPEAT);
 
     return result;
@@ -190,15 +147,4 @@ void Text_DecompressGlyph(const uint8_t *src, uint8_t *dst) {
     dst16[13] = sFontHalfRowLookupTable[(uint32_t) src16[6] & 0xFF];
     dst16[14] = sFontHalfRowLookupTable[(uint32_t) src16[7] >> 8];
     dst16[15] = sFontHalfRowLookupTable[(uint32_t) src16[7] & 0xFF];
-}
-
-static void Text_ZeroPrinterIconGfx(TextPrinter *printer) {
-    printer->iconGfx = nullptr;
-}
-
-static void Text_FreePrinterIconGfx(TextPrinter *printer) {
-    if (printer->iconGfx) {
-        Heap_Free(printer->iconGfx);
-        printer->iconGfx = nullptr;
-    }
 }

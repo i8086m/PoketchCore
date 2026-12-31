@@ -329,14 +329,14 @@ static void AddTypeText(PoketchMoveTesterGraphics *graphics, Window *window, enu
 
     stringWidth = Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0);
 
-    Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, graphics->string, ((6 * 8) - stringWidth) / 2, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+    Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, graphics->string, ((6 * 8) - stringWidth) / 2, 0, TEXT_COLOR(1, 8, 4));
     Window_LoadTiles(window);
 }
 
 static void AddEffectivenessText(PoketchMoveTesterGraphics *graphics, Window *window, uint32_t exclamCount) {
     Window_FillTilemap(window, 4);
     MessageLoader_GetString(graphics->msgLoaderEffectiveness, exclamCount, graphics->string);
-    Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, graphics->string, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+    Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, graphics->string, 0, 0, TEXT_COLOR(1, 8, 4));
     Window_LoadTiles(window);
 }
 

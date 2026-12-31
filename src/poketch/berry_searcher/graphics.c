@@ -137,7 +137,7 @@ static void AddMapLegend(BerrySearcherGraphics *graphics, uint32_t tileOffset) {
         Window window;
         Window_Add(graphics->bgConfig, &window, BG_LAYER_SUB_2, 18, 20, 8, 2, 0, tileOffset);
         Window_FillTilemap(&window, 4);
-        Text_AddPrinterWithParamsAndColor(&window, FONT_SYSTEM, title, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
+        Text_AddPrinterWithParamsAndColor(&window, FONT_SYSTEM, title, 0, 0, TEXT_COLOR(1, 8, 4));
         Window_PutToTilemap(&window);
         Window_LoadTiles(&window);
         Window_Remove(&window);

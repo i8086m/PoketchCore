@@ -44,7 +44,6 @@ set(RUNTIME_PLATINUM_SOURCES
         src/platinum/pokemon_icon.c
         src/platinum/poketch.c
         src/platinum/poketch_memory.c
-        src/platinum/render_text.c
         src/platinum/rtc.c
         src/platinum/sound_playback.c
         src/platinum/special_encounter.c
