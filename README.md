@@ -7,10 +7,12 @@
 **PokétchCore** is a platform-agnostic runtime designed to run the original **Pokétch** System outside of its native Nintendo DS environment.
 
 ## What's inside?
-- `./system` - source code of Pokétch System, taken from [pret/pokeplatinum](https://github.com/pret/pokeplatinum/tree/main) decompilation project
-- `./runtime/platinum` - provides core and game features required to run the System
-- `./runtime/nitro` - provides DS-specific hardware features required to run the System
-- `./runtime/core` - main runtime, featuring a lightweight software renderer and a sound engine
+- `./src/poketch` - source code of Pokétch System, taken from [pret/pokeplatinum](https://github.com/pret/pokeplatinum/tree/main) decompilation project
+- `./src/platinum` - provides core and game features required to run the System
+- `./src/nitro` - provides DS-specific hardware features required to run the System
+- `./src/rocket` - a lightweight software renderer for DS-style 2D graphics
+- `./src/nitroblaster` - a sound engine for sequence-based SFX
+- `./src/runtime.c` - runtime entry point providing `Runtime_Init()` and `Runtime_Update()`
 - `./tests` - test application targeting windows
 
 ## What's working?
