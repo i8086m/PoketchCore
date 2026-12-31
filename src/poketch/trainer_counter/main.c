@@ -61,9 +61,9 @@ void TrainerCounter_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchTrainerCounter *trainerCounter = Heap_Alloc(sizeof(PoketchTrainerCounter));
 
-    if (trainerCounter != NULL) {
+    if (trainerCounter != nullptr) {
         if (Init(trainerCounter, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, trainerCounter, 1) != NULL) {
+            if (SysTask_Start(Task_Main, trainerCounter, 1) != nullptr) {
                 *appData = trainerCounter;
                 return true;
             }

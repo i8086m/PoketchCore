@@ -88,9 +88,9 @@ static void NNS_G2dUnpackNAN(NNSG2dAnimBankData *pData) {
         RUNTIME_ASSERTMSG(CheckAnimSequenceValidity_(&pSeq[i]), "An invalid anim-sequence is detected.");
     }
 
-    RUNTIME_ASSERTMSG(pData->pExtendedData == NULL, "NNS_G2dUnpackNAN resource requires extended data. This is not implemented!");
+    RUNTIME_ASSERTMSG(pData->pExtendedData == nullptr, "NNS_G2dUnpackNAN resource requires extended data. This is not implemented!");
 
-    /*if (pData->pExtendedData != NULL) {
+    /*if (pData->pExtendedData != nullptr) {
         pData->pExtendedData = NNS_G2D_UNPACK_OFFSET_PTR(pData->pExtendedData, pData);
         {
             uint32_t i = 0;
@@ -130,7 +130,7 @@ static bool NNSi_G2dCellBankHasBR(const NNSG2dCellDataBank *pCellBank) {
 }
 
 static bool NNSi_G2dIsBinFileSignatureValid(const NNSG2dBinaryFileHeader *pBinFile, const uint32_t binFileSig) {
-    if (pBinFile != NULL) {
+    if (pBinFile != nullptr) {
         if ((pBinFile->signature == binFileSig)) {
             return true;
         }
@@ -196,23 +196,23 @@ static void NNS_G2dUnpackNCE(NNSG2dCellDataBank *pCellData) {
         pCell->pOamAttrArray = NNS_G2D_UNPACK_OFFSET_PTR(pCell->pOamAttrArray, pHeadOfOAMData);
     }
 
-    if (pCellData->pVramTransferData != NULL) {
+    if (pCellData->pVramTransferData != nullptr) {
         NNSG2dVramTransferData *pVramTsfmData = NNS_G2D_UNPACK_OFFSET_PTR(pCellData->pVramTransferData, pCellData);
 
         pVramTsfmData->pCellTransferDataArray = NNS_G2D_UNPACK_OFFSET_PTR(pVramTsfmData->pCellTransferDataArray, pVramTsfmData);
         pCellData->pVramTransferData = pVramTsfmData;
     }
 
-    RUNTIME_ASSERTMSG(pCellData->pExtendedData == NULL, "NNS_G2dUnpackNCE resource requires extended data. This is not implemented!");
+    RUNTIME_ASSERTMSG(pCellData->pExtendedData == nullptr, "NNS_G2dUnpackNCE resource requires extended data. This is not implemented!");
 
-    /*if (pCellData->pExtendedData != NULL) {
+    /*if (pCellData->pExtendedData != nullptr) {
         pCellData->pExtendedData = NNS_G2D_UNPACK_OFFSET_PTR(pCellData->pExtendedData, pCellData);
         UnPackExtendedData_(pCellData->pExtendedData);
     }*/
 }
 
 static bool NNSi_G2dIsBinFileVersionValid(const NNSG2dBinaryFileHeader *pBinFile, const uint16_t version) {
-    if (pBinFile != NULL) {
+    if (pBinFile != nullptr) {
         if (pBinFile->version >= version) {
             return true;
         }
@@ -271,7 +271,7 @@ static void NNS_G2dUnpackNCG(NNSG2dCharacterData *pCharData) {
 }
 
 static bool NNS_G2dIsBinFileValid(const NNSG2dBinaryFileHeader *pBinFile, const uint32_t binFileSig, const uint16_t version) {
-    if (pBinFile != NULL) {
+    if (pBinFile != nullptr) {
         return NNSi_G2dIsBinFileSignatureValid(pBinFile, binFileSig) && NNSi_G2dIsBinFileVersionValid(pBinFile, version);
     }
     return false;

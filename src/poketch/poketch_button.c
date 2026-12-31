@@ -42,7 +42,7 @@ PoketchButtonManager *PoketchButtonManager_New(const TouchScreenHitTable *hitTab
             }
         } else {
             Heap_Free(buttonManager);
-            buttonManager = NULL;
+            buttonManager = nullptr;
         }
     }
 

@@ -47,7 +47,7 @@ static void SetBerryPositions(BerrySearcherGraphics *graphics);
 bool PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerrySearcherData *mapData, BgConfig *bgConfig) {
     BerrySearcherGraphics *graphics = Heap_Alloc(sizeof(BerrySearcherGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, BERRY_SEARCHER_TASK_SLOTS);
         graphics->mapData = mapData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
@@ -61,7 +61,7 @@ bool PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerryS
 }
 
 void PoketchBerrySearcherGraphics_Free(BerrySearcherGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         Heap_Free(graphics);
     }
 }
@@ -137,7 +137,7 @@ static void AddMapLegend(BerrySearcherGraphics *graphics, uint32_t tileOffset) {
         Window window;
         Window_Add(graphics->bgConfig, &window, BG_LAYER_SUB_2, 18, 20, 8, 2, 0, tileOffset);
         Window_FillTilemap(&window, 4);
-        Text_AddPrinterWithParamsAndColor(&window, FONT_SYSTEM, title, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
+        Text_AddPrinterWithParamsAndColor(&window, FONT_SYSTEM, title, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
         Window_PutToTilemap(&window);
         Window_LoadTiles(&window);
         Window_Remove(&window);
@@ -276,26 +276,26 @@ static void SetBerryPositions(BerrySearcherGraphics *graphics) {
 static void UnloadSprites(BerrySearcherGraphics *graphics) {
     if (graphics->updateTask) {
         SysTask_Done(graphics->updateTask);
-        graphics->updateTask = NULL;
+        graphics->updateTask = nullptr;
     }
 
     for (int i = 0; i < HIDDEN_LOCATION_MAX; i++) {
         if (graphics->hiddenLocationSprites[i]) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->hiddenLocationSprites[i]);
-            graphics->hiddenLocationSprites[i] = NULL;
+            graphics->hiddenLocationSprites[i] = nullptr;
         }
     }
 
     for (int i = 0; i < MAX_MAP_BERRIES; i++) {
         if (graphics->berrySprites[i]) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->berrySprites[i]);
-            graphics->berrySprites[i] = NULL;
+            graphics->berrySprites[i] = nullptr;
         }
     }
 
     if (graphics->playerCursorSprite) {
         PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->playerCursorSprite);
-        graphics->playerCursorSprite = NULL;
+        graphics->playerCursorSprite = nullptr;
     }
 
     PoketchAnimation_FreeSpriteData(&graphics->animData);

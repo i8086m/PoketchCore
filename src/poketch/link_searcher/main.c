@@ -91,9 +91,9 @@ void LinkSearcher_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchLinkSearcher *linkSearcher = Heap_Alloc(sizeof(PoketchLinkSearcher));
 
-    if (linkSearcher != NULL) {
+    if (linkSearcher != nullptr) {
         if (Init(linkSearcher, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, linkSearcher, 1) != NULL) {
+            if (SysTask_Start(Task_Main, linkSearcher, 1) != nullptr) {
                 *appData = linkSearcher;
                 return true;
             }

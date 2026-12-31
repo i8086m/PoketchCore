@@ -57,9 +57,9 @@ void CoinToss_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchCoinToss *coinToss = Heap_Alloc(sizeof(PoketchCoinToss));
 
-    if (coinToss != NULL) {
+    if (coinToss != nullptr) {
         if (Init(coinToss, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, coinToss, 1) != NULL) {
+            if (SysTask_Start(Task_Main, coinToss, 1) != nullptr) {
                 *appData = coinToss;
                 return true;
             }

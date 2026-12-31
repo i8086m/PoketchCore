@@ -30,7 +30,7 @@ static void DrawClockDigits(PoketchDigitalWatchGraphics *graphics);
 bool PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const DigitalWatchData *watchData, BgConfig *bgConfig) {
     PoketchDigitalWatchGraphics *graphics = Heap_Alloc(sizeof(PoketchDigitalWatchGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         NNSG2dScreenData *screenData;
 
         PoketchTask_InitActiveTaskList(graphics->activeTasks, DIGITAL_WATCH_TASK_SLOTS);
@@ -40,7 +40,7 @@ bool PoketchDigitalWatchGraphics_New(PoketchDigitalWatchGraphics **dest, const D
 
         void *nscrBuffer = Graphics_GetScrnData(NARC_INDEX_GRAPHIC__POKETCH, digital_watch_digits_NSCR_lz, true, &screenData);
 
-        if (nscrBuffer == NULL) {
+        if (nscrBuffer == nullptr) {
             Heap_Free(graphics);
             return false;
         }
@@ -70,7 +70,7 @@ static void CopyDigitTilemap(const uint16_t *rawScreenData, uint16_t *dst) {
 }
 
 void PoketchDigitalWatchGraphics_Free(PoketchDigitalWatchGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         Heap_Free(graphics);
     }
 }

@@ -75,9 +75,9 @@ void DotArtist_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchDotArtist *dotArtist = Heap_Alloc(sizeof(PoketchDotArtist));
 
-    if (dotArtist != NULL) {
+    if (dotArtist != nullptr) {
         if (Init(dotArtist, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, dotArtist, 1) != NULL) {
+            if (SysTask_Start(Task_Main, dotArtist, 1) != nullptr) {
                 *appData = dotArtist;
                 PoketchSystem_SetSaveFunction(SaveCallback, dotArtist);
                 return true;

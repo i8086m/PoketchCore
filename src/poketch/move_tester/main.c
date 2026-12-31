@@ -165,9 +165,9 @@ void MoveTester_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchMoveTester *moveTester = Heap_Alloc(sizeof(PoketchMoveTester));
 
-    if (moveTester != NULL) {
+    if (moveTester != nullptr) {
         if (Init(moveTester, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, moveTester, 1) != NULL) {
+            if (SysTask_Start(Task_Main, moveTester, 1) != nullptr) {
                 *appData = moveTester;
                 return true;
             }

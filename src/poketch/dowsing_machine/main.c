@@ -68,9 +68,9 @@ void DowsingMachine_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchDowsingMachine *dowsingMachine = Heap_Alloc(sizeof(PoketchDowsingMachine));
 
-    if (dowsingMachine != NULL) {
+    if (dowsingMachine != nullptr) {
         if (Init(dowsingMachine, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, dowsingMachine, 1) != NULL) {
+            if (SysTask_Start(Task_Main, dowsingMachine, 1) != nullptr) {
                 *appData = dowsingMachine;
                 return true;
             }
@@ -87,7 +87,7 @@ static bool Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgCo
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
         appData->shouldExit = false;
-        appData->unused = NULL;
+        appData->unused = nullptr;
         appData->poketchSys = poketchSys;
 
         return true;

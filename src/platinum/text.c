@@ -19,7 +19,7 @@ static void Text_ZeroPrinterIconGfx(TextPrinter *printer);
 
 static void Text_FreePrinterIconGfx(TextPrinter *printer);
 
-static const FontAttributes *sFontAttributesPtr = NULL;
+static const FontAttributes *sFontAttributesPtr = nullptr;
 
 static uint8_t sPausePrinter = false;
 static SysTask *sTextPrinterTasks[MAX_TEXT_PRINTERS] = {0};
@@ -32,9 +32,9 @@ void Text_SetFontAttributesPtr(const FontAttributes *fontAttributes) {
 
 static void Text_DestroyPrinterTask(uint8_t printerID) {
     GF_ASSERT(printerID < MAX_TEXT_PRINTERS);
-    GF_ASSERT(sTextPrinterTasks[printerID] != NULL);
+    GF_ASSERT(sTextPrinterTasks[printerID] != nullptr);
 
-    if (printerID < MAX_TEXT_PRINTERS && sTextPrinterTasks[printerID] != NULL) {
+    if (printerID < MAX_TEXT_PRINTERS && sTextPrinterTasks[printerID] != nullptr) {
         TextPrinter *printer = SysTask_GetParam(sTextPrinterTasks[printerID]);
 
         if (printer) {
@@ -43,17 +43,17 @@ static void Text_DestroyPrinterTask(uint8_t printerID) {
         }
 
         SysTask_Done(sTextPrinterTasks[printerID]);
-        sTextPrinterTasks[printerID] = NULL;
+        sTextPrinterTasks[printerID] = nullptr;
     }
 }
 
 static bool Text_IsPrinterTaskActive(uint8_t printerID) {
-    return sTextPrinterTasks[printerID] != NULL;
+    return sTextPrinterTasks[printerID] != nullptr;
 }
 
 void Text_ResetAllPrinters() {
     for (int i = 0; i < MAX_TEXT_PRINTERS; i++) {
-        sTextPrinterTasks[i] = NULL;
+        sTextPrinterTasks[i] = nullptr;
     }
 }
 
@@ -137,7 +137,7 @@ uint8_t Text_AddPrinterWithParamsColorAndSpacing(Window *window, uint32_t fontID
 }
 
 uint8_t Text_AddPrinter(const TextPrinterTemplate *template, uint32_t renderDelay, TextPrinterCallback callback) {
-    if (sFontAttributesPtr == NULL) {
+    if (sFontAttributesPtr == nullptr) {
         return 0xFF;
     }
 
@@ -235,12 +235,12 @@ void Text_DecompressGlyph(const uint8_t *src, uint8_t *dst) {
 }
 
 static void Text_ZeroPrinterIconGfx(TextPrinter *printer) {
-    printer->iconGfx = NULL;
+    printer->iconGfx = nullptr;
 }
 
 static void Text_FreePrinterIconGfx(TextPrinter *printer) {
     if (printer->iconGfx) {
         Heap_Free(printer->iconGfx);
-        printer->iconGfx = NULL;
+        printer->iconGfx = nullptr;
     }
 }

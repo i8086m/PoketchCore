@@ -17,8 +17,8 @@ static void SysTaskManager_InitTask(SysTaskManager *sysTaskMgr, SysTask *task) {
     task->manager = sysTaskMgr;
     task->prevTask = task->nextTask = &sysTaskMgr->sentinelTask;
     task->priority = 0;
-    task->param = NULL;
-    task->callback = NULL;
+    task->param = nullptr;
+    task->callback = nullptr;
 }
 
 static void SysTaskManager_InitTasks(SysTaskManager *sysTaskMgr) {
@@ -32,7 +32,7 @@ static void SysTaskManager_InitTasks(SysTaskManager *sysTaskMgr) {
 
 static SysTask *SysTaskManager_AllocTask(SysTaskManager *sysTaskMgr) {
     if (sysTaskMgr->stackPointer == sysTaskMgr->maxTasks) {
-        return NULL;
+        return nullptr;
     }
 
     SysTask *task = sysTaskMgr->taskStack[sysTaskMgr->stackPointer];
@@ -49,8 +49,8 @@ static bool SysTaskManager_FreeTask(SysTaskManager *sysTaskMgr, SysTask *task) {
     task->manager = sysTaskMgr;
     task->prevTask = task->nextTask = &sysTaskMgr->sentinelTask;
     task->priority = 0;
-    task->param = NULL;
-    task->callback = NULL;
+    task->param = nullptr;
+    task->callback = nullptr;
 
     sysTaskMgr->stackPointer--;
     sysTaskMgr->taskStack[sysTaskMgr->stackPointer] = task;
@@ -82,8 +82,8 @@ void SysTaskManager_InternalInit(SysTaskManager *sysTaskMgr) {
     sysTaskMgr->sentinelTask.manager = sysTaskMgr;
     sysTaskMgr->sentinelTask.prevTask = sysTaskMgr->sentinelTask.nextTask = &sysTaskMgr->sentinelTask;
     sysTaskMgr->sentinelTask.priority = 0;
-    sysTaskMgr->sentinelTask.param = NULL;
-    sysTaskMgr->sentinelTask.callback = NULL;
+    sysTaskMgr->sentinelTask.param = nullptr;
+    sysTaskMgr->sentinelTask.callback = nullptr;
 
     sysTaskMgr->currentTask = sysTaskMgr->sentinelTask.nextTask;
 }
@@ -99,7 +99,7 @@ void SysTaskManager_ExecuteTasks(SysTaskManager *sysTaskMgr) {
         sysTaskMgr->nextTask = sysTaskMgr->currentTask->nextTask;
 
         if (sysTaskMgr->currentTask->state == TASK_STATE_ACTIVE) {
-            if (sysTaskMgr->currentTask->callback != NULL) {
+            if (sysTaskMgr->currentTask->callback != nullptr) {
                 sysTaskMgr->currentTask->callback(sysTaskMgr->currentTask, sysTaskMgr->currentTask->param);
             }
         } else {
@@ -109,7 +109,7 @@ void SysTaskManager_ExecuteTasks(SysTaskManager *sysTaskMgr) {
         sysTaskMgr->currentTask = sysTaskMgr->nextTask;
     }
 
-    sysTaskMgr->currentTask->callback = NULL;
+    sysTaskMgr->currentTask->callback = nullptr;
 }
 
 SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority) {
@@ -122,15 +122,15 @@ SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback
 
 static SysTask *SysTaskManager_InternalAddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority) {
     SysTask *task = SysTaskManager_AllocTask(sysTaskMgr);
-    if (task == NULL) {
-        return NULL;
+    if (task == nullptr) {
+        return nullptr;
     }
 
     task->priority = priority;
     task->param = param;
     task->callback = callback;
 
-    if (sysTaskMgr->currentTask->callback != NULL) {
+    if (sysTaskMgr->currentTask->callback != nullptr) {
         // The task being added should only run starting from the next frame.
         // If the priority of the task being added is greater than or equal to the current task's priority,
         // it would be executed in the current frame, so it is set to inactive.

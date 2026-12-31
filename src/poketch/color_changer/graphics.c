@@ -31,7 +31,7 @@ static void Task_UpdateColor(SysTask *task, void *taskMan);
 bool PoketchColorChangerGraphics_New(ColorChangerGraphics **dest, const ColorChangerData *colorData, BgConfig *bgConfig) {
     ColorChangerGraphics *graphics = Heap_Alloc(sizeof(ColorChangerGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, COLOR_CHANGER_TASK_SLOTS);
         graphics->colorData = colorData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
@@ -71,7 +71,7 @@ static void UnloadSprites(ColorChangerGraphics *graphics) {
 }
 
 void PoketchColorChangerGraphics_Free(ColorChangerGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }

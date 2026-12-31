@@ -97,17 +97,17 @@ void Stopwatch_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchStopwatch *stopwatch = Heap_Alloc(sizeof(PoketchStopwatch));
 
-    if (stopwatch != NULL) {
+    if (stopwatch != nullptr) {
         if (Init(stopwatch, bgConfig, appID)) {
             stopwatch->poketchSys = poketchSys;
 
-            if (SysTask_Start(Task_Main, stopwatch, 1) != NULL) {
+            if (SysTask_Start(Task_Main, stopwatch, 1) != nullptr) {
                 *appData = stopwatch;
                 return true;
             }
         } else {
             Heap_Free(stopwatch);
-            stopwatch = NULL;
+            stopwatch = nullptr;
         }
     }
 
@@ -387,7 +387,7 @@ static bool RegisterButtonCallback(PoketchStopwatch *appData) {
 
     appData->buttonManager = PoketchButtonManager_New(buttonHitBox, NELEMS(buttonHitBox), ButtonChanged, appData);
 
-    if (appData->buttonManager != NULL) {
+    if (appData->buttonManager != nullptr) {
         PoketchButtonManager_SetButtonTimer(appData->buttonManager, 0, 0, 15);
         PoketchButtonManager_SetButtonTimer(appData->buttonManager, 0, 1, 75);
         appData->buttonState = BUTTON_MANAGER_STATE_NULL;

@@ -74,9 +74,9 @@ void Roulette_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchRoulette *roulette = Heap_Alloc(sizeof(PoketchRoulette));
 
-    if (roulette != NULL) {
+    if (roulette != nullptr) {
         if (Init(roulette, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, roulette, 1) != NULL) {
+            if (SysTask_Start(Task_Main, roulette, 1) != nullptr) {
                 *appData = roulette;
                 return true;
             }

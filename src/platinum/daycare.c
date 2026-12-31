@@ -16,7 +16,7 @@ uint8_t Daycare_CountMons(Daycare *daycare) {
         DaycareMon *daycareMon = Daycare_GetDaycareMon(daycare, i);
         BoxPokemon *boxMon = DaycareMon_GetBoxMon(daycareMon);
 
-        if (BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, NULL) != SPECIES_NONE) {
+        if (BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, nullptr) != SPECIES_NONE) {
             count++;
         }
     }

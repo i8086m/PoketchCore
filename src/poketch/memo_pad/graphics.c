@@ -48,7 +48,7 @@ static void UnloadSprites(MemoPadGraphics *graphics);
 bool MemoPadGraphics_New(MemoPadGraphics **dest, const MemoPadData *padState, BgConfig *bgConfig) {
     MemoPadGraphics *graphics = Heap_Alloc(sizeof(MemoPadGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, MEMO_PAD_TASK_SLOTS);
 
         graphics->padData = padState;
@@ -89,7 +89,7 @@ static bool SetupWindow(MemoPadGraphics *graphics) {
 }
 
 void MemoPadGraphics_Free(MemoPadGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         if (graphics->window) {
             PoketchMemory_WriteFast(graphics->padData->appID, graphics->window->pixels, WINDOW_WIDTH_TILES * WINDOW_HEIGHT_TILES * TILE_SIZE_4BPP);
             Window_Remove(graphics->window);

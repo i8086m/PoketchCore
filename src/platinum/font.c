@@ -35,14 +35,14 @@ static const FontAttributes sFontAttributes[FONT_MAX + 1] = {
 };
 
 static FontWork work;
-static FontWork *sFontWork = NULL;
+static FontWork *sFontWork = nullptr;
 
 void Fonts_Init() {
     sFontWork = &work;
 
     for (int i = 0; i < NELEMS(sFontArchiveData); i++) {
-        sFontWork->data[i] = NULL;
-        sFontWork->fontManagers[i] = NULL;
+        sFontWork->data[i] = nullptr;
+        sFontWork->fontManagers[i] = nullptr;
     }
 
     Text_SetFontAttributesPtr(sFontAttributes);
@@ -56,10 +56,10 @@ void Font_InitManager(enum Font font) {
 void Font_Free(enum Font font) {
     GF_ASSERT(font < FONT_MAX);
 
-    if (sFontWork->data[font] != NULL) {
+    if (sFontWork->data[font] != nullptr) {
         int i;
         for (i = 0; i < NELEMS(sFontArchiveData); i++) {
-            if (i != font && sFontArchiveData[i].arcFileIdx == sFontArchiveData[font].arcFileIdx && sFontWork->fontManagers[i] != NULL) {
+            if (i != font && sFontArchiveData[i].arcFileIdx == sFontArchiveData[font].arcFileIdx && sFontWork->fontManagers[i] != nullptr) {
                 sFontWork->data[i] = sFontWork->data[font];
                 break;
             }
@@ -67,13 +67,13 @@ void Font_Free(enum Font font) {
 
         if (i == NELEMS(sFontArchiveData)) {
             Heap_Free(sFontWork->data[font]);
-            sFontWork->data[font] = NULL;
+            sFontWork->data[font] = nullptr;
         }
     }
 
-    if (sFontWork->fontManagers[font] != NULL) {
+    if (sFontWork->fontManagers[font] != nullptr) {
         FontManager_Delete(sFontWork->fontManagers[font]);
-        sFontWork->fontManagers[font] = NULL;
+        sFontWork->fontManagers[font] = nullptr;
     }
 }
 
@@ -94,7 +94,7 @@ enum RenderResult Font_RenderText(enum Font font, TextPrinter *printer) {
 }
 
 uint32_t Font_CalcStringWidth(enum Font font, const String *string, uint32_t letterSpacing) {
-    GF_ASSERT(sFontWork->fontManagers[font] != NULL);
+    GF_ASSERT(sFontWork->fontManagers[font] != nullptr);
     return FontManager_CalcStringWidth(sFontWork->fontManagers[font], String_GetData(string), letterSpacing);
 }
 
@@ -139,7 +139,7 @@ uint8_t Font_GetAttribute(uint8_t font, uint8_t attribute) {
 }
 
 uint32_t Font_CalcMaxLineWidth(enum Font font, const String *string, uint32_t letterSpacing) {
-    GF_ASSERT(sFontWork->fontManagers[font] != NULL);
+    GF_ASSERT(sFontWork->fontManagers[font] != nullptr);
     return FontManager_CalcMaxLineWidth(sFontWork->fontManagers[font], String_GetData(string), letterSpacing);
 }
 

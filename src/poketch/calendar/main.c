@@ -74,9 +74,9 @@ void Calendar_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchCalendar *calendar = Heap_Alloc(sizeof(PoketchCalendar));
 
-    if (calendar != NULL) {
+    if (calendar != nullptr) {
         if (Init(calendar, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, calendar, 1) != NULL) {
+            if (SysTask_Start(Task_Main, calendar, 1) != nullptr) {
                 *appData = calendar;
                 return true;
             }

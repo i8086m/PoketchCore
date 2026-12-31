@@ -60,9 +60,9 @@ void Counter_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchCounter *counterApp = Heap_Alloc(sizeof(PoketchCounter));
 
-    if (counterApp != NULL) {
+    if (counterApp != nullptr) {
         if (Init(counterApp, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, counterApp, 1) != NULL) {
+            if (SysTask_Start(Task_Main, counterApp, 1) != nullptr) {
                 *appData = counterApp;
                 return true;
             }

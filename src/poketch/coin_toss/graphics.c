@@ -37,7 +37,7 @@ static void Task_TossCoin(SysTask *task, void *taskMan);
 bool PoketchCoinTossGraphics_New(CoinTossGraphics **dest, const CoinTossResult *coin, BgConfig *bgConfig) {
     CoinTossGraphics *graphics = Heap_Alloc(sizeof(CoinTossGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, COIN_TOSS_TASK_SLOTS);
         graphics->coin = coin;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
@@ -80,7 +80,7 @@ static void UnloadSprites(CoinTossGraphics *graphics) {
 }
 
 void PoketchCoinTossGraphics_Free(CoinTossGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }

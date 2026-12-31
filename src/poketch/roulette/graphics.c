@@ -49,7 +49,7 @@ static void Task_StopSpinner(SysTask *task, void *taskMan);
 bool PoketchRouletteGraphics_New(RouletteGraphics **dest, const RouletteData *rouletteData, BgConfig *bgConfig) {
     RouletteGraphics *graphics = Heap_Alloc(sizeof(RouletteGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, ROULETTE_TASK_SLOTS);
 
         graphics->rouletteData = rouletteData;
@@ -59,7 +59,7 @@ bool PoketchRouletteGraphics_New(RouletteGraphics **dest, const RouletteData *ro
 
         SetupSprites(graphics, rouletteData);
 
-        if (graphics->bgConfig != NULL) {
+        if (graphics->bgConfig != nullptr) {
             *dest = graphics;
             return true;
         }
@@ -69,7 +69,7 @@ bool PoketchRouletteGraphics_New(RouletteGraphics **dest, const RouletteData *ro
 }
 
 void PoketchRouletteGraphics_Free(RouletteGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }

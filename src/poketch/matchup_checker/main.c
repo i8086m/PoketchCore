@@ -76,9 +76,9 @@ void MatchupChecker_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchMatchupChecker *matchupChecker = Heap_Alloc(sizeof(PoketchMatchupChecker));
 
-    if (matchupChecker != NULL) {
+    if (matchupChecker != nullptr) {
         if (Init(matchupChecker, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, matchupChecker, 1) != NULL) {
+            if (SysTask_Start(Task_Main, matchupChecker, 1) != nullptr) {
                 *appData = matchupChecker;
                 return true;
             }
@@ -99,13 +99,13 @@ static bool Init(PoketchMatchupChecker *appData, PoketchSystem *poketchSys, BgCo
     for (int i = 0; i < appData->matchupData.partySize; i++) {
         Pokemon *mon = Party_GetPokemonBySlotIndex(party, i);
 
-        if (Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL)) {
+        if (Pokemon_GetValue(mon, MON_DATA_IS_EGG, nullptr)) {
             continue;
         }
 
         appData->matchupData.spriteIndices[nonEggMon] = BoxPokemon_IconSpriteIndex((const BoxPokemon *) mon);
-        appData->matchupData.species[nonEggMon] = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
-        appData->matchupData.forms[nonEggMon] = Pokemon_GetValue(mon, MON_DATA_FORM, NULL);
+        appData->matchupData.species[nonEggMon] = Pokemon_GetValue(mon, MON_DATA_SPECIES, nullptr);
+        appData->matchupData.forms[nonEggMon] = Pokemon_GetValue(mon, MON_DATA_FORM, nullptr);
         appData->pokemon[nonEggMon] = (BoxPokemon *) mon;
         nonEggMon++;
     }

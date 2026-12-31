@@ -98,7 +98,7 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, uint8_t bgLayer, const BgTemplate *
         bgConfig->bgs[bgLayer].bufferSize = bgTemplate->bufferSize;
         bgConfig->bgs[bgLayer].baseTile = bgTemplate->baseTile;
     } else {
-        bgConfig->bgs[bgLayer].tilemapBuffer = NULL;
+        bgConfig->bgs[bgLayer].tilemapBuffer = nullptr;
         bgConfig->bgs[bgLayer].bufferSize = 0;
         bgConfig->bgs[bgLayer].baseTile = 0;
     }
@@ -171,12 +171,12 @@ static void GetBgScreenTileDimensions(uint8_t bgScreenSize, uint8_t *outXTiles, 
 }
 
 void Bg_FreeTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer) {
-    if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
+    if (bgConfig->bgs[bgLayer].tilemapBuffer == nullptr) {
         return;
     }
 
     Heap_Free(bgConfig->bgs[bgLayer].tilemapBuffer);
-    bgConfig->bgs[bgLayer].tilemapBuffer = NULL;
+    bgConfig->bgs[bgLayer].tilemapBuffer = nullptr;
 }
 
 void Bg_SetOffset(BgConfig *bgConfig, uint8_t bgLayer, uint8_t bgOffsetUpdateOp, int val) {
@@ -249,7 +249,7 @@ void Bg_CopyTilemapBufferToVRAM(BgConfig *bgConfig, uint8_t bgLayer) {
 void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size, uint32_t offset) {
     if (size == 0) {
         void *buf = bgConfig->bgs[bgLayer].tilemapBuffer;
-        if (buf != NULL) {
+        if (buf != nullptr) {
             CopyOrDecompressData(src, buf, size);
             LoadBgVRAMScr(bgLayer, buf, bgConfig->bgs[bgLayer].baseTile * 2, bgConfig->bgs[bgLayer].bufferSize);
 
@@ -447,7 +447,7 @@ void Bg_CopyToTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint8_t destX, ui
 static void CopyToBgTilemapRectText(Background *bg, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, uint16_t *src, uint8_t srcX, uint8_t srcY, uint8_t srcWidth, uint8_t srcHeight,
                                     uint8_t mode) {
     uint16_t *dest = bg->tilemapBuffer;
-    if (dest == NULL) {
+    if (dest == nullptr) {
         return;
     }
 
@@ -493,7 +493,7 @@ void Bg_FillTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal, u
 
 static void FillBgTilemapRectText(Background *bg, uint16_t fillVal, uint8_t x, uint8_t y, uint8_t width, uint8_t height, uint8_t palette) {
     uint16_t *dest = bg->tilemapBuffer;
-    if (dest == NULL) {
+    if (dest == nullptr) {
         return;
     }
 
@@ -523,7 +523,7 @@ static void FillBgTilemapRectText(Background *bg, uint16_t fillVal, uint8_t x, u
 }
 
 void Bg_FillTilemap(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal) {
-    if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
+    if (bgConfig->bgs[bgLayer].tilemapBuffer == nullptr) {
         return;
     }
 
@@ -622,7 +622,7 @@ Window *Window_New(uint8_t numWindows) {
 }
 
 void Window_Init(Window *window) {
-    window->bgConfig = NULL;
+    window->bgConfig = nullptr;
     window->bgLayer = 0xFF;
     window->tilemapLeft = 0;
     window->tilemapTop = 0;
@@ -630,19 +630,19 @@ void Window_Init(Window *window) {
     window->height = 0;
     window->palette = 0;
     window->baseTile = 0;
-    window->pixels = NULL;
+    window->pixels = nullptr;
     window->colorMode = BG_COLOR_MODE_4BPP;
 }
 
 void Window_Add(BgConfig *bgConfig, Window *window, uint8_t bgLayer, uint8_t tilemapLeft, uint8_t tilemapTop, uint8_t width, uint8_t height, uint8_t palette, uint16_t baseTile) {
-    if (bgConfig->bgs[bgLayer].tilemapBuffer == NULL) {
+    if (bgConfig->bgs[bgLayer].tilemapBuffer == nullptr) {
         return;
     }
 
     uint32_t size = width * height * bgConfig->bgs[bgLayer].tileSize;
     void *pixels = Heap_Alloc(size);
 
-    if (pixels == NULL) {
+    if (pixels == nullptr) {
         return;
     }
 
@@ -666,7 +666,7 @@ void Window_AddFromTemplate(BgConfig *bgConfig, Window *window, const WindowTemp
 void Window_Remove(Window *window) {
     Heap_Free(window->pixels);
 
-    window->bgConfig = NULL;
+    window->bgConfig = nullptr;
     window->bgLayer = 0xFF;
     window->tilemapLeft = 0;
     window->tilemapTop = 0;
@@ -674,7 +674,7 @@ void Window_Remove(Window *window) {
     window->height = 0;
     window->palette = 0;
     window->baseTile = 0;
-    window->pixels = NULL;
+    window->pixels = nullptr;
 }
 
 typedef void (*WindowFunc)(Window *);
@@ -686,8 +686,8 @@ static const uint8_t sScreenSizeToTilemapWidth[] = {
 };
 
 void Window_CopyToVRAM(Window *window) {
-    GF_ASSERT(window != NULL);
-    GF_ASSERT(window->bgConfig != NULL);
+    GF_ASSERT(window != nullptr);
+    GF_ASSERT(window->bgConfig != nullptr);
     GF_ASSERT(window->bgLayer < BG_LAYER_MAX);
     CopyWindowToVramText(window);
 }
@@ -699,7 +699,7 @@ void Window_PutToTilemap(Window *window) {
 static void PutWindowToTilemapText(Window *window) {
     uint16_t *tilemap = window->bgConfig->bgs[window->bgLayer].tilemapBuffer;
 
-    if (tilemap == NULL) {
+    if (tilemap == nullptr) {
         return;
     }
 

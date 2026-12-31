@@ -56,7 +56,7 @@ static void Task_SoundAlarm(SysTask *task, void *taskMan);
 bool PoketchAlarmClockGraphics_New(AlarmClockGraphics **dest, const AlarmClockData *clockData, BgConfig *bgConfig) {
     AlarmClockGraphics *graphics = Heap_Alloc(sizeof(AlarmClockGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, ALARM_CLOCK_TASK_SLOTS);
         graphics->clockData = clockData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
@@ -70,7 +70,7 @@ bool PoketchAlarmClockGraphics_New(AlarmClockGraphics **dest, const AlarmClockDa
 }
 
 void PoketchAlarmClockGraphics_Free(AlarmClockGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }

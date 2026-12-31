@@ -105,7 +105,7 @@ static PoketchSystem *PoketchSystem_GetFromFieldSystem(void) {
 void PoketchSystem_Create(FieldSystem *fieldSystem, PoketchSystem **poketchSys, BgConfig *bgl, NNSG2dOamManagerInstance *oamManager) {
     PoketchSystem *new_system = Heap_Alloc(sizeof(PoketchSystem));
 
-    if (new_system != NULL) {
+    if (new_system != nullptr) {
         *poketchSys = new_system;
 
         new_system->fieldSystem = fieldSystem;
@@ -129,7 +129,7 @@ void PoketchSystem_StartShutdown(PoketchSystem *poketchSys) {
 }
 
 bool PoketchSystem_IsSystemShutdown(PoketchSystem *poketchSys) {
-    return poketchSys == NULL;
+    return poketchSys == nullptr;
 }
 
 void PoketchSystem_SendEvent(PoketchSystem *poketchSys, enum PoketchEventID eventID, uint32_t) {
@@ -216,7 +216,7 @@ static void PoketchSystem_MainTask(SysTask *task, void *system) {
         sPoketchEvents[poketchSys->systemState](poketchSys);
     } else {
         GF_ASSERT(poketchSys->systemState == POKETCH_SYSTEM_UNLOAD);
-        *(poketchSys->poketchSysPtr) = NULL;
+        *(poketchSys->poketchSysPtr) = nullptr;
 
         PoketchSystem_Shutdown(poketchSys);
         Heap_Free(poketchSys);
@@ -468,7 +468,7 @@ void PoketchSystem_SetAppFunctions(PoketchAppInitFunction appInit, PoketchAppShu
 
     poketchSys->currAppInit = appInit;
     poketchSys->currAppShutdown = appShutdown;
-    poketchSys->currAppSave = NULL;
+    poketchSys->currAppSave = nullptr;
 }
 
 void PoketchSystem_NotifyAppLoaded(PoketchSystem *poketchSys) {
@@ -498,7 +498,7 @@ static const TouchScreenHitTable sMainPoketchButtons[] = {
 static bool PoketchSystem_ButtonInit(PoketchSystem *poketchSys) {
     poketchSys->buttonManager = PoketchButtonManager_New(sMainPoketchButtons, NELEMS(sMainPoketchButtons), PoketchSystem_OnButtonEvent, poketchSys);
 
-    if (poketchSys->buttonManager != NULL) {
+    if (poketchSys->buttonManager != nullptr) {
         PoketchButtonManager_SetButtonTimer(poketchSys->buttonManager, POKETCH_SYSTEM_MAIN_BUTTON_UP, 0, 7);
         poketchSys->nextBtnTask = POKETCH_EMPTY_TASK;
         poketchSys->lastBtnReleaseTask = POKETCH_EMPTY_TASK;

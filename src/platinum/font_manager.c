@@ -80,7 +80,7 @@ static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint3
     fontManager->isMonospace = isMonospace;
 
     if (isMonospace) {
-        fontManager->glyphWidths = NULL;
+        fontManager->glyphWidths = nullptr;
         fontManager->glyphWidthFunc = GlyphWidthFunc_FixedWidth;
     } else {
         GF_ASSERT(fontManager->header.widthTableOffset);
@@ -133,7 +133,7 @@ static void FontManager_FreeGlyphs(FontManager *fontManager) {
 
 static void FontManager_FreeGlyphImmediate(FontManager *fontManager) {
     Heap_Free(fontManager->narcBuf);
-    fontManager->narcBuf = NULL;
+    fontManager->narcBuf = nullptr;
 }
 
 static void FontManager_FreeGlyphLazy(FontManager *fontManager) {

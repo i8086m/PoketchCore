@@ -58,9 +58,9 @@ void PartyStatus_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchPartyStatus *partyStatus = Heap_Alloc(sizeof(PoketchPartyStatus));
 
-    if (partyStatus != NULL) {
+    if (partyStatus != nullptr) {
         if (Init(partyStatus, poketchSys, bgConfig, appID)
-            && SysTask_Start(Task_Main, partyStatus, 1) != NULL) {
+            && SysTask_Start(Task_Main, partyStatus, 1) != nullptr) {
             *appData = partyStatus;
             return true;
         }
@@ -207,13 +207,13 @@ static void GetPartyMonInfo(PartyStatus *data, Party *party) {
         decrypted = Pokemon_EnterDecryptionContext(mon);
 
         data->mons[i].iconSpriteIndex = BoxPokemon_IconSpriteIndex((const BoxPokemon *) mon);
-        data->mons[i].species = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
-        data->mons[i].currentHp = Pokemon_GetValue(mon, MON_DATA_HP, NULL);
-        data->mons[i].maxHp = Pokemon_GetValue(mon, MON_DATA_MAX_HP, NULL);
-        data->mons[i].hasItem = Pokemon_GetValue(mon, MON_DATA_HAS_ITEM, NULL);
-        data->mons[i].hasStatus = Pokemon_GetValue(mon, MON_DATA_STATUS, NULL) != 0;
-        data->mons[i].isEgg = Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL);
-        data->mons[i].form = Pokemon_GetValue(mon, MON_DATA_FORM, NULL);
+        data->mons[i].species = Pokemon_GetValue(mon, MON_DATA_SPECIES, nullptr);
+        data->mons[i].currentHp = Pokemon_GetValue(mon, MON_DATA_HP, nullptr);
+        data->mons[i].maxHp = Pokemon_GetValue(mon, MON_DATA_MAX_HP, nullptr);
+        data->mons[i].hasItem = Pokemon_GetValue(mon, MON_DATA_HAS_ITEM, nullptr);
+        data->mons[i].hasStatus = Pokemon_GetValue(mon, MON_DATA_STATUS, nullptr) != 0;
+        data->mons[i].isEgg = Pokemon_GetValue(mon, MON_DATA_IS_EGG, nullptr);
+        data->mons[i].form = Pokemon_GetValue(mon, MON_DATA_FORM, nullptr);
 
         Pokemon_ExitDecryptionContext(mon, decrypted);
     }

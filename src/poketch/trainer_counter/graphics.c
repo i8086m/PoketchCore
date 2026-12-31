@@ -33,7 +33,7 @@ static void UpdateChainCountDigits(PoketchAnimation_AnimatedSpriteData **sprites
 bool PoketchTrainerCounterGraphics_New(TrainerCounterGraphics **dest, const TrainerCounterData *chainData, BgConfig *bgConfig) {
     TrainerCounterGraphics *graphics = Heap_Alloc(sizeof(TrainerCounterGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTask, TRAINER_COUNTER_TASK_SLOTS);
         graphics->chainData = chainData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
@@ -47,7 +47,7 @@ bool PoketchTrainerCounterGraphics_New(TrainerCounterGraphics **dest, const Trai
 }
 
 void PoketchTrainerCounterGraphics_Free(TrainerCounterGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         Heap_Free(graphics);
     }
 }
@@ -322,7 +322,7 @@ static void SetupSprites(TrainerCounterGraphics *graphics, const TrainerCounterD
     PoketchTask_LoadPokemonIconLuminancePalette(1);
 
     for (i = 0; i < NUM_SPRITES; i++) {
-        graphics->sprites[i] = NULL;
+        graphics->sprites[i] = nullptr;
     }
 
     for (i = 0; i < NUM_POKE_ICONS; i++) {
@@ -352,7 +352,7 @@ static void UnloadSprites(TrainerCounterGraphics *graphics) {
     for (int i = 0; i < NUM_SPRITES; i++) {
         if (graphics->sprites[i]) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->sprites[i]);
-            graphics->sprites[i] = NULL;
+            graphics->sprites[i] = nullptr;
         }
     }
 

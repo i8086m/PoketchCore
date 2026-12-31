@@ -64,7 +64,7 @@ void DigitalWatch_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchDigitalWatch *digitalWatch = Heap_Alloc(sizeof(PoketchDigitalWatch));
 
-    if (digitalWatch != NULL) {
+    if (digitalWatch != nullptr) {
         if (Init(digitalWatch, poketchSys, bgConfig, appID)
             && SysTask_Start(Task_Main, digitalWatch, 1)) {
             *appData = digitalWatch;
@@ -105,7 +105,7 @@ static bool Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConf
         appData->hour = appData->watchData.time.hour;
         appData->buttonManager = PoketchButtonManager_New(sButtonHitTable, NELEMS(sButtonHitTable), ToggleBacklight, appData);
 
-        if (appData->buttonManager == NULL) {
+        if (appData->buttonManager == nullptr) {
             return false;
         }
 

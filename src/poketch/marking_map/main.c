@@ -65,9 +65,9 @@ void MarkingMap_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchMarkingMap *markingMap = Heap_Alloc(sizeof(PoketchMarkingMap));
 
-    if (markingMap != NULL) {
+    if (markingMap != nullptr) {
         if (Init(markingMap, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, markingMap, 1) != NULL) {
+            if (SysTask_Start(Task_Main, markingMap, 1) != nullptr) {
                 *appData = markingMap;
                 return true;
             }

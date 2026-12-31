@@ -88,11 +88,11 @@ void PoketchTask_Start(const PoketchTask *appTasks, uint32_t taskId, void *taskD
             uint32_t size = sizeof(PoketchTaskManager) + appTasks[slot].extraDataSize;
             PoketchTaskManager *poketchTaskMan = Heap_Alloc(size);
 
-            if (poketchTaskMan != NULL) {
+            if (poketchTaskMan != nullptr) {
                 if (appTasks[slot].extraDataSize != 0) {
                     poketchTaskMan->extraData = ((uint8_t *) poketchTaskMan) + sizeof(PoketchTaskManager);
                 } else {
-                    poketchTaskMan->extraData = NULL;
+                    poketchTaskMan->extraData = nullptr;
                 }
 
                 if (AddTaskToActiveList(activeTasks, taskId)) {

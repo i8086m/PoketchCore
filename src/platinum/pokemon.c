@@ -74,7 +74,7 @@ BoxPokemon *Pokemon_GetBoxPokemon(Pokemon *mon) {
 }
 
 uint16_t BoxPokemon_IconFormOffset(const BoxPokemon *boxMon) {
-    uint32_t speciesOrEgg = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_SPECIES_OR_EGG, NULL);
+    uint32_t speciesOrEgg = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_SPECIES_OR_EGG, nullptr);
 
     switch (speciesOrEgg) {
         case SPECIES_UNOWN:
@@ -86,7 +86,7 @@ uint16_t BoxPokemon_IconFormOffset(const BoxPokemon *boxMon) {
         case SPECIES_GIRATINA:
         case SPECIES_SHAYMIN:
         case SPECIES_ROTOM:
-            return BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_FORM, NULL);
+            return BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_FORM, nullptr);
     }
 
     return 0;

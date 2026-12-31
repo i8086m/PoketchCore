@@ -26,13 +26,13 @@ static void UpdateTilemap(BgConfig *bgConfig, const DotArt *dotArt);
 bool PoketchDotArtistGraphics_New(DotArtistGraphics **dest, const DotArt *dotArt, BgConfig *bgConfig) {
     DotArtistGraphics *graphics = Heap_Alloc(sizeof(DotArtistGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, DOT_ARTIST_TASK_SLOTS);
 
         graphics->dotArt = dotArt;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
 
-        if (graphics->bgConfig != NULL) {
+        if (graphics->bgConfig != nullptr) {
             *dest = graphics;
             return true;
         }
@@ -42,7 +42,7 @@ bool PoketchDotArtistGraphics_New(DotArtistGraphics **dest, const DotArt *dotArt
 }
 
 void PoketchDotArtistGraphics_Free(DotArtistGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         Heap_Free(graphics);
     }
 }

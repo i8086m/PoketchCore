@@ -58,7 +58,7 @@ static void HideTimeAdjustmentButtons(KitchenTimerGraphics *graphics, bool isHid
 bool PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenTimerDisplay *timerData, BgConfig *bgConfig) {
     KitchenTimerGraphics *graphics = Heap_Alloc(sizeof(KitchenTimerGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, KITCHEN_TIMER_TASK_SLOTS);
 
         graphics->timerData = timerData;
@@ -67,7 +67,7 @@ bool PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenT
 
         SetupSprites(graphics, timerData);
 
-        if (graphics->bgConfig != NULL) {
+        if (graphics->bgConfig != nullptr) {
             *dest = graphics;
             return true;
         }
@@ -77,7 +77,7 @@ bool PoketchKitchenTimerGraphics_New(KitchenTimerGraphics **dest, const KitchenT
 }
 
 void PoketchKitchenTimerGraphics_Free(KitchenTimerGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }

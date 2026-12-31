@@ -62,9 +62,9 @@ void AnalogWatch_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchAnalogWatch *analogWatch = Heap_Alloc(sizeof(PoketchAnalogWatch));
 
-    if (analogWatch != NULL) {
+    if (analogWatch != nullptr) {
         if (Init(analogWatch, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, analogWatch, 1) != NULL) {
+            if (SysTask_Start(Task_Main, analogWatch, 1) != nullptr) {
                 *appData = analogWatch;
                 return true;
             }
@@ -102,7 +102,7 @@ static bool Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfi
         appData->lastUpdateMinute = appData->watchData.time.minute;
         appData->buttonManager = PoketchButtonManager_New(sScreenHitBox, NELEMS(sScreenHitBox), TouchCallback, appData);
 
-        if (appData->buttonManager == NULL) {
+        if (appData->buttonManager == nullptr) {
             return false;
         }
 

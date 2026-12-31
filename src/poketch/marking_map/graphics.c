@@ -37,7 +37,7 @@ static void Task_UpdateMap(SysTask *task, void *taskData);
 bool PoketchMarkingMapGraphics_New(MarkingMapGraphics **dest, const MarkingMapData *mapData, BgConfig *bgConfig) {
     MarkingMapGraphics *graphics = Heap_Alloc(sizeof(MarkingMapGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, MARKING_MAP_TASK_SLOTS);
 
         graphics->mapData = mapData;
@@ -54,7 +54,7 @@ bool PoketchMarkingMapGraphics_New(MarkingMapGraphics **dest, const MarkingMapDa
 }
 
 void PoketchMarkingMapGraphics_Free(MarkingMapGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }
@@ -126,21 +126,21 @@ static void UnloadSprites(MarkingMapGraphics *graphics) {
     for (int i = 0; i < NUM_MARKING_MAP_ICONS; i++) {
         if (graphics->markerSprites[i]) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->markerSprites[i]);
-            graphics->markerSprites[i] = NULL;
+            graphics->markerSprites[i] = nullptr;
         }
     }
 
     for (int i = 0; i < HIDDEN_LOCATION_MAX; i++) {
         if (graphics->hiddenLocationSprites[i]) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->hiddenLocationSprites[i]);
-            graphics->hiddenLocationSprites[i] = NULL;
+            graphics->hiddenLocationSprites[i] = nullptr;
         }
     }
 
     for (int i = 0; i < ROAMING_SLOT_MAX; i++) {
         if (graphics->roamerSprites[i]) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->roamerSprites[i]);
-            graphics->roamerSprites[i] = NULL;
+            graphics->roamerSprites[i] = nullptr;
         }
     }
 

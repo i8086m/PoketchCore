@@ -34,7 +34,7 @@ static void UpdateDigitSprites(CounterGraphics *graphics, const CounterData *cou
 bool PoketchCounterGraphics_New(CounterGraphics **dest, const CounterData *counterData, BgConfig *bgConfig) {
     CounterGraphics *graphics = Heap_Alloc(sizeof(CounterGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, COUNTER_TASK_SLOTS);
         graphics->counterData = counterData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
@@ -51,7 +51,7 @@ bool PoketchCounterGraphics_New(CounterGraphics **dest, const CounterData *count
 }
 
 void PoketchCounterGraphics_Free(CounterGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }

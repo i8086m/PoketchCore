@@ -40,17 +40,17 @@ static bool CheckItemAnimationComplete(DowsingMachineGraphics *graphics);
 bool PoketchDowsingMachineGraphics_New(DowsingMachineGraphics **dest, const DowsingMachineData *dowsingData, BgConfig *bgConfig) {
     DowsingMachineGraphics *graphics = Heap_Alloc(sizeof(DowsingMachineGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, DOWSING_MACHINE_TASK_SLOTS);
 
         graphics->dowsingData = dowsingData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
         graphics->allowAnimations = false;
         graphics->animMan = PoketchGraphics_GetAnimationManager();
-        graphics->radarSprite = NULL;
+        graphics->radarSprite = nullptr;
 
         for (int i = 0; i < MAX_DOWSING_ITEMS; i++) {
-            graphics->itemSprites[i] = NULL;
+            graphics->itemSprites[i] = nullptr;
         }
 
         *dest = graphics;
@@ -95,7 +95,7 @@ static bool SetupSprites(DowsingMachineGraphics *graphics) {
 }
 
 void PoketchDowsingMachineGraphics_Free(DowsingMachineGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         for (int i = 0; i < MAX_DOWSING_ITEMS; i++) {
             if (graphics->itemSprites[i]) {
                 PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->itemSprites[i]);

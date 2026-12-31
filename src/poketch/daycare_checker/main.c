@@ -63,9 +63,9 @@ void DaycareChecker_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchDaycareChecker *daycareApp = Heap_Alloc(sizeof(PoketchDaycareChecker));
 
-    if (daycareApp != NULL) {
+    if (daycareApp != nullptr) {
         if (Init(daycareApp, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, daycareApp, 1) != NULL) {
+            if (SysTask_Start(Task_Main, daycareApp, 1) != nullptr) {
                 *appData = daycareApp;
                 return true;
             }
@@ -215,8 +215,8 @@ static void LoadDaycareSummary(DaycareStatus *daycareStatus, Daycare *daycare) {
         reencrypt = BoxPokemon_EnterDecryptionContext(boxMon);
 
         daycareStatus->iconSpriteIndices[slot] = BoxPokemon_IconSpriteIndex(boxMon);
-        daycareStatus->species[slot] = BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, NULL);
-        daycareStatus->forms[slot] = BoxPokemon_GetValue(boxMon, MON_DATA_FORM, NULL);
+        daycareStatus->species[slot] = BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, nullptr);
+        daycareStatus->forms[slot] = BoxPokemon_GetValue(boxMon, MON_DATA_FORM, nullptr);
         daycareStatus->levels[slot] = DaycareMon_GiveExperience(daycareMon);
         daycareStatus->genders[slot] = BoxPokemon_GetGender(boxMon);
 

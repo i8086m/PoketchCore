@@ -90,9 +90,9 @@ void AlarmClock_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchAlarmClock *alarmClock = Heap_Alloc(sizeof(PoketchAlarmClock));
 
-    if (alarmClock != NULL) {
+    if (alarmClock != nullptr) {
         if (Init(alarmClock, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, alarmClock, 1) != NULL) {
+            if (SysTask_Start(Task_Main, alarmClock, 1) != nullptr) {
                 *appData = alarmClock;
                 return true;
             }

@@ -58,9 +58,9 @@ void ColorChanger_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchColorChanger *colorChanger = Heap_Alloc(sizeof(PoketchColorChanger));
 
-    if (colorChanger != NULL) {
+    if (colorChanger != nullptr) {
         if (Init(colorChanger, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, colorChanger, 1) != NULL) {
+            if (SysTask_Start(Task_Main, colorChanger, 1) != nullptr) {
                 *appData = colorChanger;
                 return true;
             }

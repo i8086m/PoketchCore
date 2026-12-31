@@ -65,19 +65,19 @@ static const struct {
 bool PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *partyData, BgConfig *bgConfig) {
     PartyStatusGraphics *graphics = Heap_Alloc(sizeof(PartyStatusGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTaskIds, PARTY_STATUS_TASK_SLOTS);
 
         graphics->partyData = partyData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
         graphics->animMan = PoketchGraphics_GetAnimationManager();
         graphics->partyCount = 0;
-        graphics->bounceTask = NULL;
+        graphics->bounceTask = nullptr;
 
         for (int i = 0; i < MAX_PARTY_SIZE; i++) {
             Window_Init(&graphics->hpBarWindows[i]);
-            graphics->monSprites[i] = NULL;
-            graphics->itemSprites[i] = NULL;
+            graphics->monSprites[i] = nullptr;
+            graphics->itemSprites[i] = nullptr;
         }
 
         PoketchAnimation_LoadSpriteFromNARC(&graphics->monAnimData, NARC_INDEX_GRAPHIC__POKETCH, poke_icon_cell_NCER_lz, poke_icon_anim_NANR_lz);
@@ -90,7 +90,7 @@ bool PartyStatusGraphics_New(PartyStatusGraphics **dest, const PartyStatus *part
 }
 
 void PartyStatusGraphics_Free(PartyStatusGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         PoketchAnimation_FreeSpriteData(&graphics->monAnimData);
         PoketchAnimation_FreeSpriteData(&graphics->itemSpriteData);
@@ -392,14 +392,14 @@ uint32_t PoketchPartyStatusGraphics_CheckTouchingMon(uint32_t x, uint32_t y, uin
 
 static void UnloadSprites(PartyStatusGraphics *graphics) {
     for (int i = 0; i < MAX_PARTY_SIZE; i++) {
-        if (graphics->monSprites[i] != NULL) {
+        if (graphics->monSprites[i] != nullptr) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->monSprites[i]);
-            graphics->monSprites[i] = NULL;
+            graphics->monSprites[i] = nullptr;
         }
 
-        if (graphics->itemSprites[i] != NULL) {
+        if (graphics->itemSprites[i] != nullptr) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->itemSprites[i]);
-            graphics->itemSprites[i] = NULL;
+            graphics->itemSprites[i] = nullptr;
         }
     }
 

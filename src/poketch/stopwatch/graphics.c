@@ -90,19 +90,19 @@ struct PoketchSystem *FieldSystem_GetPoketchSystem(void);
 bool PoketchStopwatchGraphics_New(PoketchStopwatchGraphics **dest, const TimerState *timerState, BgConfig *bgConfig) {
     PoketchStopwatchGraphics *graphics = Heap_Alloc(sizeof(PoketchStopwatchGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         graphics->timerState = timerState;
         graphics->animMan = PoketchGraphics_GetAnimationManager();
         graphics->bgConfig = BgConfig_New();
 
-        if (graphics->bgConfig == NULL) {
+        if (graphics->bgConfig == nullptr) {
             return false;
         }
 
         if (PoketchAnimation_LoadSpriteFromNARC(&graphics->voltorbSprites, NARC_INDEX_GRAPHIC__POKETCH, stopwatch_cell_NCER_lz, stopwatch_anim_NANR_lz)) {
             if (PoketchAnimation_LoadSpriteFromNARC(&graphics->digitSprites, NARC_INDEX_GRAPHIC__POKETCH, digits_cell_NCER_lz, digits_anim_NANR_lz)) {
                 PoketchTask_InitActiveTaskList(graphics->activeTasks, STOPWATCH_TASK_SLOTS);
-                graphics->timerUpdateTask = NULL;
+                graphics->timerUpdateTask = nullptr;
                 *dest = graphics;
                 return true;
             } else {
@@ -552,7 +552,7 @@ static void Task_FreeGraphics(SysTask *task, void *taskMan) {
             PoketchAnimation_FreeSpriteData(&(graphics->digitSprites));
             Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
             SysTask_Done(graphics->timerUpdateTask);
-            graphics->timerUpdateTask = NULL;
+            graphics->timerUpdateTask = nullptr;
             EndTask(taskMan);
             break;
     }

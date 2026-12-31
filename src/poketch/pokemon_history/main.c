@@ -70,9 +70,9 @@ void PokemonHistory_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchPokemonHistory *pokemonHistory = Heap_Alloc(sizeof(PoketchPokemonHistory));
 
-    if (pokemonHistory != NULL) {
+    if (pokemonHistory != nullptr) {
         if (Init(pokemonHistory, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, pokemonHistory, 1) != NULL) {
+            if (SysTask_Start(Task_Main, pokemonHistory, 1) != nullptr) {
                 *appData = pokemonHistory;
                 return true;
             }

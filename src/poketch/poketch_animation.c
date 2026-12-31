@@ -67,59 +67,59 @@ PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2d
     do {
         animMan = Heap_Alloc(sizeof(PoketchAnimation_AnimationManager));
 
-        if (animMan == NULL) {
+        if (animMan == nullptr) {
             break;
         }
 
-        animMan->oam = NULL;
-        animMan->animatedSpritePool = NULL;
-        animMan->animatedSpritePtrArray = NULL;
+        animMan->oam = nullptr;
+        animMan->animatedSpritePool = nullptr;
+        animMan->animatedSpritePtrArray = nullptr;
         animMan->oamMan = oamMan;
         animMan->numSlots = NNS_G2dGetOamManagerOamCapacity(oamMan);
         animMan->oam = Heap_Alloc(sizeof(GXOamAttr) * animMan->numSlots);
 
-        if (animMan->oam == NULL) {
+        if (animMan->oam == nullptr) {
             break;
         }
 
         animMan->animatedSpritePool = Heap_Alloc(sizeof(PoketchAnimation_AnimatedSpriteData) * animMan->numSlots);
 
-        if (animMan->animatedSpritePool == NULL) {
+        if (animMan->animatedSpritePool == nullptr) {
             break;
         }
 
         animMan->animatedSpritePtrArray = Heap_Alloc(sizeof(PoketchAnimation_AnimatedSpriteData *) * animMan->numSlots);
 
-        if (animMan->animatedSpritePtrArray == NULL) {
+        if (animMan->animatedSpritePtrArray == nullptr) {
             break;
         }
 
         PoketchAnimation_PopulateAnimatedSpritePtrArray(animMan->animatedSpritePtrArray, animMan->animatedSpritePool, animMan->numSlots);
 
         animMan->nextUnusedSlotIdx = 0;
-        animMan->lastAnimatedSprite = NULL;
+        animMan->lastAnimatedSprite = nullptr;
 
         success = true;
     } while (false);
 
     if (success == false) {
-        if (animMan != NULL) {
-            if (animMan->oam != NULL) {
+        if (animMan != nullptr) {
+            if (animMan->oam != nullptr) {
                 Heap_Free(animMan->oam);
             }
 
-            if (animMan->animatedSpritePool != NULL) {
+            if (animMan->animatedSpritePool != nullptr) {
                 Heap_Free(animMan->animatedSpritePool);
             }
 
-            if (animMan->animatedSpritePtrArray != NULL) {
+            if (animMan->animatedSpritePtrArray != nullptr) {
                 Heap_Free(animMan->animatedSpritePtrArray);
             }
 
             Heap_Free(animMan);
         }
 
-        return NULL;
+        return nullptr;
     }
 
     return animMan;
@@ -150,7 +150,7 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
         int32_t numSlots = animMan->numSlots;
         uint32_t numSlotsUsed;
 
-        while (animatedSprite != NULL) {
+        while (animatedSprite != nullptr) {
             NNS_G2dTickCellAnimation(&animatedSprite->spriteAnimation, 1.0f * 2); // Advance cell animation time
 
             if (animatedSprite->isHidden == false) {
@@ -161,7 +161,7 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
                 position.y = animatedSprite->position.y + (float) (srtCtrl->srtData.trans.y);
 
                 if (animatedSprite->hasAffineTransform == false) {
-                    numSlotsUsed = NNS_G2dMakeCellToOams(oam, numSlots, NNS_G2dGetCellAnimationCurrentCell(&animatedSprite->spriteAnimation), NULL, &(position),
+                    numSlotsUsed = NNS_G2dMakeCellToOams(oam, numSlots, NNS_G2dGetCellAnimationCurrentCell(&animatedSprite->spriteAnimation), nullptr, &(position),
                                                          0, false);
                 } else {
                     uint16_t affineIdx;
@@ -214,7 +214,7 @@ PoketchAnimation_AnimatedSpriteData *PoketchAnimation_SetupNewAnimatedSprite(Pok
                                                                              const PoketchAnimation_SpriteData *spriteData) {
     PoketchAnimation_AnimatedSpriteData *animatedSprite = PoketchAnimation_GetNextUnusedAnimSlot(animMan);
 
-    if (animatedSprite != NULL) {
+    if (animatedSprite != nullptr) {
         animatedSprite->oamPriority = animData->oamPriority;
         animatedSprite->priority = animData->priority;
 
@@ -300,7 +300,7 @@ bool PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData
     spriteData->compressedSprite = LoadCompressedMemberFromNARC(narcID, spriteID);
     spriteData->compressedAnim = LoadCompressedMemberFromNARC(narcID, animID);
 
-    if ((spriteData->compressedSprite != NULL) && (spriteData->compressedAnim != NULL)) {
+    if ((spriteData->compressedSprite != nullptr) && (spriteData->compressedAnim != nullptr)) {
         if (!NNS_G2dGetUnpackedCellBank(spriteData->compressedSprite, &(spriteData->cell))) {
             return false;
         }
@@ -314,14 +314,14 @@ bool PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData
 }
 
 void PoketchAnimation_FreeSpriteData(PoketchAnimation_SpriteData *spriteData) {
-    if (spriteData->compressedSprite != NULL) {
+    if (spriteData->compressedSprite != nullptr) {
         Heap_Free(spriteData->compressedSprite);
-        spriteData->compressedSprite = NULL;
+        spriteData->compressedSprite = nullptr;
     }
 
-    if (spriteData->compressedAnim != NULL) {
+    if (spriteData->compressedAnim != nullptr) {
         Heap_Free(spriteData->compressedAnim);
-        spriteData->compressedAnim = NULL;
+        spriteData->compressedAnim = nullptr;
     }
 }
 
@@ -336,8 +336,8 @@ static void PoketchAnimation_PopulateAnimatedSpritePtrArray(PoketchAnimation_Ani
 }
 
 static void PoketchAnimation_UnlinkAnimatedSprite(PoketchAnimation_AnimatedSpriteData *animatedSprite) {
-    animatedSprite->previousAnimatedSprite = NULL;
-    animatedSprite->nextAnimatedSprite = NULL;
+    animatedSprite->previousAnimatedSprite = nullptr;
+    animatedSprite->nextAnimatedSprite = nullptr;
 }
 
 static PoketchAnimation_AnimatedSpriteData *PoketchAnimation_GetNextUnusedAnimSlot(PoketchAnimation_AnimationManager *animMan) {
@@ -345,7 +345,7 @@ static PoketchAnimation_AnimatedSpriteData *PoketchAnimation_GetNextUnusedAnimSl
         return animMan->animatedSpritePtrArray[animMan->nextUnusedSlotIdx++];
     }
 
-    return NULL;
+    return nullptr;
 }
 
 static void PoketchAnimation_MarkAnimatedSpriteUnused(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite) {
@@ -360,10 +360,10 @@ static void PoketchAnimation_MarkAnimatedSpriteUnused(PoketchAnimation_Animation
 }
 
 static void PoketchAnimation_SortAnimIntoList(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite) {
-    if (animMan->lastAnimatedSprite == NULL) {
+    if (animMan->lastAnimatedSprite == nullptr) {
         animMan->lastAnimatedSprite = animatedSprite;
-        animatedSprite->previousAnimatedSprite = NULL;
-        animatedSprite->nextAnimatedSprite = NULL;
+        animatedSprite->previousAnimatedSprite = nullptr;
+        animatedSprite->nextAnimatedSprite = nullptr;
     } else {
         PoketchAnimation_AnimatedSpriteData *prevAnimSlot = animMan->lastAnimatedSprite;
 
@@ -385,10 +385,10 @@ static void PoketchAnimation_SortAnimIntoList(PoketchAnimation_AnimationManager 
                 break;
             }
 
-            if (prevAnimSlot->previousAnimatedSprite == NULL) {
+            if (prevAnimSlot->previousAnimatedSprite == nullptr) {
                 prevAnimSlot->previousAnimatedSprite = animatedSprite;
                 animatedSprite->nextAnimatedSprite = prevAnimSlot;
-                animatedSprite->previousAnimatedSprite = NULL;
+                animatedSprite->previousAnimatedSprite = nullptr;
 
                 break;
             } else {
@@ -399,19 +399,19 @@ static void PoketchAnimation_SortAnimIntoList(PoketchAnimation_AnimationManager 
 }
 
 static void PoketchAnimation_RemoveAnimatedSpriteFromList(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite) {
-    if (animatedSprite->nextAnimatedSprite != NULL) {
-        if (animatedSprite->previousAnimatedSprite != NULL) {
+    if (animatedSprite->nextAnimatedSprite != nullptr) {
+        if (animatedSprite->previousAnimatedSprite != nullptr) {
             animatedSprite->nextAnimatedSprite->previousAnimatedSprite = animatedSprite->previousAnimatedSprite;
             animatedSprite->previousAnimatedSprite->nextAnimatedSprite = animatedSprite->nextAnimatedSprite;
         } else {
-            animatedSprite->nextAnimatedSprite->previousAnimatedSprite = NULL;
+            animatedSprite->nextAnimatedSprite->previousAnimatedSprite = nullptr;
         }
     } else {
-        if (animatedSprite->previousAnimatedSprite != NULL) {
-            animatedSprite->previousAnimatedSprite->nextAnimatedSprite = NULL;
+        if (animatedSprite->previousAnimatedSprite != nullptr) {
+            animatedSprite->previousAnimatedSprite->nextAnimatedSprite = nullptr;
             animMan->lastAnimatedSprite = animatedSprite->previousAnimatedSprite;
         } else {
-            animMan->lastAnimatedSprite = NULL;
+            animMan->lastAnimatedSprite = nullptr;
         }
     }
 }

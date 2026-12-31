@@ -9,6 +9,6 @@ void PM_SetBackLight(PMLCDTarget target, const PMBackLightSwitch status) {
 }
 
 void PM_GetBackLight(PMBackLightSwitch *top, PMBackLightSwitch *bottom) {
-    if (top != NULL) *top = PM_BACKLIGHT_ON;
-    if (bottom != NULL) *bottom = backlightState;
+    if (top != nullptr) *top = PM_BACKLIGHT_ON;
+    if (bottom != nullptr) *bottom = backlightState;
 }

@@ -11,7 +11,7 @@
 #define STRING_MAGIC_NUMBER  (0xB6F8D2EC)
 
 static void String_Check(const String *string) {
-    GF_ASSERT(string != NULL);
+    GF_ASSERT(string != nullptr);
     GF_ASSERT(string->integrity == STRING_MAGIC_NUMBER);
 }
 

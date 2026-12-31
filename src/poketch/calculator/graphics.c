@@ -228,7 +228,7 @@ static const struct {
 bool PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorData *calcState, BgConfig *bgConfig) {
     CalculatorGraphics *graphics = (CalculatorGraphics *) Heap_Alloc(sizeof(CalculatorGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         graphics->calcData = calcState;
         graphics->bgConfig = bgConfig;
         PoketchTask_InitActiveTaskList(graphics->activeTasks, CALCULATOR_TASK_SLOTS);

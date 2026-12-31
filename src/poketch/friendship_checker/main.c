@@ -58,9 +58,9 @@ void FriendshipChecker_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchFriendshipChecker *friendshipChecker = Heap_Alloc(sizeof(PoketchFriendshipChecker));
 
-    if (friendshipChecker != NULL) {
+    if (friendshipChecker != nullptr) {
         if (Init(friendshipChecker, poketchSys, bgConfig, appID)) {
-            if (SysTask_Start(Task_Main, friendshipChecker, 1) != NULL) {
+            if (SysTask_Start(Task_Main, friendshipChecker, 1) != nullptr) {
                 *appData = friendshipChecker;
                 return true;
             }
@@ -90,11 +90,11 @@ static bool Init(PoketchFriendshipChecker *appData, PoketchSystem *poketchSys, B
         for (int i = 0; i < appData->friendshipCheckerData.monCount; i++) {
             mon = Party_GetPokemonBySlotIndex(party, i);
 
-            if (Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL) == 0) {
-                appData->friendshipCheckerData.party[slot].species = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
-                appData->friendshipCheckerData.party[slot].form = Pokemon_GetValue(mon, MON_DATA_FORM, NULL);
+            if (Pokemon_GetValue(mon, MON_DATA_IS_EGG, nullptr) == 0) {
+                appData->friendshipCheckerData.party[slot].species = Pokemon_GetValue(mon, MON_DATA_SPECIES, nullptr);
+                appData->friendshipCheckerData.party[slot].form = Pokemon_GetValue(mon, MON_DATA_FORM, nullptr);
                 appData->friendshipCheckerData.party[slot].spriteIdx = BoxPokemon_IconSpriteIndex((const BoxPokemon *) mon);
-                friendshipLevel = GetFriendshipLevel(Pokemon_GetValue(mon, MON_DATA_FRIENDSHIP, NULL));
+                friendshipLevel = GetFriendshipLevel(Pokemon_GetValue(mon, MON_DATA_FRIENDSHIP, nullptr));
 
                 switch (friendshipLevel) {
                     case 0:

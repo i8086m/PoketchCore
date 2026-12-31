@@ -82,7 +82,7 @@ void Calculator_NitroStaticInit(void) {
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID) {
     PoketchCalculator *calculator = Heap_Alloc(sizeof(PoketchCalculator));
 
-    if (calculator != NULL) {
+    if (calculator != nullptr) {
         if (Init(calculator, appID, bgConfig)) {
             calculator->poketchSys = poketchSys;
             SysTask_Start(Task_Main, calculator, 1);
@@ -129,13 +129,13 @@ static bool Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig)
         CalculatorValue_New(&appData->calcData.operand2, CALCULATOR_MAX_DIGITS);
         CalculatorValue_New(&appData->calcData.result, CALCULATOR_MAX_DIGITS);
 
-        if ((appData->calcData.operand1 == NULL) || (appData->calcData.operand2 == NULL) || (appData->calcData.result == NULL)) {
+        if ((appData->calcData.operand1 == nullptr) || (appData->calcData.operand2 == nullptr) || (appData->calcData.result == nullptr)) {
             return false;
         }
 
         appData->buttonManager = PoketchButtonManager_New(sButtonHitboxes, NUM_BUTTONS, ButtonCallback, appData);
 
-        if (appData->buttonManager == NULL) {
+        if (appData->buttonManager == nullptr) {
             return false;
         }
     }

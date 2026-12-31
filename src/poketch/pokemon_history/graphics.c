@@ -42,7 +42,7 @@ static void UnloadSprites(PokemonHistoryGraphics *graphics);
 bool PoketchPokemonHistoryGraphics_New(PokemonHistoryGraphics **dest, const HistoryData *history, BgConfig *bgConfig) {
     PokemonHistoryGraphics *graphics = Heap_Alloc(sizeof(PokemonHistoryGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, POKEMON_HISTORY_TASK_SLOTS);
         graphics->history = history;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
@@ -56,7 +56,7 @@ bool PoketchPokemonHistoryGraphics_New(PokemonHistoryGraphics **dest, const Hist
 }
 
 void PoketchPokemonHistoryGraphics_Free(PokemonHistoryGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         Heap_Free(graphics);
     }
 }
@@ -118,7 +118,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
 
     if (string) {
         Text_AddPrinterWithParamsAndColor(&window, FONT_SYSTEM, string, (192 - Font_CalcStringWidth(FONT_SYSTEM, string, 0)) / 2, 0, TEXT_SPEED_NO_TRANSFER,
-                                          TEXT_COLOR(1, 8, 4), NULL);
+                                          TEXT_COLOR(1, 8, 4), nullptr);
         Window_LoadTiles(&window);
         String_Free(string);
     }
@@ -170,7 +170,7 @@ static void SetupSprites(PokemonHistoryGraphics *graphics, const HistoryData *hi
     }
 
     for (; i < MAX_HISTORY_SIZE; i++) {
-        graphics->sprites[i] = NULL;
+        graphics->sprites[i] = nullptr;
     }
 
     PoketchTask_LoadPokemonIcons(0, graphics->iconIndices, history->count, false);
@@ -178,9 +178,9 @@ static void SetupSprites(PokemonHistoryGraphics *graphics, const HistoryData *hi
 
 static void UnloadSprites(PokemonHistoryGraphics *graphics) {
     for (int i = 0; i < MAX_HISTORY_SIZE; i++) {
-        if (graphics->sprites[i] != NULL) {
+        if (graphics->sprites[i] != nullptr) {
             PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->sprites[i]);
-            graphics->sprites[i] = NULL;
+            graphics->sprites[i] = nullptr;
         }
     }
 

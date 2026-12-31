@@ -6,33 +6,33 @@
 
 // Helper to extract/store FILE* safely inside the existing FSFile struct memory
 static FILE *GetNativeFile(FSFile *p_file) {
-    FILE *fp = NULL;
-    if (p_file != NULL) {
+    FILE *fp = nullptr;
+    if (p_file != nullptr) {
         memcpy(&fp, p_file, sizeof(FILE *));
     }
     return fp;
 }
 
 static void SetNativeFile(FSFile *p_file, FILE *fp) {
-    if (p_file != NULL) {
+    if (p_file != nullptr) {
         memcpy(p_file, &fp, sizeof(FILE *));
     }
 }
 
 
 void FS_InitFile(FSFile *p_file) {
-    if (p_file != NULL) {
+    if (p_file != nullptr) {
         memset(p_file, 0, sizeof(FSFile));
     }
 }
 
 bool FS_OpenFile(FSFile *p_file, const char *path) {
-    if (p_file == NULL || path == NULL) {
+    if (p_file == nullptr || path == nullptr) {
         return false;
     }
 
     FILE *fp = fopen(path, "rb");
-    if (fp == NULL) {
+    if (fp == nullptr) {
         printf("[FS_OpenFile] Failed to open: %s\n", path);
         return false;
     }
@@ -44,7 +44,7 @@ bool FS_OpenFile(FSFile *p_file, const char *path) {
 
 bool FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin) {
     FILE *fp = GetNativeFile(p_file);
-    if (fp == NULL) {
+    if (fp == nullptr) {
         return false;
     }
 
@@ -64,7 +64,7 @@ bool FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin) {
 
 int32_t FS_ReadFile(FSFile *p_file, void *dst, int32_t len) {
     FILE *fp = GetNativeFile(p_file);
-    if (fp == NULL || dst == NULL || len < 0) {
+    if (fp == nullptr || dst == nullptr || len < 0) {
         return -1;
     }
 
@@ -74,11 +74,11 @@ int32_t FS_ReadFile(FSFile *p_file, void *dst, int32_t len) {
 
 bool FS_CloseFile(FSFile *p_file) {
     FILE *fp = GetNativeFile(p_file);
-    if (fp == NULL) {
+    if (fp == nullptr) {
         return false;
     }
 
     int res = fclose(fp);
-    SetNativeFile(p_file, NULL);
+    SetNativeFile(p_file, nullptr);
     return (res == 0) ? true : false;
 }

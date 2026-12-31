@@ -94,7 +94,7 @@ typedef enum {
     GX_OAM_SHAPE_32x64 = (2 << GX_OAM_ATTR01_SHAPE_SHIFT) | (3 << GX_OAM_ATTR01_SIZE_SHIFT)
 } GXOamShape;
 
-static NNSG2dCellTransferState *s_pCellStateArray = NULL;
+static NNSG2dCellTransferState *s_pCellStateArray = nullptr;
 
 
 static bool NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames);
@@ -307,7 +307,7 @@ bool NNSi_G2dCellBankHasBR(const NNSG2dCellDataBank *pCellBank) {
 
 const NNSG2dCellData *NNS_G2dGetCellDataByIdx(const NNSG2dCellDataBank *pCellData, uint16_t idx) {
     if (idx >= pCellData->numCells) {
-        return NULL;
+        return nullptr;
     }
 
     if (NNSi_G2dCellBankHasBR(pCellData)) {
@@ -319,7 +319,7 @@ const NNSG2dCellData *NNS_G2dGetCellDataByIdx(const NNSG2dCellDataBank *pCellDat
 }
 
 static bool NNS_G2dCellDataBankHasVramTransferData(const NNSG2dCellDataBank *pCellBank) {
-    return pCellBank->pVramTransferData != NULL;
+    return pCellBank->pVramTransferData != nullptr;
 }
 
 static void *NNS_G2dGetAnimCtrlCurrentElement(NNSG2dAnimController *pAnimCtrl) {
@@ -371,8 +371,8 @@ static const NNSG2dCellVramTransferData *NNSi_G2dGetCellVramTransferData(const N
 }
 
 static void ApplyCurrentAnimResult_(NNSG2dCellAnimation *pCellAnim) {
-    const NNSG2dAnimDataSRT *pAnimResult = NULL;
-    const NNSG2dCellDataBank *pCellBank = NULL;
+    const NNSG2dAnimDataSRT *pAnimResult = nullptr;
+    const NNSG2dCellDataBank *pCellBank = nullptr;
 
 
     if (pCellAnim->animCtrl.pActiveCurrent->frames == 0) {
@@ -414,8 +414,8 @@ static void NNS_G2dSetCellAnimationSequence(NNSG2dCellAnimation *pCellAnim, cons
 
 static void NNS_G2dInitAnimCtrl(NNSG2dAnimController *pAnimCtrl) {
     //NNS_G2dInitAnimCallBackFunctor(&pAnimCtrl->callbackFunctor);
-    pAnimCtrl->pCurrent = NULL;
-    pAnimCtrl->pActiveCurrent = NULL;
+    pAnimCtrl->pCurrent = nullptr;
+    pAnimCtrl->pActiveCurrent = nullptr;
 
     pAnimCtrl->bReverse = false;
     pAnimCtrl->bActive = true;
@@ -424,7 +424,7 @@ static void NNS_G2dInitAnimCtrl(NNSG2dAnimController *pAnimCtrl) {
     pAnimCtrl->speed = 1.0f;
 
     pAnimCtrl->overriddenPlayMode = NNS_G2D_ANIMATIONPLAYMODE_INVALID;
-    pAnimCtrl->pAnimSequence = NULL;
+    pAnimCtrl->pAnimSequence = nullptr;
 }
 
 void NNS_G2dInitCellAnimation(NNSG2dCellAnimation *pCellAnim, const NNSG2dAnimSequence *pAnimSeq, const NNSG2dCellDataBank *pCellDataBank) {
@@ -561,7 +561,7 @@ uint16_t NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, uint16_t numDstOam, const NN
                           uint16_t affineIndex, bool bDoubleAffine) {
     uint16_t i = 0;
     Vec2f objTrans;
-    GXOamAttr *pDstOam = NULL;
+    GXOamAttr *pDstOam = nullptr;
     const uint16_t numOBJ = (numDstOam < pCell->numOAMAttrs) ? numDstOam : pCell->numOAMAttrs;
 
     for (i = 0; i < numOBJ; i++) {
@@ -569,9 +569,9 @@ uint16_t NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, uint16_t numDstOam, const NN
 
         NNS_G2dCopyCellAsOamAttr(pCell, i, pDstOam);
 
-        if (pMtxSR != NULL || pBaseTrans != NULL) {
+        if (pMtxSR != nullptr || pBaseTrans != nullptr) {
             NNS_G2dGetOamTransFx32(pDstOam, &objTrans);
-            if (pMtxSR != NULL) {
+            if (pMtxSR != nullptr) {
                 NNSi_G2dRemovePositionAdjustmentFromDoubleAffineOBJ(pDstOam, &objTrans);
                 const GXOamEffect effectTypeAfter = (bDoubleAffine) ? GX_OAM_EFFECT_AFFINE_DOUBLE : GX_OAM_EFFECT_AFFINE;
                 const bool bShouldAdjust = (effectTypeAfter == GX_OAM_EFFECT_AFFINE_DOUBLE);
@@ -583,7 +583,7 @@ uint16_t NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, uint16_t numDstOam, const NN
                 NNSi_G2dAdjustDifferenceOfRotateOrientation(pDstOam, pMtxSR, &objTrans, bShouldAdjust);
             }
 
-            if (pBaseTrans != NULL) {
+            if (pBaseTrans != nullptr) {
                 objTrans.x += pBaseTrans->x;
                 objTrans.y += pBaseTrans->y;
             }

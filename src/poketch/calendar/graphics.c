@@ -45,7 +45,7 @@ static void DrawCalenderCellNum(BgConfig *bgConfig, uint32_t date, uint32_t cale
 bool PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *calendar, BgConfig *bgConfig) {
     CalendarGraphics *graphics = Heap_Alloc(sizeof(CalendarGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, CALENDAR_TASK_SLOTS);
         graphics->calendar = calendar;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
@@ -60,7 +60,7 @@ bool PoketchCalendarGraphics_New(CalendarGraphics **dest, const CalendarData *ca
 }
 
 void PoketchCalendarGraphics_Free(CalendarGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }

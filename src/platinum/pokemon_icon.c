@@ -109,8 +109,8 @@ uint8_t PokeIconPaletteIndex(uint32_t species, uint32_t form, uint32_t isEgg) {
 
 uint8_t BoxPokemon_IconPaletteIndex(const BoxPokemon *boxMon) {
     uint32_t form = BoxPokemon_IconFormOffset(boxMon);
-    uint32_t species = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_SPECIES, NULL);
-    uint32_t isEgg = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_IS_EGG, NULL);
+    uint32_t species = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_SPECIES, nullptr);
+    uint32_t isEgg = BoxPokemon_GetValue((BoxPokemon *) boxMon, MON_DATA_IS_EGG, nullptr);
 
     return PokeIconPaletteIndex(species, form, isEgg);
 }

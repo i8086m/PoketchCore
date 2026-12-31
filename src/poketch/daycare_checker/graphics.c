@@ -48,7 +48,7 @@ static void SetGenderSprites(PoketchAnimation_AnimatedSpriteData *genderSymbol, 
 bool PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const DaycareStatus *daycareStatus, BgConfig *bgConfig) {
     DaycareCheckerGraphics *graphics = Heap_Alloc(sizeof(DaycareCheckerGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, DAYCARE_CHECKER_TASK_SLOTS);
 
         graphics->dayCareSummary = daycareStatus;
@@ -59,7 +59,7 @@ bool PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const Dayc
 
         SetupSprites(graphics, daycareStatus);
 
-        if (graphics->bgConfig != NULL) {
+        if (graphics->bgConfig != nullptr) {
             *dest = graphics;
             return true;
         }
@@ -69,7 +69,7 @@ bool PoketchDaycareCheckerGraphics_New(DaycareCheckerGraphics **dest, const Dayc
 }
 
 void PoketchDaycareCheckerGraphics_Free(DaycareCheckerGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         SysTask_Done(graphics->mosaicTask);
         Heap_Free(graphics);

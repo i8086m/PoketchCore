@@ -122,17 +122,17 @@ static void UpdateIconPositions(FriendshipCheckerGraphics *graphics, const Frien
 bool PoketchFriendshipCheckerGraphics_New(FriendshipCheckerGraphics **dest, const FriendshipCheckerData *friendshipData, BgConfig *bgConfig) {
     FriendshipCheckerGraphics *graphics = Heap_Alloc(sizeof(FriendshipCheckerGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, FRIENDSHIP_CHECKER_TASK_SLOTS);
 
         graphics->friendshipData = friendshipData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
         graphics->animMan = PoketchGraphics_GetAnimationManager();
-        graphics->updateTask = NULL;
+        graphics->updateTask = nullptr;
 
         for (int slot = 0; slot < MAX_PARTY_SIZE; slot++) {
-            graphics->pokemon[slot].iconSprite = NULL;
-            graphics->pokemon[slot].actionSprite = NULL;
+            graphics->pokemon[slot].iconSprite = nullptr;
+            graphics->pokemon[slot].actionSprite = nullptr;
         }
 
         PoketchAnimation_LoadSpriteFromNARC(&graphics->monAnimData, NARC_INDEX_GRAPHIC__POKETCH, poke_icon_cell_NCER_lz, poke_icon_anim_NANR_lz);
@@ -146,13 +146,13 @@ bool PoketchFriendshipCheckerGraphics_New(FriendshipCheckerGraphics **dest, cons
 }
 
 void PoketchFriendshipCheckerGraphics_Free(FriendshipCheckerGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         for (int slot = 0; slot < MAX_PARTY_SIZE; slot++) {
-            if (graphics->pokemon[slot].iconSprite != NULL) {
+            if (graphics->pokemon[slot].iconSprite != nullptr) {
                 PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->pokemon[slot].iconSprite);
             }
 
-            if (graphics->pokemon[slot].actionSprite != NULL) {
+            if (graphics->pokemon[slot].actionSprite != nullptr) {
                 PoketchAnimation_RemoveAnimatedSprite(graphics->animMan, graphics->pokemon[slot].actionSprite);
             }
         }
@@ -160,7 +160,7 @@ void PoketchFriendshipCheckerGraphics_Free(FriendshipCheckerGraphics *graphics) 
         PoketchAnimation_FreeSpriteData(&graphics->monAnimData);
         PoketchAnimation_FreeSpriteData(&graphics->heartAnimData);
 
-        if (graphics->updateTask != NULL) {
+        if (graphics->updateTask != nullptr) {
             SysTask_Done(graphics->updateTask);
         }
 

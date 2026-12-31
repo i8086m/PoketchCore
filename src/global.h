@@ -5,7 +5,7 @@
 
 #define RUNTIME_ASSERT(x) assert((x))
 #define RUNTIME_ASSERTMSG(x, y) assert((x))
-#define RUNTIME_NULL_ASSERT(x) assert(NULL != (x))
+#define RUNTIME_NULL_ASSERT(x) assert(nullptr != (x))
 #define RUNTIME_MINMAX_ASSERT(x, min, max) assert(((x) >= (min)) && ((x) <= (max)))
 
 #define NNS_G2D_RENDERERFLIP_NONE 0x00

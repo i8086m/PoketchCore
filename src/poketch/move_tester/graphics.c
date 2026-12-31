@@ -130,7 +130,7 @@ static void DisplayExclamation(PoketchMoveTesterGraphics *graphics, uint32_t exc
 bool PoketchMoveTesterGraphics_New(PoketchMoveTesterGraphics **dest, const MoveTesterData *moveTesterData, BgConfig *bgConfig) {
     PoketchMoveTesterGraphics *graphics = Heap_Alloc(sizeof(PoketchMoveTesterGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, MOVE_TESTER_TASK_SLOTS);
         graphics->moveTesterData = moveTesterData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
@@ -184,7 +184,7 @@ static void UnloadSprites(PoketchMoveTesterGraphics *graphics) {
 }
 
 void PoketchMoveTesterGraphics_Free(PoketchMoveTesterGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         String_Free(graphics->string);
         MessageLoader_Free(graphics->msgLoaderTypes);
         MessageLoader_Free(graphics->msgLoaderEffectiveness);
@@ -329,14 +329,14 @@ static void AddTypeText(PoketchMoveTesterGraphics *graphics, Window *window, enu
 
     stringWidth = Font_CalcStringWidth(FONT_SYSTEM, graphics->string, 0);
 
-    Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, graphics->string, ((6 * 8) - stringWidth) / 2, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
+    Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, graphics->string, ((6 * 8) - stringWidth) / 2, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
     Window_LoadTiles(window);
 }
 
 static void AddEffectivenessText(PoketchMoveTesterGraphics *graphics, Window *window, uint32_t exclamCount) {
     Window_FillTilemap(window, 4);
     MessageLoader_GetString(graphics->msgLoaderEffectiveness, exclamCount, graphics->string);
-    Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, graphics->string, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), NULL);
+    Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, graphics->string, 0, 0, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(1, 8, 4), nullptr);
     Window_LoadTiles(window);
 }
 

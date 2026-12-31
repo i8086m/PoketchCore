@@ -58,7 +58,7 @@ static bool RunAnimationSequence(MatchupCheckerGraphics *graphics, const Matchup
 bool PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **dest, const MatchupCheckerData *matchupData, BgConfig *bgConfig) {
     MatchupCheckerGraphics *graphics = Heap_Alloc(sizeof(MatchupCheckerGraphics));
 
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         PoketchTask_InitActiveTaskList(graphics->activeTasks, MATCHUP_CHECKER_TASK_SLOTS);
         graphics->matchupData = matchupData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
@@ -73,7 +73,7 @@ bool PoketchMatchupCheckerGraphics_New(MatchupCheckerGraphics **dest, const Matc
 }
 
 void PoketchMatchupCheckerGraphics_Free(MatchupCheckerGraphics *graphics) {
-    if (graphics != NULL) {
+    if (graphics != nullptr) {
         UnloadSprites(graphics);
         Heap_Free(graphics);
     }
