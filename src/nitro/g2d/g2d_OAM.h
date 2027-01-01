@@ -1,6 +1,6 @@
 #pragma once
 
-#include "nitro/gx/g2_oam.h"
+#include "nitro/g2_oam.h"
 
 typedef enum NNSG2dOamType {
     NNS_G2D_OAMTYPE_MAIN = 0,

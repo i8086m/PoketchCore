@@ -58,3 +58,7 @@ void GX_LoadBGScr(GXBackground bg, const void *pSrc, uint32_t offset, uint32_t s
 void GX_LoadBGChar(GXBackground bg, const void *pSrc, uint32_t offset, uint32_t szByte) {
     memcpy(&rocketGraphicsState.bgVram[ROCKET_VRAM_CHAR_ADDR(rocketGraphicsState.bg[bg].charBase, offset)], pSrc, szByte);
 }
+
+void GX_LoadOAM(const void *pSrc, uint32_t offset, uint32_t szByte) {
+    memcpy(&rocketGraphicsState.oam[offset], pSrc, szByte);
+}
