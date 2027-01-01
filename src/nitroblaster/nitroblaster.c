@@ -1,23 +1,17 @@
+#include <inttypes.h>
 #include <stdlib.h>
 #include <math.h>
 #include <limits.h>
+#include <stdio.h>
 
 #include "nitroblaster/sdat/sdat_seqs.h"
 #include "nitroblaster/sdat/sdat_instruments.h"
 #include "nitroblaster/sdat/sdat_waves.h"
-#include "platinum/heap.h"
 
 #define NB_RATE 44100
 #define NB_PLAYERS 8
 #define NB_VOICES 16
 #define NB_TICKS_PER_BEAT 48.0
-
-typedef struct {
-    const SWave *source;
-    int16_t *samples;
-    unsigned count;
-    unsigned loop;
-} DecodedWave;
 
 typedef enum { ENV_ATTACK, ENV_DECAY, ENV_SUSTAIN, ENV_RELEASE } EnvStage;
 
@@ -25,7 +19,7 @@ typedef struct {
     bool active;
     unsigned owner;
     const SoundInstrument *instrument;
-    DecodedWave *wave;
+    const SWave *wave;
     double position, step, phase;
     int envelope, attack, decay, release, sustain, velocity;
     double gain, left, right, base_step, control_clock, lfo_phase;
@@ -46,21 +40,9 @@ typedef struct {
     double wait;
 } Player;
 
-static DecodedWave waves[2];
 static Voice voices[NB_VOICES];
 static Player players[NB_PLAYERS];
 static bool initialized;
-
-static const int step_table[89] = {
-    7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45,
-    50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209,
-    230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796,
-    876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272,
-    2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484,
-    7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818,
-    18500, 20350, 22385, 24623, 27086, 29794, 32767
-};
-static const int index_table[8] = {-1, -1, -1, -1, 2, 4, 6, 8};
 
 static int clamp_int(int value, int lo, int hi) {
     return value < lo ? lo : value > hi ? hi : value;
@@ -70,50 +52,7 @@ static int unsigned_u7(uint32_t value) {
     return value > 127u ? 127 : (int) value;
 }
 
-static void decode_wave(DecodedWave *out, uint32_t id) {
-    const SWave *wave = SDAT_GetPoketchSWave(id);
-    if (!wave || wave->type != WaveTypeADPCM || !wave->rawWaveData ||
-        !wave->totalLength || wave->totalLength > (UINT_MAX - 1) / 8)
-        return;
-    unsigned count = (wave->totalLength - 1) * 8;
-    if (!count) return;
-    int16_t *samples = Heap_Alloc(count * sizeof(*samples));
-    if (!samples) return;
-    uint32_t header = wave->rawWaveData[0];
-    int predictor = (int16_t) (header & 0xffff);
-    int index = clamp_int((int) ((header >> 16) & 0x7fu), 0, 88);
-    for (unsigned i = 0; i < count; ++i) {
-        unsigned nibble = (wave->rawWaveData[1 + i / 8] >> ((i % 8) * 4)) & 15;
-        int step = step_table[index];
-        int diff = step >> 3;
-        if (nibble & 1) diff += step >> 2;
-        if (nibble & 2) diff += step >> 1;
-        if (nibble & 4) diff += step;
-        predictor = clamp_int(predictor + ((nibble & 8) ? -diff : diff), -32768, 32767);
-        index = clamp_int(index + index_table[nibble & 7], 0, 88);
-        samples[i] = (int16_t) predictor;
-    }
-    out->source = wave;
-    out->samples = samples;
-    out->count = count;
-    out->loop = wave->loopOffset ? (wave->loopOffset - 1) * 8 : 0;
-    if (out->loop >= count) out->loop = 0;
-}
-
-void Nitroblaster_Init() {
-    if (initialized) return;
-    // Will alloc 6016 bytes
-    decode_wave(&waves[0], 0);
-    // Will alloc 8192 bytes
-    decode_wave(&waves[1], 5);
-    initialized = true;
-}
-
 void Nitroblaster_Shutdown() {
-    for (unsigned i = 0; i < 2; ++i) {
-        Heap_Free(waves[i].samples);
-        waves[i] = (DecodedWave){0};
-    }
     for (unsigned i = 0; i < NB_VOICES; ++i) voices[i] = (Voice){0};
     for (unsigned i = 0; i < NB_PLAYERS; ++i) players[i] = (Player){0};
     initialized = false;
@@ -122,7 +61,6 @@ void Nitroblaster_Shutdown() {
 void Nitroblaster_PlaySequence(uint32_t seqID) {
     const SeqEvent *events = SDAT_GetPoketchSeq(seqID);
     if (!events) return;
-    Nitroblaster_Init();
     unsigned slot = 0;
     while (slot < NB_PLAYERS && players[slot].active) ++slot;
     if (slot == NB_PLAYERS) {
@@ -195,14 +133,14 @@ static void update_voice_control(Voice *v) {
 static void start_note(unsigned owner, Player *p, const SeqEvent *event) {
     const SoundInstrument *inst = SDAT_GetPoketchInstrument(p->instrument);
     if (!inst || !event->p2) return;
-    DecodedWave *wave = nullptr;
+
+    const SWave *wave = nullptr;
+
     if (inst->type == NoteType_PCM) {
-        for (unsigned i = 0; i < 2; ++i)
-            if (waves[i].source && waves[i].samples &&
-                ((inst->waveID == 0 && i == 0) || (inst->waveID == 5 && i == 1)))
-                wave = &waves[i];
+        wave = SDAT_GetPoketchSWave(inst->waveID);
         if (!wave) return;
     }
+
     unsigned slot = 0;
     while (slot < NB_VOICES && voices[slot].active) ++slot;
     if (slot == NB_VOICES) {
@@ -213,7 +151,7 @@ static void start_note(unsigned owner, Player *p, const SeqEvent *event) {
     double pitch = pow(2.0, ((double) event->p0 - inst->baseNote) / 12.0);
     int pan = clamp_int((int) p->pan + (int) inst->pan - 64, 0, 127);
     Voice *v = &voices[slot];
-    double base_step = wave ? wave->source->sampleRate * pitch / NB_RATE :
+    double base_step = wave ? wave->sampleRate * pitch / NB_RATE :
                            440.0 * pow(2.0, ((double) event->p0 - 69.0) / 12.0) / NB_RATE;
     if (inst->type == NoteType_PSG_WHITE_NOISE) base_step *= 8;
     *v = (Voice){
@@ -275,18 +213,18 @@ static double voice_sample(Voice *v) {
     v->control_clock += 192.0 / NB_RATE;
     double sample = 0;
     if (v->wave) {
-        DecodedWave *w = v->wave;
+        const SWave *w = v->wave;
         if (v->position >= w->count) {
-            if (!w->source->isLooped) {
+            if (!w->isLooped) {
                 v->active = false;
                 return 0;
             }
             v->position = w->loop + fmod(v->position - w->loop, w->count - w->loop);
         }
         unsigned i = (unsigned) v->position;
-        unsigned next = i + 1 < w->count ? i + 1 : w->source->isLooped ? w->loop : i;
+        unsigned next = i + 1 < w->count ? i + 1 : w->isLooped ? w->loop : i;
         double frac = v->position - i;
-        sample = w->samples[i] + (w->samples[next] - w->samples[i]) * frac;
+        sample = w->pcmData[i] + (w->pcmData[next] - w->pcmData[i]) * frac;
         v->position += v->step;
     } else {
         if (v->instrument->type == NoteType_PSG_SQUARE_WAVE) {

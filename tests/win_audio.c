@@ -16,7 +16,6 @@ static bool prepared[BUFFER_COUNT];
 
 void WinAudio_Init() {
     if (device) return;
-    Nitroblaster_Init();
     WAVEFORMATEX format = {0};
     format.wFormatTag = WAVE_FORMAT_PCM;
     format.nChannels = 2;
