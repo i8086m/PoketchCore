@@ -2,15 +2,10 @@
 
 #include <string.h>
 
-static void SysTaskManager_InitTask(SysTaskManager *sysTaskMgr, SysTask *task);
 
-static void SysTaskManager_InitTasks(SysTaskManager *sysTaskMgr);
 
-static SysTask *SysTaskManager_AllocTask(SysTaskManager *sysTaskMgr);
 
-static bool SysTaskManager_FreeTask(SysTaskManager *sysTaskMgr, SysTask *task);
 
-static SysTask *SysTaskManager_InternalAddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority);
 
 static void SysTaskManager_InitTask(SysTaskManager *sysTaskMgr, SysTask *task) {
     task->manager = sysTaskMgr;
@@ -111,14 +106,6 @@ void SysTaskManager_ExecuteTasks(SysTaskManager *sysTaskMgr) {
     sysTaskMgr->currentTask->callback = nullptr;
 }
 
-SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority) {
-    sysTaskMgr->locked = true;
-    SysTask *task = SysTaskManager_InternalAddTask(sysTaskMgr, callback, param, priority);
-    sysTaskMgr->locked = false;
-
-    return task;
-}
-
 static SysTask *SysTaskManager_InternalAddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority) {
     SysTask *task = SysTaskManager_AllocTask(sysTaskMgr);
     if (task == nullptr) {
@@ -171,6 +158,15 @@ static SysTask *SysTaskManager_InternalAddTask(SysTaskManager *sysTaskMgr, SysTa
 
     return task;
 }
+
+SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback, void *param, uint32_t priority) {
+    sysTaskMgr->locked = true;
+    SysTask *task = SysTaskManager_InternalAddTask(sysTaskMgr, callback, param, priority);
+    sysTaskMgr->locked = false;
+
+    return task;
+}
+
 
 void SysTask_Delete(SysTask *task) {
     if (task->manager->nextTask == task) {
