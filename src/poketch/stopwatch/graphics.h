@@ -22,7 +22,6 @@ typedef struct PoketchStopwatchGraphics {
     const TimerState *timerState;
     BgConfig *bgConfig;
     uint32_t activeTasks[POKETCH_TASK_SLOT_BASE + STOPWATCH_TASK_SLOTS];
-    uint32_t unused;
     PoketchAnimation_SpriteData voltorbSprites;
     PoketchAnimation_SpriteData digitSprites;
     PoketchAnimation_AnimationManager *animMan;

@@ -277,7 +277,6 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
             }
 
             graphics->pokemon[slot].flipSprite = SpeciesData_GetFormFlipSpriteParam(friendshipData->party[slot].species, friendshipData->party[slot].form);
-            graphics->pokemon[slot].unused2 = 0;
             graphics->pokemon[slot].bumpedFromRest = false;
 
             VEC_Set(&graphics->pokemon[slot].position, animData.translation.x, animData.translation.y, 0);
@@ -659,9 +658,6 @@ static void HandleShowLikeAction(FriendshipCheckerGraphics *graphics, const Frie
 
 static void HandleShowDislikeAction(FriendshipCheckerGraphics *graphics, const FriendshipCheckerData *friendshipData, int slot) {
     if (friendshipData->screenHeld) {
-        Vec3f unused;
-        VEC_Set(&unused, (float) graphics->touchX, (float) graphics->touchY, 0);
-
         if (PointWithinDistance(graphics->touchX, graphics->touchY, 8, &graphics->pokemon[slot].position)) {
             VEC_Set(&graphics->pokemon[slot].velocity, 0, 0, 0);
             return;

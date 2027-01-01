@@ -39,7 +39,6 @@ typedef struct KitchenTimerData {
 typedef struct PoketchKitchenTimer {
     uint8_t state;
     uint8_t subState;
-    uint8_t unused;
     uint8_t shouldExit;
     uint32_t appID;
     KitchenTimerGraphics *graphics;
@@ -47,7 +46,6 @@ typedef struct PoketchKitchenTimer {
     PoketchButtonManager *buttonManager;
     uint32_t pressedButton;
     uint32_t buttonState;
-    uint64_t unused2[5];
     bool buttonUpdatePending;
     KitchenTimerData timer;
 } PoketchKitchenTimer;

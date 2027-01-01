@@ -15,7 +15,6 @@ typedef struct PoketchMemoPad {
     uint8_t taskFuncState;
     uint8_t shouldExit;
     uint8_t currentlyDrawing;
-    uint32_t unused;
     MemoPadData padData;
     MemoPadGraphics *graphics;
     PoketchSystem *poketchSys;

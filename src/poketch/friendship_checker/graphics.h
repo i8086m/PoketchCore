@@ -33,7 +33,6 @@ typedef struct FriendshipCheckerData {
     struct {
         uint32_t spriteIdx;
         uint16_t species;
-        uint16_t unused;
         uint16_t form;
         uint8_t friendship;
         uint8_t intensity;
@@ -52,10 +51,8 @@ typedef struct PokemonGraphic {
     Vec3f position;
     Vec3f iconOffset;
     uint8_t action;
-    uint8_t unused[2];
     uint8_t collisionCooldown;
     uint8_t flipSprite;
-    uint8_t unused2;
     uint8_t bumpedFromRest;
 
     union {
@@ -79,16 +76,13 @@ typedef struct FriendshipCheckerGraphics {
     Vec3f plannedPosition[MAX_PARTY_SIZE];
     Vec3f offsetPosition;
     SysTask *updateTask;
-    uint32_t unused[12];
     enum TapState tapState;
     uint32_t tapStateCounter;
     uint32_t touchedMonIdx;
     uint32_t prevTouchedMonIdx;
-    uint32_t unused2;
     bool touchingMonIcon;
     bool tappedOnMonIcon;
     uint32_t jumpingMons;
-    uint32_t unused3[12];
     PokemonGraphic pokemon[MAX_PARTY_SIZE];
     uint32_t touchX;
     uint32_t touchY;

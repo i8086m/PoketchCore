@@ -56,7 +56,6 @@ struct PoketchGraphics_TaskData {
     uint16_t tilemapDownBtnPressed[BUTTON_TILEMAP_SIZE];
     uint16_t tilemapDownBtnHalfPressed[BUTTON_TILEMAP_SIZE];
     uint16_t tilemapDownBtn[BUTTON_TILEMAP_SIZE];
-    NNSG2dOamManagerInstance unused;
     NNSG2dOamManagerInstance *oamMan;
     PoketchAnimation_AnimationManager *animMan;
     SysTask *task;

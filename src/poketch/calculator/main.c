@@ -17,7 +17,6 @@ typedef struct PoketchCalculator {
     uint8_t nextState;
     uint8_t shouldExit;
     uint8_t decimalActive;
-    uint8_t unused;
     uint16_t pressedButton;
     enum CalculatorGraphicsTask nextGraphicsTask;
     PoketchButtonManager *buttonManager;

@@ -52,7 +52,6 @@ bool PoketchBerrySearcherGraphics_New(BerrySearcherGraphics **dest, const BerryS
         graphics->mapData = mapData;
         graphics->bgConfig = PoketchGraphics_GetBgConfig();
         graphics->animMan = PoketchGraphics_GetAnimationManager();
-        graphics->unused = mapData->unused;
         *dest = graphics;
         return true;
     }

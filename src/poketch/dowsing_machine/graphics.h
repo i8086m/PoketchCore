@@ -21,7 +21,6 @@ typedef struct DowsingMachineData {
     int dowsingResult;
     uint32_t itemCount;
     DowsingMachineItemPosition itemPositions[MAX_DOWSING_ITEMS];
-    bool unused;
 } DowsingMachineData;
 
 typedef struct DowsingMachingGraphics {

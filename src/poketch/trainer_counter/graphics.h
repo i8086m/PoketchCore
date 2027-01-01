@@ -35,7 +35,6 @@ typedef struct TrainerCounterGraphics {
     PoketchAnimation_AnimatedSpriteData *cryingIcon;
     float cryingIconY;
     float cryingIconX;
-    float unused;
     uint32_t monIconTileOffset;
 } TrainerCounterGraphics;
 

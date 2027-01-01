@@ -35,7 +35,6 @@ enum LinkSearcherGraphicsTask {
     LINK_SEARCHER_GRAPHICS_UNUSABLE,
     LINK_SEARCHER_GRAPHICS_DONT_MOVE,
     LINK_SEARCHER_GRAPHICS_RESULTS,
-    LINK_SEARCHER_GRAPHICS_UNUSED,
 };
 
 bool PoketchLinkSearcherGraphics_New(LinkSearcherGraphics **dest, const LinkResults *results, BgConfig *bgConfig);

@@ -23,7 +23,6 @@ typedef struct PoketchDowsingMachine {
     DowsingMachineData dowsingData;
     DowsingMachineGraphics *graphics;
     PoketchSystem *poketchSys;
-    void *unused;
 } PoketchDowsingMachine;
 
 typedef bool (*StateFunc)(PoketchDowsingMachine *);
@@ -86,7 +85,6 @@ static bool Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgCo
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
         appData->shouldExit = false;
-        appData->unused = nullptr;
         appData->poketchSys = poketchSys;
 
         return true;
@@ -96,10 +94,6 @@ static bool Init(PoketchDowsingMachine *appData, PoketchSystem *poketchSys, BgCo
 }
 
 static void Free(PoketchDowsingMachine *appData) {
-    if (appData->unused) {
-        Heap_Free(appData->unused);
-    }
-
     PoketchDowsingMachineGraphics_Free(appData->graphics);
     Heap_Free(appData);
 }

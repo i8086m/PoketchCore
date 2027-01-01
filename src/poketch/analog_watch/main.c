@@ -14,10 +14,8 @@ typedef struct PoketchAnalogWatch {
     uint8_t state;
     uint8_t subState;
     uint8_t shouldExit;
-    uint8_t unused[2];
     uint8_t lastUpdateMinute;
     uint8_t brightnessChangePending;
-    uint32_t unused2[2];
     PoketchButtonManager *buttonManager;
     AnalogWatchData watchData;
     AnalogWatchGraphics *graphics;
@@ -84,7 +82,6 @@ static bool Init(PoketchAnalogWatch *appData, PoketchSystem *poketchSys, BgConfi
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
         appData->shouldExit = false;
-        appData->unused[0] = 1;
         appData->brightnessChangePending = false;
         appData->watchData.isBright = false;
 

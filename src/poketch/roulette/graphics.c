@@ -32,11 +32,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan);
 
 static void Task_FreeBackground(SysTask *task, void *taskMan);
 
-static void Task_Unused(SysTask *task, void *taskMan);
-
 static void Task_UpdateDrawing(SysTask *task, void *taskMan);
-
-static void Task_Unused2(SysTask *task, void *taskMan);
 
 static void Task_UpdateButtonStates(SysTask *task, void *taskMan);
 
@@ -131,9 +127,7 @@ static void UnloadSprites(RouletteGraphics *graphics) {
 static const PoketchTask sRouletteTasks[] = {
     {ROULETTE_GRAPHICS_INIT, Task_DrawBackground, 0},
     {ROULETTE_GRAPHICS_FREE, Task_FreeBackground, 0},
-    {ROULETTE_GRAPHICS_UNUSED, Task_Unused, 0},
     {ROULETTE_GRAPHICS_UPDATE_DRAWING, Task_UpdateDrawing, 0},
-    {ROULETTE_GRAPHICS_UNUSED2, Task_Unused2, 0},
     {ROULETTE_GRAPHICS_UPDATE_BUTTONS, Task_UpdateButtonStates, 0},
     {ROULETTE_GRAPHICS_CLEAR_DRAWING, Task_ClearDrawing, 0},
     {ROULETTE_GRAPHICS_RUN_SPINNER, Task_RunSpinner, 0},
@@ -244,12 +238,6 @@ static void Task_FreeBackground(SysTask *task, void *taskMan) {
     }
 }
 
-static void Task_Unused(SysTask *task, void *taskMan) {
-    RouletteGraphics *graphics = PoketchTask_GetTaskData(taskMan);
-    Window_LoadTiles(&graphics->window);
-    EndTask(taskMan);
-}
-
 static void Task_UpdateDrawing(SysTask *task, void *taskMan) {
     RouletteGraphics *graphics = PoketchTask_GetTaskData(taskMan);
     int32_t x = graphics->rouletteData->x * 2;
@@ -259,12 +247,6 @@ static void Task_UpdateDrawing(SysTask *task, void *taskMan) {
 
     Window_FillRectWithColor(&graphics->window, 1, x, y, 2, 2);
     GXS_LoadBG3Char(graphics->window.pixels + (tileIdx * TILE_SIZE_4BPP), (graphics->windowBaseTile + tileIdx) * TILE_SIZE_4BPP, TILE_SIZE_4BPP);
-    EndTask(taskMan);
-}
-
-static void Task_Unused2(SysTask *task, void *taskMan) {
-    RouletteGraphics *graphics = PoketchTask_GetTaskData(taskMan);
-    Window_LoadTiles(&graphics->window);
     EndTask(taskMan);
 }
 

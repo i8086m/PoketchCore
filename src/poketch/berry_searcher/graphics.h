@@ -22,7 +22,6 @@ typedef struct BerrySearcherData {
         uint8_t y;
     } berries[MAX_MAP_BERRIES];
 
-    bool unused;
     bool playerPosUpdated;
     bool showHiddenLocations[HIDDEN_LOCATION_MAX];
 } BerrySearcherData;
@@ -37,7 +36,6 @@ typedef struct BerrySearcherGraphics {
     PoketchAnimation_AnimatedSpriteData *hiddenLocationSprites[HIDDEN_LOCATION_MAX];
     PoketchAnimation_SpriteData animData;
     SysTask *updateTask;
-    bool unused;
     int mosaicSize;
     int mosaicProgress;
     bool killRefreshTask;

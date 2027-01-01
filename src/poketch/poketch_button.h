@@ -39,7 +39,6 @@ typedef struct PoketchButton {
     uint8_t state;
     uint8_t screenTouched;
     uint8_t prevScreenTouched;
-    uint8_t unused;
     uint16_t timer;
     uint16_t doubleTapTime;
     uint16_t timerDurations[BUTTON_MANAGER_NUM_TIMERS_PER_BUTTON];

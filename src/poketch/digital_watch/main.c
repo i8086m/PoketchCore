@@ -14,12 +14,9 @@ typedef struct PoketchDigitalWatch {
     uint8_t state;
     uint8_t subState;
     uint8_t shouldExit;
-    uint8_t unused_0;
-    uint8_t unused_1;
     uint8_t hour;
     uint8_t minute;
     uint8_t backlightChange;
-    uint8_t unused_2[8];
     PoketchButtonManager *buttonManager;
     DigitalWatchData watchData;
     PoketchDigitalWatchGraphics *graphics;
@@ -85,7 +82,6 @@ static bool Init(PoketchDigitalWatch *appData, PoketchSystem *poketchSys, BgConf
         appData->state = STATE_LOAD_APP;
         appData->subState = 0;
         appData->shouldExit = false;
-        appData->unused_0 = 1;
         appData->backlightChange = false;
         appData->watchData.backlightActive = false;
 

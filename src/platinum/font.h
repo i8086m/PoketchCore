@@ -52,18 +52,6 @@ enum Font {
     FONT_MAX,
 };
 
-enum FontAttribute {
-    FONTATTR_MAX_LETTER_WIDTH = 0,
-    FONTATTR_MAX_LETTER_HEIGHT,
-    FONTATTR_LETTER_SPACING,
-    FONTATTR_LINE_SPACING,
-    FONTATTR_DUMMY,
-    FONTATTR_FG_COLOR,
-    FONTATTR_BG_COLOR,
-    FONTATTR_SHADOW_COLOR,
-};
-
-
 void Font_InitManager(enum Font font);
 
 const TextGlyph *Font_TryLoadGlyph(enum Font font, charcode_t c);

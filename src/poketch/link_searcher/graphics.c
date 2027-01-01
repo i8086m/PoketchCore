@@ -44,8 +44,6 @@ static void Task_ShowDontMoveError(SysTask *task, void *taskMan);
 
 static void Task_ShowResults(SysTask *task, void *taskMan);
 
-static void Task_Unused(SysTask *task, void *taskMan);
-
 static void PrintIntroMessage(LinkSearcherGraphics *graphics);
 
 static void PrintSearchingMessage(LinkSearcherGraphics *graphics);
@@ -149,7 +147,6 @@ static const PoketchTask sLinkSearcherTasks[] = {
     {LINK_SEARCHER_GRAPHICS_UNUSABLE, Task_ShowUnusableError, 0},
     {LINK_SEARCHER_GRAPHICS_DONT_MOVE, Task_ShowDontMoveError, 0},
     {LINK_SEARCHER_GRAPHICS_RESULTS, Task_ShowResults, 0},
-    {LINK_SEARCHER_GRAPHICS_UNUSED, Task_Unused, 0},
     {0}
 };
 
@@ -278,14 +275,6 @@ static void Task_ShowResults(SysTask *task, void *taskMan) {
 
     PrintSearchResults(graphics, results);
     PoketchSystem_PlaySoundEffect(SEQ_SE_DP_POKETCH_003_sseq);
-    EndTask(taskMan);
-}
-
-static void Task_Unused(SysTask *task, void *taskMan) {
-    LinkSearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
-    const LinkResults *results = PoketchTask_GetConstTaskData(taskMan);
-
-    PrintSearchResults(graphics, results);
     EndTask(taskMan);
 }
 

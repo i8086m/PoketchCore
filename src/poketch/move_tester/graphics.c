@@ -218,8 +218,6 @@ static void EndTask(PoketchTaskManager *taskMan) {
 static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
     PoketchMoveTesterGraphics *graphics;
     const MoveTesterData *moveTesterData;
-    void *unused;
-    NNSG2dPaletteData *paletteData;
     uint32_t tileSize;
 
     graphics = PoketchTask_GetTaskData(taskMan);
