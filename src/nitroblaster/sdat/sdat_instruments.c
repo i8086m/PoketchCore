@@ -1,4 +1,5 @@
 #include "nitroblaster/sdat/sdat_instruments.h"
+#include "nitroblaster/sdat/sdat_waves.h"
 
 // PSG
 static const SoundInstrument BANK750_INST87 = {
@@ -17,12 +18,12 @@ static const SoundInstrument BANK750_INST126 = {
 
 // PCM
 static const SoundInstrument BANK750_INST102 = {
-    .waveID = 5, .baseNote = 60, .attack = 125, .decay = 127, .sustain = 127, .release = 127, .pan = 64, .type = NoteType_PCM
+    .waveID = SfxWave5, .baseNote = 60, .attack = 125, .decay = 127, .sustain = 127, .release = 127, .pan = 64, .type = NoteType_PCM
 };
 
 // PCM
 static const SoundInstrument BANK750_INST103 = {
-    .waveID = 0, .baseNote = 24, .attack = 127, .decay = 127, .sustain = 127, .release = 127, .pan = 64, .type = NoteType_PCM
+    .waveID = SfxWave0, .baseNote = 24, .attack = 127, .decay = 127, .sustain = 127, .release = 127, .pan = 64, .type = NoteType_PCM
 };
 
 const SoundInstrument *SDAT_GetPoketchInstrument(uint32_t instID) {

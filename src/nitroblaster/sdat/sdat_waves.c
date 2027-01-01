@@ -1,6 +1,6 @@
 #include "nitroblaster/sdat/sdat_waves.h"
 
-static const uint16_t SWAR750W0_WAVE[] = {
+static const uint16_t SfxWave0Data[] = {
     0x002E, 0x0004, 0xFE12, 0xFB26, 0xF86E, 0xF6AA, 0xF50F, 0xF430, 0xF3EC, 0xF334,
     0xF21C, 0xF31B, 0xF2ED, 0xF317, 0xF3D6, 0xF3F8, 0xF4D4, 0xF4F0, 0xF4D6, 0xF5DA,
     0xF5B8, 0xF694, 0xF6B0, 0xF6CA, 0xF6B3, 0xF6C8, 0xF5CA, 0xF4D8, 0xF3FC, 0xF2FA,
@@ -304,7 +304,7 @@ static const uint16_t SWAR750W0_WAVE[] = {
     0x0AE6, 0x0C1A, 0x0D32, 0x0E97, 0x0F7E, 0x10A4, 0x1163, 0x1255
 };
 
-static const uint16_t SWAR750W5_WAVE[] = {
+static const uint16_t SfxWave5Data[] = {
     0x0138, 0x001C, 0xF2FF, 0xEDA3, 0xEC04, 0xF366, 0x0229, 0x0FEB, 0x1C6D, 0x1E0C,
     0x16AA, 0x0A96, 0xF8B9, 0xE815, 0xE199, 0xE390, 0xEC7F, 0xFB1D, 0x08DF, 0x1561,
     0x1A3F, 0x18C5, 0x0F61, 0x01F6, 0xF907, 0xF429, 0xFB8B, 0x079F, 0x197C, 0x2A20,
@@ -717,16 +717,13 @@ static const uint16_t SWAR750W5_WAVE[] = {
     0x0080, 0x006A, 0x0044, 0x0021, 0x0002, 0xFFFE
 };
 
-static const SWave SWAR750W0 = {
-    .isLooped = true, .sampleRate = 13393, .count = 3008, .loop = 1160, .pcmData = (const int16_t *) SWAR750W0_WAVE
-};
-
-static const SWave SWAR750W5 = {
-    .isLooped = false, .sampleRate = 13379, .count = 4096, .loop = 0, .pcmData = (const int16_t *) SWAR750W5_WAVE
+static const SWave sfxWaves[] = {
+    [SfxWave0] = {.isLooped = true, .sampleRate = 13393, .count = 3008, .loop = 1160, .pcmData = (const int16_t *) SfxWave0Data},
+    [SfxWave5] = {.isLooped = false, .sampleRate = 13379, .count = 4096, .loop = 0, .pcmData = (const int16_t *) SfxWave5Data},
 };
 
 const SWave *SDAT_GetPoketchSWave(uint32_t soundID) {
-    if (soundID == 0) return &SWAR750W0;
-    if (soundID == 5) return &SWAR750W5;
+    if (soundID == SfxWave0) return &sfxWaves[SfxWave0];
+    if (soundID == SfxWave5) return &sfxWaves[SfxWave5];
     return nullptr;
 }

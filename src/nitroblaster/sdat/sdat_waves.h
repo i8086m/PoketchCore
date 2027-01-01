@@ -1,5 +1,9 @@
 #pragma once
 
+typedef enum SfxWaves {
+    SfxWave0,
+    SfxWave5,
+} SfxWaves;
 
 typedef struct SWave {
     bool isLooped;
