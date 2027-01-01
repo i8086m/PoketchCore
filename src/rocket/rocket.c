@@ -20,6 +20,10 @@
 
 uint32_t rocketFramebuffer[ROCKET_DISPLAY_WIDTH * ROCKET_DISPLAY_HEIGHT];
 
+const uint32_t *Rocket_GetFramebuffer() {
+    return rocketFramebuffer;
+}
+
 void Rocket_Init() {
     memset(&rocketGraphicsState, 0, sizeof(rocketGraphicsState));
     rocketGraphicsState.bgMosaicH = 1;

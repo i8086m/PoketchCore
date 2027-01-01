@@ -62,7 +62,7 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 static void present_frame(HWND hwnd) {
     HDC dc = GetDC(hwnd);
 
-    const uint32_t *framebuffer = rocketFramebuffer;
+    const uint32_t *framebuffer = Rocket_GetFramebuffer();
     const BITMAPINFO bitmap_info = {
         .bmiHeader = {
             .biSize = sizeof(BITMAPINFOHEADER), .biWidth = ROCKET_DISPLAY_WIDTH, .biHeight = -ROCKET_DISPLAY_HEIGHT, .biPlanes = 1, .biBitCount = 32,
