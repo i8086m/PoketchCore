@@ -21,14 +21,11 @@ static void LoadBgVRAMChar(uint8_t bgLayer, void *src, uint32_t offset, uint32_t
 
 static uint16_t CalcTilemapIndexFromCoords(uint8_t x, uint8_t y, uint8_t bgScreenSize);
 
-static void CopyToBgTilemapRectText(Background *bg, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, uint16_t *src, uint8_t srcX, uint8_t srcY, uint8_t srcWidth, uint8_t srcHeight,
+static void CopyToBgTilemapRectText(Background *bg, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, uint16_t *src, uint8_t srcX,
+                                    uint8_t srcY, uint8_t srcWidth, uint8_t srcHeight,
                                     uint8_t mode);
 
 static void FillBgTilemapRectText(Background *bg, uint16_t fillVal, uint8_t x, uint8_t y, uint8_t width, uint8_t height, uint8_t palette);
-
-static void Copy4bppTo8bpp(const uint8_t *src, uint32_t size, uint8_t *dest, uint8_t palette);
-
-static void *Convert4bppTo8bpp(const uint8_t *src, uint32_t size, uint8_t palette);
 
 static void CopyWindowToVramText(Window *window);
 
@@ -48,28 +45,28 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, uint8_t bgLayer, const BgTemplate *
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
             GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG0);
-            G2S_SetBG0Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
+            G2S_SetBG0Control(screenSize, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
             G2S_SetBG0Priority(bgTemplate->priority);
             G2S_BG0Mosaic(bgTemplate->mosaic);
             break;
 
         case BG_LAYER_SUB_1:
             GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG1);
-            G2S_SetBG1Control(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
+            G2S_SetBG1Control(screenSize, bgTemplate->screenBase, bgTemplate->charBase, bgTemplate->bgExtPltt);
             G2S_SetBG1Priority(bgTemplate->priority);
             G2S_BG1Mosaic(bgTemplate->mosaic);
             break;
 
         case BG_LAYER_SUB_2:
             GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
-            G2S_SetBG2ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
+            G2S_SetBG2ControlText(screenSize, bgTemplate->screenBase, bgTemplate->charBase);
             G2S_SetBG2Priority(bgTemplate->priority);
             G2S_BG2Mosaic(bgTemplate->mosaic);
             break;
 
         case BG_LAYER_SUB_3:
             GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG3);
-            G2S_SetBG3ControlText(screenSize, bgTemplate->colorMode, bgTemplate->screenBase, bgTemplate->charBase);
+            G2S_SetBG3ControlText(screenSize, bgTemplate->screenBase, bgTemplate->charBase);
             G2S_SetBG3Priority(bgTemplate->priority);
             G2S_BG3Mosaic(bgTemplate->mosaic);
             break;
@@ -95,13 +92,8 @@ void Bg_InitFromTemplate(BgConfig *bgConfig, uint8_t bgLayer, const BgTemplate *
     }
 
     bgConfig->bgs[bgLayer].screenSize = bgTemplate->screenSize;
-    bgConfig->bgs[bgLayer].colorMode = bgTemplate->colorMode;
 
-    if (bgTemplate->colorMode == GX_BG_COLORMODE_16) {
-        bgConfig->bgs[bgLayer].tileSize = TILE_SIZE_4BPP;
-    } else {
-        bgConfig->bgs[bgLayer].tileSize = TILE_SIZE_8BPP;
-    }
+    bgConfig->bgs[bgLayer].tileSize = TILE_SIZE_4BPP; // TODO
 
     Bg_SetOffset(bgConfig, bgLayer, 0, bgTemplate->x);
     Bg_SetOffset(bgConfig, bgLayer, 3, bgTemplate->y);
@@ -285,11 +277,7 @@ void Bg_LoadTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32
 }
 
 void Bg_LoadTiles(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size, uint32_t tileStart) {
-    if (bgConfig->bgs[bgLayer].colorMode == GX_BG_COLORMODE_16) {
-        Bg_LoadTilesToVRAM(bgConfig, bgLayer, src, size, tileStart * TILE_SIZE_4BPP);
-    } else {
-        Bg_LoadTilesToVRAM(bgConfig, bgLayer, src, size, tileStart * TILE_SIZE_8BPP);
-    }
+    Bg_LoadTilesToVRAM(bgConfig, bgLayer, src, size, tileStart * TILE_SIZE_4BPP);
 }
 
 void Bg_LoadTilesToVRAM(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size, uint32_t offset) {
@@ -431,13 +419,15 @@ void Bg_LoadToTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, const void *src, 
     Bg_CopyToTilemapRect(bgConfig, bgLayer, destX, destY, destWidth, destHeight, src, 0, 0, destWidth, destHeight);
 }
 
-void Bg_CopyToTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, const void *src, uint8_t srcX, uint8_t srcY, uint8_t srcWidth,
+void Bg_CopyToTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, const void *src,
+                          uint8_t srcX, uint8_t srcY, uint8_t srcWidth,
                           uint8_t srcHeight) {
     CopyToBgTilemapRectText(&bgConfig->bgs[bgLayer], destX, destY, destWidth, destHeight, (uint16_t *) src, srcX, srcY, srcWidth, srcHeight,
-                                TILEMAP_COPY_SRC_FLAT);
+                            TILEMAP_COPY_SRC_FLAT);
 }
 
-static void CopyToBgTilemapRectText(Background *bg, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, uint16_t *src, uint8_t srcX, uint8_t srcY, uint8_t srcWidth, uint8_t srcHeight,
+static void CopyToBgTilemapRectText(Background *bg, uint8_t destX, uint8_t destY, uint8_t destWidth, uint8_t destHeight, uint16_t *src, uint8_t srcX,
+                                    uint8_t srcY, uint8_t srcWidth, uint8_t srcHeight,
                                     uint8_t mode) {
     uint16_t *dest = bg->tilemapBuffer;
     if (dest == nullptr) {
@@ -515,41 +505,13 @@ static void FillBgTilemapRectText(Background *bg, uint16_t fillVal, uint8_t x, u
     }
 }
 
-static void Copy4bppTo8bpp(const uint8_t *src, uint32_t size, uint8_t *dest, uint8_t palette) {
-    palette <<= 4;
-
-    for (uint32_t i = 0; i < size; i++) {
-        dest[i * 2] = src[i] & 0xf;
-        if (dest[i * 2] != 0) {
-            dest[i * 2] += palette;
-        }
-
-        dest[i * 2 + 1] = (src[i] >> 4) & 0xf;
-        if (dest[i * 2 + 1] != 0) {
-            dest[i * 2 + 1] += palette;
-        }
-    }
-}
-
-static void *Convert4bppTo8bpp(const uint8_t *src, uint32_t size, uint8_t palette) {
-    void *dest = Heap_Alloc(size * 2);
-    Copy4bppTo8bpp(src, size, dest, palette);
-
-    return dest;
-}
-
 void *Bg_GetTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer) {
     return bgConfig->bgs[bgLayer].tilemapBuffer;
 }
 
 static uint8_t *CalcPixelAddressFromBlit4bpp(uint8_t *pixels, int x, int y, int width) {
     return pixels + ((x >> 1) & 3) + ((x << 2) & 0x3FE0)
-        + (((y << 2) & 0x3FE0) * width) + ((y << 2) & 0x1C);
-}
-
-static uint8_t *CalcPixelAddressFromBlit8bpp(uint8_t *pixels, int x, int y, int width) {
-    return pixels + (x & 7) + ((x << 3) & 0x7FC0)
-        + (((y << 3) & 0x7FC0) * width) + ((y << 3) & 0x38);
+           + (((y << 2) & 0x3FE0) * width) + ((y << 2) & 0x1C);
 }
 
 static int ConvertPixelsToTiles(int pixels) {
@@ -584,27 +546,6 @@ void Bitmap_FillRect4bpp(const Bitmap *bitmap, uint16_t x, uint16_t y, uint16_t 
     }
 }
 
-void Bitmap_FillRect8bpp(const Bitmap *bitmap, uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint8_t fillVal) {
-    int xEnd = x + width;
-    if (xEnd > bitmap->width) {
-        xEnd = bitmap->width;
-    }
-
-    int yEnd = y + height;
-    if (yEnd > bitmap->height) {
-        yEnd = bitmap->height;
-    }
-
-    int blitWidth = ConvertPixelsToTiles(bitmap->width);
-
-    for (int i = y; i < yEnd; i++) {
-        for (int j = x; j < xEnd; j++) {
-            uint8_t *pixels = CalcPixelAddressFromBlit8bpp(bitmap->pixels, j, i, blitWidth);
-            *pixels = fillVal;
-        }
-    }
-}
-
 Window *Window_New(uint8_t numWindows) {
     Window *windows = Heap_Alloc(sizeof(Window) * numWindows);
 
@@ -625,10 +566,10 @@ void Window_Init(Window *window) {
     window->palette = 0;
     window->baseTile = 0;
     window->pixels = nullptr;
-    window->colorMode = BG_COLOR_MODE_4BPP;
 }
 
-void Window_Add(BgConfig *bgConfig, Window *window, uint8_t bgLayer, uint8_t tilemapLeft, uint8_t tilemapTop, uint8_t width, uint8_t height, uint8_t palette, uint16_t baseTile) {
+void Window_Add(BgConfig *bgConfig, Window *window, uint8_t bgLayer, uint8_t tilemapLeft, uint8_t tilemapTop, uint8_t width, uint8_t height, uint8_t palette,
+                uint16_t baseTile) {
     if (bgConfig->bgs[bgLayer].tilemapBuffer == nullptr) {
         return;
     }
@@ -649,7 +590,6 @@ void Window_Add(BgConfig *bgConfig, Window *window, uint8_t bgLayer, uint8_t til
     window->palette = palette;
     window->baseTile = baseTile;
     window->pixels = pixels;
-    window->colorMode = (bgConfig->bgs[bgLayer].colorMode == GX_BG_COLORMODE_16) ? BG_COLOR_MODE_4BPP : BG_COLOR_MODE_8BPP;
 }
 
 void Window_AddFromTemplate(BgConfig *bgConfig, Window *window, const WindowTemplate *template) {
@@ -732,11 +672,7 @@ void Window_FillRectWithColor(Window *window, uint8_t color, uint16_t x, uint16_
     bmp.width = window->width * 8;
     bmp.height = window->height * 8;
 
-    if (window->bgConfig->bgs[window->bgLayer].colorMode == GX_BG_COLORMODE_16) {
-        Bitmap_FillRect4bpp(&bmp, x, y, width, height, color);
-    } else {
-        Bitmap_FillRect8bpp(&bmp, x, y, width, height, color);
-    }
+    Bitmap_FillRect4bpp(&bmp, x, y, width, height, color);
 }
 
 static int GetGlyphDestinationRow(int srcY, int destY, uint16_t table) {
@@ -782,35 +718,6 @@ static void CopyGlyph4bpp(const uint8_t *glyphPixels, int srcX, int srcY, int sr
     }
 }
 
-static void CopyGlyph8bpp(const uint8_t *glyphPixels, int srcX, int srcY, int srcWidth, int srcHeight,
-                          uint8_t *windowPixels, int destX, int destY, int destWidth, uint16_t table) {
-    const uint8_t *src = glyphPixels + (srcY / 8 * 128) + (srcX / 8 * 64);
-    int destRow = GetGlyphDestinationRow(srcY, destY, table);
-    uint8_t tableBits = srcY == 0 ? table & 0xFF : table >> 8;
-
-    for (int y = 0; y < srcHeight; y++, src += 8) {
-        bool duplicate = (tableBits >> y) & 1;
-
-        for (int x = 0; x < srcWidth; x++) {
-            uint8_t color = src[x];
-            if (color == 0) {
-                continue;
-            }
-
-            int destCol = destX + srcX + x;
-            uint8_t *dest = CalcPixelAddressFromBlit8bpp(windowPixels, destCol, destRow, destWidth);
-            *dest = color;
-
-            if (duplicate) {
-                dest = CalcPixelAddressFromBlit8bpp(windowPixels, destCol, destRow + 1, destWidth);
-                *dest = color;
-            }
-        }
-
-        destRow += duplicate ? 2 : 1;
-    }
-}
-
 void Window_CopyGlyph(Window *window, const uint8_t *glyphPixels, uint16_t srcWidth, uint16_t srcHeight, uint16_t destX, uint16_t destY, uint16_t table) {
     uint8_t *windowPixels = window->pixels;
     uint16_t destWidth = window->width * 8, destHeight = window->height * 8;
@@ -836,53 +743,26 @@ void Window_CopyGlyph(Window *window, const uint8_t *glyphPixels, uint16_t srcWi
         glyphSizeParam |= 2;
     }
 
-    if (window->colorMode == BG_COLOR_MODE_4BPP) {
-        switch (glyphSizeParam) {
-            case 0: // 1x1
-                CopyGlyph4bpp(glyphPixels, 0, 0, srcRight, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                return;
+    switch (glyphSizeParam) {
+        case 0: // 1x1
+            CopyGlyph4bpp(glyphPixels, 0, 0, srcRight, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+            return;
 
-            case 1: // 2x1
-                CopyGlyph4bpp(glyphPixels, 0, 0, 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                CopyGlyph4bpp(glyphPixels, 8, 0, srcRight - 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                return;
+        case 1: // 2x1
+            CopyGlyph4bpp(glyphPixels, 0, 0, 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+            CopyGlyph4bpp(glyphPixels, 8, 0, srcRight - 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+            return;
 
-            case 2: // 1x2
-                CopyGlyph4bpp(glyphPixels, 0, 0, srcRight, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                CopyGlyph4bpp(glyphPixels, 0, 8, srcRight, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                return;
+        case 2: // 1x2
+            CopyGlyph4bpp(glyphPixels, 0, 0, srcRight, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+            CopyGlyph4bpp(glyphPixels, 0, 8, srcRight, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+            return;
 
-            case 3: // 2x2
-                CopyGlyph4bpp(glyphPixels, 0, 0, 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                CopyGlyph4bpp(glyphPixels, 8, 0, srcRight - 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                CopyGlyph4bpp(glyphPixels, 0, 8, 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                CopyGlyph4bpp(glyphPixels, 8, 8, srcRight - 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                return;
-        }
-    } else {
-        uint8_t *convertedSrc = Convert4bppTo8bpp(glyphPixels, srcWidth * 4 * srcHeight * 8, window->palette);
-        switch (glyphSizeParam) {
-            case 0: // 1x1
-                CopyGlyph8bpp(convertedSrc, 0, 0, srcRight, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                break;
-
-            case 1: // 2x1
-                CopyGlyph8bpp(convertedSrc, 0, 0, 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                CopyGlyph8bpp(convertedSrc, 8, 0, srcRight - 8, srcBottom, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                break;
-
-            case 2: // 1x2
-                CopyGlyph8bpp(convertedSrc, 0, 0, srcRight, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                CopyGlyph8bpp(convertedSrc, 0, 8, srcRight, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                break;
-
-            case 3: // 2x2
-                CopyGlyph8bpp(convertedSrc, 0, 0, 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                CopyGlyph8bpp(convertedSrc, 8, 0, srcRight - 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                CopyGlyph8bpp(convertedSrc, 0, 8, 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                CopyGlyph8bpp(convertedSrc, 8, 8, srcRight - 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
-                break;
-        }
-        Heap_Free(convertedSrc);
+        case 3: // 2x2
+            CopyGlyph4bpp(glyphPixels, 0, 0, 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+            CopyGlyph4bpp(glyphPixels, 8, 0, srcRight - 8, 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+            CopyGlyph4bpp(glyphPixels, 0, 8, 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+            CopyGlyph4bpp(glyphPixels, 8, 8, srcRight - 8, srcBottom - 8, windowPixels, destX, destY, ConvertPixelsToTiles(destWidth), table);
+            return;
     }
 }

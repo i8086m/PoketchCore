@@ -1,32 +1,28 @@
 #include <nitro/gx/gx.h>
 #include "rocket/rocket_state.h"
 
-void G2S_SetBG0Control(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt) {
+void G2S_SetBG0Control(GXBGScrSizeText screenSize, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt) {
     rocketGraphicsState.bg[0].screenSize = screenSize;
-    rocketGraphicsState.bg[0].colorMode = colorMode;
     rocketGraphicsState.bg[0].screenBase = screenBase;
     rocketGraphicsState.bg[0].charBase = charBase;
     // bgEtcPltt always GX_BG_EXTPLTT_01
 }
 
-void G2S_SetBG1Control(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt) {
+void G2S_SetBG1Control(GXBGScrSizeText screenSize, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt) {
     rocketGraphicsState.bg[1].screenSize = screenSize;
-    rocketGraphicsState.bg[1].colorMode = colorMode;
     rocketGraphicsState.bg[1].screenBase = screenBase;
     rocketGraphicsState.bg[1].charBase = charBase;
     // bgEtcPltt always GX_BG_EXTPLTT_01
 }
 
-void G2S_SetBG2ControlText(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase) {
+void G2S_SetBG2ControlText(GXBGScrSizeText screenSize, GXBGScrBase screenBase, GXBGCharBase charBase) {
     rocketGraphicsState.bg[2].screenSize = screenSize;
-    rocketGraphicsState.bg[2].colorMode = colorMode;
     rocketGraphicsState.bg[2].screenBase = screenBase;
     rocketGraphicsState.bg[2].charBase = charBase;
 }
 
-void G2S_SetBG3ControlText(GXBGScrSizeText screenSize, GXBGColorMode colorMode, GXBGScrBase screenBase, GXBGCharBase charBase) {
+void G2S_SetBG3ControlText(GXBGScrSizeText screenSize, GXBGScrBase screenBase, GXBGCharBase charBase) {
     rocketGraphicsState.bg[3].screenSize = screenSize;
-    rocketGraphicsState.bg[3].colorMode = colorMode;
     rocketGraphicsState.bg[3].screenBase = screenBase;
     rocketGraphicsState.bg[3].charBase = charBase;
 }

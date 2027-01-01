@@ -52,10 +52,6 @@ enum BgScreenSize {
     BG_SCREEN_SIZE_1024x1024,
 };
 
-enum BgColorMode {
-    BG_COLOR_MODE_4BPP = 0,
-    BG_COLOR_MODE_8BPP,
-};
 
 enum ScrollDirection {
     SCROLL_DIRECTION_UP = 0,
@@ -76,7 +72,6 @@ typedef struct BgTemplate {
     uint32_t bufferSize;
     uint32_t baseTile;
     uint8_t screenSize;
-    uint8_t colorMode;
     uint8_t screenBase;
     uint8_t charBase;
     uint8_t bgExtPltt;
@@ -94,7 +89,6 @@ typedef struct Background {
     int yOffset;
 
     uint8_t screenSize;
-    uint8_t colorMode;
     uint8_t tileSize;
 
     uint16_t rotation;
@@ -128,7 +122,6 @@ typedef struct Window {
     uint8_t height;
     uint8_t palette;
     uint16_t baseTile: 15;
-    uint16_t colorMode: 1;
     void *pixels;
 } Window;
 
@@ -163,8 +156,6 @@ void Bg_FillTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal, u
 void *Bg_GetTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer);
 
 void Bitmap_FillRect4bpp(const Bitmap *bitmap, uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint8_t fillVal);
-
-void Bitmap_FillRect8bpp(const Bitmap *bitmap, uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint8_t fillVal);
 
 Window *Window_New(uint8_t numWindows);
 

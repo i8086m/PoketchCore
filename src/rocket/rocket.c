@@ -30,10 +30,10 @@ static uint32_t rgbToPixel(uint8_t r, uint8_t g, uint8_t b) {
     return (r << 16) | (g << 8) | b;
 }
 
-static uint32_t paletteIndexToPixel(const uint8_t *palette, uint8_t index, uint8_t paletteBank, bool iint8_tbpp) {
+static uint32_t paletteIndexToPixel(const uint8_t *palette, uint8_t index, uint8_t paletteBank) {
     if (index == 0) return 0x00000000;
     const uint16_t *pal16 = (const uint16_t *) palette;
-    uint16_t color = iint8_tbpp ? pal16[index] : pal16[paletteBank * 16 + index];
+    uint16_t color = pal16[paletteBank * 16 + index];
 
     uint8_t r = ((color >> 0) & 0x1F) * 255 / 31;
     uint8_t g = ((color >> 5) & 0x1F) * 255 / 31;
@@ -52,8 +52,6 @@ void renderBg(uint32_t bgIndex) {
         printf("Yana kanji!!!!!!!!!!!!\n");
     }
 
-    bool iint8_tbpp = (rocketGraphicsState.bg[bgIndex].colorMode != 0);
-
     const uint16_t *screenMap = (const uint16_t *) (rocketGraphicsState.bgVram + (rocketGraphicsState.bg[bgIndex].screenBase * 2048));
 
     // Assuming GX_BG_SCRSIZE_TEXT_256x256
@@ -66,46 +64,35 @@ void renderBg(uint32_t bgIndex) {
             bool vFlip = (entry >> 11) & 0x1;
             uint8_t paletteBank = (entry >> 12) & 0x0F;
 
-            const uint32_t bytesPerTile = iint8_tbpp ? 64 : 32;
-            uint32_t tileByteOffset = (rocketGraphicsState.bg[bgIndex].charBase * 16384) + (tileIndex * bytesPerTile);
+            uint32_t tileByteOffset = (rocketGraphicsState.bg[bgIndex].charBase * 16384) + (tileIndex * TILE_SIZE_4BPP);
             const uint8_t *tilePtr = rocketGraphicsState.bgVram + tileByteOffset;
 
-            if (tileByteOffset + bytesPerTile > sizeof(rocketGraphicsState.bgVram)) continue;
+            if (tileByteOffset + TILE_SIZE_4BPP > sizeof(rocketGraphicsState.bgVram)) continue;
 
             for (int y = 0; y < 8; y++) {
                 int srcY = vFlip ? (7 - y) : y;
                 for (int x = 0; x < 8; x++) {
                     int srcX = hFlip ? (7 - x) : x;
 
-                    uint8_t colorIndex;
-                    if (iint8_tbpp) {
-                        colorIndex = tilePtr[srcY * 8 + srcX];
-                    } else {
-                        uint8_t byte = tilePtr[srcY * 4 + (srcX / 2)];
-                        colorIndex = (srcX & 1) ? (byte >> 4) : (byte & 0x0F);
-                    }
+                    uint8_t byte = tilePtr[srcY * 4 + (srcX / 2)];
+                    uint8_t colorIndex = (srcX & 1) ? (byte >> 4) : (byte & 0x0F);
 
                     if (colorIndex == 0) continue; // Transparent
 
-                    setPixel(tileX * 8 + x, tileY * 8 + y, paletteIndexToPixel(rocketGraphicsState.bgPalette, colorIndex, paletteBank, iint8_tbpp));
+                    setPixel(tileX * 8 + x, tileY * 8 + y, paletteIndexToPixel(rocketGraphicsState.bgPalette, colorIndex, paletteBank));
                 }
             }
         }
     }
 }
 
-static uint8_t sampleObjTexturePixel(const uint8_t *baseTilePtr, int texX, int texY, int tilesPerRow, bool iint8_tbpp) {
+static uint8_t sampleObjTexturePixel(const uint8_t *baseTilePtr, int texX, int texY, int tilesPerRow) {
     int tileX = texX / 8;
     int tileY = texY / 8;
     int inTileX = texX & 7;
     int inTileY = texY & 7;
 
     int tileIndex = tileY * tilesPerRow + tileX;
-
-    if (iint8_tbpp) {
-        const uint8_t *tilePtr = baseTilePtr + (tileIndex * 64);
-        return tilePtr[inTileY * 8 + inTileX];
-    }
 
     const uint8_t *tilePtr = baseTilePtr + (tileIndex * 32);
     uint8_t byte = tilePtr[inTileY * 4 + (inTileX / 2)];
@@ -127,7 +114,6 @@ static void renderObjsForPriority(int priority) {
 
         int width = sObjDimensions[attr->shape][attr->size][0];
         int height = sObjDimensions[attr->shape][attr->size][1];
-        bool iint8_tbpp = (attr->colorMode != 0);
 
         // Assuming GX_OBJVRAMMODE_CHAR_1D_32K
         uint32_t baseByteOffset = attr->charNo * 32;
@@ -156,10 +142,10 @@ static void renderObjsForPriority(int priority) {
 
                     int srcX = attr->flipH ? (width - 1 - x) : x;
 
-                    uint8_t colorIndex = sampleObjTexturePixel(baseTilePtr, srcX, srcY, tilesPerRow, iint8_tbpp);
+                    uint8_t colorIndex = sampleObjTexturePixel(baseTilePtr, srcX, srcY, tilesPerRow);
                     if (colorIndex == 0) continue;
 
-                    setPixel(dstX, dstY, paletteIndexToPixel(rocketGraphicsState.objPalette, colorIndex, attr->cParam, iint8_tbpp));
+                    setPixel(dstX, dstY, paletteIndexToPixel(rocketGraphicsState.objPalette, colorIndex, attr->cParam));
                 }
             }
         } else {
@@ -195,10 +181,10 @@ static void renderObjsForPriority(int priority) {
 
                     if ((uint32_t) texX >= (uint32_t) width || (uint32_t) texY >= (uint32_t) height) continue;
 
-                    uint8_t colorIndex = sampleObjTexturePixel(baseTilePtr, texX, texY, tilesPerRow, iint8_tbpp);
+                    uint8_t colorIndex = sampleObjTexturePixel(baseTilePtr, texX, texY, tilesPerRow);
                     if (colorIndex == 0) continue;
 
-                    setPixel(dstX, dstY, paletteIndexToPixel(rocketGraphicsState.objPalette, colorIndex, attr->cParam, iint8_tbpp));
+                    setPixel(dstX, dstY, paletteIndexToPixel(rocketGraphicsState.objPalette, colorIndex, attr->cParam));
                 }
             }
         }
