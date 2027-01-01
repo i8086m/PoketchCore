@@ -17,7 +17,7 @@ set(RUNTIME_NITRO_SOURCES
         src/nitro/g2d/g2d_CellAnimation.c
         src/nitro/g2d/g2d_Load.c
         src/nitro/g2d/g2d_OAM.c
-        src/nitro/g2_oam.c
+        src/nitro/oam.c
         src/nitro/gx.c
         src/nitro/file.c
         src/nitro/uncompress.c

@@ -93,19 +93,19 @@ typedef struct {
 } GXOamAffine;
 
 typedef enum {
-    GX_OAM_EFFECT_NONE = (0 << GX_OAM_ATTR01_RSENABLE_SHIFT) | (0 << GX_OAM_ATTR01_HF_SHIFT) | (0 << GX_OAM_ATTR01_VF_SHIFT),
-    GX_OAM_EFFECT_FLIP_H = (0 << GX_OAM_ATTR01_RSENABLE_SHIFT) | (1 << GX_OAM_ATTR01_HF_SHIFT) | (0 << GX_OAM_ATTR01_VF_SHIFT),
-    GX_OAM_EFFECT_FLIP_V = (0 << GX_OAM_ATTR01_RSENABLE_SHIFT) | (0 << GX_OAM_ATTR01_HF_SHIFT) | (1 << GX_OAM_ATTR01_VF_SHIFT),
-    GX_OAM_EFFECT_FLIP_HV = (0 << GX_OAM_ATTR01_RSENABLE_SHIFT) | (1 << GX_OAM_ATTR01_HF_SHIFT) | (1 << GX_OAM_ATTR01_VF_SHIFT),
-    GX_OAM_EFFECT_AFFINE = (1 << GX_OAM_ATTR01_RSENABLE_SHIFT),
-    GX_OAM_EFFECT_NODISPLAY = (2 << GX_OAM_ATTR01_RSENABLE_SHIFT),
-    GX_OAM_EFFECT_AFFINE_DOUBLE = (3 << GX_OAM_ATTR01_RSENABLE_SHIFT)
+    GX_OAM_EFFECT_NONE = 0,
+    GX_OAM_EFFECT_FLIP_H = 1 << GX_OAM_ATTR01_HF_SHIFT,
+    GX_OAM_EFFECT_FLIP_V = 1 << GX_OAM_ATTR01_VF_SHIFT,
+    GX_OAM_EFFECT_FLIP_HV = (1 << GX_OAM_ATTR01_HF_SHIFT) | (1 << GX_OAM_ATTR01_VF_SHIFT),
+    GX_OAM_EFFECT_AFFINE = 1 << GX_OAM_ATTR01_RSENABLE_SHIFT,
+    GX_OAM_EFFECT_NODISPLAY = 2 << GX_OAM_ATTR01_RSENABLE_SHIFT,
+    GX_OAM_EFFECT_AFFINE_DOUBLE = 3 << GX_OAM_ATTR01_RSENABLE_SHIFT
 } GXOamEffect;
 
-void G2_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam);
+void OAM_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam);
 
-void G2_SetOBJPosition(GXOamAttr *oam, int x, int y);
+void OAM_SetOBJPosition(GXOamAttr *oam, int x, int y);
 
-void G2_SetOBJAffine(GXOamAffine *oam, const Mtx22 *mtx);
+void OAM_SetOBJAffine(GXOamAffine *oam, const Mtx22 *mtx);
 
-GXOamEffect G2_GetOBJEffect(const GXOamAttr *oam);
+GXOamEffect OAM_GetOBJEffect(const GXOamAttr *oam);

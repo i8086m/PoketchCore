@@ -513,7 +513,7 @@ static void MulMtx22(
 }
 
 static void NNSi_G2dRemovePositionAdjustmentFromDoubleAffineOBJ(const GXOamAttr *pOam, Vec2f *pV) {
-    if (G2_GetOBJEffect(pOam) == GX_OAM_EFFECT_AFFINE_DOUBLE) {
+    if (OAM_GetOBJEffect(pOam) == GX_OAM_EFFECT_AFFINE_DOUBLE) {
         const GXOamShape oamShape = NNS_G2dGetOAMSize(pOam);
         const float halfW = NNS_G2dGetOamSizeX(&oamShape) * 0.5f;
         const float halfH = NNS_G2dGetOamSizeY(&oamShape) * 0.5f;
@@ -544,7 +544,7 @@ uint16_t NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, uint16_t numDstOam, const NN
 
                 MulMtx22(pMtxSR, &objTrans, &objTrans);
 
-                G2_SetOBJEffect(pDstOam, effectTypeAfter, affineIndex);
+                OAM_SetOBJEffect(pDstOam, effectTypeAfter, affineIndex);
 
                 NNSi_G2dAdjustDifferenceOfRotateOrientation(pDstOam, pMtxSR, &objTrans, bShouldAdjust);
             }
@@ -554,7 +554,7 @@ uint16_t NNS_G2dMakeCellToOams(GXOamAttr *pDstOams, uint16_t numDstOam, const NN
                 objTrans.y += pBaseTrans->y;
             }
 
-            G2_SetOBJPosition(pDstOam, (int) objTrans.x, (int) objTrans.y);
+            OAM_SetOBJPosition(pDstOam, (int) objTrans.x, (int) objTrans.y);
         }
     }
     return numOBJ;

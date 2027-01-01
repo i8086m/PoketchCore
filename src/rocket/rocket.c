@@ -3,7 +3,7 @@
 
 #include "rocket/rocket.h"
 #include "rocket/rocket_state.h"
-#include "nitro/g2_oam.h"
+#include "nitro/oam.h"
 #include "nitro/gx.h"
 
 // Poketch system exclusively

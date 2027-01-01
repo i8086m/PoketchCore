@@ -175,7 +175,7 @@ static GXOamAffine *GetAffineBufferPtr_(NNSG2dOamType type, uint16_t index) {
 
 void SetAffineParams_(NNSG2dOamType type, const Mtx22 *mtx, uint16_t idx) {
     GXOamAffine *pAff = GetAffineBufferPtr_(type, idx);
-    G2_SetOBJAffine(pAff, mtx);
+    OAM_SetOBJAffine(pAff, mtx);
 }
 
 uint16_t NNS_G2dGetOamManagerOamCapacity(NNSG2dOamManagerInstance *pMan) {

@@ -2,7 +2,7 @@
 
 #include "g2d_SRTControl_data.h"
 #include "g2d_Data.h"
-#include "nitro/g2_oam.h"
+#include "nitro/oam.h"
 
 typedef NNSG2dAnimFrameData NNSG2dAnimFrame;
 typedef NNSG2dAnimSequenceData NNSG2dAnimSequence;

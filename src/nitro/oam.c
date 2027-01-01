@@ -1,4 +1,4 @@
-#include "nitro/g2_oam.h"
+#include "nitro/oam.h"
 
 #include <math.h>
 
@@ -12,14 +12,14 @@ static int16_t affine_coefficient(float value) {
     return (int16_t) roundf(scaled);
 }
 
-void G2_SetOBJAffine(GXOamAffine *oam, const Mtx22 *mtx) {
+void OAM_SetOBJAffine(GXOamAffine *oam, const Mtx22 *mtx) {
     oam->PA = affine_coefficient(mtx->_00);
     oam->PB = affine_coefficient(mtx->_01);
     oam->PC = affine_coefficient(mtx->_10);
     oam->PD = affine_coefficient(mtx->_11);
 }
 
-void G2_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam) {
+void OAM_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam) {
     if (GX_OAM_EFFECT_AFFINE != effect && GX_OAM_EFFECT_AFFINE_DOUBLE != effect) {
         oam->attr01 = ((oam->attr01 & ~(GX_OAM_ATTR01_RSENABLE_MASK | GX_OAM_ATTR01_RS_MASK)) | effect);
     } else {
@@ -27,12 +27,12 @@ void G2_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam) {
     }
 }
 
-void G2_SetOBJPosition(GXOamAttr *oam, int x, int y) {
+void OAM_SetOBJPosition(GXOamAttr *oam, int x, int y) {
     oam->attr01 = ((oam->attr01 & ~(GX_OAM_ATTR01_Y_MASK | GX_OAM_ATTR01_X_MASK)) | (y & GX_OAM_ATTR01_Y_MASK) | (
                        (x & (GX_OAM_ATTR01_X_MASK >> GX_OAM_ATTR01_X_SHIFT)) << GX_OAM_ATTR01_X_SHIFT));
 }
 
-GXOamEffect G2_GetOBJEffect(const GXOamAttr *oam) {
+GXOamEffect OAM_GetOBJEffect(const GXOamAttr *oam) {
     GXOamEffect effect = (GXOamEffect) (oam->attr01 & GX_OAM_ATTR01_RSENABLE_MASK);
 
     if (effect == GX_OAM_EFFECT_AFFINE || effect == GX_OAM_EFFECT_AFFINE_DOUBLE) {
