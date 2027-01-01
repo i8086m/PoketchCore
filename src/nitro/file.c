@@ -10,8 +10,10 @@ bool FS_OpenFile(FSFile *p_file, const char *path) {
     }
 
     p_file->file = fopen(path, "rb");
+
+    RUNTIME_NULL_ASSERT(p_file);
+
     if (p_file == nullptr) {
-        printf("[FS_OpenFile] Failed to open: %s\n", path);
         return false;
     }
 
