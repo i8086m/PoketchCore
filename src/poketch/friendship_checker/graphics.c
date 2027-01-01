@@ -236,7 +236,7 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
     PoketchTask_LoadPokemonIconLuminancePalette(1);
     Graphics_LoadObjectTiles(NARC_INDEX_GRAPHIC__POKETCH, friendship_checker_NCGR_lz, POKE_ICON_SIZE * MAX_PARTY_SIZE * TILE_SIZE_4BPP, 0, true);
 
-    pokeIconNarc = NARC_ctor(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
+    pokeIconNarc = NARC_New(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
 
     if (pokeIconNarc) {
         PoketchAnimation_AnimationData animData;
@@ -282,7 +282,7 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
             VEC_Set(&graphics->pokemon[slot].iconOffset, 0, 0, 0);
         }
 
-        NARC_dtor(pokeIconNarc);
+        NARC_Free(pokeIconNarc);
     }
 }
 

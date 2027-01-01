@@ -231,7 +231,7 @@ void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, 
     uint8_t *ncgrFile = Heap_Alloc(readSize[isLarge]);
 
     if (ncgrFile) {
-        NARC *iconNARC = NARC_ctor(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
+        NARC *iconNARC = NARC_New(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
 
         if (iconNARC) {
             NNSG2dCharacterData *charData;
@@ -242,7 +242,7 @@ void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, 
                 GXS_LoadOBJ(charData->pRawData, (offset * 0x20) + (iconSize[isLarge] * activeIcon), iconSize[isLarge]);
             }
 
-            NARC_dtor(iconNARC);
+            NARC_Free(iconNARC);
         }
 
         Heap_Free(ncgrFile);

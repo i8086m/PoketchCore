@@ -50,14 +50,14 @@ uint32_t NARC_GetMemberSizeByIndexPair(enum NarcID narcID, int memberIndex);
  *
  * @returns: Pointer to the newly-allocated NARC
  */
-NARC *NARC_ctor(enum NarcID narcID);
+NARC *NARC_New(enum NarcID narcID);
 
 /*
  * Closes the wrapped FSFile and returns the NARC allocation to the heap from whence it came.
  *
  * @param narc:    Pointer to the NARC
  */
-void NARC_dtor(NARC *narc);
+void NARC_Free(NARC *narc);
 
 /*
  * Creates a new buffer large enough to hold the content of the archive member, then reads its data.

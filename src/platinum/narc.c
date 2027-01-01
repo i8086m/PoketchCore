@@ -96,7 +96,7 @@ uint32_t NARC_GetMemberSizeByIndexPair(enum NarcID narcID, int memberIndex) {
     return chunkSize;
 }
 
-NARC *NARC_ctor(enum NarcID narcID) {
+NARC *NARC_New(enum NarcID narcID) {
     NARC *narc = Heap_Alloc(sizeof(NARC));
 
     if (narc) {
@@ -122,7 +122,7 @@ NARC *NARC_ctor(enum NarcID narcID) {
     return narc;
 }
 
-void NARC_dtor(NARC *narc) {
+void NARC_Free(NARC *narc) {
     FS_CloseFile(&narc->file);
     Heap_Free(narc);
 }

@@ -258,7 +258,7 @@ static void SetupItemSprites(PartyStatusGraphics *graphics, const PartyStatus *p
 }
 
 static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus *partyData) {
-    NARC *narc = NARC_ctor(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
+    NARC *narc = NARC_New(NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON);
 
     if (narc) {
         PoketchAnimation_AnimationData animData;
@@ -293,7 +293,7 @@ static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus
             }
         }
 
-        NARC_dtor(narc);
+        NARC_Free(narc);
     }
 }
 

@@ -16,7 +16,7 @@ static uint8_t GlyphWidthFunc_VariableWidth(const FontManager *fontManager, uint
 }
 
 static void FontManager_Init(FontManager *fontManager, enum NarcID narcID, uint32_t arcFileIdx) {
-    fontManager->narc = NARC_ctor(narcID);
+    fontManager->narc = NARC_New(narcID);
 
     if (!fontManager->narc) {
         return;
@@ -45,7 +45,7 @@ static void FontManager_FreeWidthsAndNARC(FontManager *fontManager) {
     }
 
     if (fontManager->narc) {
-        NARC_dtor(fontManager->narc);
+        NARC_Free(fontManager->narc);
     }
 }
 
