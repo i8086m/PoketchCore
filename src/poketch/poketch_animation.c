@@ -39,7 +39,6 @@ struct PoketchAnimation_AnimatedSpriteData {
 };
 
 struct PoketchAnimation_AnimationManager {
-    NNSG2dOamManagerInstance *oamMan;
     PoketchAnimation_AnimatedSpriteData **animatedSpritePtrArray;
     PoketchAnimation_AnimatedSpriteData *lastAnimatedSprite;
     PoketchAnimation_AnimatedSpriteData *animatedSpritePool;
@@ -61,7 +60,7 @@ static void PoketchAnimation_SortAnimIntoList(PoketchAnimation_AnimationManager 
 
 static void PoketchAnimation_RemoveAnimatedSpriteFromList(PoketchAnimation_AnimationManager *animMan, PoketchAnimation_AnimatedSpriteData *animatedSprite);
 
-PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2dOamManagerInstance *oamMan) {
+PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager() {
     PoketchAnimation_AnimationManager *animMan;
     bool success = false;
 
@@ -75,8 +74,7 @@ PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2d
         animMan->oam = nullptr;
         animMan->animatedSpritePool = nullptr;
         animMan->animatedSpritePtrArray = nullptr;
-        animMan->oamMan = oamMan;
-        animMan->numSlots = NNS_G2dGetOamManagerOamCapacity(oamMan);
+        animMan->numSlots = NNS_G2dGetOamManagerOamCapacity();
         animMan->oam = Heap_Alloc(sizeof(GXOamAttr) * animMan->numSlots);
 
         if (animMan->oam == nullptr) {
@@ -183,7 +181,7 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
                                          1.0f / srtCtrl->srtData.scale.y);
                     }
 
-                    affineIdx = NNS_G2dEntryOamManagerAffine(animMan->oamMan, animatedSprite->affineTransformationPtr);
+                    affineIdx = NNS_G2dEntryOamManagerAffine(animatedSprite->affineTransformationPtr);
                     numSlotsUsed = NNS_G2dMakeCellToOams(oam, numSlots, NNS_G2dGetCellAnimationCurrentCell(&animatedSprite->spriteAnimation),
                                                          animatedSprite->affineTransformationPtr, &(position), affineIdx, true);
                 }
@@ -205,7 +203,7 @@ void PoketchAnimation_UpdateAnimations(PoketchAnimation_AnimationManager *animMa
         }
 
         if (oam > animMan->oam) {
-            NNS_G2dEntryOamManagerOam(animMan->oamMan, animMan->oam, oam - animMan->oam);
+            NNS_G2dEntryOamManagerOam(animMan->oam, oam - animMan->oam);
         }
     }
 }

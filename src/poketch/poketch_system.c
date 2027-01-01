@@ -90,10 +90,9 @@ static const struct {
 
 static PoketchSystem sPoketchSystem;
 
-void PoketchSystem_Create(Poketch *poketch, BgConfig *bgConfig, NNSG2dOamManagerInstance *oamManager) {
+void PoketchSystem_Create(Poketch *poketch, BgConfig *bgConfig) {
     sPoketchSystem.poketch = poketch;
     sPoketchSystem.bgl = bgConfig;
-    sPoketchSystem.oamManager = oamManager;
 
     if (PoketchSystem_InitInternal(&sPoketchSystem)) {
         sPoketchSystem.postRenderTask = SysTask_Start(PoketchSystem_PostRender, &sPoketchSystem, 4);
@@ -143,7 +142,7 @@ enum PoketchAppID PoketchSystem_CurrentAppID(PoketchSystem *poketchSys) {
 }
 
 static bool PoketchSystem_InitInternal(PoketchSystem *poketchSys) {
-    if (PoketchGraphics_Main(&(poketchSys->taskData), &(poketchSys->constTaskData), poketchSys->oamManager, poketchSys)) {
+    if (PoketchGraphics_Main(&(poketchSys->taskData), &(poketchSys->constTaskData), poketchSys)) {
         poketchSys->systemState = POKETCH_SYSTEM_INIT;
         poketchSys->subState = 0;
         poketchSys->touchingScreen = false;

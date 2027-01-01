@@ -12,15 +12,11 @@
 static TPData sTouchpadData;
 static Poketch sPoketch;
 static BgConfig sBgConfig;
-static NNSG2dOamManagerInstance sOamManager;
 
 void Runtime_Init() {
     Rocket_Init();
     System_Init();
     Timer_Init();
-
-    NNS_G2dInitOamManagerModule();
-    NNS_G2dGetNewOamManagerInstance(&sOamManager, 0, 128, 0, 32, NNS_G2D_OAMTYPE_SUB);
 
     Font_InitManager(FONT_SYSTEM);
     Font_InitManager(FONT_SUBSCREEN);
@@ -28,7 +24,7 @@ void Runtime_Init() {
     Poketch_Init(&sPoketch);
 
     if (Poketch_IsEnabled(&sPoketch)) {
-        PoketchSystem_Create(&sPoketch, &sBgConfig, &sOamManager);
+        PoketchSystem_Create(&sPoketch, &sBgConfig);
     } else {
         // The Pokétch is difficult to obtain!?
         PoketchUnavailableScreen_Init(&sBgConfig);
@@ -49,7 +45,7 @@ void Runtime_Update() {
     if (oddFrame) {
         SysTaskManager_ExecuteTasks(gSystem.postVBlankTaskMgr);
     } else {
-        NNS_G2dApplyAndResetOamManagerBuffer(&sOamManager);
+        NNS_G2dApplyAndResetOamManagerBuffer();
     }
 
     Rocket_RenderFrame();

@@ -106,13 +106,12 @@ struct PoketchSystem {
     void *appSaveData;
 
     BgConfig *bgl;
-    NNSG2dOamManagerInstance *oamManager;
 
     Poketch *poketch;
     enum ButtonDir buttonDir;
 };
 
-void PoketchSystem_Create(Poketch *poketch, BgConfig *bgConfig, NNSG2dOamManagerInstance *oamManager);
+void PoketchSystem_Create(Poketch *poketch, BgConfig *bgConfig);
 
 void PoketchSystem_StartShutdown(PoketchSystem *poketchSys);
 

@@ -141,13 +141,6 @@ static void NNS_G2dUnpackNCE(NNSG2dCellDataBank *pCellData) {
         pCell->pOamAttrArray = NNS_G2D_UNPACK_OFFSET_PTR(pCell->pOamAttrArray, pHeadOfOAMData);
     }
 
-    if (pCellData->pVramTransferData != nullptr) {
-        NNSG2dVramTransferData *pVramTsfmData = NNS_G2D_UNPACK_OFFSET_PTR(pCellData->pVramTransferData, pCellData);
-
-        pVramTsfmData->pCellTransferDataArray = NNS_G2D_UNPACK_OFFSET_PTR(pVramTsfmData->pCellTransferDataArray, pVramTsfmData);
-        pCellData->pVramTransferData = pVramTsfmData;
-    }
-
     RUNTIME_ASSERTMSG(pCellData->pExtendedData == nullptr, "NNS_G2dUnpackNCE resource requires extended data. This is not implemented!");
 }
 

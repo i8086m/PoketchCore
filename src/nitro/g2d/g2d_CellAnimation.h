@@ -19,14 +19,12 @@ typedef struct NNSG2dAnimController {
     float speed;
     NNSG2dAnimationPlayMode overriddenPlayMode;
     const NNSG2dAnimSequence *pAnimSequence;
-    //NNSG2dAnimCallBackFunctor callbackFunctor;
 } NNSG2dAnimController;
 
 typedef struct NNSG2dCellAnimation {
     NNSG2dAnimController animCtrl;
     const NNSG2dCellData *pCurrentCell;
     const NNSG2dCellDataBank *pCellDataBank;
-    uint32_t cellTransferStateHandle;
     NNSG2dSRTControl srtCtrl;
 } NNSG2dCellAnimation;
 

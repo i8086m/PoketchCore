@@ -1,6 +1,5 @@
 #include <string.h>
 #include <math.h>
-#include <stdio.h>
 #include <nitro/g2d/g2d_CellAnimation.h>
 
 const uint16_t NNSi_objSizeWTbl[3][4] = {{8, 16, 32, 64}, {16, 32, 32, 64}, {8, 8, 16, 32}};
@@ -11,14 +10,9 @@ const uint16_t NNSi_objSizeHTbl[3][4] = {{8, 16, 32, 64,}, {8, 8, 16, 32,}, {16,
 #define GX_OAM_ATTR01_SIZE_SHIFT                          30
 #define GX_OAM_ATTR01_SHAPE_MASK                          0x0000c000
 
-#ifndef NNS_G2D_LIMIT_CELL_X_128
-#define NNS_G2D_CELL_MAX_X                  255
-#else
-#define NNS_G2D_CELL_MAX_X                  127
-#endif
-#define NNS_G2D_CELL_MAX_Y                  127
+#define NNS_G2D_CELL_MAX_X 255
+#define NNS_G2D_CELL_MAX_Y 127
 
-#define NNS_G2D_INVALID_CELL_TRANSFER_STATE_HANDLE    (uint32_t)0xFFFFFFFF
 #define NNS_G2D_CELLBK_ATTR_CELLWITHBR      0x1
 
 #define NNS_G2D_ANIMELEM_MASK                 0x00FF
@@ -31,31 +25,6 @@ typedef struct NNSG2dAnimDataSRT {
     int16_t px;
     int16_t py;
 } NNSG2dAnimDataSRT;
-
-typedef enum NNS_G2D_VRAM_TYPE {
-    NNS_G2D_VRAM_TYPE_3DMAIN = 0,
-    NNS_G2D_VRAM_TYPE_2DMAIN = 1,
-    NNS_G2D_VRAM_TYPE_2DSUB = 2,
-    NNS_G2D_VRAM_TYPE_2DBOTH = 3,
-    NNS_G2D_VRAM_TYPE_MAX = 3
-} NNS_G2D_VRAM_TYPE;
-
-typedef struct NNSG2dVRamLocation {
-    uint32_t baseAddrOfVram[NNS_G2D_VRAM_TYPE_MAX];
-} NNSG2dVRamLocation;
-
-typedef struct NNSG2dCellTransferState {
-    NNSG2dVRamLocation dstVramLocation;
-    uint32_t szDst;
-    const void *pSrcNCGR;
-    const void *pSrcNCBR;
-    uint32_t szSrcData;
-    bool bActive;
-    uint32_t bDrawn;
-    uint32_t bTransferRequested;
-    uint32_t srcOffset;
-    uint32_t szByte;
-} NNSG2dCellTransferState;
 
 typedef enum NNSG2dAnimationElement {
     NNS_G2D_ANIMELEMENT_INDEX = 0x0,
@@ -86,7 +55,6 @@ typedef enum {
     GX_OAM_SHAPE_32x64 = (2 << GX_OAM_ATTR01_SHAPE_SHIFT) | (3 << GX_OAM_ATTR01_SIZE_SHIFT)
 } GXOamShape;
 
-static NNSG2dCellTransferState *s_pCellStateArray = nullptr;
 
 static bool NNS_G2dTickAnimCtrl(NNSG2dAnimController *pAnimCtrl, float frames);
 
@@ -263,22 +231,6 @@ static void NNS_G2dBindAnimCtrl(NNSG2dAnimController *pAnimCtrl, const NNSG2dAni
     NNS_G2dResetAnimCtrlState(pAnimCtrl);
 }
 
-static NNSG2dCellTransferState *GetValidCellTransferState_(uint32_t validHandle) {
-    return &s_pCellStateArray[validHandle];
-}
-
-NNSG2dCellTransferState *NNSi_G2dGetCellTransferState(uint32_t handle) {
-    return GetValidCellTransferState_(handle);
-}
-
-static void NNS_G2dSetCellTransferStateRequested(uint32_t handle, uint32_t srcOffset, uint32_t szByte) {
-    NNSG2dCellTransferState *pState = NNSi_G2dGetCellTransferState(handle);
-
-    pState->bTransferRequested = 0xFFFFFFFF;
-    pState->srcOffset = srcOffset;
-    pState->szByte = szByte;
-}
-
 bool NNSi_G2dCellBankHasBR(const NNSG2dCellDataBank *pCellBank) {
     return pCellBank->cellBankAttr & NNS_G2D_CELLBK_ATTR_CELLWITHBR;
 }
@@ -296,10 +248,6 @@ const NNSG2dCellData *NNS_G2dGetCellDataByIdx(const NNSG2dCellDataBank *pCellDat
     }
 }
 
-static bool NNS_G2dCellDataBankHasVramTransferData(const NNSG2dCellDataBank *pCellBank) {
-    return pCellBank->pVramTransferData != nullptr;
-}
-
 static void *NNS_G2dGetAnimCtrlCurrentElement(NNSG2dAnimController *pAnimCtrl) {
     return pAnimCtrl->pActiveCurrent->pContent;
 }
@@ -309,7 +257,7 @@ static NNSG2dAnimationElement NNSi_G2dGetAnimSequenceElementType(uint32_t animTy
 }
 
 static void NNSi_G2dSrtcAffineFlagON(NNSG2dSRTControl *pSRT, uint16_t newFlag) {
-    pSRT->srtData.SRT_EnableFlag |= (uint16_t) newFlag;
+    pSRT->srtData.SRT_EnableFlag |= newFlag;
 }
 
 static void NNSi_G2dSrtcSetTrans(NNSG2dSRTControl *pCtrl, int16_t x, int16_t y) {
@@ -334,15 +282,6 @@ static void NNSi_G2dSrtcSetSRTScale(NNSG2dSRTControl *pCtrl, float x, float y) {
         pCtrl->srtData.scale.x = x;
         pCtrl->srtData.scale.y = y;
     }
-}
-
-static bool NNSi_G2dIsCellAnimVramTransferHandleValid(const NNSG2dCellAnimation *pCellAnim) {
-    return pCellAnim->cellTransferStateHandle != NNS_G2D_INVALID_CELL_TRANSFER_STATE_HANDLE;
-}
-
-static const NNSG2dCellVramTransferData *NNSi_G2dGetCellVramTransferData(const NNSG2dCellDataBank *pCellBank, uint16_t cellIdx) {
-    const NNSG2dVramTransferData *pTransferData = pCellBank->pVramTransferData;
-    return &pTransferData->pCellTransferDataArray[cellIdx];
 }
 
 static void ApplyCurrentAnimResult_(NNSG2dCellAnimation *pCellAnim) {
@@ -371,12 +310,6 @@ static void ApplyCurrentAnimResult_(NNSG2dCellAnimation *pCellAnim) {
             NNSi_G2dSrtcSetTrans(&pCellAnim->srtCtrl, pAnimResult->px, pAnimResult->py);
         }
     }
-
-    if (NNS_G2dCellDataBankHasVramTransferData(pCellBank) && NNSi_G2dIsCellAnimVramTransferHandleValid(pCellAnim)) {
-        const NNSG2dCellVramTransferData *pCellTransferData = NNSi_G2dGetCellVramTransferData(pCellBank, pAnimResult->index);
-
-        NNS_G2dSetCellTransferStateRequested(pCellAnim->cellTransferStateHandle, pCellTransferData->srcDataOffset, pCellTransferData->szByte);
-    }
 }
 
 static void NNS_G2dSetCellAnimationSequence(NNSG2dCellAnimation *pCellAnim, const NNSG2dAnimSequence *pAnimSeq) {
@@ -385,7 +318,6 @@ static void NNS_G2dSetCellAnimationSequence(NNSG2dCellAnimation *pCellAnim, cons
 }
 
 static void NNS_G2dInitAnimCtrl(NNSG2dAnimController *pAnimCtrl) {
-    //NNS_G2dInitAnimCallBackFunctor(&pAnimCtrl->callbackFunctor);
     pAnimCtrl->pCurrent = nullptr;
     pAnimCtrl->pActiveCurrent = nullptr;
 
@@ -401,7 +333,6 @@ static void NNS_G2dInitAnimCtrl(NNSG2dAnimController *pAnimCtrl) {
 
 void NNS_G2dInitCellAnimation(NNSG2dCellAnimation *pCellAnim, const NNSG2dAnimSequence *pAnimSeq, const NNSG2dCellDataBank *pCellDataBank) {
     pCellAnim->pCellDataBank = pCellDataBank;
-    pCellAnim->cellTransferStateHandle = NNS_G2D_INVALID_CELL_TRANSFER_STATE_HANDLE;
 
     NNSi_G2dSrtcInitControl(&pCellAnim->srtCtrl, NNS_G2D_SRTCONTROLTYPE_SRT);
 

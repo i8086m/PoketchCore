@@ -24,7 +24,7 @@ typedef struct PoketchAnimation_SpriteData {
     NNSG2dAnimBankData *anim;
 } PoketchAnimation_SpriteData;
 
-PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager(NNSG2dOamManagerInstance *oamMan);
+PoketchAnimation_AnimationManager *PoketchAnimation_SetupAnimationManager();
 
 void PoketchAnimation_FreeAnimationManager(PoketchAnimation_AnimationManager *animMan);
 

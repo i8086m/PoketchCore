@@ -55,7 +55,6 @@ struct PoketchGraphics_TaskData {
     uint16_t tilemapDownBtnPressed[BUTTON_TILEMAP_SIZE];
     uint16_t tilemapDownBtnHalfPressed[BUTTON_TILEMAP_SIZE];
     uint16_t tilemapDownBtn[BUTTON_TILEMAP_SIZE];
-    NNSG2dOamManagerInstance *oamMan;
     PoketchAnimation_AnimationManager *animMan;
     SysTask *task;
     PoketchGraphics_AppCounterAnimationData appCounterAnim;
@@ -116,16 +115,14 @@ static void PoketchGraphics_UnloadAppCounterAnim(PoketchGraphics_AppCounterAnima
 
 static void PoketchGraphics_FreeTilemapBufferTask(SysTask *task, void *taskMan);
 
-bool PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchGraphics_ConstTaskData *constTaskData, NNSG2dOamManagerInstance *oamMan,
-                          PoketchSystem *poketchSys) {
+bool PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchGraphics_ConstTaskData *constTaskData, PoketchSystem *poketchSys) {
     *taskDataPtr = Heap_Alloc(sizeof(PoketchGraphics_TaskData));
 
     if (*taskDataPtr != nullptr) {
         PoketchGraphics_TaskData *newTaskData = *taskDataPtr;
 
-        newTaskData->oamMan = oamMan;
-        NNS_G2dResetOamManagerBuffer(newTaskData->oamMan);
-        newTaskData->animMan = PoketchAnimation_SetupAnimationManager(newTaskData->oamMan);
+        NNS_G2dResetOamManagerBuffer();
+        newTaskData->animMan = PoketchAnimation_SetupAnimationManager();
 
         if (newTaskData->animMan == nullptr) {
             Heap_Free(*taskDataPtr);

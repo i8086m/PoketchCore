@@ -4,10 +4,7 @@ typedef uint32_t NitroOffset;
 
 // L2 Deps
 
-typedef struct NNSG2dCellVramTransferData {
-    uint32_t srcDataOffset;
-    uint32_t szByte;
-} NNSG2dCellVramTransferData;
+// NONE! todo
 
 // L1 Deps
 
@@ -16,11 +13,6 @@ typedef struct NNSG2dCellOAMAttrData {
     uint16_t attr1;
     uint16_t attr2;
 } NNSG2dCellOAMAttrData;
-
-typedef struct NNSG2dVramTransferData {
-    uint32_t szByteMax;
-    NNSG2dCellVramTransferData *pCellTransferDataArray;
-} NNSG2dVramTransferData;
 
 typedef uint32_t GXOBJVRamModeChar;
 
@@ -86,7 +78,7 @@ typedef struct NNSG2dCellDataBank {
     uint16_t cellBankAttr;
     NNSG2dCellData *pCellDataArrayHead;
     NNSG2dCharacterDataMappingType mappingMode;
-    NNSG2dVramTransferData *pVramTransferData;
+    uint32_t dummy_pVramTransferDataPtr;
     void *pStringBank;
     void *pExtendedData;
 } NNSG2dCellDataBank;
