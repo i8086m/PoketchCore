@@ -1,6 +1,5 @@
 #include "poketch/matchup_checker/graphics.h"
 
-
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_system.h"
@@ -337,7 +336,6 @@ static void Task_RunMatchupAnimation(SysTask *task, void *taskMan) {
     }
 }
 
-
 static const int sCommandsIncompatible[] = {
     ANIM_COMMAND_MOVE_FORWARD, 16, 16,
     ANIM_COMMAND_WAIT, 16,
@@ -376,7 +374,6 @@ static const int sCommandsMaxCompatibility[] = {
     ANIM_COMMAND_WAIT, 16,
     ANIM_COMMAND_END
 };
-
 
 static void InitAnimationSequence(MatchupCheckerGraphics *graphics, const MatchupCheckerData *matchupData) {
     graphics->commandState = 0;

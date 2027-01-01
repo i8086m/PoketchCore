@@ -1,16 +1,14 @@
 #include <nitro/vec_math.h>
 
-
 #include <tgmath.h>
 
-
 float SinIdx(const int idx) {
-    float angle = (float) (uint16_t) idx / 65536.0f * (2.0f * (float)M_PI);
+    float angle = (float) (uint16_t) idx / 65536.0f * (2.0f * (float) M_PI);
     return sinf(angle);
 }
 
 float CosIdx(const int idx) {
-    float angle = (float) (uint16_t) idx / 65536.0f * (2.0f * (float)M_PI);
+    float angle = (float) (uint16_t) idx / 65536.0f * (2.0f * (float) M_PI);
     return cosf(angle);;
 }
 
@@ -71,9 +69,9 @@ void VEC_Normalize(const Vec3f *pSrc, Vec3f *pDst) {
     if (pSrc == nullptr || pDst == nullptr) return;
 
     const float len_sq =
-        pSrc->x * pSrc->x +
-        pSrc->y * pSrc->y +
-        pSrc->z * pSrc->z;
+            pSrc->x * pSrc->x +
+            pSrc->y * pSrc->y +
+            pSrc->z * pSrc->z;
 
     if (len_sq == 0.0f) {
         pDst->x = 0.0f;
@@ -88,7 +86,6 @@ void VEC_Normalize(const Vec3f *pSrc, Vec3f *pDst) {
     pDst->y = pSrc->y * inv_len;
     pDst->z = pSrc->z * inv_len;
 }
-
 
 void MTX_Identity22(Mtx22 *pDst) {
     if (pDst == nullptr) return;

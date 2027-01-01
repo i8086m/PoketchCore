@@ -24,4 +24,4 @@ void GXS_LoadBG2Char(const void *pSrc, uint32_t offset, uint32_t szByte);
 
 void GXS_LoadBG3Char(const void *pSrc, uint32_t offset, uint32_t szByte);
 
-void GXS_LoadOAM(const void * pSrc, uint32_t offset, uint32_t szByte);
+void GXS_LoadOAM(const void *pSrc, uint32_t offset, uint32_t szByte);

@@ -14,7 +14,6 @@ void G2_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam) {
     }
 }
 
-
 void G2_SetOBJPosition(GXOamAttr *oam, int x, int y) {
     oam->attr01 = ((oam->attr01 & ~(GX_OAM_ATTR01_Y_MASK | GX_OAM_ATTR01_X_MASK)) | (y & GX_OAM_ATTR01_Y_MASK) | (
                        (x & (GX_OAM_ATTR01_X_MASK >> GX_OAM_ATTR01_X_SHIFT)) << GX_OAM_ATTR01_X_SHIFT));
@@ -25,7 +24,7 @@ static int16_t affine_coefficient(float value) {
     if (scaled >= INT16_MAX) return INT16_MAX;
     if (scaled <= INT16_MIN) return INT16_MIN;
     if (!isfinite(scaled)) return 0;
-    return (int16_t)roundf(scaled);
+    return (int16_t) roundf(scaled);
 }
 
 void G2_SetOBJAffine(GXOamAffine *oam, const Mtx22 *mtx) {

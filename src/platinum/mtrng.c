@@ -1,6 +1,5 @@
 #include "platinum/mtrng.h"
 
-
 // Matsumoto, M. & Nishimura, T. 1998. "Mersenne Twister: A 623-Dimensionally Equidistributed Uniform Pseudo-Random Number Generator."
 #define MT19937_N 624 // degree of recurrence (number of total words)
 #define MT19937_M 397 // middle word offset

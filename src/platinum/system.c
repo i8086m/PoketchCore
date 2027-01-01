@@ -1,6 +1,5 @@
 #include "platinum/system.h"
 
-
 #include "platinum/heap.h"
 #include "platinum/sys_task_manager.h"
 #include "nitro/file.h"
@@ -9,9 +8,7 @@
 #define VBLANK_TASK_MAX      32
 #define POST_VBLANK_TASK_MAX 32
 
-
 System gSystem;
-
 
 void System_Init() {
     gSystem.mainTaskMgr = SysTaskManager_Init(MAIN_TASK_MAX, Heap_Alloc(SysTaskManager_GetRequiredSize(MAIN_TASK_MAX)));

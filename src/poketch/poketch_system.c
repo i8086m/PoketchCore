@@ -1,4 +1,3 @@
-
 #include "poketch/poketch_system.h"
 #include "poketch/poketch_button.h"
 #include "poketch/poketch_graphics.h"
@@ -89,11 +88,9 @@ static const struct {
     {POKETCH_APPID_POKEMONHISTORY, poketch_pokemon_history}
 };
 
-
 static PoketchSystem sPoketchSystem;
 
 void PoketchSystem_Create(Poketch *poketch, BgConfig *bgConfig, NNSG2dOamManagerInstance *oamManager) {
-
     sPoketchSystem.poketch = poketch;
     sPoketchSystem.bgl = bgConfig;
     sPoketchSystem.oamManager = oamManager;

@@ -1,6 +1,5 @@
 #pragma once
 
-
 #include "bg_window.h"
 #include "platinum/string_gf.h"
 
@@ -17,7 +16,6 @@ typedef struct TextGlyph {
     uint8_t width;
     uint8_t height;
 } TextGlyph;
-
 
 union StringToPrint {
     const charcode_t *raw;

@@ -1,6 +1,5 @@
 #pragma once
 
-
 typedef uint16_t charcode_t;
 
 // Control codes for how to pad numeric strings.
@@ -9,7 +8,6 @@ enum PaddingMode {
     PADDING_MODE_SPACES, // Right-justify the string, padding with spaces.
     PADDING_MODE_ZEROES, // Right-justify the string, padding with zeroes.
 };
-
 
 /**
  * Managed string buffer.

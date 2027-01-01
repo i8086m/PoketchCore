@@ -1,8 +1,6 @@
 #pragma once
 
-
 #define NUM_RADAR_RECORDS 3
-
 
 typedef struct ChainRecord {
     uint16_t species;
@@ -12,7 +10,6 @@ typedef struct ChainRecord {
 typedef struct RadarChainRecords {
     ChainRecord records[NUM_RADAR_RECORDS];
 } RadarChainRecords;
-
 
 int RadarChainRecords_GetNumFilledSlots();
 

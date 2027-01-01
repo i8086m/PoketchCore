@@ -4,7 +4,6 @@
 
 #include "rocket/rocket_state.h"
 
-
 void GXS_LoadBGPltt(const void *pSrc, uint32_t offset, uint32_t szByte) {
     memcpy(&rocketGraphicsState.bgPalette[offset], pSrc, szByte);
 }

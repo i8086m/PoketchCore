@@ -15,7 +15,6 @@ enum GlyphShape {
 
 typedef struct FontManager FontManager;
 
-
 typedef uint8_t (*GlyphWidthFunc)(const FontManager *fontManager, uint32_t glyph);
 
 typedef struct FontHeader {

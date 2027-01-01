@@ -251,7 +251,6 @@ static void PoketchGraphics_GeneratePoketchButtonSprite(uint16_t *dst, uint32_t 
     }
 }
 
-
 static const PoketchTask poketchTasks[] = {
     {TASK_SETUP_BACKGROUND, PoketchGraphics_SetupBackgroundTask, 0},
     {TASK_REVEAL_SCREEN_1, PoketchGraphics_screenRevealAnimationTask, sizeof(PoketchGraphics_ExtraTaskData)},
@@ -269,7 +268,6 @@ static const PoketchTask poketchTasks[] = {
     {TASK_FREE_TILEMAP, PoketchGraphics_FreeTilemapBufferTask, 0},
     {POKETCH_EMPTY_TASK, nullptr, 0}
 };
-
 
 void PoketchGraphics_StartTask(PoketchGraphics_TaskData *taskData, uint32_t taskId) {
     PoketchTask_Start(poketchTasks, taskId, taskData, taskData->constTaskData, taskData->activeTasks, 2);
@@ -572,7 +570,6 @@ static void PoketchGraphics_LoadAppCounterPalette(PoketchGraphics_TaskData *task
 static void PoketchGraphics_SetAppCounterDigits(PoketchGraphics_AppCounterAnimationData *appCounterAnim, const PoketchGraphics_ConstTaskData *constTaskData) {
     if (appCounterAnim->animationLoaded) {
         uint32_t tensDigit, onesDigit;
-
 
         tensDigit = (constTaskData->lastAppID + 1) / 10;
         onesDigit = (constTaskData->lastAppID + 1) % 10;

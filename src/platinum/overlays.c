@@ -3,31 +3,54 @@
 #include <stdio.h>
 
 void DigitalWatch_NitroStaticInit();
-void Stopwatch_NitroStaticInit();
-void Calculator_NitroStaticInit();
-void MemoPad_NitroStaticInit();
-void AnalogWatch_NitroStaticInit();
-void DotArtist_NitroStaticInit();
-void PartyStatus_NitroStaticInit();
-void FriendshipChecker_NitroStaticInit();
-void DowsingMachine_NitroStaticInit();
-void Counter_NitroStaticInit();
-void Pedometer_NitroStaticInit();
-void DaycareChecker_NitroStaticInit();
-void Roulette_NitroStaticInit();
-void CoinToss_NitroStaticInit();
-void MoveTester_NitroStaticInit();
-void MatchupChecker_NitroStaticInit();
-void AlarmClock_NitroStaticInit();
-void KitchenTimer_NitroStaticInit();
-void MarkingMap_NitroStaticInit();
-void BerrySearcher_NitroStaticInit();
-void ColorChanger_NitroStaticInit();
-void Calendar_NitroStaticInit();
-void LinkSearcher_NitroStaticInit();
-void TrainerCounter_NitroStaticInit();
-void PokemonHistory_NitroStaticInit();
 
+void Stopwatch_NitroStaticInit();
+
+void Calculator_NitroStaticInit();
+
+void MemoPad_NitroStaticInit();
+
+void AnalogWatch_NitroStaticInit();
+
+void DotArtist_NitroStaticInit();
+
+void PartyStatus_NitroStaticInit();
+
+void FriendshipChecker_NitroStaticInit();
+
+void DowsingMachine_NitroStaticInit();
+
+void Counter_NitroStaticInit();
+
+void Pedometer_NitroStaticInit();
+
+void DaycareChecker_NitroStaticInit();
+
+void Roulette_NitroStaticInit();
+
+void CoinToss_NitroStaticInit();
+
+void MoveTester_NitroStaticInit();
+
+void MatchupChecker_NitroStaticInit();
+
+void AlarmClock_NitroStaticInit();
+
+void KitchenTimer_NitroStaticInit();
+
+void MarkingMap_NitroStaticInit();
+
+void BerrySearcher_NitroStaticInit();
+
+void ColorChanger_NitroStaticInit();
+
+void Calendar_NitroStaticInit();
+
+void LinkSearcher_NitroStaticInit();
+
+void TrainerCounter_NitroStaticInit();
+
+void PokemonHistory_NitroStaticInit();
 
 void (*overlayInitalizers[])() = {
     [poketch_digital_watch] = DigitalWatch_NitroStaticInit, [poketch_stopwatch] = Stopwatch_NitroStaticInit, [poketch_calculator] = Calculator_NitroStaticInit,
@@ -39,7 +62,6 @@ void (*overlayInitalizers[])() = {
     [poketch_berry_searcher] = BerrySearcher_NitroStaticInit, [poketch_color_changer] = ColorChanger_NitroStaticInit, [poketch_calendar] = Calendar_NitroStaticInit,
     [poketch_link_searcher] = LinkSearcher_NitroStaticInit, [poketch_trainer_counter] = TrainerCounter_NitroStaticInit, [poketch_pokemon_history] = PokemonHistory_NitroStaticInit,
 };
-
 
 static char *Overlay_GetNameById(FSOverlayID overlay_id) {
     if (overlay_id == poketch_digital_watch) return "poketch_digital_watch";
@@ -70,12 +92,10 @@ static char *Overlay_GetNameById(FSOverlayID overlay_id) {
     return "unknown";
 }
 
-
 void Overlay_LoadByID(const FSOverlayID overlayID) {
     printf("Loading %s (id=%d)\n", Overlay_GetNameById(overlayID), overlayID);
     overlayInitalizers[overlayID]();
 }
-
 
 void Overlay_UnloadByID(const FSOverlayID overlayID) {
 }

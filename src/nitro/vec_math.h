@@ -1,6 +1,5 @@
 #pragma once
 
-
 typedef struct {
     float _00, _01;
     float _10, _11;
@@ -21,7 +20,6 @@ typedef struct {
     float y;
     float z;
 } Vec3f;
-
 
 float SinIdx(int idx);
 

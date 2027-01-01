@@ -1,4 +1,3 @@
-
 #include "poketch/digital_watch/graphics.h"
 #include "poketch/poketch_button.h"
 #include "poketch/poketch_system.h"

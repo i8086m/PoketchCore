@@ -4,7 +4,6 @@ enum BerryGrowthStage BerryPatches_GetPatchGrowthStage(const BerryPatch *patches
     return BERRY_GROWTH_STAGE_NONE;
 }
 
-
 bool BerryPatches_IsPatchGrowing(const BerryPatch *patches, int patchID) {
     return false;
 }

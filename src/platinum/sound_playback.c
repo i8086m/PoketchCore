@@ -7,7 +7,6 @@
 #include "platinum/enums/species.h"
 #include "sound/pl_sound_data.naix"
 
-
 static bool Sound_Impl_IsShayminSkyForm(uint16_t species, uint8_t form) {
     if (species == SPECIES_SHAYMIN) {
         if (form == 1) {

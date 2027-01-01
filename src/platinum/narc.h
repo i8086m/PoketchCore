@@ -2,14 +2,12 @@
 
 #include "nitro/file.h"
 
-
 enum NarcID {
     NARC_INDEX_GRAPHIC__POKETCH,
     NARC_INDEX_GRAPHIC__PL_FONT,
     NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON,
     NARC_INDEX_MSGDATA__PL_MSG,
 };
-
 
 /*
  * The NARC struct wraps NitroSDK type FSFile and manages the important

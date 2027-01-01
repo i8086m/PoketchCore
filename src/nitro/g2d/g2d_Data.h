@@ -1,6 +1,5 @@
 #pragma once
 
-
 typedef uint32_t NitroOffset;
 
 // L2 Deps
@@ -22,7 +21,6 @@ typedef struct NNSG2dVramTransferData {
     uint32_t szByteMax;
     NNSG2dCellVramTransferData *pCellTransferDataArray;
 } NNSG2dVramTransferData;
-
 
 enum {
     GX_OBJVRAMMODE_CHAR_2D = (0 << 4) | (0 << 20),
@@ -57,7 +55,6 @@ enum {
 
 typedef uint32_t NNSG2dCharacterDataMappingType;
 
-
 enum {
     NNS_G2D_ANIMATIONPLAYMODE_INVALID = 0x0,
     NNS_G2D_ANIMATIONPLAYMODE_FORWARD,
@@ -80,7 +77,6 @@ typedef struct NNSG2dScreenData {
     uint32_t rawData[1];
 } NNSG2dScreenData;
 
-
 typedef struct NNSG2dPaletteData {
     GXTexFmt fmt;
     uint32_t bExtendedPlt; // BOOL
@@ -88,13 +84,11 @@ typedef struct NNSG2dPaletteData {
     void *pRawData;
 } NNSG2dPaletteData;
 
-
 typedef struct NNSG2dCellData {
     uint16_t numOAMAttrs;
     uint16_t cellAttr;
     NNSG2dCellOAMAttrData *pOamAttrArray;
 } NNSG2dCellData;
-
 
 typedef struct NNSG2dCellDataBank {
     uint16_t numCells;
@@ -106,13 +100,11 @@ typedef struct NNSG2dCellDataBank {
     void *pExtendedData;
 } NNSG2dCellDataBank;
 
-
 typedef struct NNSG2dAnimFrameData {
     void *pContent;
     uint16_t frames;
     uint16_t pad16;
 } NNSG2dAnimFrameData;
-
 
 typedef struct NNSG2dAnimSequenceData {
     uint16_t numFrames;
@@ -121,7 +113,6 @@ typedef struct NNSG2dAnimSequenceData {
     NNSG2dAnimationPlayMode playMode;
     NNSG2dAnimFrameData *pAnmFrameArray;
 } NNSG2dAnimSequenceData;
-
 
 typedef struct NNSG2dAnimBankData {
     uint16_t numSequences;
@@ -133,13 +124,11 @@ typedef struct NNSG2dAnimBankData {
     void *pExtendedData;
 } NNSG2dAnimBankData;
 
-
 typedef struct NNSG2dPaletteCompressInfo {
     uint16_t numPalette;
     uint16_t pad16;
     void *pPlttIdxTbl;
 } NNSG2dPaletteCompressInfo;
-
 
 typedef struct NNSG2dCharacterData {
     uint16_t H;
@@ -150,7 +139,6 @@ typedef struct NNSG2dCharacterData {
     uint32_t szByte;
     void *pRawData;
 } NNSG2dCharacterData;
-
 
 // Loader deps
 
@@ -183,7 +171,6 @@ typedef struct NNSG2dCellDataBankBlock {
     NNSG2dBinaryBlockHeader blockHeader;
     NNSG2dCellDataBank cellDataBank;
 } NNSG2dCellDataBankBlock;
-
 
 typedef struct NNSG2dAnimBankDataBlock {
     NNSG2dBinaryBlockHeader blockHeader;

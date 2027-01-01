@@ -1,6 +1,5 @@
 #include "poketch/poketch_map.h"
 
-
 #include "platinum/enums/fieldmap.h"
 
 static const uint16_t mapPositionsX[] = {

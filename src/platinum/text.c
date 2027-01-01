@@ -1,6 +1,5 @@
 #include "platinum/text.h"
 
-
 #include "platinum/bg_window.h"
 #include "platinum/font.h"
 #include "platinum/string_gf.h"
@@ -15,11 +14,8 @@ static RenderResult TextPrinter_Render(TextPrinter *printer) {
     return result;
 }
 
-
-
 static uint16_t sFontHalfRowLookupTable[4 * 4 * 4 * 4];
 static uint16_t sBgColor, sFgColor, sShadowColor;
-
 
 void Text_AddPrinterWithParamsAndColor(Window *window, uint32_t fontID, const String *string, uint32_t xOffset, uint32_t yOffset, TextColor color) {
     TextPrinter printer;
@@ -52,7 +48,6 @@ void Text_AddPrinter(TextPrinter *printer) {
         }
     }
 }
-
 
 void Text_GenerateFontHalfRowLookupTable(uint8_t fgColor, uint8_t bgColor, uint8_t shadowColor) {
     uint32_t colors[4];

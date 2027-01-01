@@ -1,6 +1,5 @@
 #pragma once
 
-
 void Timer_SetClockSource(uint64_t (*clock_source)());
 
 void Timer_SetSystemTicksPerSecond(uint64_t ticks);

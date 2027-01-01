@@ -1,6 +1,5 @@
 #pragma once
 
-
 #include "nitro/vec_math.h"
 #include "platinum/narc.h"
 #include "nitro/g2d/g2d_Data.h"

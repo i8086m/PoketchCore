@@ -1,12 +1,10 @@
 #pragma once
 
-
 typedef enum SoundNoteType {
     NoteType_PCM,
     NoteType_PSG_SQUARE_WAVE,
     NoteType_PSG_WHITE_NOISE,
 } SoundNoteType;
-
 
 // This struct represets SingleNoteInstrument which this only type used by the poketch
 typedef struct SoundInstrument {

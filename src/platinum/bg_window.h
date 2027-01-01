@@ -3,13 +3,11 @@
 #include <nitro/vec_math.h>
 #include "nitro/gx/gx.h"
 
-
 #define TILEMAP_COPY_SRC_FLAT 0 // source dimensions are equal to dest dimensions
 #define TILEMAP_COPY_SRC_RECT 1 // dest dimensions carve a window from source
 
 #define TILEMAP_FILL_VAL_KEEP_PALETTE     16 // do not replace the selected palette index
 #define TILEMAP_FILL_VAL_INCLUDES_PALETTE 17
-
 
 #define PIXEL_FILL(color) (((color) << 4) | (color))
 
@@ -42,7 +40,6 @@ enum BgOffsetUpdateOp {
     BG_OFFSET_UPDATE_SUB_Y,
 };
 
-
 enum BgScreenSize {
     BG_SCREEN_SIZE_128x128 = 0,
     BG_SCREEN_SIZE_256x256,
@@ -51,7 +48,6 @@ enum BgScreenSize {
     BG_SCREEN_SIZE_512x512,
     BG_SCREEN_SIZE_1024x1024,
 };
-
 
 enum ScrollDirection {
     SCROLL_DIRECTION_UP = 0,
@@ -119,7 +115,6 @@ typedef struct Window {
     uint16_t baseTile: 15;
     void *pixels;
 } Window;
-
 
 BgConfig *BgConfig_New();
 

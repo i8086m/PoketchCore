@@ -1,4 +1,3 @@
-
 #include <stdlib.h>
 #include <math.h>
 #include <limits.h>
@@ -52,35 +51,36 @@ static Player players[NB_PLAYERS];
 static bool initialized;
 
 static const int step_table[89] = {
-    7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,
-    50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,
-    230,253,279,307,337,371,408,449,494,544,598,658,724,796,
-    876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,
-    2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,
-    7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,
-    18500,20350,22385,24623,27086,29794,32767
+    7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45,
+    50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209,
+    230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796,
+    876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272,
+    2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484,
+    7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818,
+    18500, 20350, 22385, 24623, 27086, 29794, 32767
 };
-static const int index_table[8] = {-1,-1,-1,-1,2,4,6,8};
+static const int index_table[8] = {-1, -1, -1, -1, 2, 4, 6, 8};
 
 static int clamp_int(int value, int lo, int hi) {
     return value < lo ? lo : value > hi ? hi : value;
 }
 
 static int unsigned_u7(uint32_t value) {
-    return value > 127u ? 127 : (int)value;
+    return value > 127u ? 127 : (int) value;
 }
 
 static void decode_wave(DecodedWave *out, uint32_t id) {
     const SWave *wave = SDAT_GetPoketchSWave(id);
     if (!wave || wave->type != WaveTypeADPCM || !wave->rawWaveData ||
-        !wave->totalLength || wave->totalLength > (UINT_MAX - 1) / 8) return;
+        !wave->totalLength || wave->totalLength > (UINT_MAX - 1) / 8)
+        return;
     unsigned count = (wave->totalLength - 1) * 8;
     if (!count) return;
-    int16_t *samples = malloc((size_t)count * sizeof(*samples));
+    int16_t *samples = malloc((size_t) count * sizeof(*samples));
     if (!samples) return;
     uint32_t header = wave->rawWaveData[0];
-    int predictor = (int16_t)(header & 0xffff);
-    int index = clamp_int((int)((header >> 16) & 0x7fu), 0, 88);
+    int predictor = (int16_t) (header & 0xffff);
+    int index = clamp_int((int) ((header >> 16) & 0x7fu), 0, 88);
     for (unsigned i = 0; i < count; ++i) {
         unsigned nibble = (wave->rawWaveData[1 + i / 8] >> ((i % 8) * 4)) & 15;
         int step = step_table[index];
@@ -90,7 +90,7 @@ static void decode_wave(DecodedWave *out, uint32_t id) {
         if (nibble & 4) diff += step;
         predictor = clamp_int(predictor + ((nibble & 8) ? -diff : diff), -32768, 32767);
         index = clamp_int(index + index_table[nibble & 7], 0, 88);
-        samples[i] = (int16_t)predictor;
+        samples[i] = (int16_t) predictor;
     }
     out->source = wave;
     out->samples = samples;
@@ -127,29 +127,31 @@ void Nitroblaster_PlaySequence(uint32_t seqID) {
         for (unsigned i = 0; i < NB_VOICES; ++i)
             if (voices[i].active && voices[i].owner == slot) voices[i].active = false;
     }
-    players[slot] = (Player){.event = events, .active = true, .tempo = 120,
-                             .volume = 127, .pan = 64, .instrument = UINT_MAX,
-                             .bend_range = 2, .speed = 16, .note_wait = true};
+    players[slot] = (Player){
+        .event = events, .active = true, .tempo = 120,
+        .volume = 127, .pan = 64, .instrument = UINT_MAX,
+        .bend_range = 2, .speed = 16, .note_wait = true
+    };
 }
 
 static int attenuation(unsigned value) {
     if (!value) return -32768;
     if (value >= 127) return 0;
-    return (int)(400.0 * log10(value / 127.0));
+    return (int) (400.0 * log10(value / 127.0));
 }
 
 static int attack_rate(unsigned rate) {
     static const unsigned char fast[19] = {
-        0,1,5,14,26,38,51,63,73,84,92,100,109,116,123,127,132,137,143
+        0, 1, 5, 14, 26, 38, 51, 63, 73, 84, 92, 100, 109, 116, 123, 127, 132, 137, 143
     };
     if (rate > 127) rate = 127;
-    int bounded_rate = (int)rate;
+    int bounded_rate = (int) rate;
     return bounded_rate >= 109 ? fast[127 - bounded_rate] : 255 - bounded_rate;
 }
 
 static int envelope_rate(unsigned rate) {
     if (rate >= 127) return 65535;
-    int bounded_rate = (int)rate;
+    int bounded_rate = (int) rate;
     if (bounded_rate == 126) return 15360;
     if (bounded_rate < 50) return bounded_rate * 2 + 1;
     return 7680 / (126 - bounded_rate);
@@ -167,12 +169,16 @@ static void update_voice_control(Voice *v) {
         }
     } else if (v->stage == ENV_RELEASE) {
         v->envelope -= v->release;
-        if (v->envelope <= -92544) { v->active = false; v->gain = 0; return; }
+        if (v->envelope <= -92544) {
+            v->active = false;
+            v->gain = 0;
+            return;
+        }
     }
     Player *p = &players[v->owner];
     int volume = (v->envelope >> 7) + attenuation(v->velocity) + attenuation(p->volume);
     v->gain = volume <= -723 ? 0 : pow(10.0, volume / 200.0);
-    double pitch = p->bend * (double)p->bend_range / 128.0;
+    double pitch = p->bend * (double) p->bend_range / 128.0;
     if (v->glide_ticks > 0 && v->age_ticks < v->glide_ticks)
         pitch += v->glide_start * (1.0 - v->age_ticks / v->glide_ticks);
     if (p->depth) {
@@ -201,45 +207,58 @@ static void start_note(unsigned owner, Player *p, const SeqEvent *event) {
         for (unsigned i = 1; i < NB_VOICES; ++i)
             if (voices[i].gain < voices[slot].gain) slot = i;
     }
-    double pitch = pow(2.0, ((double)event->p0 - inst->baseNote) / 12.0);
-    int pan = clamp_int((int)p->pan + (int)inst->pan - 64, 0, 127);
+    double pitch = pow(2.0, ((double) event->p0 - inst->baseNote) / 12.0);
+    int pan = clamp_int((int) p->pan + (int) inst->pan - 64, 0, 127);
     Voice *v = &voices[slot];
     double base_step = wave ? wave->source->sampleRate * pitch / NB_RATE :
-        440.0 * pow(2.0, ((double)event->p0 - 69.0) / 12.0) / NB_RATE;
+                           440.0 * pow(2.0, ((double) event->p0 - 69.0) / 12.0) / NB_RATE;
     if (inst->type == NoteType_PSG_WHITE_NOISE) base_step *= 8;
-    *v = (Voice){.active = true, .owner = owner, .instrument = inst, .wave = wave,
+    *v = (Voice){
+        .active = true, .owner = owner, .instrument = inst, .wave = wave,
         .base_step = base_step, .step = base_step, .envelope = -92544,
         .attack = attack_rate(inst->attack), .decay = envelope_rate(inst->decay),
         .release = envelope_rate(inst->release), .sustain = attenuation(inst->sustain) * 128,
         .left = (127 - pan) / 127.0, .right = pan / 127.0,
         .velocity = unsigned_u7(event->p1),
         .remaining_ticks = event->p2, .noise = 0x7fff, .stage = ENV_ATTACK,
-        .control_clock = 1, .note = event->p0};
+        .control_clock = 1, .note = event->p0
+    };
 }
 
 static void advance_player(unsigned slot) {
-
     Player *p = &players[slot];
 
     for (unsigned n = 0; n < 1024 && p->active && p->wait <= 0; ++n) {
         const SeqEvent *e = p->event++;
         switch (e->name) {
-        case SEQ_EVENT_NOTE:
-            start_note(slot, p, e);
-            if (p->note_wait) p->wait += e->p2;
-            break;
-        case SEQ_EVENT_REST: p->wait += e->p0; break;
-        case SEQ_EVENT_INST: p->instrument = e->p1; break;
-        case SEQ_EVENT_VOLM: p->volume = unsigned_u7(e->p0); break;
-        case SEQ_EVENT_SPAN: p->pan = unsigned_u7(e->p0); break;
-        case SEQ_EVENT_TMPO: if (e->p0) p->tempo = e->p0; break;
-        case SEQ_EVENT_MPLY: p->note_wait = (e->p0 & 1) != 0; break;
-        case SEQ_EVENT_PTMN: p->bend = (int)(e->p0 & 255u); if (p->bend >= 128) p->bend -= 256; break;
-        case SEQ_EVENT_PTRN: p->bend_range = e->p0 & 255; break;
-        case SEQ_EVENT_VBDP: p->depth = e->p0 & 127; break;
-        case SEQ_EVENT_VBSP: p->speed = e->p0 & 127; break;
-        case SEQ_EVENT_ENDS: p->active = false; break;
-        default: break;
+            case SEQ_EVENT_NOTE:
+                start_note(slot, p, e);
+                if (p->note_wait) p->wait += e->p2;
+                break;
+            case SEQ_EVENT_REST: p->wait += e->p0;
+                break;
+            case SEQ_EVENT_INST: p->instrument = e->p1;
+                break;
+            case SEQ_EVENT_VOLM: p->volume = unsigned_u7(e->p0);
+                break;
+            case SEQ_EVENT_SPAN: p->pan = unsigned_u7(e->p0);
+                break;
+            case SEQ_EVENT_TMPO: if (e->p0) p->tempo = e->p0;
+                break;
+            case SEQ_EVENT_MPLY: p->note_wait = (e->p0 & 1) != 0;
+                break;
+            case SEQ_EVENT_PTMN: p->bend = (int) (e->p0 & 255u);
+                if (p->bend >= 128) p->bend -= 256;
+                break;
+            case SEQ_EVENT_PTRN: p->bend_range = e->p0 & 255;
+                break;
+            case SEQ_EVENT_VBDP: p->depth = e->p0 & 127;
+                break;
+            case SEQ_EVENT_VBSP: p->speed = e->p0 & 127;
+                break;
+            case SEQ_EVENT_ENDS: p->active = false;
+                break;
+            default: break;
         }
     }
 }
@@ -255,10 +274,13 @@ static double voice_sample(Voice *v) {
     if (v->wave) {
         DecodedWave *w = v->wave;
         if (v->position >= w->count) {
-            if (!w->source->isLooped) { v->active = false; return 0; }
+            if (!w->source->isLooped) {
+                v->active = false;
+                return 0;
+            }
             v->position = w->loop + fmod(v->position - w->loop, w->count - w->loop);
         }
-        unsigned i = (unsigned)v->position;
+        unsigned i = (unsigned) v->position;
         unsigned next = i + 1 < w->count ? i + 1 : w->source->isLooped ? w->loop : i;
         double frac = v->position - i;
         sample = w->samples[i] + (w->samples[next] - w->samples[i]) * frac;
@@ -303,7 +325,7 @@ void Nitroblaster_Render(int16_t *stereo, unsigned frames) {
         for (unsigned i = 0; i < NB_PLAYERS; ++i)
             if (players[i].active)
                 players[i].wait -= players[i].tempo * NB_TICKS_PER_BEAT / (60.0 * NB_RATE);
-        stereo[frame * 2] = (int16_t)fmax(-32768, fmin(32767, left));
-        stereo[frame * 2 + 1] = (int16_t)fmax(-32768, fmin(32767, right));
+        stereo[frame * 2] = (int16_t) fmax(-32768, fmin(32767, left));
+        stereo[frame * 2 + 1] = (int16_t) fmax(-32768, fmin(32767, right));
     }
 }

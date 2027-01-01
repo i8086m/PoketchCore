@@ -1,4 +1,3 @@
-
 #include "poketch/calculator/graphics.h"
 #include "poketch/calculator/value.h"
 #include "poketch/poketch_button.h"
@@ -112,7 +111,6 @@ static bool Init(PoketchCalculator *appData, uint32_t appID, BgConfig *bgConfig)
         {.rect = {.top = 144, .bottom = 175, .left = 128, .right = 191}}, // equals
         {.rect = {.top = 48, .bottom = 79, .left = 128, .right = 191}}, // clear
     };
-
 
     if (PoketchCalculatorGraphics_New(&appData->graphics, &appData->calcData, bgConfig)) {
         appData->state = STATE_LOAD_APP;

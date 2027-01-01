@@ -1,11 +1,9 @@
 #include "platinum/rtc.h"
 
-
 typedef struct {
     RTCDate date;
     RTCTime time;
 } RTCState;
-
 
 static RTCState sRTCState = {
     .time.hour = 12,

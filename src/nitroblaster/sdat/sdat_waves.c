@@ -1,6 +1,5 @@
 #include "nitroblaster/sdat/sdat_waves.h"
 
-
 static const uint32_t SWAR750W0_WAVE[377] = {
     0x00290000, 0x9AABDE80, 0x02082A98, 0x00385803, 0xBBCBBE08, 0x88B0CBBC, 0x0D080680, 0xAB9DA98E,
     0xCACCC9AC, 0xBD9CBBDB, 0xA9CC9CC0, 0x25713899, 0x34333443, 0x12112433, 0x98800112, 0xACBBCAA8,
@@ -127,7 +126,6 @@ static const SWave SWAR750W0 = {
 static const SWave SWAR750W5 = {
     .type = WaveTypeADPCM, .isLooped = false, .sampleRate = 13379, .time = 1252, .loopOffset = 1, .totalLength = 513, .rawWaveData = SWAR750W5_WAVE
 };
-
 
 const SWave *SDAT_GetPoketchSWave(uint32_t soundID) {
     if (soundID == 0) return &SWAR750W0;

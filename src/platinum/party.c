@@ -3,11 +3,9 @@
 #include "platinum/enums/genders.h"
 #include "platinum/pokemon.h"
 
-
 int capacity;
 int currentCount;
 Pokemon pokemon[MAX_PARTY_SIZE];
-
 
 static Party sParty = {
     .capacity = 6,

@@ -1,6 +1,5 @@
 #pragma once
 
-
 #include "g2d_Data.h"
 
 const NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(const NNSG2dAnimBankData *pAnimBank, uint16_t idx);

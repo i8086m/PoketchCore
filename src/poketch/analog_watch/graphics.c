@@ -1,6 +1,5 @@
 #include "poketch/analog_watch/graphics.h"
 
-
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_task.h"
@@ -154,7 +153,6 @@ static void Task_FreeBackground(SysTask *task, void *taskMan) {
 
 static void UpdateClockHandSprites(AnalogWatchGraphics *graphics) {
     uint32_t animIdx;
-
 
     // Hour hand - index changes every 2 minutes, 360 possible positions
     animIdx = 60 + ((graphics->watchData->time.hour % 12) * 30) + (graphics->watchData->time.minute / 2);

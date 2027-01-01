@@ -1,8 +1,6 @@
 #include <string.h>
 #include "poketch/dot_artist/graphics.h"
 
-
-
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_task.h"
 

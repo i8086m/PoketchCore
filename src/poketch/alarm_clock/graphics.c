@@ -1,6 +1,5 @@
 #include "poketch/alarm_clock/graphics.h"
 
-
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_system.h"
@@ -229,7 +228,6 @@ static void UnloadSprites(AlarmClockGraphics *graphics) {
 static void UpdateDigits(AlarmClockGraphics *graphics, uint32_t hour, uint32_t minute) {
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HOUR_TENS_DIGIT], (hour / 10));
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_HOUR_ONES_DIGIT], (hour % 10));
-
 
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_MINUTE_TENS_DIGIT], (minute / 10));
     PoketchAnimation_UpdateAnimationIdx(graphics->sprites[SPRITE_MINUTE_ONES_DIGIT], (minute % 10));

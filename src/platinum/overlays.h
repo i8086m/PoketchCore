@@ -1,6 +1,5 @@
 #pragma once
 
-
 typedef enum FSOverlayID {
     poketch_digital_watch,
     poketch_stopwatch,
@@ -28,7 +27,6 @@ typedef enum FSOverlayID {
     poketch_trainer_counter,
     poketch_pokemon_history,
 } FSOverlayID;
-
 
 void Overlay_LoadByID(FSOverlayID overlayID);
 

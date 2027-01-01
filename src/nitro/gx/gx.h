@@ -1,8 +1,6 @@
 #pragma once
 
-
 #include "nitro/g2d/g2d_Data.h"
-
 
 #define TILE_HEIGHT_PIXELS 8
 #define TILE_WIDTH_PIXELS  8
@@ -25,7 +23,6 @@
 #define GX_RGB_G_MASK             (0x03e0)
 #define GX_RGB_B_SHIFT            (10)
 #define GX_RGB_B_MASK             (0x7c00)
-
 
 typedef enum {
     GX_BLEND_PLANEMASK_NONE = 0x0000,
@@ -51,7 +48,6 @@ typedef enum {
 typedef enum {
     GX_BG_COLORMODE_16 = 0,
 } GXBGColorMode;
-
 
 typedef enum {
     GX_BG_SCRBASE_0x0000 = 0,
@@ -158,7 +154,6 @@ typedef enum {
     GX_BG_BMPSCRBASE_0x7c000 = 31
 } GXBGBmpScrBase;
 
-
 typedef enum {
     GX_BG_SCRSIZE_LARGEBMP_512x1024 = 0,
     GX_BG_SCRSIZE_LARGEBMP_1024x512 = 1
@@ -183,12 +178,10 @@ typedef enum {
     GX_PLANEMASK_ALL = GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ,
 } GXPlaneMask;
 
-
 typedef enum {
     GX_DISP_SELECT_SUB_MAIN = 0,
     GX_DISP_SELECT_MAIN_SUB = 1
 } GXDispSelect;
-
 
 void G2S_SetBG0Control(GXBGScrBase screenBase, GXBGCharBase charBase);
 

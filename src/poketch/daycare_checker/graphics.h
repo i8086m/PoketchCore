@@ -1,6 +1,5 @@
 #pragma once
 
-
 #include "platinum/enums/genders.h"
 
 #include "poketch/poketch_animation.h"

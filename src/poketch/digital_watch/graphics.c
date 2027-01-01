@@ -1,7 +1,6 @@
 #include <string.h>
 #include "poketch/digital_watch/graphics.h"
 
-
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_task.h"
 
@@ -180,7 +179,6 @@ static void DrawClockDigits(PoketchDigitalWatchGraphics *graphics) {
                          0,
                          POKETCH_CLOCK_DIGIT_WIDTH * POKETCH_NUM_CLOCK_DIGITS,
                          POKETCH_CLOCK_DIGIT_HEIGHT);
-
 
     tensDigitOffset = (graphics->watchData->time.minute / POKETCH_NUM_CLOCK_DIGITS);
     onesDigitOffset = (graphics->watchData->time.minute % POKETCH_NUM_CLOCK_DIGITS);

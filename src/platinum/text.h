@@ -18,7 +18,6 @@ typedef uint32_t TextColor;
 #define GET_TEXT_SHADOW_COLOR(color) (((color) >> TEXT_COLOR_SHADOW_SHIFT) & TEXT_COLOR_MASK)
 #define GET_TEXT_BG_COLOR(color)     (((color) >> TEXT_COLOR_BG_SHIFT) & TEXT_COLOR_MASK)
 
-
 enum TextAlignment {
     TEXT_ALIGN_LEFT,
     TEXT_ALIGN_CENTER,

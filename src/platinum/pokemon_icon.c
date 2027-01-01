@@ -26,7 +26,6 @@ uint32_t PokeIconSpriteIndex(uint32_t species, uint32_t isEgg, uint32_t form) {
         return IconTilesIndex(ICON_EGG);
     }
 
-
     if (form != 0) {
         if (species == SPECIES_DEOXYS) {
             return IconTilesIndex(ICON_DEOXYS_ATTACK) + form - 1;
@@ -71,7 +70,6 @@ uint32_t PokeIconSpriteIndex(uint32_t species, uint32_t isEgg, uint32_t form) {
 
     return IconTilesIndex(species);
 }
-
 
 uint8_t PokeIconPaletteIndex(uint32_t species, uint32_t form, uint32_t isEgg) {
     if (isEgg == true) {

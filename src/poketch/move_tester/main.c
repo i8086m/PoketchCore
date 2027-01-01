@@ -1,4 +1,3 @@
-
 #include "platinum/enums/pokemon_types.h"
 
 #include "poketch/move_tester/graphics.h"
@@ -41,7 +40,6 @@ enum MoveTesterMatchup {
     MT_0_5_X = -1, // Not very effective   0.5x
     MT_0_0_X = -10, // Not effective        0.0x
 };
-
 
 static const int8_t sMoveTesterTypeChart[NUM_POKEMON_TYPES][NUM_POKEMON_TYPES] =
 {
@@ -103,7 +101,6 @@ static const int8_t sMoveTesterTypeChart[NUM_POKEMON_TYPES][NUM_POKEMON_TYPES] =
         ______, X(0_5), ______, ______, ______, ______, ______, X(2_0), X(0_5), ______, ______, ______, ______, ______, X(2_0), ______, ______, X(0_5)
     }
 };
-
 
 #undef X
 #undef ______

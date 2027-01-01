@@ -1,6 +1,5 @@
 #include <nitro/uncompress.h>
 
-
 void MI_UncompressLZ8(const void *srcp, void *destp) {
     const uint8_t *src = srcp;
     uint8_t *dst = destp;

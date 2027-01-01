@@ -1,6 +1,5 @@
 #include "poketch/calculator/value.h"
 
-
 #include "platinum/heap.h"
 #include "nitro/vec_math.h"
 

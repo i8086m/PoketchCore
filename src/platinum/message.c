@@ -1,14 +1,11 @@
 #include "platinum/message.h"
 
-
 #include "platinum/heap.h"
 #include "platinum/narc.h"
 #include "platinum/enums/pokemon_types.h"
 #include "platinum/string_gf.h"
 #include "platinum/enums/charcode.h"
 #include "platinum/enums/text_banks.h"
-
-
 
 static const charcode_t sLinkSearcherText_Title[] = {
     CHAR_L, CHAR_I, CHAR_N, CHAR_K, CHAR_SPACE,
@@ -90,7 +87,6 @@ static const charcode_t *const sLinkSearcherTexts[] = {
     [LinkSearcher_Text_OtherLinks] = sLinkSearcherText_OtherLinks,
 };
 
-
 static const charcode_t sPokemonType_Normal[] = {CHAR_N, CHAR_O, CHAR_R, CHAR_M, CHAR_A, CHAR_L, CHAR_EOS};
 static const charcode_t sPokemonType_Fighting[] = {CHAR_F, CHAR_I, CHAR_G, CHAR_H, CHAR_T, CHAR_I, CHAR_N, CHAR_G, CHAR_EOS};
 static const charcode_t sPokemonType_Flying[] = {CHAR_F, CHAR_L, CHAR_Y, CHAR_I, CHAR_N, CHAR_G, CHAR_EOS};
@@ -130,7 +126,6 @@ static const charcode_t *const sPokemonTypeNames[NUM_POKEMON_TYPES] = {
     [TYPE_DRAGON] = sPokemonType_Dragon,
     [TYPE_DARK] = sPokemonType_Dark,
 };
-
 
 static const charcode_t sMoveTesterText_NotEffective[] = {
     CHAR_N, CHAR_o, CHAR_t, CHAR_SPACE,
@@ -172,13 +167,11 @@ static const charcode_t *const sMoveTesterTexts[] = {
     [MoveTester_Text_None] = sMoveTesterText_None,
 };
 
-
 const charcode_t sObtainedPokemonText[] = {
     CHAR_O, CHAR_B, CHAR_T, CHAR_A, CHAR_I, CHAR_N, CHAR_E, CHAR_D, CHAR_SPACE, CHAR_P, CHAR_O, CHAR_K, CHAR_e_ACUTE, CHAR_M, CHAR_O, CHAR_N, CHAR_EOS
 };
 
 const charcode_t sBerriesText[] = {CHAR_B, CHAR_E, CHAR_R, CHAR_R, CHAR_I, CHAR_E, CHAR_S, CHAR_EOS};
-
 
 String *MessageBank_GetNewStringFromNARC(enum NarcID narcID, uint32_t bankID, uint32_t entryID) {
     String *string;

@@ -1,9 +1,7 @@
 #include "platinum/special_encounter.h"
 
-
 #include "platinum/enums/species.h"
 #include "platinum/enums/fieldmap.h"
-
 
 RadarChainRecords *SpecialEncounter_GetRadarChainRecords(SpecialEncounter *speEnc) {
     return &(speEnc->chainRecords);

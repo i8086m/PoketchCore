@@ -35,7 +35,6 @@ static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int 
     }
 }
 
-
 static void LoadBgVRAMScr(uint8_t bgLayer, void *src, uint32_t offset, uint32_t size) {
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
@@ -56,7 +55,6 @@ static void LoadBgVRAMScr(uint8_t bgLayer, void *src, uint32_t offset, uint32_t 
     }
 }
 
-
 static void LoadBgVRAMChar(uint8_t bgLayer, void *src, uint32_t offset, uint32_t size) {
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
@@ -76,7 +74,6 @@ static void LoadBgVRAMChar(uint8_t bgLayer, void *src, uint32_t offset, uint32_t
             return;
     }
 }
-
 
 static uint16_t CalcTilemapIndexFromCoords(uint8_t x, uint8_t y) {
     return y * 32 + x;
@@ -117,7 +114,6 @@ static void FillBgTilemapRectText(Background *bg, uint16_t fillVal, uint8_t x, u
     }
 }
 
-
 static void PutWindowToTilemapText(Window *window) {
     uint16_t *tilemap = window->bgConfig->bgs[window->bgLayer].tilemapBuffer;
 
@@ -138,7 +134,6 @@ static void PutWindowToTilemapText(Window *window) {
         }
     }
 }
-
 
 BgConfig *BgConfig_New() {
     BgConfig *bgConfig = Heap_Alloc(sizeof(BgConfig));
@@ -236,7 +231,6 @@ void Bg_SetOffset(BgConfig *bgConfig, uint8_t bgLayer, uint8_t bgOffsetUpdateOp,
     }
 }
 
-
 static void CopyOrDecompressData(const void *src, void *dest, uint32_t size) {
     if (size == 0) {
         MI_UncompressLZ8(src, dest);
@@ -274,7 +268,6 @@ void Bg_CopyTilemapBufferRangeToVRAM(BgConfig *bgConfig, uint8_t bgLayer, void *
     LoadBgVRAMScr(bgLayer, src, offset * 2, size);
 }
 
-
 void Bg_LoadTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t size) {
     CopyOrDecompressData(src, bgConfig->bgs[bgLayer].tilemapBuffer, size);
 }
@@ -298,14 +291,12 @@ void Bg_LoadTilesToVRAM(BgConfig *bgConfig, uint8_t bgLayer, void *src, uint32_t
     LoadBgVRAMChar(bgLayer, src, offset, size);
 }
 
-
 void Bg_FillTilesRange(BgConfig *bgConfig, uint32_t bgLayer, uint32_t fillVal, uint32_t numTiles, uint32_t offset) {
     uint32_t size = numTiles * TILE_SIZE_4BPP;
     uint32_t *buf = Heap_Alloc(size);
 
     fillVal = (fillVal << 12) | (fillVal << 8) | (fillVal << 4) | fillVal;
     fillVal |= fillVal << 16;
-
 
     for (uint32_t i = 0; i < size / sizeof(*buf); i++) {
         buf[i] = fillVal;
@@ -425,7 +416,6 @@ void Bg_FillTilemapRect(BgConfig *bgConfig, uint8_t bgLayer, uint16_t fillVal, u
     FillBgTilemapRectText(&bgConfig->bgs[bgLayer], fillVal, x, y, width, height, palette);
 }
 
-
 void *Bg_GetTilemapBuffer(BgConfig *bgConfig, uint8_t bgLayer) {
     return bgConfig->bgs[bgLayer].tilemapBuffer;
 }
@@ -532,7 +522,6 @@ void Window_Remove(Window *window) {
     window->pixels = nullptr;
 }
 
-
 static void CopyWindowToVramText(Window *window) {
     PutWindowToTilemapText(window);
     Window_LoadTiles(window);
@@ -550,7 +539,6 @@ void Window_CopyToVRAM(Window *window) {
 void Window_PutToTilemap(Window *window) {
     PutWindowToTilemapText(window);
 }
-
 
 void Window_LoadTiles(Window *window) {
     uint32_t size = window->width * window->height * TILE_SIZE_4BPP;

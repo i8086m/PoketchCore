@@ -3,7 +3,6 @@
 #include "platinum/daycare_save.h"
 #include "platinum/pokemon.h"
 
-
 uint32_t BoxMon_GetPairDaycareCompatibilityLevel(BoxPokemon **boxMonPair) {
     // Hardcoded, sorry! Too much dependencies needed for a complete implementation
     return PARENTS_MED_COMPATIBILITY;
@@ -23,7 +22,6 @@ uint8_t Daycare_CountMons(Daycare *daycare) {
 
     return count;
 }
-
 
 int DaycareMon_GiveExperience(DaycareMon *daycareMon) {
     return daycareMon->boxMon.level;

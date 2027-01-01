@@ -1,4 +1,3 @@
-
 #pragma once
 
 // SCR Block is 2KB

@@ -1,9 +1,7 @@
 #pragma once
 
-
 #include "platinum/enums/pokemon_data_params.h"
 #include "platinum/enums/species.h"
-
 
 #define MAX_SPECIES SPECIES_BAD_EGG
 #define NATIONAL_DEX_COUNT (MAX_SPECIES - 2)
@@ -34,8 +32,6 @@ typedef struct Pokemon {
     BoxPokemon box;
     PartyPokemon party;
 } Pokemon;
-
-
 
 uint32_t Pokemon_GetValue(Pokemon *mon, enum PokemonDataParam param, void *dest);
 

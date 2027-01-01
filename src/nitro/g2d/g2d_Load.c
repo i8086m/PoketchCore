@@ -3,7 +3,6 @@
 #include <string.h>
 #include <nitro/g2d/g2d_Load.h>
 
-
 #define NNS_G2D_BINBLK_SIG_CHARACTERDATA          (uint32_t)'CHAR'
 #define NNS_G2D_BINBLK_SIG_CHAR_POSITION          (uint32_t)'CPOS'
 #define NNS_G2D_BINBLK_SIG_PALETTEDATA            (uint32_t)'PLTT'
@@ -21,9 +20,7 @@
 #define NNS_G2D_BLKSIG_ANIMBANK                   (uint32_t)'ABNK'
 #define NNS_G2D_BLKSIG_CELLBANK                   (uint32_t)'CEBK'
 
-
 #define NNS_G2D_UNPACK_OFFSET_PTR(ptr, baseOffs) (ptr) = (void *)((uintptr_t)(ptr) + (uintptr_t)(baseOffs))
-
 
 typedef struct NNSG2dBinaryFileHeader {
     uint32_t signature;
@@ -38,7 +35,6 @@ typedef struct NNSG2dCharacterDataBlock {
     NNSG2dBinaryBlockHeader blockHeader;
     NNSG2dCharacterData characterData;
 } NNSG2dCharacterDataBlock;
-
 
 static bool CheckAnimSequenceValidity_(const NNSG2dAnimSequenceData *pSeq) {
     bool bHasEffectiveFrame = false;
@@ -65,7 +61,6 @@ static void NNS_G2dUnpackBGNCG(NNSG2dCharacterData *pCharData) {
     RUNTIME_MINMAX_ASSERT(pCharData->mappingType, GX_OBJVRAMMODE_CHAR_2D, GX_OBJVRAMMODE_CHAR_1D_256K);
     RUNTIME_ASSERT(NNSi_G2dGetCharacterFmtType(pCharData->characterFmt) == NNS_G2D_CHARACTER_FMT_CHAR);
 }
-
 
 static void NNS_G2dUnpackNAN(NNSG2dAnimBankData *pData) {
     RUNTIME_NULL_ASSERT(pData);
@@ -118,12 +113,10 @@ static uint16_t NNS_G2dMakeVersionData(const uint8_t majorVer, const uint8_t min
     return (uint16_t) ((uint16_t) majorVer << 8 | ((uint16_t) minorVer & 0x00FF));
 }
 
-
 static uint16_t NNS_G2dGetNumAnimSequence(const NNSG2dAnimBankData *pAnimBank) {
     RUNTIME_NULL_ASSERT(pAnimBank);
     return pAnimBank->numSequences;
 }
-
 
 static bool NNSi_G2dCellBankHasBR(const NNSG2dCellDataBank *pCellBank) {
     return pCellBank->cellBankAttr & 0x1;
@@ -238,7 +231,6 @@ static NNSG2dBinaryBlockHeader *NNS_G2dFindBinaryBlock(NNSG2dBinaryFileHeader *p
     return nullptr;
 }
 
-
 static bool GetUnpackedAnimBankImpl_(void *pNanrFile, NNSG2dAnimBankData **ppAnimBank) {
     RUNTIME_NULL_ASSERT(pNanrFile);
     RUNTIME_NULL_ASSERT(ppAnimBank);
@@ -253,7 +245,6 @@ static bool GetUnpackedAnimBankImpl_(void *pNanrFile, NNSG2dAnimBankData **ppAni
     *ppAnimBank = nullptr;
     return false;
 }
-
 
 static void NNS_G2dUnpackNCG(NNSG2dCharacterData *pCharData) {
     RUNTIME_NULL_ASSERT(pCharData);
@@ -285,7 +276,6 @@ static void NNS_G2dUnpackNCL(NNSG2dPaletteData *pPlttData) {
     RUNTIME_MINMAX_ASSERT(pPlttData->fmt, GX_TEXFMT_PLTT16, GX_TEXFMT_PLTT256);
 }
 
-
 const NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(const NNSG2dAnimBankData *pAnimBank, const uint16_t idx) {
     RUNTIME_NULL_ASSERT(pAnimBank);
 
@@ -295,7 +285,6 @@ const NNSG2dAnimSequenceData *NNS_G2dGetAnimSequenceByIdx(const NNSG2dAnimBankDa
 
     return nullptr;
 }
-
 
 // NCG (Nintendo Character Graphic). 8x8 Tiles
 bool NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCharData) {
@@ -309,7 +298,6 @@ bool NNS_G2dGetUnpackedCharacterData(void *pNcgrFile, NNSG2dCharacterData **ppCh
     RUNTIME_ASSERTMSG(NNSi_G2dIsBinFileSignatureValid(pNcgrFile, NNS_G2D_BINFILE_SIG_CHARACTERDATA), "Input file signature is invalid for this method.");
 
     RUNTIME_ASSERTMSG(NNSi_G2dIsBinFileVersionValid(pNcgrFile, NNS_G2dMakeVersionData(1, 0)), "Input file is obsolete. Please use the new g2dcvtr.exe.");
-
 
     NNSG2dBinaryFileHeader *pBinFile = pNcgrFile;
 
@@ -332,7 +320,6 @@ bool NNS_G2dGetUnpackedBGCharacterData(void *pNcgrFile, NNSG2dCharacterData **pp
 
     RUNTIME_ASSERTMSG(NNSi_G2dIsBinFileVersionValid(pNcgrFile, NNS_G2dMakeVersionData(1, 0)), "Input file is obsolete. Please use the new g2dcvtr.exe.");
 
-
     NNSG2dBinaryFileHeader *pBinFile = pNcgrFile;
 
     NNSG2dCharacterDataBlock *pBinBlk = (NNSG2dCharacterDataBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BINBLK_SIG_CHARACTERDATA);
@@ -353,7 +340,6 @@ bool NNS_G2dGetUnpackedCellBank(void *pNcerFile, NNSG2dCellDataBank **ppCellBank
     RUNTIME_ASSERTMSG(NNSi_G2dIsBinFileSignatureValid(pNcerFile, NNS_G2D_BINFILE_SIG_CELL), "Input file signature is invalid for this method.");
 
     RUNTIME_ASSERTMSG(NNSi_G2dIsBinFileVersionValid(pNcerFile, NNS_G2dMakeVersionData(1, 0)), "Input file is obsolete. Please use the new g2dcvtr.exe.");
-
 
     NNSG2dBinaryFileHeader *pBinFile = pNcerFile;
     NNSG2dCellDataBankBlock *pBinBlk = (NNSG2dCellDataBankBlock *) NNS_G2dFindBinaryBlock(pBinFile, NNS_G2D_BLKSIG_CELLBANK);
@@ -382,7 +368,6 @@ bool NNS_G2dGetUnpackedMCAnimBank(void *pNanrFile, NNSG2dAnimBankData **ppAnimBa
 
     return GetUnpackedAnimBankImpl_(pNanrFile, ppAnimBank);
 }
-
 
 // NCL (Nintendo CoLoR). Those are pallettes
 bool NNS_G2dGetUnpackedPaletteData(void *pNclrFile, NNSG2dPaletteData **ppPltData) {
@@ -418,7 +403,6 @@ typedef enum NNSG2dScreenFormat {
     NNS_G2D_SCREENFORMAT_PLTBMP,
     NNS_G2D_SCREENFORMAT_DCBMP
 } NNSG2dScreenFormat;
-
 
 // NSC (Nintendo SCReen). Those are background tilemaps
 bool NNS_G2dGetUnpackedScreenData(void *pNscrFile, NNSG2dScreenData **ppScrData) {

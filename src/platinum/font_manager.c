@@ -6,7 +6,6 @@
 #include "platinum/narc.h"
 #include "platinum/text.h"
 
-
 static const uint8_t sGlyphShapes[][2] = {{GLYPH_SHAPE_8x8, GLYPH_SHAPE_8x16,}, {GLYPH_SHAPE_16x8, GLYPH_SHAPE_16x16,},};
 
 static uint8_t GlyphWidthFunc_VariableWidth(const FontManager *fontManager, uint32_t glyphIdx) {
@@ -116,8 +115,6 @@ uint32_t FontManager_CalcStringWidth(const FontManager *fontManager, const charc
 
     return len - letterSpacing;
 }
-
-
 
 uint32_t FontManager_CalcMaxLineWidth(const FontManager *fontManager, const charcode_t *str, uint32_t letterSpacing) {
     uint32_t maxLen = 0, lineLen = 0;

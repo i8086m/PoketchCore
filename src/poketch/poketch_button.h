@@ -1,6 +1,5 @@
 #pragma once
 
-
 #include "platinum/touch_screen.h"
 
 #define BUTTON_TIMER_MAX                     0xffff

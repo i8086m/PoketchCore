@@ -1,6 +1,5 @@
 #pragma once
 
-
 enum BerryGrowthStage {
     BERRY_GROWTH_STAGE_NONE = 0,
     BERRY_GROWTH_STAGE_PLANTED = 1,

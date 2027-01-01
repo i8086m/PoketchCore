@@ -1,4 +1,3 @@
-
 #include "poketch/poketch_button.h"
 #include "poketch/poketch_system.h"
 #include "poketch/stopwatch/graphics.h"

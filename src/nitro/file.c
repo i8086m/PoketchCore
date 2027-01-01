@@ -3,7 +3,6 @@
 #include <stdio.h>
 #include <string.h>
 
-
 // Helper to extract/store FILE* safely inside the existing FSFile struct memory
 static FILE *GetNativeFile(FSFile *p_file) {
     FILE *fp = nullptr;
@@ -18,7 +17,6 @@ static void SetNativeFile(FSFile *p_file, FILE *fp) {
         memcpy(p_file, &fp, sizeof(FILE *));
     }
 }
-
 
 void FS_InitFile(FSFile *p_file) {
     if (p_file != nullptr) {
@@ -40,7 +38,6 @@ bool FS_OpenFile(FSFile *p_file, const char *path) {
     SetNativeFile(p_file, fp);
     return true;
 }
-
 
 bool FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin) {
     FILE *fp = GetNativeFile(p_file);

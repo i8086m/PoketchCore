@@ -1,6 +1,5 @@
 #pragma once
 
-
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
 

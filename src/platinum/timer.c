@@ -1,7 +1,9 @@
 #include "platinum/timer.h"
 
 static uint64_t ticks_per_second;
+
 static uint64_t (*read_clock)();
+
 static uint64_t timer_base;
 
 void Timer_SetClockSource(uint64_t (*clock_source)()) {

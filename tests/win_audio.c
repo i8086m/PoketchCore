@@ -27,16 +27,16 @@ void WinAudio_Init() {
     MMRESULT result = waveOutOpen(&device, WAVE_MAPPER, &format, 0, 0, CALLBACK_NULL);
     if (result != MMSYSERR_NOERROR) {
         device = nullptr;
-        fprintf(stderr, "Nitroblaster: waveOutOpen failed (%u)\n", (unsigned)result);
+        fprintf(stderr, "Nitroblaster: waveOutOpen failed (%u)\n", (unsigned) result);
         return;
     }
     for (unsigned i = 0; i < BUFFER_COUNT; ++i) {
         headers[i] = (WAVEHDR){0};
-        headers[i].lpData = (LPSTR)buffers[i];
+        headers[i].lpData = (LPSTR) buffers[i];
         headers[i].dwBufferLength = sizeof(buffers[i]);
         result = waveOutPrepareHeader(device, &headers[i], sizeof(headers[i]));
         if (result != MMSYSERR_NOERROR) {
-            fprintf(stderr, "Nitroblaster: waveOutPrepareHeader failed (%u)\n", (unsigned)result);
+            fprintf(stderr, "Nitroblaster: waveOutPrepareHeader failed (%u)\n", (unsigned) result);
             Nitroblaster_Shutdown();
             return;
         }
@@ -53,7 +53,7 @@ void WinAudio_Update() {
         Nitroblaster_Render(buffers[i], BUFFER_FRAMES);
         MMRESULT result = waveOutWrite(device, header, sizeof(*header));
         if (result != MMSYSERR_NOERROR) {
-            fprintf(stderr, "Nitroblaster: waveOutWrite failed (%u)\n", (unsigned)result);
+            fprintf(stderr, "Nitroblaster: waveOutWrite failed (%u)\n", (unsigned) result);
             return;
         }
     }

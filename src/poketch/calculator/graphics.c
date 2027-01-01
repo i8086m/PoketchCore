@@ -1,6 +1,5 @@
 #include "poketch/calculator/graphics.h"
 
-
 #include "poketch/calculator/value.h"
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_system.h"
@@ -55,7 +54,6 @@ static void UpdateOperatorGraphic(BgConfig *bgConfig, const CalculatorData *calc
 static void ClearOperatorGraphic(BgConfig *bgConfig);
 
 static void UpdateValueGraphic(BgConfig *bgConfig, const uint16_t *displayValues);
-
 
 // These are all indices of tiles in the background tile NCGR that draw the
 // button in a pressed state
@@ -222,7 +220,6 @@ static const struct {
     {16, 18, 8, 4}, // equals
     {16, 6, 8, 4}, // clear
 };
-
 
 bool PoketchCalculatorGraphics_New(CalculatorGraphics **dest, const CalculatorData *calcState, BgConfig *bgConfig) {
     CalculatorGraphics *graphics = (CalculatorGraphics *) Heap_Alloc(sizeof(CalculatorGraphics));

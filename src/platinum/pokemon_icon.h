@@ -2,7 +2,6 @@
 
 #include "platinum/pokemon.h"
 
-
 /**
  * @brief Get the index of the sprite-tiles file used for a given BoxPokemon.
  *

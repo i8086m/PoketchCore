@@ -1,5 +1,3 @@
-
-
 #include "poketch/daycare_checker/graphics.h"
 #include "poketch/poketch_system.h"
 #include "platinum/daycare.h"

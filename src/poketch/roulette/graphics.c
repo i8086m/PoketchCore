@@ -1,6 +1,5 @@
 #include "poketch/roulette/graphics.h"
 
-
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_system.h"
@@ -181,13 +180,11 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &mainBgTemplate, BG_TYPE_STATIC);
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_3, &windowBgTemplate, BG_TYPE_STATIC);
 
-
     uint32_t bgTileCount = Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     bgTileCount /= TILE_SIZE_4BPP;
 
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, roulette_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     PoketchGraphics_LoadActivePalette(0, 0);
-
 
     SetupWindow(graphics, bgTileCount);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_3);

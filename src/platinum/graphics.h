@@ -1,17 +1,14 @@
 #pragma once
 
-
 #include "platinum/bg_window.h"
 #include "platinum/narc.h"
 
 #include "nitro/g2d/g2d_Data.h"
 
-
 enum PaletteLoadLocation {
     PAL_LOAD_SUB_BG = 0,
     PAL_LOAD_SUB_OBJ,
 };
-
 
 void *LoadCompressedMemberFromNARC(enum NarcID narcID, uint32_t narcMemberIdx);
 

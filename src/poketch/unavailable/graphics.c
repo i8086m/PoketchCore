@@ -1,6 +1,5 @@
 #include "poketch/unavailable/graphics.h"
 
-
 #include "platinum/bg_window.h"
 #include "platinum/graphics.h"
 #include "platinum/heap.h"

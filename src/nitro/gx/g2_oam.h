@@ -19,7 +19,6 @@
 
 #include "nitro/vec_math.h"
 
-
 typedef enum {
     GX_OAM_MODE_NORMAL = 0,
     GX_OAM_MODE_XLU = 1,
@@ -93,7 +92,6 @@ typedef struct {
     int16_t PD;
 } GXOamAffine;
 
-
 typedef enum {
     GX_OAM_EFFECT_NONE = (0 << GX_OAM_ATTR01_RSENABLE_SHIFT) | (0 << GX_OAM_ATTR01_HF_SHIFT) | (0 << GX_OAM_ATTR01_VF_SHIFT),
     GX_OAM_EFFECT_FLIP_H = (0 << GX_OAM_ATTR01_RSENABLE_SHIFT) | (1 << GX_OAM_ATTR01_HF_SHIFT) | (0 << GX_OAM_ATTR01_VF_SHIFT),
@@ -103,7 +101,6 @@ typedef enum {
     GX_OAM_EFFECT_NODISPLAY = (2 << GX_OAM_ATTR01_RSENABLE_SHIFT),
     GX_OAM_EFFECT_AFFINE_DOUBLE = (3 << GX_OAM_ATTR01_RSENABLE_SHIFT)
 } GXOamEffect;
-
 
 void G2_SetOBJEffect(GXOamAttr *oam, GXOamEffect effect, int rsParam);
 

@@ -1,6 +1,5 @@
 #include "poketch/berry_searcher/graphics.h"
 
-
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_map.h"
@@ -214,8 +213,8 @@ static void SetupSprites(BerrySearcherGraphics *graphics) {
     uint32_t x, y;
     PoketchMap_GetPositionOnMap(mapData->playerX, mapData->playerY, &x, &y);
 
-    animData.translation.x = (float)x;
-    animData.translation.y = (float)y;
+    animData.translation.x = (float) x;
+    animData.translation.y = (float) y;
     animData.priority = 0;
     animData.animIdx = ANIM_INDEX_CURSOR;
     graphics->playerCursorSprite = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->animData);
@@ -237,8 +236,8 @@ static void SetupSprites(BerrySearcherGraphics *graphics) {
 
     for (i = 0; i < HIDDEN_LOCATION_MAX; i++) {
         PoketchMap_GetHiddenLocationPosition(i, &x, &y);
-        animData.translation.x = (float)x;
-        animData.translation.y = (float)y;
+        animData.translation.x = (float) x;
+        animData.translation.y = (float) y;
         animData.priority = 2;
         animData.animIdx = ANIM_INDEX_HIDDEN_LOCATION + i;
         graphics->hiddenLocationSprites[i] = PoketchAnimation_SetupNewAnimatedSprite(graphics->animMan, &animData, &graphics->animData);
@@ -304,6 +303,6 @@ static void Task_UpdatePlayerPosition(SysTask *task, void *taskData) {
         uint32_t x, y;
 
         PoketchMap_GetPositionOnMap(mapData->playerX, mapData->playerY, &x, &y);
-        PoketchAnimation_SetSpritePosition(graphics->playerCursorSprite, (float)x, (float)y);
+        PoketchAnimation_SetSpritePosition(graphics->playerCursorSprite, (float) x, (float) y);
     }
 }

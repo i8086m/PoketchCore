@@ -3,7 +3,6 @@
 #include "enums/genders.h"
 #include "poketch/poketch_map.h"
 
-
 typedef struct SpawnLocation {
     uint16_t flyMapHeaderID;
     uint16_t flyX;

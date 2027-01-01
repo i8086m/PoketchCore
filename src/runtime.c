@@ -1,7 +1,6 @@
 #include "runtime.h"
 #include "platinum/timer.h"
 
-
 #include "platinum/font.h"
 #include "global.h"
 #include "nitro/g2d/g2d_OAM.h"
@@ -10,12 +9,10 @@
 #include "poketch/unavailable/graphics.h"
 #include "rocket/rocket.h"
 
-
 static TPData sTouchpadData;
 static Poketch sPoketch;
 static BgConfig sBgConfig;
 static NNSG2dOamManagerInstance sOamManager;
-
 
 void Runtime_Init() {
     Rocket_Init();

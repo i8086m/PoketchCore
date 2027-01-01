@@ -10,9 +10,7 @@
 #include "platinum/timer.h"
 #include "rocket/rocket.h"
 
-
 static bool running = true;
-
 
 static void set_rtc() {
     SYSTEMTIME st;
@@ -28,7 +26,7 @@ static void set_rtc() {
         st.wYear,
         st.wMonth,
         st.wDay,
-        (RTCWeek)st.wDayOfWeek
+        (RTCWeek) st.wDayOfWeek
     );
 }
 
@@ -61,7 +59,6 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
     }
 }
 
-
 static void present_frame(HWND hwnd) {
     HDC dc = GetDC(hwnd);
 
@@ -78,11 +75,10 @@ static void present_frame(HWND hwnd) {
     ReleaseDC(hwnd, dc);
 }
 
-
 static uint64_t read_clock() {
     LARGE_INTEGER counter;
     QueryPerformanceCounter(&counter);
-    return (uint64_t)counter.QuadPart;
+    return (uint64_t) counter.QuadPart;
 }
 
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, int show_command) {
@@ -108,7 +104,6 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command_line, i
 
     HWND hwnd = CreateWindowExW(0, CLASS_NAME, CLASS_NAME, WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, rect.right - rect.left, rect.bottom - rect.top,
                                 nullptr, nullptr, instance, nullptr);
-
 
     if (!hwnd) {
         WinAudio_Shutdown();

@@ -12,7 +12,6 @@ static const char *sNarcPaths[] = {
     [NARC_INDEX_POKETOOL__ICONGRA__PL_POKE_ICON] = "res/pokemon/pl_poke_icon.narc",
 };
 
-
 void NARC_ReadWholeMemberByIndexPair(void *dest, enum NarcID narcID, int memberIndex) {
     FSFile file;
     uint32_t btafStart = 0;

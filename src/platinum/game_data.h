@@ -1,4 +1,3 @@
-
 #pragma once
 #include "platinum/berry_patches.h"
 

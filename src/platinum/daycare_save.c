@@ -1,9 +1,7 @@
 #include "platinum/daycare_save.h"
 
-
 #include "platinum/enums/genders.h"
 #include "platinum/pokemon.h"
-
 
 static Daycare sDaycare = {
     .mons[0] = {
@@ -32,8 +30,6 @@ static Daycare sDaycare = {
     },
     .stepCounter = 0,
 };
-
-
 
 DaycareMon *Daycare_GetDaycareMon(Daycare *daycare, int slot) {
     return &daycare->mons[slot];

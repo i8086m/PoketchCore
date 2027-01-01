@@ -4,7 +4,6 @@
 
 #include "platinum/narc.h"
 
-
 uint32_t BoxPokemon_GetValue(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest) {
     uint32_t result = 0;
 
@@ -58,7 +57,6 @@ uint32_t Pokemon_GetValue(Pokemon *mon, enum PokemonDataParam param, void *dest)
 
     return result;
 }
-
 
 uint8_t BoxPokemon_GetGender(BoxPokemon *boxMon) {
     return boxMon->gender;

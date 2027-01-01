@@ -1,9 +1,7 @@
 #pragma once
 
-
 #include "platinum/narc.h"
 #include "platinum/string_gf.h"
-
 
 enum {
     LinkSearcher_Text_Title = 0,
@@ -19,7 +17,6 @@ enum {
     LinkSearcher_Text_TouchToBegin = 10,
 };
 
-
 enum {
     MoveTester_Text_NotEffective = 0,
     MoveTester_Text_NotVeryEffective = 1,
@@ -29,7 +26,6 @@ enum {
     MoveTester_Text_SuperEffective2 = 5,
     MoveTester_Text_None = 6,
 };
-
 
 typedef struct MessageLoader {
     uint16_t narcID;

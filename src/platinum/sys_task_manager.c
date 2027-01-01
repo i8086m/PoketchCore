@@ -2,11 +2,6 @@
 
 #include <string.h>
 
-
-
-
-
-
 static void SysTaskManager_InitTask(SysTaskManager *sysTaskMgr, SysTask *task) {
     task->manager = sysTaskMgr;
     task->prevTask = task->nextTask = &sysTaskMgr->sentinelTask;
@@ -166,7 +161,6 @@ SysTask *SysTaskManager_AddTask(SysTaskManager *sysTaskMgr, SysTaskFunc callback
 
     return task;
 }
-
 
 void SysTask_Delete(SysTask *task) {
     if (task->manager->nextTask == task) {

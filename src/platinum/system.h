@@ -1,8 +1,6 @@
 #pragma once
 
-
 #include "platinum/sys_task_manager.h"
-
 
 typedef struct System {
     SysTaskManager *mainTaskMgr;

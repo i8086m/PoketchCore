@@ -1,7 +1,6 @@
 #include "nitroblaster/sdat/sdat_seqs.h"
 #include "sound/pl_sound_data.naix"
 
-
 static const SeqEvent SEQ_SE_DP_POKETCH_003[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
     {.name = SEQ_EVENT_TMPO, .p0 = 150},
@@ -13,7 +12,6 @@ static const SeqEvent SEQ_SE_DP_POKETCH_003[] = {
     {.name = SEQ_EVENT_REST, .p0 = 6},
     {.name = SEQ_EVENT_ENDS},
 };
-
 
 static const SeqEvent SEQ_SE_DP_POKETCH_006[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
@@ -33,7 +31,6 @@ static const SeqEvent SEQ_SE_DP_POKETCH_006[] = {
     {.name = SEQ_EVENT_REST, .p0 = 21},
     {.name = SEQ_EVENT_ENDS},
 };
-
 
 static const SeqEvent SEQ_SE_DP_POKETCH_009[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
@@ -64,7 +61,6 @@ static const SeqEvent SEQ_SE_DP_POKETCH_009[] = {
     {.name = SEQ_EVENT_ENDS},
 };
 
-
 static const SeqEvent SEQ_SE_DP_POKETCH_010[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
     {.name = SEQ_EVENT_TMPO, .p0 = 150},
@@ -77,7 +73,6 @@ static const SeqEvent SEQ_SE_DP_POKETCH_010[] = {
     {.name = SEQ_EVENT_REST, .p0 = 5},
     {.name = SEQ_EVENT_ENDS},
 };
-
 
 static const SeqEvent SEQ_SE_DP_POKETCH_011[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
@@ -96,7 +91,6 @@ static const SeqEvent SEQ_SE_DP_POKETCH_011[] = {
     {.name = SEQ_EVENT_ENDS},
 };
 
-
 static const SeqEvent SEQ_SE_DP_POKETCH_012[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
     {.name = SEQ_EVENT_TMPO, .p0 = 220},
@@ -114,7 +108,6 @@ static const SeqEvent SEQ_SE_DP_POKETCH_012[] = {
     {.name = SEQ_EVENT_REST, .p0 = 8},
     {.name = SEQ_EVENT_ENDS},
 };
-
 
 static const SeqEvent SEQ_SE_DP_POKETCH_013[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
@@ -139,7 +132,6 @@ static const SeqEvent SEQ_SE_DP_POKETCH_013[] = {
     {.name = SEQ_EVENT_ENDS},
 };
 
-
 static const SeqEvent SEQ_SE_DP_POKETCH_014[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
     {.name = SEQ_EVENT_TMPO, .p0 = 220},
@@ -163,7 +155,6 @@ static const SeqEvent SEQ_SE_DP_POKETCH_014[] = {
     {.name = SEQ_EVENT_ENDS},
 };
 
-
 static const SeqEvent SEQ_SE_DP_BEEP[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
     {.name = SEQ_EVENT_TMPO, .p0 = 240},
@@ -176,7 +167,6 @@ static const SeqEvent SEQ_SE_DP_BEEP[] = {
     {.name = SEQ_EVENT_REST, .p0 = 15},
     {.name = SEQ_EVENT_ENDS},
 };
-
 
 static const SeqEvent SEQ_SE_DP_DENSI01[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
@@ -198,7 +188,6 @@ static const SeqEvent SEQ_SE_DP_DENSI01[] = {
     {.name = SEQ_EVENT_ENDS},
 };
 
-
 static const SeqEvent SEQ_SE_DP_DENSI04[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
     {.name = SEQ_EVENT_TMPO, .p0 = 150},
@@ -218,7 +207,6 @@ static const SeqEvent SEQ_SE_DP_DENSI04[] = {
     {.name = SEQ_EVENT_REST, .p0 = 2},
     {.name = SEQ_EVENT_ENDS},
 };
-
 
 static const SeqEvent SEQ_SE_DP_DENSI09[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
@@ -244,7 +232,6 @@ static const SeqEvent SEQ_SE_DP_DENSI09[] = {
     {.name = SEQ_EVENT_ENDS},
 };
 
-
 static const SeqEvent SEQ_SE_DP_DENSI10[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
     {.name = SEQ_EVENT_TMPO, .p0 = 150},
@@ -269,7 +256,6 @@ static const SeqEvent SEQ_SE_DP_DENSI10[] = {
     {.name = SEQ_EVENT_ENDS},
 };
 
-
 static const SeqEvent SEQ_SE_DP_DENSI11[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
     {.name = SEQ_EVENT_TMPO, .p0 = 150},
@@ -288,7 +274,6 @@ static const SeqEvent SEQ_SE_DP_DENSI11[] = {
     {.name = SEQ_EVENT_SPAN, .p0 = 64},
     {.name = SEQ_EVENT_ENDS},
 };
-
 
 static const SeqEvent SEQ_SE_DP_DENSI12[] = {
     {.name = SEQ_EVENT_MPLY, .p0 = 0},
@@ -345,7 +330,6 @@ static const SeqEvent SEQ_SE_DP_DENSI12[] = {
     {.name = SEQ_EVENT_REST, .p0 = 6},
     {.name = SEQ_EVENT_ENDS},
 };
-
 
 const SeqEvent *SDAT_GetPoketchSeq(uint32_t soundID) {
     switch (soundID) {

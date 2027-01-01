@@ -6,7 +6,6 @@
 #include "nitro/gx/g2_oam.h"
 #include "nitro/gx/gx.h"
 
-
 uint32_t rocketFramebuffer[ROCKET_DISPLAY_WIDTH * ROCKET_DISPLAY_HEIGHT];
 
 void Rocket_Init() {
@@ -24,7 +23,6 @@ static const uint8_t sObjDimensions[3][4][2] = {
     {{16, 8}, {32, 8}, {32, 16}, {64, 32}}, // Horizontal
     {{8, 16}, {8, 32}, {16, 32}, {32, 64}}, // Vertical
 };
-
 
 static uint32_t rgbToPixel(uint8_t r, uint8_t g, uint8_t b) {
     return (r << 16) | (g << 8) | b;
@@ -186,7 +184,6 @@ static void renderObjsForPriority(int priority) {
         }
     }
 }
-
 
 void Rocket_RenderFrame() {
     // Clear the frame

@@ -3,7 +3,6 @@
 #include "platinum/radar_chain_records.h"
 #include "platinum/enums/roaming_slots.h"
 
-
 // for SpecialEncounter_GetDailyMon
 #define DAILY_MARSH 1
 #define DAILY_SWARM 2
@@ -32,12 +31,10 @@ typedef struct Roamer {
     uint8_t active;
 } Roamer;
 
-
 typedef struct SpecialEncounter {
     RadarChainRecords chainRecords;
     Roamer roamers[ROAMING_SLOT_MAX];
 } SpecialEncounter;
-
 
 RadarChainRecords *SpecialEncounter_GetRadarChainRecords(SpecialEncounter *speEnc);
 

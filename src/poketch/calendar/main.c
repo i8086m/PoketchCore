@@ -1,4 +1,3 @@
-
 #include "poketch/calendar/graphics.h"
 #include "poketch/poketch_button.h"
 #include "poketch/poketch_system.h"
@@ -11,13 +10,11 @@
 #include "platinum/sys_task_manager.h"
 #include "platinum/touch_screen.h"
 
-
 #define DAY_HITBOX(x, y) { .rect = { \
     .top =    ((5 + (CALENDAR_CELL_WIDTH_TILES  + 1) * x) * TILE_WIDTH_PIXELS), \
     .bottom = ((5 + (CALENDAR_CELL_WIDTH_TILES  + 1) * x + CALENDAR_CELL_WIDTH_TILES) * TILE_WIDTH_PIXELS), \
     .left =   ((4 + (CALENDAR_CELL_HEIGHT_TILES + 1) * y) * TILE_HEIGHT_PIXELS), \
     .right =  ((4 + (CALENDAR_CELL_HEIGHT_TILES + 1) * y + CALENDAR_CELL_HEIGHT_TILES) * TILE_HEIGHT_PIXELS) } }
-
 
 typedef struct PoketchCalendar {
     uint8_t state;

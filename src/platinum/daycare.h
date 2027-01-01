@@ -4,13 +4,11 @@
 
 #define NUM_DAYCARE_MONS  2
 
-
 // Parent compatibility scores
 #define PARENTS_INCOMPATIBLE 3
 #define PARENTS_LOW_COMPATIBILITY 2
 #define PARENTS_MED_COMPATIBILITY 1
 #define PARENTS_MAX_COMPATIBILITY 0
-
 
 typedef struct DaycareMon {
     BoxPokemon boxMon;

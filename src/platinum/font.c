@@ -20,7 +20,6 @@ static const uint16_t sFontArchiveIndices[FONT_MAX] = {
 
 static FontWork sFontWork;
 
-
 void Font_InitManager(enum Font font) {
     sFontWork.fontManagers[font] = FontManager_New(NARC_INDEX_GRAPHIC__PL_FONT, sFontArchiveIndices[font]);
 }
@@ -61,7 +60,6 @@ RenderResult Font_RenderText(TextPrinter *printer) {
     printer->currX += glyph->width + printer->letterSpacing;
     return RENDER_PRINT;
 }
-
 
 uint32_t Font_CalcStringWidth(enum Font font, const String *string, uint32_t letterSpacing) {
     GF_ASSERT(sFontWork.fontManagers[font] != nullptr);

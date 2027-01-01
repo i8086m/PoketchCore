@@ -1,4 +1,3 @@
-
 #include "poketch/kitchen_timer/graphics.h"
 #include "poketch/poketch_button.h"
 #include "poketch/poketch_system.h"
@@ -675,10 +674,8 @@ static void UpdateDisplayDigits(PoketchKitchenTimer *appData, uint64_t totalSeco
     uint32_t minutes = (totalSeconds / 60);
     uint32_t remainingSeconds = (totalSeconds % 60);
 
-
     appData->timer.display.minutesTensDigit = (minutes / 10);
     appData->timer.display.minutesOnesDigit = (minutes % 10);
-
 
     appData->timer.display.secondsTensDigit = (remainingSeconds / 10);
     appData->timer.display.secondsOnesDigit = (remainingSeconds % 10);

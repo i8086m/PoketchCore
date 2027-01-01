@@ -1,7 +1,5 @@
 #include "poketch/memo_pad/graphics.h"
 
-
-
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_system.h"
@@ -152,24 +150,19 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
     };
     MemoPadGraphics *graphics;
 
-
     graphics = PoketchTask_GetTaskData(taskMan);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &mainBgTemplate, BG_TYPE_STATIC);
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_3, &windowBgTemplate, BG_TYPE_STATIC);
 
-
     Graphics_LoadTilesToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_bg_tiles_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     Graphics_LoadTilemapToBgLayer(NARC_INDEX_GRAPHIC__POKETCH, memo_pad_NSCR_lz, graphics->bgConfig, BG_LAYER_SUB_2, 0, 0, true);
     PoketchGraphics_LoadActivePalette(0, 0);
 
-
     SetupWindow(graphics);
     Window_CopyToVRAM(graphics->window);
 
-
     SetupSprites(graphics);
-
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_3);
 

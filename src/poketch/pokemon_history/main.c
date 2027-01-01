@@ -1,4 +1,3 @@
-
 #include "poketch/pokemon_history/graphics.h"
 #include "poketch/poketch_button.h"
 #include "poketch/poketch_system.h"

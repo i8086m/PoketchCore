@@ -6,7 +6,6 @@
 #include "nitro/g2d/g2d_Load.h"
 #include "nitro/gx/gx_load.h"
 
-
 static uint32_t LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size) {
     if (ncgrBuffer != nullptr) {
         NNSG2dCharacterData *tiles;

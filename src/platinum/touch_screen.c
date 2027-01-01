@@ -4,7 +4,6 @@
 
 #include "platinum/system.h"
 
-
 static bool IsTouchInCircle(const TouchScreenHitTable *hitTable, uint32_t touchX, uint32_t touchY) {
     touchX = (hitTable->circle.x - touchX) * (hitTable->circle.x - touchX);
     touchY = (hitTable->circle.y - touchY) * (hitTable->circle.y - touchY);

@@ -1,6 +1,5 @@
 #pragma once
 
-
 #define FS_FILE_NAME_MAX    127
 
 #define FS_DMA_NOT_USE      ((uint32_t) ~0)
@@ -129,7 +128,6 @@ typedef struct FSFile {
         FSCloseFileInfo closefile;
     } arg;
 } FSFile;
-
 
 void FS_Init(uint32_t default_dma_no);
 

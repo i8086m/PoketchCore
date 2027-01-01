@@ -20,7 +20,6 @@ typedef struct OamAffineCache {
     uint16_t reservationTable[NUM_HW_OAM_AFFINE];
 } OamAffineCache;
 
-
 typedef struct OamCache {
     OamAttributeCache attributeCache;
     OamAffineCache affineCache;
@@ -29,11 +28,9 @@ typedef struct OamCache {
 static OamCache oamCache_[NUM_OAM_TYPES];
 static uint16_t numRegisterdInstance_ = 0;
 
-
 static bool IsManageAreaValid_(const NNSG2dOAMManageArea *pArea) {
     return pArea->currentIdx <= pArea->toIdx + 1 && pArea->fromIdx <= pArea->toIdx;
 }
-
 
 static uint16_t GetCapacity_(const NNSG2dOAMManageArea *pArea) {
     if (IsManageAreaValid_(pArea)) {
@@ -41,7 +38,6 @@ static uint16_t GetCapacity_(const NNSG2dOAMManageArea *pArea) {
     }
     return 0;
 }
-
 
 static OamCache *GetOamCachePtr_(NNSG2dOamType type) {
     return &oamCache_[type];
@@ -51,7 +47,6 @@ static GXOamAttr *GetOamBufferPtr_(NNSG2dOamType type, uint16_t index) {
     OamCache *pOamCache = GetOamCachePtr_(type);
     return pOamCache->attributeCache.oamBuffer + index;
 }
-
 
 static uint32_t GetSizeOfManageArea_(const NNSG2dOAMManageArea *pArea) {
     if (IsManageAreaValid_(pArea)) {
@@ -93,7 +88,6 @@ void NNS_G2dResetOamManagerBuffer(NNSG2dOamManagerInstance *pMan) {
     pMan->managedAffineArea.currentIdx = pMan->managedAffineArea.fromIdx;
 }
 
-
 static bool IsOamNotUsed_(uint16_t *pResvTblHead, uint16_t from, uint16_t to) {
     const uint16_t *pCursor = pResvTblHead + from;
     const uint16_t *pEnd = pResvTblHead + to;
@@ -116,7 +110,6 @@ static uint16_t GetNewGUID_() {
     return numRegisterdInstance_++;
 }
 
-
 static uint16_t *GetAffineReservationTblPtr_(NNSG2dOamType type) {
     OamCache *pOamCache = GetOamCachePtr_(type);
     return pOamCache->affineCache.reservationTable;
@@ -128,11 +121,9 @@ static void DoReserveArea_(uint16_t *pResvTblHead, uint16_t from, uint16_t to, u
     }
 }
 
-
 bool NNS_G2dGetNewOamManagerInstance(NNSG2dOamManagerInstance *pMan, uint16_t fromOBJ, uint16_t numOBJ, uint16_t fromAffine, uint16_t numAffine, NNSG2dOamType type) {
     uint16_t *pReserveTbl = GetOamReservationTblPtr_(type);
     const uint16_t toOBJ = (uint16_t) (fromOBJ + (numOBJ - 1));
-
 
     if (IsOamNotUsed_(pReserveTbl, fromOBJ, toOBJ)) {
         pMan->GUID = GetNewGUID_();
@@ -187,7 +178,6 @@ void SetAffineParams_(NNSG2dOamType type, const Mtx22 *mtx, uint16_t idx) {
     G2_SetOBJAffine(pAff, mtx);
 }
 
-
 uint16_t NNS_G2dGetOamManagerOamCapacity(NNSG2dOamManagerInstance *pMan) {
     return GetCapacity_(&pMan->managedAttrArea);
 }
@@ -211,7 +201,6 @@ static GXOamAttr *GetOamCurrentPtr_(NNSG2dOamManagerInstance *pMan) {
     return pret;
 }
 
-
 bool NNS_G2dEntryOamManagerOam(NNSG2dOamManagerInstance *pMan, const GXOamAttr *pOam, uint16_t num) {
     if (HasEnoughCapacity_(&pMan->managedAttrArea, num)) {
         int i = 0;
@@ -233,7 +222,6 @@ bool NNS_G2dEntryOamManagerOam(NNSG2dOamManagerInstance *pMan, const GXOamAttr *
 
 typedef void (OBJLoadFunction)(const void *pSrc, uint32_t offset, uint32_t szByte);
 
-
 static void CpuLoadOAMSub_(const void *pSrc, uint32_t offset, uint32_t szByte) {
     if (offset + szByte <= sizeof(rocketGraphicsState.oam)) {
         memcpy(rocketGraphicsState.oam + offset, pSrc, szByte);
@@ -247,7 +235,6 @@ static void LoadOneAffine_(const GXOamAffine *pAff, uint32_t offset) {
     CpuLoadOAMSub_(&pAff->PC, offset + sizeof(GXOamAttr) * 2, sizeof(uint16_t));
     CpuLoadOAMSub_(&pAff->PD, offset + sizeof(GXOamAttr) * 3, sizeof(uint16_t));
 }
-
 
 static void LoadOamAndAffineFast_(NNSG2dOamType type, uint16_t fromIdx, uint16_t toIdx) {
     GXOamAttr *pFrom = GetOamBufferPtr_(type, fromIdx);
@@ -310,7 +297,6 @@ static void DoRestoreArea_(uint16_t *pResvTblHead, uint16_t from, uint16_t to) {
         pResvTblHead[i] = OAM_NOT_USED;
     }
 }
-
 
 static void SetOamReservationTblNotUsed_(NNSG2dOamType type) {
     DoRestoreArea_(GetOamReservationTblPtr_(type), 0, NUM_HW_OAM_ATTR - 1);

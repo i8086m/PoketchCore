@@ -1,6 +1,5 @@
 #pragma once
 
-
 #define SEQ_PARAM_NONE (0u)
 
 typedef enum SeqEventName {

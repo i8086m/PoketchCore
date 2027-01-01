@@ -1,6 +1,5 @@
 #include "poketch/dowsing_machine/graphics.h"
 
-
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_graphics.h"
 #include "poketch/poketch_task.h"

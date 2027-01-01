@@ -4,7 +4,6 @@
 
 #include "platinum/special_encounter.h"
 
-
 // Sorts RadarChainRecords data in descending order.
 static void SortChainRecords(RadarChainRecords *data, ChainRecord **sorted) {
     if (data->records[0].chainCount < data->records[1].chainCount) {

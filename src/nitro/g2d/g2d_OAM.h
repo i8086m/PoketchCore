@@ -34,7 +34,7 @@ bool NNS_G2dEntryOamManagerOam(NNSG2dOamManagerInstance *pMan, const GXOamAttr *
 
 void NNS_G2dResetOamManagerBuffer(NNSG2dOamManagerInstance *pMan);
 
-bool NNS_G2dGetNewOamManagerInstance(NNSG2dOamManagerInstance * pMan, uint16_t fromOBJ, uint16_t numOBJ, uint16_t fromAffine, uint16_t numAffine, NNSG2dOamType type);
+bool NNS_G2dGetNewOamManagerInstance(NNSG2dOamManagerInstance *pMan, uint16_t fromOBJ, uint16_t numOBJ, uint16_t fromAffine, uint16_t numAffine, NNSG2dOamType type);
 
 void NNS_G2dApplyAndResetOamManagerBuffer(NNSG2dOamManagerInstance *pMan);
 
