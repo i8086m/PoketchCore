@@ -1,51 +1,10 @@
 #include "poketch/poketch_animation.h"
 
-#include <string.h>
-
 #include "nitro/g2d/g2d_CellAnimation.h"
 #include "nitro/g2d/g2d_Load.h"
+
 #include "platinum/graphics.h"
 #include "platinum/heap.h"
-
-struct PoketchAnimation_AnimatedSpriteData {
-    const NNSG2dCellDataBank *cell;
-    const NNSG2dAnimBankData *anim;
-    NNSG2dCellAnimation spriteAnimation;
-
-    struct PoketchAnimation_AnimatedSpriteData *previousAnimatedSprite;
-    struct PoketchAnimation_AnimatedSpriteData *nextAnimatedSprite;
-
-    Vec2f position;
-    Mtx22 *affineTransformationPtr;
-    Mtx22 affineTransformation;
-
-    union {
-        struct {
-            uint16_t priority;
-            uint16_t oamPriority;
-        };
-
-        uint32_t combinedPriority;
-    };
-
-    uint16_t cParam;
-    uint8_t isHidden;
-    uint8_t hasAffineTransform;
-    uint16_t charNo;
-    uint8_t flipH;
-    uint8_t flipV;
-    uint16_t rotZ;
-    uint8_t mosaic;
-};
-
-struct PoketchAnimation_AnimationManager {
-    PoketchAnimation_AnimatedSpriteData **animatedSpritePtrArray;
-    PoketchAnimation_AnimatedSpriteData *lastAnimatedSprite;
-    PoketchAnimation_AnimatedSpriteData *animatedSpritePool;
-    uint16_t numSlots;
-    uint16_t nextUnusedSlotIdx;
-    GXOamAttr *oam;
-};
 
 static void PoketchAnimation_PopulateAnimatedSpritePtrArray(PoketchAnimation_AnimatedSpriteData **animatedSpritePtrArray,
                                                             PoketchAnimation_AnimatedSpriteData *animatedSpritePool, uint32_t numSlots);

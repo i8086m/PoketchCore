@@ -1,12 +1,50 @@
 #pragma once
 
 #include "nitro/vec_math.h"
+#include "nitro/g2d/g2d_CellAnimation.h"
 #include "platinum/narc.h"
 #include "nitro/g2d/g2d_Data.h"
 #include "nitro/g2d/g2d_OAM.h"
 
-typedef struct PoketchAnimation_AnimationManager PoketchAnimation_AnimationManager;
-typedef struct PoketchAnimation_AnimatedSpriteData PoketchAnimation_AnimatedSpriteData;
+typedef struct PoketchAnimation_AnimatedSpriteData {
+    const NNSG2dCellDataBank *cell;
+    const NNSG2dAnimBankData *anim;
+    NNSG2dCellAnimation spriteAnimation;
+
+    struct PoketchAnimation_AnimatedSpriteData *previousAnimatedSprite;
+    struct PoketchAnimation_AnimatedSpriteData *nextAnimatedSprite;
+
+    Vec2f position;
+    Mtx22 *affineTransformationPtr;
+    Mtx22 affineTransformation;
+
+    union {
+        struct {
+            uint16_t priority;
+            uint16_t oamPriority;
+        };
+
+        uint32_t combinedPriority;
+    };
+
+    uint16_t cParam;
+    uint8_t isHidden;
+    uint8_t hasAffineTransform;
+    uint16_t charNo;
+    uint8_t flipH;
+    uint8_t flipV;
+    uint16_t rotZ;
+    uint8_t mosaic;
+} PoketchAnimation_AnimatedSpriteData;
+
+typedef struct PoketchAnimation_AnimationManager {
+    PoketchAnimation_AnimatedSpriteData **animatedSpritePtrArray;
+    PoketchAnimation_AnimatedSpriteData *lastAnimatedSprite;
+    PoketchAnimation_AnimatedSpriteData *animatedSpritePool;
+    uint16_t numSlots;
+    uint16_t nextUnusedSlotIdx;
+    GXOamAttr *oam;
+} PoketchAnimation_AnimationManager;
 
 typedef struct PoketchAnimation_AnimationData {
     Vec2f translation;
