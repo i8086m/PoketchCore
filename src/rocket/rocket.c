@@ -6,6 +6,18 @@
 #include "nitro/gx/g2_oam.h"
 #include "nitro/gx/gx.h"
 
+// Poketch system exclusively
+// uses the following modes:
+// GX_OBJVRAMMODE_CHAR_1D_32K
+// GX_BG_SCRSIZE_TEXT_256x256
+// GX_BG_COLORMODE_16
+// GX_BG_EXTPLTT_01
+// GX_WNDMASK_NONE
+//
+// and the following banks:
+// GX_VRAM_SUB_BG_32_H
+// GX_VRAM_SUB_OBJ_16_I
+
 uint32_t rocketFramebuffer[ROCKET_DISPLAY_WIDTH * ROCKET_DISPLAY_HEIGHT];
 
 void Rocket_Init() {
@@ -48,7 +60,6 @@ static void setPixel(uint32_t x, uint32_t y, uint32_t pixel) {
 void renderBg(uint32_t bgIndex) {
     const uint16_t *screenMap = (const uint16_t *) (rocketGraphicsState.bgVram + (rocketGraphicsState.bg[bgIndex].screenBase * 2048));
 
-    // Assuming GX_BG_SCRSIZE_TEXT_256x256
     for (int tileY = 0; tileY < 32; tileY++) {
         for (int tileX = 0; tileX < 32; tileX++) {
             uint16_t entry = screenMap[tileY * 32 + tileX];

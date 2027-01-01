@@ -22,14 +22,6 @@ typedef struct NNSG2dVramTransferData {
     NNSG2dCellVramTransferData *pCellTransferDataArray;
 } NNSG2dVramTransferData;
 
-enum {
-    GX_OBJVRAMMODE_CHAR_2D = (0 << 4) | (0 << 20),
-    GX_OBJVRAMMODE_CHAR_1D_32K = (1 << 4) | (0 << 20),
-    GX_OBJVRAMMODE_CHAR_1D_64K = (1 << 4) | (1 << 20),
-    GX_OBJVRAMMODE_CHAR_1D_128K = (1 << 4) | (2 << 20),
-    GX_OBJVRAMMODE_CHAR_1D_256K = (1 << 4) | (3 << 20)
-};
-
 typedef uint32_t GXOBJVRamModeChar;
 
 enum {
@@ -37,7 +29,6 @@ enum {
     GX_TEXFMT_A3I5 = 1,
     GX_TEXFMT_PLTT4 = 2,
     GX_TEXFMT_PLTT16 = 3,
-    GX_TEXFMT_PLTT256 = 4,
     GX_TEXFMT_COMP4x4 = 5,
     GX_TEXFMT_A5I3 = 6,
     GX_TEXFMT_DIRECT = 7

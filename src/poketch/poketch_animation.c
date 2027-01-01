@@ -306,7 +306,7 @@ bool PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData
             return false;
         }
 
-        if (!NNS_G2dGetUnpackedMCAnimBank(spriteData->compressedAnim, &(spriteData->anim))) {
+        if (!NNS_G2dGetUnpackedAnimBank(spriteData->compressedAnim, &(spriteData->anim))) {
             return false;
         }
     }
