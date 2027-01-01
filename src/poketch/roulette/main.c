@@ -335,7 +335,7 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, uint32_t x, uint32_t y,
         uint32_t xStep = endX > x ? 1 : -1;
 
         if (deltaX) {
-            minorAxisStep = (float) (endY - y) * 1.0f;
+            minorAxisStep = (float) endY - (float) y;
             minorAxisStep /= (float) deltaX;
         } else {
             minorAxisStep = 0;
@@ -349,7 +349,7 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, uint32_t x, uint32_t y,
 
             if ((x < DRAWING_REGION_WIDTH) && (minorAxisRounded < DRAWING_REGION_HEIGHT)) {
                 if (appData->rouletteData.pixels[x][minorAxisRounded] == 0) {
-                    appData->rouletteData.pixels[x][minorAxisRounded] = 0;
+                    appData->rouletteData.pixels[x][minorAxisRounded] = 1;
                     appData->rouletteData.x = x;
                     appData->rouletteData.y = minorAxisRounded;
                     PoketchRouletteGraphics_StartTask(appData->graphics, ROULETTE_GRAPHICS_UPDATE_DRAWING);
@@ -363,7 +363,7 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, uint32_t x, uint32_t y,
         uint32_t yStep = endY > y ? 1 : -1;
 
         if (deltaY) {
-            minorAxisStep = (float) (endX - x) * 1.0f;
+            minorAxisStep = (float) endX - (float) x;
             minorAxisStep /= (float) deltaY;
         } else {
             minorAxisStep = 0;
