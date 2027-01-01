@@ -31,7 +31,7 @@ enum DaycareCheckerState {
     STATE_SHUTDOWN,
 };
 
-void DaycareChecker_NitroStaticInit(void);
+void DaycareChecker_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -55,7 +55,7 @@ static bool ScreenIsPressed(PoketchDaycareChecker *appData);
 
 static void LoadDaycareSummary(DaycareStatus *daycareStatus, Daycare *daycare);
 
-void DaycareChecker_NitroStaticInit(void) {
+void DaycareChecker_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

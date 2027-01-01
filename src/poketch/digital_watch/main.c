@@ -34,7 +34,7 @@ enum DigitalWatchState {
     STATE_SHUTDOWN,
 };
 
-void DaycareChecker_NitroStaticInit(void);
+void DaycareChecker_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -56,7 +56,7 @@ static bool State_UnloadApp(PoketchDigitalWatch *appData);
 
 static void ToggleBacklight(uint32_t btnNumber, uint32_t buttonState, uint32_t touchState, void *appDataIn);
 
-void DigitalWatch_NitroStaticInit(void) {
+void DigitalWatch_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

@@ -28,7 +28,7 @@ enum ColorChangerState {
     STATE_SHUTDOWN,
 };
 
-void ColorChanger_NitroStaticInit(void);
+void ColorChanger_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -50,7 +50,7 @@ static bool State_UnloadApp(PoketchColorChanger *appData);
 
 static bool CheckColorChanged(PoketchColorChanger *appData);
 
-void ColorChanger_NitroStaticInit(void) {
+void ColorChanger_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

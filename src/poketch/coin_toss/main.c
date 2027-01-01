@@ -27,7 +27,7 @@ enum CoinTossState {
     STATE_SHUTDOWN,
 };
 
-void CoinToss_NitroStaticInit(void);
+void CoinToss_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -47,9 +47,9 @@ static bool State_UpdateApp(PoketchCoinToss *appData);
 
 static bool State_UnloadApp(PoketchCoinToss *appData);
 
-static bool CheckCoinTapped(void);
+static bool CheckCoinTapped();
 
-void CoinToss_NitroStaticInit(void) {
+void CoinToss_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 
@@ -183,7 +183,7 @@ static bool State_UnloadApp(PoketchCoinToss *appData) {
     return false;
 }
 
-static bool CheckCoinTapped(void) {
+static bool CheckCoinTapped() {
     uint32_t x, y;
 
     if (PoketchSystem_GetDisplayTappedCoords(&x, &y)) {

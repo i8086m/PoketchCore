@@ -64,7 +64,7 @@ enum KitchenTimerState {
     STATE_SHUTDOWN,
 };
 
-void KitchenTimer_NitroStaticInit(void);
+void KitchenTimer_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -120,7 +120,7 @@ static void ResetTimer(PoketchKitchenTimer *appData);
 
 static void UpdateDisplayDigits(PoketchKitchenTimer *appData, uint64_t totalSeconds);
 
-void KitchenTimer_NitroStaticInit(void) {
+void KitchenTimer_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

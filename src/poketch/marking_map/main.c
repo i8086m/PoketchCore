@@ -31,7 +31,7 @@ enum MarkingMapState {
     STATE_SHUTDOWN,
 };
 
-void MarkingMap_NitroStaticInit(void);
+void MarkingMap_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfi, uint32_t appID);
 
@@ -57,7 +57,7 @@ static void UpdateMarkerPriorities(PoketchMarkingMap *appData, int activeMarker)
 
 static bool CheckPositionsUpdated(PoketchMarkingMap *appData);
 
-void MarkingMap_NitroStaticInit(void) {
+void MarkingMap_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

@@ -32,7 +32,7 @@ enum DotArtistState {
     STATE_SHUTDOWN,
 };
 
-void DotArtist_NitroStaticInit(void);
+void DotArtist_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -66,7 +66,7 @@ static bool State_UpdateApp(PoketchDotArtist *appData);
 
 static bool State_UnloadApp(PoketchDotArtist *appData);
 
-void DotArtist_NitroStaticInit(void) {
+void DotArtist_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

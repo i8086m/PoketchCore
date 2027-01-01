@@ -30,7 +30,7 @@ enum PedometerState {
     STATE_SHUTDOWN,
 };
 
-void Pedometer_NitroStaticInit(void);
+void Pedometer_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -52,7 +52,7 @@ static bool State_UpdateApp(PoketchPedometer *appData);
 
 static bool State_UnloadApp(PoketchPedometer *appData);
 
-void Pedometer_NitroStaticInit(void) {
+void Pedometer_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

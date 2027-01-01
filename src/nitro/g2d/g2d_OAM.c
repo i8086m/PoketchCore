@@ -112,7 +112,7 @@ static uint16_t *GetOamReservationTblPtr_(NNSG2dOamType type) {
     return pOamCache->attributeCache.reservationTable;
 }
 
-static uint16_t GetNewGUID_(void) {
+static uint16_t GetNewGUID_() {
     return numRegisterdInstance_++;
 }
 

@@ -150,7 +150,7 @@ enum BerrySearcherState {
     STATE_SHUTDOWN,
 };
 
-void BerrySearcher_NitroStaticInit(void);
+void BerrySearcher_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -176,7 +176,7 @@ static bool CheckPlayerPositionUpdated(PoketchBerrySearcher *appData);
 
 static void LoadHiddenLocationsState(PoketchBerrySearcher *appData, PoketchSystem *poketchSys);
 
-void BerrySearcher_NitroStaticInit(void) {
+void BerrySearcher_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

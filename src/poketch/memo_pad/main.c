@@ -30,7 +30,7 @@ enum MemoPadState {
     STATE_SHUTDOWN,
 };
 
-void MemoPad_NitroStaticInit(void);
+void MemoPad_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -58,7 +58,7 @@ static bool GetTouchContinueLocation(PoketchMemoPad *appData);
 
 static void UpdatePixelsOnPath(PoketchMemoPad *appData, uint32_t x, uint32_t y, uint32_t endX, uint32_t endY);
 
-void MemoPad_NitroStaticInit(void) {
+void MemoPad_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

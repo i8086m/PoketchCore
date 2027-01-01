@@ -34,9 +34,9 @@ enum PoketchGraphicsTask {
 bool PoketchGraphics_Main(PoketchGraphics_TaskData **taskDataPtr, const PoketchGraphics_ConstTaskData *constTaskData, NNSG2dOamManagerInstance *oamMan,
                           PoketchSystem *poketchSys);
 
-PoketchAnimation_AnimationManager *PoketchGraphics_GetAnimationManager(void);
+PoketchAnimation_AnimationManager *PoketchGraphics_GetAnimationManager();
 
-BgConfig *PoketchGraphics_GetBgConfig(void);
+BgConfig *PoketchGraphics_GetBgConfig();
 
 void PoketchGraphics_LoadActivePalette(uint32_t bgOffset, uint32_t objOffset);
 

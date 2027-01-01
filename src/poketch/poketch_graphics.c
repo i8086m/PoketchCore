@@ -164,12 +164,12 @@ static void PoketchGraphics_TaskCallback(SysTask *task, void *data) {
     PoketchAnimation_UpdateAnimations(taskData->animMan);
 }
 
-PoketchAnimation_AnimationManager *PoketchGraphics_GetAnimationManager(void) {
+PoketchAnimation_AnimationManager *PoketchGraphics_GetAnimationManager() {
     PoketchGraphics_TaskData *taskData = PoketchSystem_GetTaskData();
     return taskData->animMan;
 }
 
-BgConfig *PoketchGraphics_GetBgConfig(void) {
+BgConfig *PoketchGraphics_GetBgConfig() {
     PoketchGraphics_TaskData *taskData = PoketchSystem_GetTaskData();
     return taskData->bgConfig;
 }

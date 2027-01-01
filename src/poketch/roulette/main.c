@@ -36,7 +36,7 @@ enum RouletteState {
     STATE_SHUTDOWN,
 };
 
-void Roulette_NitroStaticInit(void);
+void Roulette_NitroStaticInit();
 
 static bool New(void **appData, PoketchSystem *poketchSys, BgConfig *bgConfig, uint32_t appID);
 
@@ -66,7 +66,7 @@ static void UpdatePixelsOnPath(PoketchRoulette *appData, uint32_t x, uint32_t y,
 
 static void ClearPixelArray(RouletteData *rouletteData);
 
-void Roulette_NitroStaticInit(void) {
+void Roulette_NitroStaticInit() {
     PoketchSystem_SetAppFunctions(New, Exit);
 }
 

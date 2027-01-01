@@ -574,7 +574,7 @@ static bool PoketchSystem_StartTaskIfNotActive(PoketchGraphics_TaskData *taskDat
     return true;
 }
 
-PoketchGraphics_TaskData *PoketchSystem_GetTaskData(void) {
+PoketchGraphics_TaskData *PoketchSystem_GetTaskData() {
     return sPoketchSystem.taskData;
 }
 
