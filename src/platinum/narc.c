@@ -22,7 +22,6 @@ void NARC_ReadWholeMemberByIndexPair(void *dest, enum NarcID narcID, int memberI
     uint32_t fileEnd = 0;
     uint16_t fileCount = 0;
 
-    FS_InitFile(&file);
     FS_OpenFile(&file, sNarcPaths[narcID]);
     FS_SeekFile(&file, 12, FS_SEEK_SET);
     FS_ReadFile(&file, &btafStart, 2);
@@ -65,7 +64,6 @@ uint32_t NARC_GetMemberSizeByIndexPair(enum NarcID narcID, int memberIndex) {
     uint32_t fileEnd = 0;
     uint16_t fileCount = 0;
 
-    FS_InitFile(&file);
     FS_OpenFile(&file, sNarcPaths[narcID]);
     FS_SeekFile(&file, 12, FS_SEEK_SET);
     FS_ReadFile(&file, &chunkSize, 2);
@@ -106,7 +104,6 @@ NARC *NARC_ctor(enum NarcID narcID) {
 
         narc->fatbStart = 0;
 
-        FS_InitFile(&narc->file);
         FS_OpenFile(&narc->file, sNarcPaths[narcID]);
         FS_SeekFile(&narc->file, 12, FS_SEEK_SET);
         FS_ReadFile(&narc->file, &(narc->fatbStart), 2);
@@ -126,7 +123,7 @@ NARC *NARC_ctor(enum NarcID narcID) {
 }
 
 void NARC_dtor(NARC *narc) {
-    FS_CloseFile(&(narc->file));
+    FS_CloseFile(&narc->file);
     Heap_Free(narc);
 }
 

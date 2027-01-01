@@ -3,45 +3,23 @@
 #include <stdio.h>
 #include <string.h>
 
-// Helper to extract/store FILE* safely inside the existing FSFile struct memory
-static FILE *GetNativeFile(FSFile *p_file) {
-    FILE *fp = nullptr;
-    if (p_file != nullptr) {
-        memcpy(&fp, p_file, sizeof(FILE *));
-    }
-    return fp;
-}
-
-static void SetNativeFile(FSFile *p_file, FILE *fp) {
-    if (p_file != nullptr) {
-        memcpy(p_file, &fp, sizeof(FILE *));
-    }
-}
-
-void FS_InitFile(FSFile *p_file) {
-    if (p_file != nullptr) {
-        memset(p_file, 0, sizeof(FSFile));
-    }
-}
 
 bool FS_OpenFile(FSFile *p_file, const char *path) {
     if (p_file == nullptr || path == nullptr) {
         return false;
     }
 
-    FILE *fp = fopen(path, "rb");
-    if (fp == nullptr) {
+    p_file->file = fopen(path, "rb");
+    if (p_file == nullptr) {
         printf("[FS_OpenFile] Failed to open: %s\n", path);
         return false;
     }
 
-    SetNativeFile(p_file, fp);
     return true;
 }
 
 bool FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin) {
-    FILE *fp = GetNativeFile(p_file);
-    if (fp == nullptr) {
+    if (p_file == nullptr) {
         return false;
     }
 
@@ -56,26 +34,24 @@ bool FS_SeekFile(FSFile *p_file, int32_t offset, FSSeekFileMode origin) {
         default: return false;
     }
 
-    return (fseek(fp, offset, whence) == 0) ? true : false;
+    return (fseek(p_file->file, offset, whence) == 0) ? true : false;
 }
 
 int32_t FS_ReadFile(FSFile *p_file, void *dst, int32_t len) {
-    FILE *fp = GetNativeFile(p_file);
-    if (fp == nullptr || dst == nullptr || len < 0) {
+    if (p_file == nullptr || dst == nullptr || len < 0) {
         return -1;
     }
 
-    size_t bytesRead = fread(dst, 1, (size_t) len, fp);
+    size_t bytesRead = fread(dst, 1, (size_t) len, p_file->file);
     return (int32_t) bytesRead;
 }
 
 bool FS_CloseFile(FSFile *p_file) {
-    FILE *fp = GetNativeFile(p_file);
-    if (fp == nullptr) {
+    if (p_file == nullptr) {
         return false;
     }
 
-    int res = fclose(fp);
-    SetNativeFile(p_file, nullptr);
+    int res = fclose(p_file->file);
+    p_file = nullptr;
     return (res == 0) ? true : false;
 }
