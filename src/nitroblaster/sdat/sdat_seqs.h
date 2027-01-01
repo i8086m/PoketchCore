@@ -19,9 +19,9 @@ typedef enum SeqEventName {
 
 typedef struct SeqEvent {
     SeqEventName name;
-    uint32_t p0;
-    uint32_t p1;
-    uint32_t p2;
+    uint8_t p0;
+    uint8_t p1;
+    uint8_t p2;
 } SeqEvent;
 
 const SeqEvent *SDAT_GetPoketchSeq(uint32_t soundID);
