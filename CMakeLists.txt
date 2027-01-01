@@ -19,7 +19,6 @@ set(RUNTIME_NITRO_SOURCES
         src/nitro/g2d/g2d_OAM.c
         src/nitro/gx/g2_oam.c
         src/nitro/gx/gx.c
-        src/nitro/gx/gx_bgcnt.c
         src/nitro/gx/gx_load.c
         src/nitro/file.c
         src/nitro/uncompress.c

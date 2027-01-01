@@ -60,6 +60,18 @@ void G2S_SetBG2Priority(int priority);
 
 void G2S_SetBG3Priority(int priority);
 
+void G2S_SetBG0Offset(int hOffset, int vOffset);
+
+void G2S_SetBG1Offset(int hOffset, int vOffset);
+
+void G2S_SetBG2Offset(int hOffset, int vOffset);
+
+void G2S_SetBG3Offset(int hOffset, int vOffset);
+
+void G2S_SetBGMosaicSize(int hSize, int vSize);
+
+void G2S_SetOBJMosaicSize(int hSize, int vSize);
+
 void G2S_BG0Mosaic(bool enable);
 
 void G2S_BG1Mosaic(bool enable);

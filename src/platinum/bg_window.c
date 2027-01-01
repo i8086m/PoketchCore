@@ -3,7 +3,6 @@
 #include <string.h>
 
 #include "platinum/heap.h"
-#include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/uncompress.h"
 

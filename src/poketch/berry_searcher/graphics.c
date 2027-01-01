@@ -18,7 +18,6 @@
 #include "platinum/text.h"
 
 #include "graphics/poketch.naix"
-#include "nitro/gx/gx_bgcnt.h"
 #include "platinum/enums/text_banks.h"
 
 #define ANIM_INDEX_CURSOR          0
