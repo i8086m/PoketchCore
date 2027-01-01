@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_MARKING_MAP_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_MARKING_MAP_GRAPHICS_H
+#pragma once
 
 #include "platinum/enums/fieldmap.h"
 #include "platinum/enums/roaming_slots.h"
@@ -64,5 +63,3 @@ void PoketchMarkingMapGraphics_StartTask(MarkingMapGraphics *graphics, enum Mark
 bool PoketchMarkingMapGraphics_TaskIsNotActive(MarkingMapGraphics *graphics, enum MarkingMapGraphicsTask taskID);
 
 bool PoketchMarkingMapGraphics_NoActiveTasks(MarkingMapGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_MARKING_MAP_GRAPHICS_H

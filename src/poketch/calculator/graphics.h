@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_CALCULATOR_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_CALCULATOR_GRAPHICS_H
+#pragma once
 
 #include "poketch/calculator/value.h"
 #include "poketch/poketch_task.h"
@@ -61,5 +60,3 @@ void PoketchCalculatorGraphics_StartTask(CalculatorGraphics *graphics, enum Calc
 bool PoketchCalculatorGraphics_TaskIsNotActive(CalculatorGraphics *graphics, enum CalculatorGraphicsTask taskID);
 
 bool PoketchCalculatorGraphics_NoActiveTasks(CalculatorGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_CALCULATOR_GRAPHICS_H

@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_CALCULATOR_VALUE_H
-#define POKEPLATINUM_POKETCH_CALCULATOR_VALUE_H
+#pragma once
 
 #define CALCULATOR_MAX_DIGITS 10
 
@@ -41,5 +40,3 @@ bool CalculatorValue_CanBeDisplayed(const CalculatorValue *value, uint32_t maxDi
 bool CalculatorValue_GetDisplaySymbols(const CalculatorValue *value, uint16_t *displaySymbols);
 
 int64_t CalculatorValue_GetSignedInt(const CalculatorValue *value);
-
-#endif // POKEPLATINUM_POKETCH_CALCULATOR_VALUE_H

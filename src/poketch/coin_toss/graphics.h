@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_COIN_TOSS_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_COIN_TOSS_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -43,5 +42,3 @@ void PoketchCoinTossGraphics_StartTask(CoinTossGraphics *graphics, enum CoinToss
 bool PoketchCoinTossGraphics_TaskIsNotActive(CoinTossGraphics *graphics, enum CoinTossGraphicsTask taskID);
 
 bool PoketchCoinTossGraphics_NoActiveTasks(CoinTossGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_COIN_TOSS_GRAPHICS_H

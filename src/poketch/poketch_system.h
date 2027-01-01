@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_SYSTEM_H
-#define POKEPLATINUM_POKETCH_SYSTEM_H
+#pragma once
 
 #include "poketch/poketch_button.h"
 
@@ -152,5 +151,3 @@ bool PoketchSystem_PedometerUpdated(const PoketchSystem *poketchSys);
 Poketch *PoketchSystem_GetPoketchData(const PoketchSystem *poketchSys);
 
 int PoketchSystem_GetBorderColor(const PoketchSystem *poketchSys);
-
-#endif // POKEPLATINUM_POKETCH_SYSTEM_H

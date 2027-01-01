@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_STOPWATCH_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_STOPWATCH_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -46,5 +45,3 @@ void PoketchStopwatchGraphics_StartTask(PoketchStopwatchGraphics *graphics, enum
 bool PoketchStopwatchGraphics_TaskIsNotActive(PoketchStopwatchGraphics *graphics, enum StopwatchGraphicsTask taskID);
 
 bool PoketchStopwatchGraphics_NoActiveTasks(PoketchStopwatchGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_STOPWATCH_GRAPHICS_H

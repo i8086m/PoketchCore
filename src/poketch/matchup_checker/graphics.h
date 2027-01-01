@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_MATCHUP_CHECKER_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_MATCHUP_CHECKER_GRAPHICS_H
+#pragma once
 
 
 #include "poketch/poketch_animation.h"
@@ -66,5 +65,3 @@ void PoketchMatchupCheckerGraphics_StartTask(MatchupCheckerGraphics *graphics, e
 bool PoketchMatchupCheckerGraphics_TaskIsNotActive(MatchupCheckerGraphics *graphics, enum MatchupCheckerGraphicsTask taskID);
 
 bool PoketchMatchupCheckerGraphics_NoActiveTasks(MatchupCheckerGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_MATCHUP_CHECKER_GRAPHICS_H

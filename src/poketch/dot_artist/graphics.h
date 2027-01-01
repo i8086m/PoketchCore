@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_DOT_ARTIST_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_DOT_ARTIST_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_task.h"
 
@@ -35,5 +34,3 @@ void PoketchDotArtistGraphics_StartTask(DotArtistGraphics *graphics, enum DotArt
 bool PoketchDotArtistGraphics_TaskIsNotActive(DotArtistGraphics *graphics, enum DotArtistGraphicsTask taskID);
 
 bool PoketchDotArtistGraphics_NoActiveTasks(DotArtistGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_DOT_ARTIST_GRAPHICS_H

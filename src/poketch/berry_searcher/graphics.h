@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_BERRY_SEARCHER_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_BERRY_SEARCHER_GRAPHICS_H
+#pragma once
 
 
 #include "poketch/poketch_animation.h"
@@ -59,5 +58,3 @@ void PoketchBerrySearcherGraphics_StartTask(BerrySearcherGraphics *graphics, enu
 bool PoketchBerrySearcherGraphics_TaskIsNotActive(BerrySearcherGraphics *graphics, enum BerrySearcherGraphicsTask taskId);
 
 bool PoketchBerrySearcherGraphics_NoActiveTasks(BerrySearcherGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_BERRY_SEARCHER_GRAPHICS_H

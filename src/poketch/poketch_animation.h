@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_ANIMATION_H
-#define POKEPLATINUM_POKETCH_ANIMATION_H
+#pragma once
 
 
 #include "nitro/vec_math.h"
@@ -63,5 +62,3 @@ void PoketchAnimation_SetSpriteRotation(PoketchAnimation_AnimatedSpriteData *ani
 bool PoketchAnimation_LoadSpriteFromNARC(PoketchAnimation_SpriteData *spriteData, enum NarcID narcID, uint32_t spriteID, uint32_t animID);
 
 void PoketchAnimation_FreeSpriteData(PoketchAnimation_SpriteData *spriteData);
-
-#endif // POKEPLATINUM_POKETCH_ANIMATION_H

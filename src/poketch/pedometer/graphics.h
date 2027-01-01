@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_PEDOMETER_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_PEDOMETER_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -47,5 +46,3 @@ void PoketchPedometerGraphics_StartTask(PedometerGraphics *graphics, enum Pedome
 bool PoketchPedometerGraphics_TaskIsNotActive(PedometerGraphics *graphics, enum PedometerGraphicsTask taskID);
 
 bool PoketchPedometerGraphics_NoActiveTasks(PedometerGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_PEDOMETER_GRAPHICS_H

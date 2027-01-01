@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_DAYCARE_CHECKER_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_DAYCARE_CHECKER_GRAPHICS_H
+#pragma once
 
 
 #include "platinum/enums/genders.h"
@@ -56,5 +55,3 @@ void PoketchDaycareCheckerGraphics_StartTask(DaycareCheckerGraphics *graphics, e
 bool PoketchDaycareCheckerGraphics_TaskIsNotActive(DaycareCheckerGraphics *graphics, enum DaycareGraphicsTask taskID);
 
 bool PoketchDaycareCheckerGraphics_NoActiveTasks(DaycareCheckerGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_DAYCARE_CHECKER_GRAPHICS_H

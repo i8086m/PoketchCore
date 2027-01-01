@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_ALARM_CLOCK_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_ALARM_CLOCK_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -51,5 +50,3 @@ bool PoketchAlarmClockGraphics_TaskIsNotActive(AlarmClockGraphics *graphics, enu
 bool PoketchAlarmClockGraphics_NoActiveTasks(AlarmClockGraphics *graphics);
 
 void StopSoundingAlarm(AlarmClockGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_ALARM_CLOCK_GRAPHICS_H

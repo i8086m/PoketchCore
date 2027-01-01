@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_POKEMON_HISTORY_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_POKEMON_HISTORY_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -47,5 +46,3 @@ void PoketchPokemonHistoryGraphics_StartTask(PokemonHistoryGraphics *graphics, e
 bool PoketchPokemonHistoryGraphics_TaskIsNotActive(PokemonHistoryGraphics *graphics, enum PokemonHistoryGraphicsTask taskID);
 
 bool PoketchPokemonHistoryGraphics_NoActiveTasks(PokemonHistoryGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_POKEMON_HISTORY_GRAPHICS_H

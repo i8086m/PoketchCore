@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_MOVE_TESTER_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_MOVE_TESTER_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -53,5 +52,3 @@ void PoketchMoveTesterGraphics_StartTask(PoketchMoveTesterGraphics *graphics, en
 bool PoketchMoveTesterGraphics_TaskIsNotActive(PoketchMoveTesterGraphics *graphics, enum MoveTesterGraphicsTask taskID);
 
 bool PoketchMoveTesterGraphics_NoActiveTasks(PoketchMoveTesterGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_MOVE_TESTER_GRAPHICS_H

@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_COUNTER_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_COUNTER_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -47,5 +46,3 @@ void PoketchCounterGraphics_StartTask(CounterGraphics *graphics, enum CounterGra
 bool PoketchCounterGraphics_TaskIsNotActive(CounterGraphics *graphics, enum CounterGraphicsTask taskID);
 
 bool PoketchCounterGraphics_NoActiveTasks(CounterGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_COUNTER_GRAPHICS_H

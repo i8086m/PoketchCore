@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_COLOR_CHANGER_H
-#define POKEPLATINUM_POKETCH_COLOR_CHANGER_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -41,5 +40,3 @@ void PoketchColorChangerGraphics_StartTask(ColorChangerGraphics *graphics, enum 
 bool PoketchColorChanger_TaskIsNotActive(ColorChangerGraphics *graphics, enum ColorChangerGraphicsTask taskID);
 
 bool PoketchColorChangerGraphics_NoActiveTasks(ColorChangerGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_COLOR_CHANGER_H

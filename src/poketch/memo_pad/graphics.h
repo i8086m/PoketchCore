@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_MEMO_PAD_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_MEMO_PAD_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -50,5 +49,3 @@ void PoketchMemoPadGraphics_StartTask(MemoPadGraphics *graphics, enum MemoPadGra
 bool PoketchMemoPadGraphics_TaskIsNotActive(MemoPadGraphics *graphics, enum MemoPadGraphicsTask taskID);
 
 bool PoketchMemoPadGraphics_NoActiveTasks(MemoPadGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_MEMO_PAD_GRAPHICS_H

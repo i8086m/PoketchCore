@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_TRAINER_COUNTER_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_TRAINER_COUNTER_GRAPHICS_H
+#pragma once
 
 #include "platinum/enums/species.h"
 
@@ -56,5 +55,3 @@ void PoketchTrainerCounterGraphics_StartTask(TrainerCounterGraphics *graphics, e
 bool PoketchTrainerCounterGraphics_TaskIsNotActive(TrainerCounterGraphics *graphics, enum TrainerCounterGraphicsTask taskID);
 
 bool PoketchTrainerCounterGraphics_NoActiveTasks(TrainerCounterGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_TRAINER_COUNTER_GRAPHICS_H

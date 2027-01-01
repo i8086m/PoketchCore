@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_LINK_SEARCHER_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_LINK_SEARCHER_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -48,5 +47,3 @@ void PoketchLinkSearcherGraphics_StartTask(LinkSearcherGraphics *graphics, enum 
 bool PoketchLinkSearcherGraphics_TaskIsNotActive(LinkSearcherGraphics *graphics, enum LinkSearcherGraphicsTask taskID);
 
 bool PoketchLinkSearcherGraphics_NoActiveTasks(LinkSearcherGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_LINK_SEARCHER_GRAPHICS_H

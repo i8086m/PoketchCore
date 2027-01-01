@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_DOWSING_MACHINE_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_DOWSING_MACHINE_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -54,5 +53,3 @@ bool PoketchDowsingMachineGraphics_TaskIsNotActive(DowsingMachineGraphics *graph
 bool PoketchDowsingMachineGraphics_NoActiveTasks(DowsingMachineGraphics *graphics);
 
 void PoketchDowsingMachineGraphics_StopAllAnimations(DowsingMachineGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_DOWSING_MACHINE_GRAPHICS_H

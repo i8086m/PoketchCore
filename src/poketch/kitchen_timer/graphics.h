@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_KITCHEN_TIMER_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_KITCHEN_TIMER_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -75,5 +74,3 @@ bool PoketchKitchenTimerGraphics_TaskIsNotActive(KitchenTimerGraphics *graphics,
 bool PoketchKitchenTimerGraphics_NoActiveTasks(KitchenTimerGraphics *graphics);
 
 uint32_t PoketchKitchenTimerGraphics_GetBeatingHandsPosition(KitchenTimerGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_KITCHEN_TIMER_GRAPHICS_H

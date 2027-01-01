@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_DIGITAL_WATCH_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_DIGITAL_WATCH_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_task.h"
 
@@ -50,5 +49,3 @@ void PoketchDigitalWatchGraphics_StartTask(PoketchDigitalWatchGraphics *graphics
 bool PoketchDigitalWatchGraphics_TaskIsNotActive(PoketchDigitalWatchGraphics *graphics, enum DigitalWatchGraphicsTask taskID);
 
 bool PoketchDigitalWatchGraphics_NoActiveTasks(PoketchDigitalWatchGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_DIGITAL_WATCH_GRAPHICS_H

@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_FRIENDSHIP_CHECKER_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_FRIENDSHIP_CHECKER_GRAPHICS_H
+#pragma once
 
 
 #include "poketch/poketch_animation.h"
@@ -104,5 +103,3 @@ void PoketchFriendshipCheckerGraphics_StartTask(FriendshipCheckerGraphics *graph
 bool PoketchFriendshipCheckerGraphics_TaskIsNotActive(FriendshipCheckerGraphics *graphics, enum FriendshipCheckerGraphicsTask taskID);
 
 bool PoketchFriendshipCheckerGraphics_NoActiveTasks(FriendshipCheckerGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_FRIENDSHIP_CHECKER_GRAPHICS_H

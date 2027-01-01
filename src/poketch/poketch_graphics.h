@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_system.h"
@@ -51,5 +50,3 @@ void PoketchGraphics_StartTask(PoketchGraphics_TaskData *taskData, uint32_t task
 bool PoketchGraphics_TaskIsNotActive(PoketchGraphics_TaskData *taskData, uint32_t taskId);
 
 bool PoketchGraphics_NoActiveTasks(PoketchGraphics_TaskData *taskData);
-
-#endif // POKEPLATINUM_POKETCH_GRAPHICS_H

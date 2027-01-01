@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_ROULETTE_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_ROULETTE_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -61,5 +60,3 @@ void PoketchRouletteGraphics_StartTask(RouletteGraphics *graphics, enum Roulette
 bool PoketchRouletteGraphics_TaskIsNotActive(RouletteGraphics *graphics, enum RouletteGraphicsTask taskID);
 
 bool PoketchRouletteGraphics_NoActiveTasks(RouletteGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_ROULETTE_GRAPHICS_H

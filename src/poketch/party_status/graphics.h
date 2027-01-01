@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_PARTY_STATUS_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_PARTY_STATUS_GRAPHICS_H
+#pragma once
 
 
 #include "poketch/poketch_animation.h"
@@ -81,5 +80,3 @@ bool PartyStatusGraphics_TaskIsNotActive(PartyStatusGraphics *graphics, enum Par
 bool PartyStatusGraphics_NoActiveTasks(PartyStatusGraphics *graphics);
 
 uint32_t PoketchPartyStatusGraphics_CheckTouchingMon(uint32_t touchX, uint32_t touchY, uint32_t partyCount);
-
-#endif // POKEPLATINUM_POKETCH_PARTY_STATUS_GRAPHICS_H

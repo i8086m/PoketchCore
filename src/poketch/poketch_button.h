@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_BUTTON_H
-#define POKEPLATINUM_POKETCH_BUTTON_H
+#pragma once
 
 
 #include "platinum/touch_screen.h"
@@ -66,5 +65,3 @@ void PoketchButtonManager_SetButtonTimer(PoketchButtonManager *buttonManager, ui
 void PoketchButtonManager_SetRepeatTime(PoketchButtonManager *buttonManager, uint32_t index, uint16_t repeatTime);
 
 void PoketchButtonManager_ResetButtonState(PoketchButtonManager *buttonManager, uint32_t index);
-
-#endif // POKEPLATINUM_POKETCH_BUTTON_H

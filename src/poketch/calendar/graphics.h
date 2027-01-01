@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_CALENDAR_GRAPHICS_H
-#define POKEPLATINUM_POKETCH_CALENDAR_GRAPHICS_H
+#pragma once
 
 #include "poketch/poketch_animation.h"
 #include "poketch/poketch_task.h"
@@ -49,5 +48,3 @@ void PoketchCalendarGraphics_StartTask(CalendarGraphics *graphics, enum Calendar
 bool PoketchCalendarGraphics_TaskIsNotActive(CalendarGraphics *graphics, enum CalendarGraphicsTask taskID);
 
 bool PoketchCalendarGraphics_NoActiveTasks(CalendarGraphics *graphics);
-
-#endif // POKEPLATINUM_POKETCH_CALENDAR_GRAPHICS_H

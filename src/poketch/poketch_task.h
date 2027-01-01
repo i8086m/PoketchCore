@@ -1,5 +1,4 @@
-#ifndef POKEPLATINUM_POKETCH_TASK_H
-#define POKEPLATINUM_POKETCH_TASK_H
+#pragma once
 
 #include "platinum/sys_task_manager.h"
 
@@ -59,5 +58,3 @@ void PoketchTask_FillPaletteFromActivePaletteSlot(uint32_t slot, uint32_t offset
 void PoketchTask_LoadPokemonIconLuminancePalette(uint32_t offset);
 
 void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, uint32_t numIcons, bool isLarge);
-
-#endif // POKEPLATINUM_POKETCH_TASK_H
