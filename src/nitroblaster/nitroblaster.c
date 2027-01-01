@@ -5,6 +5,7 @@
 #include "nitroblaster/sdat/sdat_seqs.h"
 #include "nitroblaster/sdat/sdat_instruments.h"
 #include "nitroblaster/sdat/sdat_waves.h"
+#include "platinum/heap.h"
 
 #define NB_RATE 44100
 #define NB_PLAYERS 8
@@ -76,7 +77,7 @@ static void decode_wave(DecodedWave *out, uint32_t id) {
         return;
     unsigned count = (wave->totalLength - 1) * 8;
     if (!count) return;
-    int16_t *samples = malloc((size_t) count * sizeof(*samples));
+    int16_t *samples = Heap_Alloc(count * sizeof(*samples));
     if (!samples) return;
     uint32_t header = wave->rawWaveData[0];
     int predictor = (int16_t) (header & 0xffff);
@@ -101,14 +102,16 @@ static void decode_wave(DecodedWave *out, uint32_t id) {
 
 void Nitroblaster_Init() {
     if (initialized) return;
+    // Will alloc 6016 bytes
     decode_wave(&waves[0], 0);
+    // Will alloc 8192 bytes
     decode_wave(&waves[1], 5);
     initialized = true;
 }
 
 void Nitroblaster_Shutdown() {
     for (unsigned i = 0; i < 2; ++i) {
-        free(waves[i].samples);
+        Heap_Free(waves[i].samples);
         waves[i] = (DecodedWave){0};
     }
     for (unsigned i = 0; i < NB_VOICES; ++i) voices[i] = (Voice){0};
