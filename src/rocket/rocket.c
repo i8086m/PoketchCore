@@ -48,10 +48,6 @@ static void setPixel(uint32_t x, uint32_t y, uint32_t pixel) {
 }
 
 void renderBg(uint32_t bgIndex) {
-    if (rocketGraphicsState.bg[bgIndex].screenSize != GX_BG_SCRSIZE_TEXT_256x256) {
-        printf("Yana kanji!!!!!!!!!!!!\n");
-    }
-
     const uint16_t *screenMap = (const uint16_t *) (rocketGraphicsState.bgVram + (rocketGraphicsState.bg[bgIndex].screenBase * 2048));
 
     // Assuming GX_BG_SCRSIZE_TEXT_256x256

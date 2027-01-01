@@ -295,10 +295,8 @@ static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan) {
         .y = 0,
         .bufferSize = 0x824,
         .baseTile = 0,
-        .screenSize = BG_SCREEN_SIZE_256x256,
         .screenBase = (GX_BG_SCRBASE_0x6000),
         .charBase = (GX_BG_CHARBASE_0x04000),
-        .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 0,
         .areaOver = 0,
         .mosaic = false
@@ -309,10 +307,8 @@ static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan) {
         .y = 0,
         .bufferSize = 0x800,
         .baseTile = 0,
-        .screenSize = BG_SCREEN_SIZE_256x256,
         .screenBase = (GX_BG_SCRBASE_0x6800),
         .charBase = (GX_BG_CHARBASE_0x04000),
-        .bgExtPltt = GX_BG_EXTPLTT_01,
         .priority = 1,
         .areaOver = 0,
         .mosaic = false

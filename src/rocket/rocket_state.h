@@ -8,7 +8,6 @@
 
 typedef struct RocketBgState {
     int priority;
-    int screenSize;
     int screenBase;
     int charBase;
     int hOffset;

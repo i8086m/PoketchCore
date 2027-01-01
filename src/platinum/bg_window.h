@@ -71,10 +71,8 @@ typedef struct BgTemplate {
     uint32_t y;
     uint32_t bufferSize;
     uint32_t baseTile;
-    uint8_t screenSize;
     uint8_t screenBase;
     uint8_t charBase;
-    uint8_t bgExtPltt;
     uint8_t priority;
     uint8_t areaOver;
     bool mosaic;
@@ -87,9 +85,6 @@ typedef struct Background {
 
     int xOffset;
     int yOffset;
-
-    uint8_t screenSize;
-    uint8_t tileSize;
 
     uint16_t rotation;
 

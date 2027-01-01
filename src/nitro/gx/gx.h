@@ -6,9 +6,8 @@
 
 #define TILE_HEIGHT_PIXELS 8
 #define TILE_WIDTH_PIXELS  8
-#define TILE_WIDTH_4BPP    (TILE_WIDTH_PIXELS / 2)
 
-#define TILE_SIZE_4BPP (TILE_HEIGHT_PIXELS * TILE_WIDTH_4BPP)
+#define TILE_SIZE_4BPP (TILE_HEIGHT_PIXELS * TILE_WIDTH_PIXELS / 2)
 
 #define BG_TILE_FLIP_H (1 << 10)
 #define BG_TILE_FLIP_V (1 << 11)
@@ -47,9 +46,6 @@ typedef enum {
 
 typedef enum {
     GX_BG_SCRSIZE_TEXT_256x256 = 0,
-    GX_BG_SCRSIZE_TEXT_512x256 = 1,
-    GX_BG_SCRSIZE_TEXT_256x512 = 2,
-    GX_BG_SCRSIZE_TEXT_512x512 = 3
 } GXBGScrSizeText;
 
 typedef enum {
@@ -110,11 +106,6 @@ typedef enum {
     GX_BG_CHARBASE_0x38000 = 14,
     GX_BG_CHARBASE_0x3c000 = 15
 } GXBGCharBase;
-
-typedef enum {
-    GX_BG_EXTPLTT_01 = 0,
-    GX_BG_EXTPLTT_23 = 1
-} GXBGExtPltt;
 
 typedef enum {
     GX_WNDMASK_NONE = 0x00,
@@ -199,13 +190,13 @@ typedef enum {
 } GXDispSelect;
 
 
-void G2S_SetBG0Control(GXBGScrSizeText screenSize, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt);
+void G2S_SetBG0Control(GXBGScrBase screenBase, GXBGCharBase charBase);
 
-void G2S_SetBG1Control(GXBGScrSizeText screenSize, GXBGScrBase screenBase, GXBGCharBase charBase, GXBGExtPltt bgExtPltt);
+void G2S_SetBG1Control(GXBGScrBase screenBase, GXBGCharBase charBase);
 
-void G2S_SetBG2ControlText(GXBGScrSizeText screenSize, GXBGScrBase screenBase, GXBGCharBase charBase);
+void G2S_SetBG2Control(GXBGScrBase screenBase, GXBGCharBase charBase);
 
-void G2S_SetBG3ControlText(GXBGScrSizeText screenSize, GXBGScrBase screenBase, GXBGCharBase charBase);
+void G2S_SetBG3Control(GXBGScrBase screenBase, GXBGCharBase charBase);
 
 void G2S_SetBG0Priority(int priority);
 
