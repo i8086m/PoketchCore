@@ -213,7 +213,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
         PoketchStopwatchGraphics_StartTask(graphics, STOPWATCH_GRAPHICS_UPDATE);
     }
 
-    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
+    GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
 
     EndTask(taskMan);
 }

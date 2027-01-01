@@ -29,7 +29,7 @@ void PoketchUnavailableScreen_Init(BgConfig *bgConfig) {
     Graphics_LoadPaletteFromOpenNARC(narc, unavailable_bg_tiles_NCLR, PAL_LOAD_SUB_BG, 0, 0x20);
     NARC_Free(narc);
 
-    GXS_SetVisiblePlane(GX_PLANEMASK_BG0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0);
 }
 
 void PoketchUnavailableScreen_Exit(BgConfig *bgConfig) {

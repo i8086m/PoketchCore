@@ -2,8 +2,8 @@
 #include <string.h>
 #include <nitro/g2d/g2d_OAM.h>
 
+#include "nitro/gx.h"
 #include "rocket/rocket_state.h"
-#include "nitro/gx/gx_load.h"
 
 #define NUM_HW_OAM_ATTR         128
 #define NUM_HW_OAM_AFFINE       32
@@ -243,7 +243,7 @@ static void LoadOamAndAffineFast_(NNSG2dOamType type, uint16_t fromIdx, uint16_t
 
     switch (type) {
         case NNS_G2D_OAMTYPE_SUB:
-            GXS_LoadOAM(pFrom, offset, szByte);
+            GX_LoadOAM(pFrom, offset, szByte);
             break;
         default: RUNTIME_ASSERT(false);
             break;

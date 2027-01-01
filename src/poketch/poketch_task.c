@@ -1,7 +1,6 @@
 #include "poketch/poketch_task.h"
 
 #include "nitro/g2d/g2d_Load.h"
-#include "nitro/gx/gx_load.h"
 #include "poketch/poketch_graphics.h"
 
 #include "platinum/graphics.h"
@@ -204,7 +203,7 @@ void PoketchTask_FillPaletteFromActivePaletteSlot(uint32_t slot, uint32_t offset
                 newPalette[paletteSlot] = activePalette[slot];
             }
 
-            GXS_LoadOBJPltt(newPalette, PLTT_OFFSET(offset), PALETTE_SIZE_BYTES);
+            GX_LoadOBJPltt(newPalette, PLTT_OFFSET(offset), PALETTE_SIZE_BYTES);
             Heap_Free(newPalette);
         }
 
@@ -220,7 +219,7 @@ void PoketchTask_LoadPokemonIconLuminancePalette(uint32_t offset) {
 
     if (nclrBuffer) {
         PoketchTask_MapToActivePaletteFromLuminance(palette->pRawData, 4 * SLOTS_PER_PALETTE);
-        GXS_LoadOBJPltt(palette->pRawData, PLTT_OFFSET(offset), 4 * PALETTE_SIZE_BYTES);
+        GX_LoadOBJPltt(palette->pRawData, PLTT_OFFSET(offset), 4 * PALETTE_SIZE_BYTES);
         Heap_Free(nclrBuffer);
     }
 }
@@ -239,7 +238,7 @@ void PoketchTask_LoadPokemonIcons(uint32_t offset, const uint32_t *iconIdxList, 
             for (uint32_t activeIcon = 0; activeIcon < numIcons; activeIcon++) {
                 NARC_ReadFromMember(iconNARC, iconIdxList[activeIcon], 0, readSize[isLarge], ncgrFile);
                 NNS_G2dGetUnpackedCharacterData(ncgrFile, &charData);
-                GXS_LoadOBJ(charData->pRawData, (offset * 0x20) + (iconSize[isLarge] * activeIcon), iconSize[isLarge]);
+                GX_LoadOBJ(charData->pRawData, (offset * 0x20) + (iconSize[isLarge] * activeIcon), iconSize[isLarge]);
             }
 
             NARC_Free(iconNARC);

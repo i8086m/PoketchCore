@@ -44,42 +44,37 @@ typedef enum {
     GX_PLANEMASK_ALL = GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ,
 } GXPlaneMask;
 
-void G2S_SetBG0Control(GXBGScrBase screenBase, GXBGCharBase charBase);
+typedef enum GXBackground {
+    GX_BG0,
+    GX_BG1,
+    GX_BG2,
+    GX_BG3,
+} GXBackground;
 
-void G2S_SetBG1Control(GXBGScrBase screenBase, GXBGCharBase charBase);
+void GX_SetBGControl(GXBackground bg, GXBGScrBase screenBase, GXBGCharBase charBase);
 
-void G2S_SetBG2Control(GXBGScrBase screenBase, GXBGCharBase charBase);
+void GX_SetBGPriority(GXBackground bg, int priority);
 
-void G2S_SetBG3Control(GXBGScrBase screenBase, GXBGCharBase charBase);
+void GX_SetBGOffset(GXBackground bg, int hOffset, int vOffset);
 
-void G2S_SetBG0Priority(int priority);
+void GX_SetBGMosaicSize(int hSize, int vSize);
 
-void G2S_SetBG1Priority(int priority);
+void GX_SetOBJMosaicSize(int hSize, int vSize);
 
-void G2S_SetBG2Priority(int priority);
+void GX_BGMosaic(GXBackground bg, bool enable);
 
-void G2S_SetBG3Priority(int priority);
+void GX_SetVisiblePlane(int plane);
 
-void G2S_SetBG0Offset(int hOffset, int vOffset);
+int GX_GetVisiblePlane();
 
-void G2S_SetBG1Offset(int hOffset, int vOffset);
+void GX_LoadBGPltt(const void *pSrc, uint32_t offset, uint32_t szByte);
 
-void G2S_SetBG2Offset(int hOffset, int vOffset);
+void GX_LoadOBJPltt(const void *pSrc, uint32_t offset, uint32_t szByte);
 
-void G2S_SetBG3Offset(int hOffset, int vOffset);
+void GX_LoadOBJ(const void *pSrc, uint32_t offset, uint32_t szByte);
 
-void G2S_SetBGMosaicSize(int hSize, int vSize);
+void GX_LoadBGScr(GXBackground bg, const void *pSrc, uint32_t offset, uint32_t szByte);
 
-void G2S_SetOBJMosaicSize(int hSize, int vSize);
+void GX_LoadBGChar(GXBackground bg, const void *pSrc, uint32_t offset, uint32_t szByte);
 
-void G2S_BG0Mosaic(bool enable);
-
-void G2S_BG1Mosaic(bool enable);
-
-void G2S_BG2Mosaic(bool enable);
-
-void G2S_BG3Mosaic(bool enable);
-
-void GXS_SetVisiblePlane(int plane);
-
-int GXS_GetVisiblePlane();
+void GX_LoadOAM(const void *pSrc, uint32_t offset, uint32_t szByte);

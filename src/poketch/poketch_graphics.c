@@ -15,7 +15,6 @@
 #include "platinum/sys_task_manager.h"
 
 #include "graphics/poketch.naix"
-#include "nitro/gx/gx_load.h"
 #include "sound/pl_sound_data.naix"
 
 /*
@@ -189,8 +188,8 @@ void PoketchGraphics_LoadActivePalette(uint32_t bgOffset, uint32_t objOffset) {
     Poketch *poketch = PoketchSystem_GetPoketchData(taskData->poketchSys);
     uint32_t screenColour = Poketch_CurrentScreenColor(poketch);
 
-    GXS_LoadBGPltt(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME], PLTT_OFFSET(bgOffset), PALETTE_SIZE_BYTES);
-    GXS_LoadOBJPltt(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME], objOffset, PALETTE_SIZE_BYTES);
+    GX_LoadBGPltt(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME], PLTT_OFFSET(bgOffset), PALETTE_SIZE_BYTES);
+    GX_LoadOBJPltt(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME], objOffset, PALETTE_SIZE_BYTES);
 }
 
 void PoketchGraphics_LoadActiveBacklightPalette(uint32_t, uint32_t) {
@@ -198,8 +197,8 @@ void PoketchGraphics_LoadActiveBacklightPalette(uint32_t, uint32_t) {
     Poketch *poketch = PoketchSystem_GetPoketchData(taskData->poketchSys);
     uint32_t screenColour = Poketch_CurrentScreenColor(poketch);
 
-    GXS_LoadBGPltt(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME + BACKLIGHT_PALETTE_SLOT_OFFSET], 0, PALETTE_SIZE_BYTES);
-    GXS_LoadOBJPltt(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME + BACKLIGHT_PALETTE_SLOT_OFFSET], 0, PALETTE_SIZE_BYTES);
+    GX_LoadBGPltt(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME + BACKLIGHT_PALETTE_SLOT_OFFSET], 0, PALETTE_SIZE_BYTES);
+    GX_LoadOBJPltt(&taskData->poketchPalettes[screenColour * SLOTS_PER_POKETCH_THEME + BACKLIGHT_PALETTE_SLOT_OFFSET], 0, PALETTE_SIZE_BYTES);
 }
 
 void PoketchGraphics_CopyActivePalette(uint16_t *dest) {
@@ -313,8 +312,8 @@ static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan) {
 
     PoketchGraphics_TaskData *taskData = PoketchTask_GetTaskData(taskMan);
 
-    GXS_SetVisiblePlane(0);
-    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_OBJ);
+    GX_SetVisiblePlane(0);
+    GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_OBJ);
     Bg_InitFromTemplate(taskData->bgConfig, BG_LAYER_SUB_0, &bgTemplateLayer4, BG_TYPE_STATIC);
     Bg_InitFromTemplate(taskData->bgConfig, BG_LAYER_SUB_1, &bgTemplateLayer5, BG_TYPE_STATIC);
 
@@ -326,7 +325,7 @@ static void PoketchGraphics_SetupBackgroundTask(SysTask *task, void *taskMan) {
     Bg_FillTilemapRect(taskData->bgConfig, BG_LAYER_SUB_1, 64 + 164, 0, 0, 32, 24, 15);
     Bg_CopyTilemapBufferToVRAM(taskData->bgConfig, BG_LAYER_SUB_1);
 
-    GXS_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
 
     PoketchGraphics_EndTask(taskMan);
 }
@@ -564,7 +563,7 @@ static void PoketchGraphics_LoadAppCounterPalette(PoketchGraphics_TaskData *task
         taskData->palette[15] = paletteTmp;
     }
 
-    GXS_LoadOBJPltt(taskData->palette, PLTT_OFFSET(offset), sizeof(taskData->palette));
+    GX_LoadOBJPltt(taskData->palette, PLTT_OFFSET(offset), sizeof(taskData->palette));
 }
 
 static void PoketchGraphics_SetAppCounterDigits(PoketchGraphics_AppCounterAnimationData *appCounterAnim, const PoketchGraphics_ConstTaskData *constTaskData) {

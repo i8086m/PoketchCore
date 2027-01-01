@@ -102,8 +102,8 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
 
     BerrySearcherGraphics *graphics = PoketchTask_GetTaskData(taskMan);
 
-    G2S_SetBGMosaicSize(0, 0);
-    G2S_SetOBJMosaicSize(0, 0);
+    GX_SetBGMosaicSize(0, 0);
+    GX_SetOBJMosaicSize(0, 0);
 
     Bg_InitFromTemplate(graphics->bgConfig, BG_LAYER_SUB_2, &bgTemplate, BG_TYPE_STATIC);
 
@@ -117,7 +117,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
+    GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG2);
 
     SetupSprites(graphics);
     EndTask(taskMan);
@@ -149,8 +149,8 @@ static void Task_FreeBackground(SysTask *task, void *taskMan) {
         case 1:
             if (PoketchBerrySearcherGraphics_TaskIsNotActive(graphics, BERRY_SEARCHER_GRAPHICS_REFRESH)) {
                 UnloadSprites(graphics);
-                G2S_SetBGMosaicSize(0, 0);
-                G2S_SetOBJMosaicSize(0, 0);
+                GX_SetBGMosaicSize(0, 0);
+                GX_SetOBJMosaicSize(0, 0);
                 Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
                 EndTask(taskMan);
             }
@@ -168,8 +168,8 @@ static void Task_RefreshMap(SysTask *task, void *taskMan) {
             graphics->mosaicProgress = 0;
             graphics->killRefreshTask = false;
 
-            G2S_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
-            G2S_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
+            GX_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
+            GX_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
             PoketchSystem_PlaySoundEffect(1656);
             PoketchTask_IncrementState(taskMan);
             break;
@@ -187,8 +187,8 @@ static void Task_RefreshMap(SysTask *task, void *taskMan) {
                 graphics->mosaicProgress = 0;
                 graphics->mosaicSize--;
 
-                G2S_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
-                G2S_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
+                GX_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
+                GX_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
 
                 if (graphics->mosaicSize == 0) {
                     EndTask(taskMan);

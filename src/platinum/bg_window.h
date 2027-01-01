@@ -1,7 +1,7 @@
 #pragma once
 
 #include <nitro/vec_math.h>
-#include "nitro/gx/gx.h"
+#include "nitro/gx.h"
 
 #define TILEMAP_COPY_SRC_FLAT 0 // source dimensions are equal to dest dimensions
 #define TILEMAP_COPY_SRC_RECT 1 // dest dimensions carve a window from source

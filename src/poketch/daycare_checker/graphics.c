@@ -247,10 +247,10 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
     PoketchGraphics_LoadActivePalette(0, 0);
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    G2S_SetBGMosaicSize(0, 0);
-    G2S_SetOBJMosaicSize(0, 0);
+    GX_SetBGMosaicSize(0, 0);
+    GX_SetOBJMosaicSize(0, 0);
 
-    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
+    GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG2);
 
     EndTask(taskMan);
 }
@@ -265,8 +265,8 @@ static void Task_FreeBackground(SysTask *task, void *taskMan) {
             break;
         case 1:
             if (PoketchDaycareCheckerGraphics_TaskIsNotActive(graphics, DAYCARE_CHECKER_GRAPHICS_RELOAD)) {
-                G2S_SetBGMosaicSize(0, 0);
-                G2S_SetOBJMosaicSize(0, 0);
+                GX_SetBGMosaicSize(0, 0);
+                GX_SetOBJMosaicSize(0, 0);
                 Bg_FreeTilemapBuffer(graphics->bgConfig, BG_LAYER_SUB_2);
                 EndTask(taskMan);
             }
@@ -325,8 +325,8 @@ static void Task_UpdateMosaicSize(SysTask *task, void *taskMan) {
     DaycareCheckerGraphics *graphics = taskMan;
 
     if (graphics->updateMosaic) {
-        G2S_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
-        G2S_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
+        GX_SetBGMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
+        GX_SetOBJMosaicSize(graphics->mosaicSize, graphics->mosaicSize);
         graphics->updateMosaic = false;
     }
 }

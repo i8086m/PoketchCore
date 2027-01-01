@@ -12,7 +12,6 @@
 #include "platinum/sys_task_manager.h"
 
 #include "graphics/poketch.naix"
-#include "nitro/gx/gx_load.h"
 #include "sound/pl_sound_data.naix"
 
 #define WINDOW_WIDTH_TILES  20
@@ -166,7 +165,7 @@ static void Task_DrawAppBackground(SysTask *task, void *taskMan) {
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_3);
 
-    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
+    GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     EndTask(taskMan);
 }
 
@@ -206,7 +205,7 @@ static void RedrawWindowRegion(uint8_t *pixelsAddr, int x, int y, int width, int
     startTile = (tileY * WINDOW_WIDTH_TILES) + tileX;
 
     while (tileHeight--) {
-        GXS_LoadBG3Char(pixelsAddr + (startTile * TILE_SIZE_4BPP), (12 + startTile) * TILE_SIZE_4BPP, tileWidth * TILE_SIZE_4BPP);
+        GX_LoadBGChar(3, pixelsAddr + (startTile * TILE_SIZE_4BPP), (12 + startTile) * TILE_SIZE_4BPP, tileWidth * TILE_SIZE_4BPP);
         startTile += WINDOW_WIDTH_TILES;
     }
 }

@@ -14,7 +14,6 @@
 
 #include "graphics/poketch.naix"
 #include "nitro/g2d/g2d_Load.h"
-#include "nitro/gx/gx_load.h"
 #include "sound/pl_sound_data.naix"
 
 #define POKE_ICON_TILE_COUNT 16
@@ -160,7 +159,7 @@ static void Task_DrawAppScreen(SysTask *task, void *taskMan) {
     SetupMonIconSprites(graphics, graphics->partyData);
     StartMonIconBounceTask(graphics);
 
-    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
+    GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     EndTask(taskMan);
 }
 
@@ -274,7 +273,7 @@ static void SetupMonIconSprites(PartyStatusGraphics *graphics, const PartyStatus
             NARC_ReadFromMember(narc, partyData->mons[slot].iconSpriteIndex, 0, 640, graphics->iconSpriteBuffer);
 
             NNS_G2dGetUnpackedCharacterData(graphics->iconSpriteBuffer, &charData);
-            GXS_LoadOBJ(charData->pRawData, 8 * TILE_SIZE_4BPP + (POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP) * slot, POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP);
+            GX_LoadOBJ(charData->pRawData, 8 * TILE_SIZE_4BPP + (POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP) * slot, POKE_ICON_TILE_COUNT * TILE_SIZE_4BPP);
 
             animData.translation.x = sMonPosition[slot].x;
             animData.translation.y = sMonPosition[slot].y;

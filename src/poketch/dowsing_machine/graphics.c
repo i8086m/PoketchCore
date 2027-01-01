@@ -10,7 +10,6 @@
 #include "platinum/sys_task_manager.h"
 
 #include "graphics/poketch.naix"
-#include "nitro/gx/gx_load.h"
 
 static void EndTask(PoketchTaskManager *taskMan);
 
@@ -157,14 +156,14 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
     PoketchGraphics_CopyActivePalette(graphics->palette);
 
     graphics->palette[1] = graphics->palette[8];
-    GXS_LoadOBJPltt(graphics->palette, 13 * PALETTE_SIZE_BYTES, PALETTE_SIZE_BYTES);
+    GX_LoadOBJPltt(graphics->palette, 13 * PALETTE_SIZE_BYTES, PALETTE_SIZE_BYTES);
 
     graphics->palette[1] = graphics->palette[15];
-    GXS_LoadOBJPltt(graphics->palette, 14 * PALETTE_SIZE_BYTES, PALETTE_SIZE_BYTES);
+    GX_LoadOBJPltt(graphics->palette, 14 * PALETTE_SIZE_BYTES, PALETTE_SIZE_BYTES);
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
+    GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG2);
 
     SetupSprites(graphics);
     EndTask(taskMan);

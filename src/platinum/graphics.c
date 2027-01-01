@@ -4,7 +4,6 @@
 #include "platinum/narc.h"
 #include "nitro/uncompress.h"
 #include "nitro/g2d/g2d_Load.h"
-#include "nitro/gx/gx_load.h"
 
 static uint32_t LoadTilesToBgLayer(void *ncgrBuffer, BgConfig *bgConfig, uint32_t bgLayer, uint32_t offset, uint32_t size) {
     if (ncgrBuffer != nullptr) {
@@ -53,7 +52,7 @@ static uint32_t LoadObjectTiles(void *ncgrBuffer, uint32_t offset, uint32_t size
                 size = v1->szByte;
             }
 
-            GXS_LoadOBJ(v1->pRawData, offset, size);
+            GX_LoadOBJ(v1->pRawData, offset, size);
         }
 
         Heap_Free(ncgrBuffer);
@@ -63,7 +62,7 @@ static uint32_t LoadObjectTiles(void *ncgrBuffer, uint32_t offset, uint32_t size
 }
 
 static void (*const sPaletteLoadFuncs[])(const void *, uint32_t, uint32_t) = {
-    GXS_LoadBGPltt, GXS_LoadOBJPltt
+    GX_LoadBGPltt, GX_LoadOBJPltt
 };
 
 static void LoadPaletteWithSrcOffset(void *nclrBuffer, enum PaletteLoadLocation loadLocation, uint32_t srcOffset, uint32_t offset, uint32_t size) {

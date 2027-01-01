@@ -20,7 +20,6 @@
 
 #include "graphics/poketch.naix"
 #include "nitro/g2d/g2d_Load.h"
-#include "nitro/gx/gx_load.h"
 #include "sound/pl_sound_data.naix"
 
 #define TIME_STEPS_PER_FRAME 16
@@ -28,9 +27,9 @@
 #define POKE_ICON_SIZE 32
 #define ICON_RADIUS    16
 
-#define LEFT_EDGE   -10
+#define LEFT_EDGE   (-10)
 #define RIGHT_EDGE  217
-#define TOP_EDGE    -22
+#define TOP_EDGE    (-22)
 #define BOTTOM_EDGE 183
 
 #define NO_COLLISION          0
@@ -215,7 +214,7 @@ static void Task_InitGraphics(SysTask *task, void *taskMan) {
     SetupSprites(graphics, graphics->friendshipData);
     SetupIconMovement(graphics, graphics->friendshipData);
 
-    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
+    GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
     EndTask(taskMan);
 }
 
@@ -251,7 +250,7 @@ static void SetupSprites(FriendshipCheckerGraphics *graphics, const FriendshipCh
         for (int slot = 0; slot < friendshipData->monCount; slot++) {
             ncgrFile = NARC_AllocAndReadWholeMember(pokeIconNarc, friendshipData->party[slot].spriteIdx);
             NNS_G2dGetUnpackedCharacterData(ncgrFile, &charData);
-            GXS_LoadOBJ(charData->pRawData, POKE_ICON_SIZE * TILE_SIZE_4BPP * slot, POKE_ICON_SIZE * TILE_SIZE_4BPP);
+            GX_LoadOBJ(charData->pRawData, POKE_ICON_SIZE * TILE_SIZE_4BPP * slot, POKE_ICON_SIZE * TILE_SIZE_4BPP);
             Heap_Free(ncgrFile);
 
             animData.translation.x = initialLocations[slot].x;

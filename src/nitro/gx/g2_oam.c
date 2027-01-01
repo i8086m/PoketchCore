@@ -34,7 +34,7 @@ void G2_SetOBJAffine(GXOamAffine *oam, const Mtx22 *mtx) {
     oam->PD = affine_coefficient(mtx->_11);
 }
 
-void GXS_LoadOAM(const void *pSrc, uint32_t offset, uint32_t szByte) {
+void GX_LoadOAM(const void *pSrc, uint32_t offset, uint32_t szByte) {
     if (offset + szByte <= sizeof(rocketGraphicsState.oam)) {
         memcpy(rocketGraphicsState.oam + offset, pSrc, szByte);
     }

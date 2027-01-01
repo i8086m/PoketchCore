@@ -99,7 +99,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
     PoketchGraphics_LoadActivePalette(0, 0);
     SetupSprites(graphics, chainData);
 
-    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
+    GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG2);
     EndTask(taskMan);
 }
 

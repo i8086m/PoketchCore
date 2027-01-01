@@ -192,7 +192,7 @@ static void Task_DrawBackground(SysTask *task, void *taskMan) {
 
     Bg_CopyTilemapBufferToVRAM(graphics->bgConfig, BG_LAYER_SUB_2);
 
-    GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
+    GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG2);
 
     EndTask(taskMan);
 }

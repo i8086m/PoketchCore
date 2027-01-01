@@ -4,7 +4,7 @@
 #include "rocket/rocket.h"
 #include "rocket/rocket_state.h"
 #include "nitro/gx/g2_oam.h"
-#include "nitro/gx/gx.h"
+#include "nitro/gx.h"
 
 // Poketch system exclusively
 // uses the following modes:

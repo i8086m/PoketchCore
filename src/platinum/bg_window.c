@@ -3,7 +3,6 @@
 #include <string.h>
 
 #include "platinum/heap.h"
-#include "nitro/gx/gx_load.h"
 #include "nitro/uncompress.h"
 
 static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int val) {
@@ -37,19 +36,19 @@ static void UpdateBgOffsetWithVal(Background *bg, enum BgOffsetUpdateOp op, int 
 static void LoadBgVRAMScr(uint8_t bgLayer, void *src, uint32_t offset, uint32_t size) {
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
-            GXS_LoadBG0Scr(src, offset, size);
+            GX_LoadBGScr(0, src, offset, size);
             return;
 
         case BG_LAYER_SUB_1:
-            GXS_LoadBG1Scr(src, offset, size);
+            GX_LoadBGScr(1, src, offset, size);
             return;
 
         case BG_LAYER_SUB_2:
-            GXS_LoadBG2Scr(src, offset, size);
+            GX_LoadBGScr(2, src, offset, size);
             return;
 
         case BG_LAYER_SUB_3:
-            GXS_LoadBG3Scr(src, offset, size);
+            GX_LoadBGScr(3, src, offset, size);
             return;
     }
 }
@@ -57,19 +56,19 @@ static void LoadBgVRAMScr(uint8_t bgLayer, void *src, uint32_t offset, uint32_t 
 static void LoadBgVRAMChar(uint8_t bgLayer, void *src, uint32_t offset, uint32_t size) {
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
-            GXS_LoadBG0Char(src, offset, size);
+            GX_LoadBGChar(0, src, offset, size);
             return;
 
         case BG_LAYER_SUB_1:
-            GXS_LoadBG1Char(src, offset, size);
+            GX_LoadBGChar(1, src, offset, size);
             return;
 
         case BG_LAYER_SUB_2:
-            GXS_LoadBG2Char(src, offset, size);
+            GX_LoadBGChar(2, src, offset, size);
             return;
 
         case BG_LAYER_SUB_3:
-            GXS_LoadBG3Char(src, offset, size);
+            GX_LoadBGChar(3, src, offset, size);
             return;
     }
 }
@@ -145,31 +144,31 @@ BgConfig *BgConfig_New() {
 void Bg_InitFromTemplate(BgConfig *bgConfig, uint8_t bgLayer, const BgTemplate *bgTemplate, uint8_t bgType) {
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
-            GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG0);
-            G2S_SetBG0Control(bgTemplate->screenBase, bgTemplate->charBase);
-            G2S_SetBG0Priority(bgTemplate->priority);
-            G2S_BG0Mosaic(bgTemplate->mosaic);
+            GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG0);
+            GX_SetBGControl(0, bgTemplate->screenBase, bgTemplate->charBase);
+            GX_SetBGPriority(0, bgTemplate->priority);
+            GX_BGMosaic(0, bgTemplate->mosaic);
             break;
 
         case BG_LAYER_SUB_1:
-            GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG1);
-            G2S_SetBG1Control(bgTemplate->screenBase, bgTemplate->charBase);
-            G2S_SetBG1Priority(bgTemplate->priority);
-            G2S_BG1Mosaic(bgTemplate->mosaic);
+            GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG1);
+            GX_SetBGControl(1, bgTemplate->screenBase, bgTemplate->charBase);
+            GX_SetBGPriority(1, bgTemplate->priority);
+            GX_BGMosaic(1, bgTemplate->mosaic);
             break;
 
         case BG_LAYER_SUB_2:
-            GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG2);
-            G2S_SetBG2Control(bgTemplate->screenBase, bgTemplate->charBase);
-            G2S_SetBG2Priority(bgTemplate->priority);
-            G2S_BG2Mosaic(bgTemplate->mosaic);
+            GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG2);
+            GX_SetBGControl(2, bgTemplate->screenBase, bgTemplate->charBase);
+            GX_SetBGPriority(2, bgTemplate->priority);
+            GX_BGMosaic(2, bgTemplate->mosaic);
             break;
 
         case BG_LAYER_SUB_3:
-            GXS_SetVisiblePlane(GXS_GetVisiblePlane() | GX_PLANEMASK_BG3);
-            G2S_SetBG3Control(bgTemplate->screenBase, bgTemplate->charBase);
-            G2S_SetBG3Priority(bgTemplate->priority);
-            G2S_BG3Mosaic(bgTemplate->mosaic);
+            GX_SetVisiblePlane(GX_GetVisiblePlane() | GX_PLANEMASK_BG3);
+            GX_SetBGControl(3, bgTemplate->screenBase, bgTemplate->charBase);
+            GX_SetBGPriority(3, bgTemplate->priority);
+            GX_BGMosaic(3, bgTemplate->mosaic);
             break;
     }
 
@@ -213,19 +212,19 @@ void Bg_SetOffset(BgConfig *bgConfig, uint8_t bgLayer, uint8_t bgOffsetUpdateOp,
 
     switch (bgLayer) {
         case BG_LAYER_SUB_0:
-            G2S_SetBG0Offset(hOffset, vOffset);
+            GX_SetBGOffset(0, hOffset, vOffset);
             return;
 
         case BG_LAYER_SUB_1:
-            G2S_SetBG1Offset(hOffset, vOffset);
+            GX_SetBGOffset(1, hOffset, vOffset);
             return;
 
         case BG_LAYER_SUB_2:
-            G2S_SetBG2Offset(hOffset, vOffset);
+            GX_SetBGOffset(2, hOffset, vOffset);
             return;
 
         case BG_LAYER_SUB_3:
-            G2S_SetBG3Offset(hOffset, vOffset);
+            GX_SetBGOffset(3, hOffset, vOffset);
             return;
     }
 }
